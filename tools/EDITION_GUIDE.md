@@ -19,9 +19,12 @@ straight to `main`.
    `python3 tools/build.py YYYY-MM-DD`. This writes the edition page, the JSON export,
    the home page, `data/editions.json`, `archive.html` and the README links.
 4. Open the built page in a browser and look at the front page and a few source pages.
-5. Commit on `edition/YYYY-MM-DD`, push, and open a pull request titled
-   `Edition: <weekday, D Month YYYY>: <lead headline>` whose description lists the lead
-   story, the "What to do today" items and anything uncertain the editor should check.
+5. Commit on `edition/YYYY-MM-DD` and push the branch. If a pull request tool is
+   available, open one titled `Edition: <weekday, D Month YYYY>: <lead headline>` whose
+   description lists the lead story, the "What to do today" items and anything uncertain
+   the editor should check. Otherwise give the editor the compare link,
+   `https://github.com/hackwithdc/newsploit/compare/main...edition/YYYY-MM-DD`, where
+   GitHub offers "Create pull request" and then "Merge".
 
 ## Editorial rules (from method.html)
 
