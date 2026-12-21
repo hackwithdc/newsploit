@@ -430,8 +430,8 @@ body.snav-min #nav a:hover{transform:scale(1.05)}
 
 /* animated aurora background: slow drifting light in the theme colours */
 body{background:transparent}
-.aurora{position:fixed;inset:-20vmax;z-index:-1;pointer-events:none;overflow:hidden;filter:blur(70px) saturate(120%);opacity:.55}
-.aurora i{position:absolute;border-radius:50%;mix-blend-mode:screen;will-change:transform}
+.aurora{position:fixed;inset:-20vmax;z-index:-2;pointer-events:none;overflow:hidden;opacity:.6}
+.aurora i{position:absolute;border-radius:50%;will-change:transform}
 .aurora i:nth-child(1){width:55vmax;height:40vmax;left:45%;top:5%;background:radial-gradient(closest-side,rgb(var(--hotrgb) / .35),transparent);animation:au1 38s ease-in-out infinite alternate}
 .aurora i:nth-child(2){width:50vmax;height:45vmax;left:5%;top:30%;background:radial-gradient(closest-side,rgb(var(--bluergb) / .28),transparent);animation:au2 46s ease-in-out infinite alternate}
 .aurora i:nth-child(3){width:40vmax;height:30vmax;left:55%;top:60%;background:radial-gradient(closest-side,rgb(var(--hotrgb) / .18),transparent);animation:au3 52s ease-in-out infinite alternate}
@@ -440,13 +440,14 @@ body{background:transparent}
 @keyframes au2{0%{transform:translate(0,0) scale(1)}50%{transform:translate(22vmax,-8vmax) scale(1.2)}100%{transform:translate(10vmax,14vmax) scale(.95)}}
 @keyframes au3{0%{transform:translate(0,0) scale(1)}50%{transform:translate(-20vmax,-14vmax) scale(1.1)}100%{transform:translate(-6vmax,6vmax) scale(1.25)}}
 /* a soft spotlight follows the pointer and lights up card edges */
-.spot{position:fixed;left:0;top:0;width:520px;height:520px;margin:-260px 0 0 -260px;border-radius:50%;pointer-events:none;z-index:-1;background:radial-gradient(closest-side,rgb(var(--hotrgb) / .07),transparent);transform:translate(var(--mx,-999px),var(--my,-999px));transition:opacity .4s}
+.spot{position:fixed;left:0;top:0;width:520px;height:520px;margin:-260px 0 0 -260px;border-radius:50%;pointer-events:none;z-index:-2;background:radial-gradient(closest-side,rgb(var(--hotrgb) / .07),transparent);transform:translate(var(--mx,-999px),var(--my,-999px));transition:opacity .4s}
 .panel,.card,.kv-card,.ecard,.face,.orb .ic,.maker,.part,.lbl,.akpis div{--gx:-999px;--gy:-999px}
 .card,.kv-card,.ecard,.panel.todo,.maker,.part{background-image:radial-gradient(420px circle at var(--gx) var(--gy),rgb(var(--hotrgb) / .09),transparent 45%)}
 .edge{position:relative}
 .edge::after{content:"";position:absolute;inset:-1px;border-radius:inherit;padding:1px;pointer-events:none;background:radial-gradient(260px circle at var(--gx) var(--gy),rgb(var(--hotrgb) / .9),rgb(var(--bluergb) / .5) 40%,transparent 70%);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;opacity:0;transition:opacity .3s}
 .edge:hover::after{opacity:1}
-@media(prefers-reduced-motion:reduce){.aurora i{animation:none}.spot{display:none}}
+.flow{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none;opacity:.9}
+@media(prefers-reduced-motion:reduce){.aurora i{animation:none}.spot{display:none}.flow{display:none}}
 header.mast{background:linear-gradient(180deg,rgb(var(--hotrgb) / .05),transparent),color-mix(in srgb,var(--bg) 70%,transparent);backdrop-filter:blur(6px)}
 header.mast::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:1px;background:linear-gradient(90deg,transparent,rgb(var(--hotrgb) / .6),rgb(var(--bluergb) / .6),transparent)}
 
@@ -512,3 +513,6 @@ header.mast::after{content:"";position:absolute;left:0;right:0;bottom:-1px;heigh
 .kv-help h4{margin:0 0 8px;font-size:16px;font-family:Inter,system-ui,sans-serif}
 .kv-help ol{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:6px;font-size:14.5px}
 .kv .acc .body{padding:0 18px 14px}
+
+/* let the moving background glow softly through panels */
+.panel,.card,.kv-card,.ecard,.kv-ex,.kv-stats button,.kv-tl,.akpis div,.part,.lbl,.maker,.srcinfo,.cal,.subband,footer.site,.snav{background-color:color-mix(in srgb,var(--panel) 86%,transparent)}
