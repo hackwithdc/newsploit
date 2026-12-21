@@ -1,0 +1,190 @@
+#!/usr/bin/env python3
+"""Build newsploit pages from an edition data file.
+
+Usage:
+    python3 tools/build.py                 # build the newest edition
+    python3 tools/build.py 2026-12-21      # build one edition
+    python3 tools/build.py --check DATE    # only validate the data file
+
+Input:  editions/<DATE>/edition.json   (the one file a daily run writes)
+Output: editions/<DATE>/index.html     (the edition page)
+        editions/<DATE>/daily-edition.json (plain export of the same edition)
+        index.html                     (copy of the newest edition)
+        data/editions.json, archive.html, README.md (edition list and links)
+"""
+import datetime as dt
+import html
+import json
+import re
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+TEMPLATE = ROOT / "tools" / "template.html"
+SITE_PAGES = ["index.html", "archive.html", "about.html", "method.html", "subscribe.html"]
+PRI = {"must", "worth", "learn"}
+
+
+def fail(msg):
+    sys.exit(f"edition check failed: {msg}")
+
+
+def validate(d):
+    for k in ["date", "day", "read_on", "front", "sources", "glossary"]:
+        if k not in d:
+            fail(f"missing top-level field '{k}'")
+    try:
+        day = dt.date.fromisoformat(d["date"])
+    except ValueError:
+        fail("date must be YYYY-MM-DD")
+    if day.strftime("%A, %-d %B %Y") != d["day"]:
+        fail(f"day should be '{day.strftime('%A, %-d %B %Y')}'")
+    f = d["front"]
+    for k in ["kicker", "headline", "dek", "todo"]:
+        if not f.get(k):
+            fail(f"front.{k} is empty")
+    if not all(isinstance(t, list) and len(t) == 2 for t in f["todo"]):
+        fail("front.todo items must be [title, text]")
+    if f.get("timeline"):
+        if not all(isinstance(t, list) and len(t) == 2 for t in f["timeline"].get("items", [])):
+            fail("front.timeline.items must be [when, text]")
+    ids = [s.get("id") for s in d["sources"]]
+    if len(set(ids)) != len(ids):
+        fail("source ids must be unique")
+    for rid in f.get("read_on", []):
+        if rid not in ids:
+            fail(f"front.read_on names unknown source '{rid}'")
+    for s in d["sources"]:
+        for k in ["id", "name", "url", "kind", "span", "intro", "st"]:
+            if k not in s:
+                fail(f"source {s.get('id')} is missing '{k}'")
+        if s.get("kevt") is not None:
+            if not all(len(r) == 5 for r in s["kevt"]):
+                fail("kevt rows must be [added, cve, product, weakness, due]")
+            for k in ["kevx", "kevg"]:
+                if not s.get(k):
+                    fail(f"source {s['id']} has kevt but no {k}")
+        for i, x in enumerate(s["st"]):
+            where = f"{s['id']} story {i + 1}"
+            for k in ["d", "t", "u", "by", "sum", "body", "who", "grc"]:
+                if not x.get(k):
+                    fail(f"{where} is missing '{k}'")
+            if not re.match(r"https?://", x["u"]):
+                fail(f"{where} has a bad link")
+            if not isinstance(x["body"], list) or not all(isinstance(b, str) for b in x["body"]):
+                fail(f"{where}: body must be a list of HTML strings")
+            if x.get("pri") and x["pri"] not in PRI:
+                fail(f"{where}: pri must be one of {sorted(PRI)}")
+            for t in x.get("terms", []):
+                if not (isinstance(t, list) and len(t) == 2):
+                    fail(f"{where}: terms must be [term, definition]")
+    if not all(isinstance(g, list) and len(g) == 2 for g in d["glossary"]):
+        fail("glossary items must be [term, definition]")
+    if any(s.get("dbir") for s in d["sources"]) and not d.get("dbir_html"):
+        fail("a source has dbir:true but dbir_html is empty")
+
+
+def text(h):
+    return html.unescape(re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", h))).strip()
+
+
+def export(d):
+    out = {
+        "publication": "newsploit",
+        "date": d["date"],
+        "day": d["day"],
+        "lead": {"headline": d["front"]["headline"], "summary": d["front"]["dek"]},
+        "sources_reviewed": len(d["sources"]),
+        "sources": [],
+        "glossary": [{"term": a, "definition": b} for a, b in d["glossary"]],
+    }
+    for s in d["sources"]:
+        o = {k2: s[k1] for k1, k2 in [("id", "id"), ("name", "name"), ("url", "url"),
+                                      ("kind", "kind"), ("span", "coverage"), ("intro", "intro")]}
+        o["stories"] = [{
+            "date": x["d"], "headline": x["t"], "original_url": x["u"], "author": x["by"],
+            "summary": x["sum"], "details": text(" ".join(x["body"])),
+            "key_terms": [{"term": a, "definition": b} for a, b in x.get("terms", [])],
+            "people_or_groups": x["who"], "compliance_lesson": x["grc"],
+        } for x in s["st"]]
+        if s.get("kevt"):
+            o["kev_added"] = [dict(zip(["added", "cve", "product", "weakness", "due"], r)) for r in s["kevt"]]
+        out["sources"].append(o)
+    return out
+
+
+def render(d, prefix):
+    page = TEMPLATE.read_text()
+    data = json.dumps(d, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
+    page = page.replace("/*__DATA__*/null", data, 1)
+    day = dt.date.fromisoformat(d["date"])
+    page = (page.replace("{{DAY}}", html.escape(d["day"]))
+                .replace("{{DAY_PLAIN}}", day.strftime("%A %-d %B %Y"))
+                .replace("{{NSRC}}", str(len(d["sources"])))
+                .replace("{{READ_ON}}", html.escape(d["read_on"])))
+    if prefix:
+        for p in SITE_PAGES:
+            page = page.replace(f'href="{p}"', f'href="{prefix}{p}"')
+    if "{{" in page or "__DATA__" in page:
+        fail("template placeholder left unfilled")
+    return page
+
+
+def update_lists(d):
+    lst_path = ROOT / "data" / "editions.json"
+    lst = json.loads(lst_path.read_text()) if lst_path.exists() else []
+    lst = [e for e in lst if e["date"] != d["date"]]
+    lst.append({"date": d["date"], "day": d["day"], "headline": d["front"]["headline"],
+                "url": f"editions/{d['date']}/"})
+    lst.sort(key=lambda e: e["date"], reverse=True)
+    lst_path.write_text(json.dumps(lst, ensure_ascii=False, indent=2) + "\n")
+
+    items = "".join(f'<li><i>{html.escape(e["day"])}</i><a href="{e["url"]}">{html.escape(e["headline"])}</a></li>'
+                    for e in lst)
+    arch = ROOT / "archive.html"
+    a = arch.read_text()
+    a, n = re.subn(r"(<h2>Archive</h2><ol>).*?(</ol>)", lambda m: m.group(1) + items + m.group(2), a, count=1, flags=re.S)
+    if n != 1:
+        fail("could not find the list in archive.html")
+    arch.write_text(a)
+
+    latest = lst[0]
+    rd = ROOT / "README.md"
+    r = rd.read_text()
+    r = re.sub(r"(<b>Latest edition:</b> <a href=\"https://hackwithdc\.github\.io/newsploit/)editions/[^/]+/(\">)[^<]*(</a>)",
+               lambda m: f"{m.group(1)}{latest['url']}{m.group(2)}{latest['day']}{m.group(3)}", r)
+    r = re.sub(r"badge/editions-\d+-", f"badge/editions-{len(lst)}-", r)
+    rd.write_text(r)
+    return lst
+
+
+def main(argv):
+    check_only = "--check" in argv
+    args = [a for a in argv if not a.startswith("--")]
+    if args:
+        date = args[0]
+    else:
+        found = sorted(p.parent.name for p in (ROOT / "editions").glob("*/edition.json"))
+        if not found:
+            fail("no editions/*/edition.json found")
+        date = found[-1]
+    src = ROOT / "editions" / date / "edition.json"
+    d = json.loads(src.read_text())
+    if d.get("date") != date:
+        fail(f"{src} says date {d.get('date')}, folder says {date}")
+    validate(d)
+    if check_only:
+        print(f"{date}: data file is valid")
+        return
+    folder = src.parent
+    (folder / "index.html").write_text(render(d, "../../"))
+    (folder / "daily-edition.json").write_text(json.dumps(export(d), ensure_ascii=False, indent=2) + "\n")
+    lst = update_lists(d)
+    if lst[0]["date"] == date:
+        (ROOT / "index.html").write_text(render(d, ""))
+    stories = sum(len(s["st"]) for s in d["sources"])
+    print(f"built {date}: {len(d['sources'])} sources, {stories} stories; {len(lst)} editions in the archive")
+
+
+if __name__ == "__main__":
+    main(sys.argv[1:])
