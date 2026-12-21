@@ -1,0 +1,73 @@
+name: Email new edition
+
+# Runs when an edition is merged into main. Merging is the editor's approval,
+# so this is the step that emails subscribers. Needs the BUTTONDOWN_API_KEY secret.
+on:
+  push:
+    branches: [main]
+    paths: ["editions/*/edition.json"]
+  workflow_dispatch:
+    inputs:
+      date:
+        description: "Edition date (YYYY-MM-DD)"
+        required: true
+      mode:
+        description: "draft = save in Buttondown only, send = email subscribers"
+        type: choice
+        options: [draft, send]
+        default: draft
+
+concurrency:
+  group: newsploit-email
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  email:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Find the edition to email
+        id: pick
+        env:
+          BEFORE: ${{ github.event.before }}
+          INPUT_DATE: ${{ github.event.inputs.date }}
+          INPUT_MODE: ${{ github.event.inputs.mode }}
+        run: |
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            echo "date=$INPUT_DATE" >> "$GITHUB_OUTPUT"; echo "mode=$INPUT_MODE" >> "$GITHUB_OUTPUT"; exit 0
+          fi
+          if [ -z "$BEFORE" ] || [ "$BEFORE" = "0000000000000000000000000000000000000000" ]; then
+            echo "No earlier commit to compare with; not sending."; exit 0
+          fi
+          # Only editions that are NEW in this push, never edits to an old one.
+          added=$(git diff --name-only --diff-filter=A "$BEFORE" "$GITHUB_SHA" -- 'editions/*/edition.json' | cut -d/ -f2 | sort | tail -n 1)
+          newest=$(python3 -c "import json;print(json.load(open('data/editions.json'))[0]['date'])")
+          if [ -z "$added" ]; then echo "No new edition in this push; not sending."; exit 0; fi
+          if [ "$added" != "$newest" ]; then echo "$added is not the newest edition ($newest); not sending."; exit 0; fi
+          echo "date=$added" >> "$GITHUB_OUTPUT"; echo "mode=send" >> "$GITHUB_OUTPUT"
+
+      - name: Preview
+        if: steps.pick.outputs.date != ''
+        run: python3 tools/send_email.py "${{ steps.pick.outputs.date }}"
+
+      - name: Wait for the site to update
+        if: steps.pick.outputs.mode == 'send'
+        run: |
+          url="https://hackwithdc.github.io/newsploit/editions/${{ steps.pick.outputs.date }}/"
+          for i in $(seq 1 30); do
+            if curl -fsS -o /dev/null "$url"; then echo "Live: $url"; exit 0; fi
+            sleep 20
+          done
+          echo "The edition page is still not live after 10 minutes; not sending."; exit 1
+
+      - name: Send through Buttondown
+        if: steps.pick.outputs.date != ''
+        env:
+          BUTTONDOWN_API_KEY: ${{ secrets.BUTTONDOWN_API_KEY }}
+        run: python3 tools/send_email.py "${{ steps.pick.outputs.date }}" "--${{ steps.pick.outputs.mode }}"

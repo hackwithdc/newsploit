@@ -26,6 +26,14 @@ straight to `main`.
    `https://github.com/hackwithdc/newsploit/compare/main...edition/YYYY-MM-DD`, where
    GitHub offers "Create pull request" and then "Merge".
 
+## Email
+
+When an edition is merged into `main`, `.github/workflows/email.yml` emails it to
+subscribers through Buttondown (headlines, "What to do today" and a link to the full
+edition). It waits until the page is live, and only sends for a newly added edition, never
+for edits to an old one. Preview any edition's email with `python3 tools/send_email.py DATE`.
+To test, run the workflow by hand from the Actions tab with mode `draft`.
+
 ## Editorial rules (from method.html)
 
 - **Facts stay with the source.** Every story links to its original article. Do not add
