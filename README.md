@@ -53,8 +53,11 @@ Security analysts, SOC teams, GRC and compliance professionals, students prepari
 Each edition is researched and written with AI assistance from the original sources, then reviewed and approved by the editor before it is published here and sent by email. Every claim links back to the source it came from.
 
 ```
-editions/YYYY-MM-DD/     one folder per edition (page + daily-edition.json)
+editions/YYYY-MM-DD/     one folder per edition: edition.json (the source data),
+                         index.html (built page) and daily-edition.json (plain export)
 data/editions.json       the list of every edition
+tools/build.py           builds the pages from edition.json
+tools/EDITION_GUIDE.md   checklist and data format for making an edition
 index.html               always the latest edition
 archive.html             every past edition
 subscribe.html           email signup

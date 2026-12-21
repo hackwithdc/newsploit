@@ -1,0 +1,119 @@
+# How to make a newsploit edition
+
+This is the checklist for the daily run (human or Claude). The editorial rules are the
+ones published on [method.html](../method.html); this file adds the data format.
+
+## The rule that matters most
+
+**Nothing is published without the editor's approval.** A new edition goes on its own
+branch (`edition/YYYY-MM-DD`) with a pull request into `main`. GitHub Pages serves `main`,
+so merging the pull request is the approval that publishes it. Never push an edition
+straight to `main`.
+
+## Steps
+
+1. Read all 13 sources (list below). Open each article in full, not just the headline.
+   Use roughly the last 3 days for daily sources; slower sources can carry older items.
+2. Write `editions/YYYY-MM-DD/edition.json` (format below). Date and day are India time.
+3. Run `python3 tools/build.py --check YYYY-MM-DD`, fix anything it reports, then
+   `python3 tools/build.py YYYY-MM-DD`. This writes the edition page, the JSON export,
+   the home page, `data/editions.json`, `archive.html` and the README links.
+4. Open the built page in a browser and look at the front page and a few source pages.
+5. Commit on `edition/YYYY-MM-DD`, push, and open a pull request titled
+   `Edition: <weekday, D Month YYYY>: <lead headline>` whose description lists the lead
+   story, the "What to do today" items and anything uncertain the editor should check.
+
+## Editorial rules (from method.html)
+
+- **Facts stay with the source.** Every story links to its original article. Do not add
+  facts the source does not report. Where sources disagree or something is unconfirmed,
+  say so in the story.
+- **CISA KEV numbers and due dates come from CISA's own data** (the catalog page, or the
+  official `cisagov/kev-data` feed if the page will not load; say which you used in the intro).
+- **Write in your own words.** Summaries and explanations are paraphrased; do not copy
+  sentences from articles. Short quotes only when the exact words matter.
+- **"Terms explained" and "GRC lesson" are newsploit's own explanation.** GRC lessons
+  describe good practice and say plainly when something is an actual legal requirement.
+  They are not legal advice.
+- **When a source has nothing new, say so** in its intro and give its latest items with dates.
+- **Labels** are worked out by the page from the story date and headline. Set `"pri"` on a
+  story only to override: `must` (exploited flaws, breaches, active attacks), `worth`
+  (patches, research, industry news), `learn` (standards, policy, privacy law, background).
+- Headlines that start with "Also", "Other", "Earlier" or "Internet Storm Center" are
+  treated as round-ups: no labels, not counted as stories.
+
+## The 13 sources (keep this order and these ids)
+
+| id | name | kind |
+|---|---|---|
+| thn | The Hacker News | Daily news |
+| bc | BleepingComputer | Daily news |
+| dr | Dark Reading | Daily news |
+| sans | SANS NewsBites (`short`: SANS) | Twice-weekly newsletter |
+| risky | Risky Business | Weekly podcast and newsletter |
+| kev | CISA Known Exploited Vulnerabilities (`short`: CISA KEV) | Government catalog |
+| nist | NIST CSRC | Standards body |
+| enisa | ENISA | EU agency |
+| iapp | IAPP | Privacy news |
+| certin | CERT-In | Indian government advisories |
+| krebs | Krebs on Security (`short`: Krebs) | Investigations |
+| dd | Darknet Diaries | Podcast |
+| dbir | Verizon DBIR | Annual report |
+
+Copy `name`, `url` and `kind` from the previous edition so they stay consistent.
+
+## edition.json format
+
+```jsonc
+{
+  "date": "2026-12-22",                 // India date of the edition
+  "day": "Tuesday, 22 December 2026",   // must match the date
+  "read_on": "22 December 2026",        // when the sources were read (footer)
+  "front": {
+    "kicker": "Lead story, across four sources",
+    "headline": "…",
+    "dek": "Two or three sentences: what happened and why it matters.",
+    "read_on": ["bc", "sans", "kev"],    // source ids that cover the lead
+    "timeline": {                        // optional
+      "label": "Short accessible label", "title": "How fast it moved",
+      "items": [["8 Dec", "What happened"], ["Within hours", "…"]],
+      "sources": "BleepingComputer, SANS NewsBites."
+    },
+    "todo": [["Short action title", "One or two sentences on what to do and why."]]
+  },
+  "sources": [
+    {
+      "id": "thn", "name": "The Hacker News", "url": "https://thehackernews.com/",
+      "kind": "Daily news", "span": "20 to 22 December 2026",
+      "intro": "One paragraph: what this source covers and what stood out this time.",
+      "st": [
+        {
+          "d": "22 Dec",                 // "22 Dec" or a range like "20 to 22 Dec"
+          "t": "Headline as the source wrote it",
+          "u": "https://… link to the original article",
+          "by": "Author name",
+          "sum": "One or two sentence summary.",
+          "body": ["<h4>What happened</h4><p>…</p>", "<h4>How it works</h4><p>…</p>"],
+          "terms": [["Term", "Plain-language definition"]],
+          "who": "People, companies and groups involved.",
+          "grc": "The governance, risk and compliance lesson.",
+          "pri": "must"                  // optional override: must | worth | learn
+        }
+      ]
+    },
+    // CISA KEV: "st": [] plus a table
+    { "id": "kev", "…": "…", "st": [],
+      "kevt": [["18 Dec", "CVE-…", "Product", "Weakness", "Due date (add \"(today)\" if due today)"]],
+      "kevx": "<h4>How to read this page</h4><p>…</p>",
+      "kevg": "GRC lesson for the KEV page.",
+      "kev_when": "16 to 18 Dec", "kev_line": "25 vulnerabilities added; …" },
+    // Verizon DBIR: "st": [] and "dbir": true; the report text lives in dbir_html
+    { "id": "dbir", "…": "…", "st": [], "dbir": true,
+      "dbir_when": "2026 edition", "dbir_line": "One-line headline for the index" }
+  ],
+  "glossary": [["CVE", "Common Vulnerabilities and Exposures: …"]],
+  "dbir_html": "<div class=\"band\">…</div>"   // copy from the previous edition unless a new DBIR is out
+}
+```
+
+`body`, `kevx` and `dbir_html` are HTML. Everything else is plain text (the page escapes it).
