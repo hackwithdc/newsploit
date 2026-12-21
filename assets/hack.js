@@ -8,7 +8,8 @@
     ["synth", "Synthwave", "Hot pink and sunset orange", "#ff5fb0", "#ffa63d"],
     ["amber", "Amber terminal", "Classic phosphor amber", "#ffb000", "#ff7a3d"],
     ["ice", "Ice blue SOC", "Calm blue and teal, red alerts", "#4da3ff", "#2ee6c5"],
-    ["matrix", "Matrix green", "The original green terminal", "#00ff88", "#3fd8ff"]
+    ["matrix", "Matrix green", "The original green terminal", "#00ff88", "#3fd8ff"],
+    ["mono", "Black and white", "Plain monochrome, no colour", "#ffffff", "#5a5a5a"]
   ];
   const root = document.documentElement;
   const meta = document.querySelector('meta[name="theme-color"]');
