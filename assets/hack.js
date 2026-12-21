@@ -1,6 +1,46 @@
 /* newsploit hacker theme: header rain, scroll reveal, count-up and typing effects */
 (() => {
   const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  // colour themes
+  const THEMES = [
+    ["neon", "Cyberpunk neon", "Cyan and magenta on midnight", "#00e5ff", "#ff2bd6"],
+    ["synth", "Synthwave", "Hot pink and sunset orange", "#ff5fb0", "#ffa63d"],
+    ["amber", "Amber terminal", "Classic phosphor amber", "#ffb000", "#ff7a3d"],
+    ["ice", "Ice blue SOC", "Calm blue and teal, red alerts", "#4da3ff", "#2ee6c5"],
+    ["matrix", "Matrix green", "The original green terminal", "#00ff88", "#3fd8ff"]
+  ];
+  const root = document.documentElement;
+  const meta = document.querySelector('meta[name="theme-color"]');
+  const applyTheme = id => {
+    if (!THEMES.some(t => t[0] === id)) id = "neon";
+    root.dataset.theme = id;
+    try { localStorage.setItem("np-theme", id); } catch (e) {}
+    if (meta) meta.content = getComputedStyle(root).getPropertyValue("--bg").trim();
+    document.querySelectorAll(".thm").forEach(w => {
+      const t = THEMES.find(x => x[0] === id);
+      w.querySelector(".nm").textContent = t[1];
+      w.querySelector(".sw").innerHTML = `<i style="background:${t[3]}"></i><i style="background:${t[4]}"></i>`;
+      w.querySelectorAll("li button").forEach(b => b.setAttribute("aria-checked", b.dataset.t === id));
+    });
+    window.dispatchEvent(new Event("np-theme"));
+  };
+  const nav = document.querySelector(".sitenav");
+  if (nav) {
+    const w = document.createElement("div");
+    w.className = "thm";
+    w.innerHTML = `<button type="button" aria-haspopup="true" aria-expanded="false" aria-label="Colour theme"><span class="sw"></span><span class="nm"></span></button>
+<ul role="menu" aria-label="Colour theme">${THEMES.map(t => `<li><button type="button" role="menuitemradio" data-t="${t[0]}"><span class="sw"><i style="background:${t[3]}"></i><i style="background:${t[4]}"></i></span><span>${t[1]}<small>${t[2]}</small></span></button></li>`).join("")}</ul>`;
+    nav.insertBefore(w, nav.querySelector(".cta"));
+    const tg = w.querySelector(":scope>button");
+    const set = o => { w.classList.toggle("open", o); tg.setAttribute("aria-expanded", o); };
+    tg.addEventListener("click", e => { e.stopPropagation(); set(!w.classList.contains("open")); });
+    w.querySelectorAll("li button").forEach(b => b.addEventListener("click", () => { applyTheme(b.dataset.t); set(false); tg.focus(); }));
+    document.addEventListener("click", e => { if (!w.contains(e.target)) set(false); });
+    document.addEventListener("keydown", e => { if (e.key === "Escape") set(false); });
+  }
+  applyTheme(root.dataset.theme);
+
   document.querySelectorAll(".yr").forEach(e => { e.textContent = new Date().getFullYear(); });
 
   // matrix-style rain behind the masthead
@@ -10,21 +50,24 @@
     c.id = "rain"; c.setAttribute("aria-hidden", "true");
     mast.prepend(c);
     const x = c.getContext("2d"), glyphs = "01アイウエオカキクケコサシスセソ<>/{}[]#$%&*+=ABCDEF0123456789";
-    let cols = [], fs = 14, w = 0, h = 0, last = 0;
+    let cols = [], fs = 14, w = 0, h = 0, last = 0, ca = "#00e5ff", cb = "#ff2bd6", bg = "4,8,6";
+    const tint = () => { const s = getComputedStyle(document.documentElement); ca = s.getPropertyValue("--hot").trim(); cb = s.getPropertyValue("--blue").trim();
+      const m = s.getPropertyValue("--bg").trim().match(/\w\w/g); if (m) bg = m.map(v => parseInt(v, 16)).join(","); x.clearRect(0, 0, w, h); };
+    addEventListener("np-theme", tint);
     const size = () => {
       const r = devicePixelRatio || 1;
       w = mast.clientWidth; h = mast.clientHeight;
       c.width = w * r; c.height = h * r; x.setTransform(r, 0, 0, r, 0, 0);
       cols = Array.from({ length: Math.ceil(w / fs) }, () => Math.random() * -h / fs);
     };
-    size(); addEventListener("resize", size);
+    size(); tint(); addEventListener("resize", size);
     const tick = t => {
       requestAnimationFrame(tick);
       if (t - last < 60 || document.hidden) return; last = t;
-      x.fillStyle = "rgba(4,8,6,.18)"; x.fillRect(0, 0, w, h);
+      x.fillStyle = `rgba(${bg},.18)`; x.fillRect(0, 0, w, h);
       x.font = `${fs}px "JetBrains Mono", monospace`;
       cols.forEach((y, i) => {
-        x.fillStyle = Math.random() > .96 ? "#c8ffe0" : "#00ff88";
+        x.fillStyle = Math.random() > .9 ? cb : ca;
         x.fillText(glyphs[(Math.random() * glyphs.length) | 0], i * fs, y * fs);
         cols[i] = y * fs > h && Math.random() > .95 ? 0 : y + 1;
       });
