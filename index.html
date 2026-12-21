@@ -181,8 +181,14 @@ footer{border-top:1px solid var(--line);padding-block:24px 40px;font-size:13px;l
   <p class="tag">Monday, 21 December 2026 · 13 sources read<span class="x"> · Every news item explained: the attack, the terms, the people and the compliance lesson.</span></p>
  </div>
 </header>
-<nav class="sec band" aria-label="Sections"><div class="wrap scroll" id="nav"></div></nav>
-<main id="main"></main>
+<div class="shell"><aside class="snav" id="snav" aria-label="Sections"><div class="snav-in">
+<div class="snav-hd"><span class="mono">// sections</span><button class="snav-col" type="button" aria-label="Collapse sidebar" title="Collapse sidebar">«</button><button class="snav-x" type="button" aria-label="Close sections">×</button></div>
+<label class="snav-q"><span aria-hidden="true">⌕</span><input type="search" placeholder="Filter sources…" aria-label="Filter sources"></label>
+<nav id="nav"></nav>
+<div class="snav-ft"><div class="snav-prog"><i></i></div><span class="snav-pt"></span></div>
+</div></aside><div class="snav-back"></div>
+<main id="main"></main></div>
+<button class="snav-open" type="button" aria-label="Open sections">☰ <span>Sections</span></button>
 <section class="subband" id="subscribe"><div class="in"><div><h2>Get the brief every morning</h2><p>The exploited flaws, breaches and policy changes from 13 sources, each one explained. Free, one email a day.</p></div><form class="sub" action="https://buttondown.com/api/emails/embed-subscribe/hackwithdc" method="post" target="_blank">
 <label for="bn">Your name</label><input id="bn" name="metadata__name" type="text" autocomplete="name" placeholder="Your name">
 <label for="be">Email</label><input id="be" name="email" type="email" required autocomplete="email" placeholder="you@example.com">
@@ -201,7 +207,6 @@ const D={"date":"2026-12-21","day":"Monday, 21 December 2026","read_on":"21 Dece
 const S=D.sources,G=D.glossary,F=D.front;
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const nav=document.getElementById("nav"),main=document.getElementById("main");
-nav.innerHTML=[`<a href="#front">Home</a>`,...S.map(s=>`<a href="#${s.id}">${esc(s.name)}</a>`),`<a href="#glossary">Glossary</a>`].join("");
 
 const groupDays=st=>{const m=[];st.forEach((x,i)=>{let g=m.find(y=>y.d===x.d);if(!g)m.push(g={d:x.d,items:[]});g.items.push([x,i])});return m};
 
@@ -316,6 +321,30 @@ const gloss=`<section class="view" id="v-glossary"><div class="band"><div class=
 
 main.innerHTML=front+S.map(page).join("")+gloss;
 
+const GROUPS=[["Daily news",["thn","bc","dr","krebs"]],["Digests & stories",["sans","risky","dd"]],["Government & standards",["kev","nist","enisa","certin"]],["Privacy & reports",["iapp","dbir"]]];
+const seenK="np-seen-"+D.date;let seen={};try{seen=JSON.parse(localStorage.getItem(seenK)||"{}")}catch(e){}
+const navItem=s=>{const m=META[s.id]||{},n=s.kevt?s.kevt.length:ncount(s),must=s.st.filter(x=>(pri(x)||[])[0]==="must").length;
+ return `<a href="#${s.id}" data-id="${s.id}" data-name="${esc(s.name.toLowerCase())}" style="--c:${m.color||"var(--hot)"}" title="${esc(s.name)}"><span class="ni"><b>${esc(m.mono||s.name.slice(0,2))}</b>${m.domain?`<img src="https://icons.duckduckgo.com/ip3/${m.domain}.ico" alt="" loading="lazy" onload="this.classList.add('ok')" onerror="this.remove()">`:""}</span><span class="nt">${esc(m.short||s.name)}</span>${must?`<em class="nm" title="${must} must-know">${must}</em>`:""}<span class="nc">${s.kevt?n:s.dbir?"★":n}</span><span class="nv" aria-hidden="true"></span></a>`};
+const inGroups=new Set(GROUPS.flatMap(g=>g[1]));
+nav.innerHTML=`<a href="#front" data-id="front" class="nhome" title="Home"><span class="ni">⌂</span><span class="nt">Home</span><span class="nc">${real.length}</span></a>`+
+ GROUPS.map(([g,ids])=>{const L=ids.map(id=>S.find(s=>s.id===id)).filter(Boolean);return L.length?`<p class="ng">${g}</p>${L.map(navItem).join("")}`:""}).join("")+
+ (S.some(s=>!inGroups.has(s.id))?`<p class="ng">More</p>${S.filter(s=>!inGroups.has(s.id)).map(navItem).join("")}`:"")+
+ `<p class="ng">Reference</p><a href="#glossary" data-id="glossary" title="Glossary"><span class="ni">Aa</span><span class="nt">Glossary</span><span class="nc">${G.length}</span></a>`;
+const snav=document.getElementById("snav"),sback=document.querySelector(".snav-back"),sopen=document.querySelector(".snav-open");
+const paintSeen=()=>{let c=0;nav.querySelectorAll("a[data-id]").forEach(a=>{const on=!!seen[a.dataset.id];a.classList.toggle("seen",on);if(on&&S.some(s=>s.id===a.dataset.id))c++});
+ snav.querySelector(".snav-prog i").style.width=(c/S.length*100)+"%";snav.querySelector(".snav-pt").textContent=c===S.length?`All ${S.length} sources read ✓`:`${c} of ${S.length} sources opened today`};
+const markSeen=id=>{if(!S.some(s=>s.id===id)||seen[id])return;seen[id]=1;try{localStorage.setItem(seenK,JSON.stringify(seen))}catch(e){}paintSeen()};
+paintSeen();
+let col=false;try{col=localStorage.getItem("np-snav")==="min"}catch(e){}
+const setCol=v=>{col=v;document.body.classList.toggle("snav-min",v);const b=snav.querySelector(".snav-col");b.textContent=v?"»":"«";b.setAttribute("aria-label",v?"Expand sidebar":"Collapse sidebar");b.title=b.getAttribute("aria-label");try{localStorage.setItem("np-snav",v?"min":"full")}catch(e){}};
+setCol(col);snav.querySelector(".snav-col").addEventListener("click",()=>setCol(!col));
+const openNav=v=>{document.body.classList.toggle("snav-on",v);sopen.setAttribute("aria-expanded",v);if(v)setTimeout(()=>nav.querySelector("[aria-current]")?.focus(),250)};
+sopen.addEventListener("click",()=>openNav(true));sback.addEventListener("click",()=>openNav(false));snav.querySelector(".snav-x").addEventListener("click",()=>openNav(false));
+nav.addEventListener("click",e=>{if(e.target.closest("a"))openNav(false)});
+addEventListener("keydown",e=>{if(e.key==="Escape")openNav(false)});
+snav.querySelector(".snav-q input").addEventListener("input",e=>{const q=e.target.value.trim().toLowerCase();nav.querySelectorAll("a[data-name]").forEach(a=>a.hidden=!!q&&!a.dataset.name.includes(q)&&!a.textContent.toLowerCase().includes(q));
+ nav.querySelectorAll(".ng").forEach(g=>{let n=g.nextElementSibling,any=false;while(n&&n.tagName==="A"){if(!n.hidden)any=true;n=n.nextElementSibling}g.hidden=!!q&&!any})});
+
 const decks={};
 main.querySelectorAll(".deck").forEach(el=>{
  const s=S.find(z=>z.id===el.dataset.sid),cards=[...el.querySelectorAll(".fc")],stage=el.querySelector(".stage"),full=el.querySelector(".full"),fb=full.querySelector(".body"),rb=()=>cards[k].querySelector(".readb");
@@ -377,7 +406,7 @@ const ids=["front",...S.map(s=>s.id),"glossary"];
 const show=()=>{const h=location.hash.slice(1);const id=ids.includes(h)?h:"front";
  document.querySelectorAll(".view").forEach(v=>v.classList.toggle("on",v.id==="v-"+id));
  nav.querySelectorAll("a").forEach(a=>a.toggleAttribute("aria-current",a.getAttribute("href")==="#"+id)&&a.setAttribute("aria-current","page"));
- const cur=nav.querySelector('[aria-current]');if(cur)cur.scrollIntoView({block:"nearest",inline:"center"});if(decks[id])requestAnimationFrame(()=>decks[id].fit());if(window.newsploitFX)newsploitFX(document.getElementById("v-"+id));};
+ const cur=nav.querySelector('[aria-current]');if(cur){const box=snav.querySelector(".snav-in"),r=cur.getBoundingClientRect(),b=box.getBoundingClientRect();if(r.top<b.top+60||r.bottom>b.bottom-60)box.scrollTop+=r.top-b.top-b.height/2+r.height/2}markSeen(id);if(decks[id])requestAnimationFrame(()=>decks[id].fit());if(window.newsploitFX)newsploitFX(document.getElementById("v-"+id));};
 addEventListener("hashchange",()=>{show();scrollTo(0,0)});
 show();
 }
