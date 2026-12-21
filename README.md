@@ -1,20 +1,20 @@
 <p align="center">
-  <a href="https://hackwithdc.github.io/hackthenews/"><img src="assets/banner.svg" alt="hackthenews: daily cyber security news, explained" width="100%"></a>
+  <a href="https://hackwithdc.github.io/newsploit/"><img src="assets/banner.svg" alt="newsploit: daily cyber security news, explained" width="100%"></a>
 </p>
 
 <p align="center">
-  <a href="https://hackwithdc.github.io/hackthenews/"><img alt="Read today's edition" src="https://img.shields.io/badge/read-today's%20edition-d7261e?style=for-the-badge"></a>
-  <a href="https://hackwithdc.github.io/hackthenews/subscribe.html"><img alt="Subscribe free" src="https://img.shields.io/badge/subscribe-free-111111?style=for-the-badge"></a>
-  <a href="https://hackwithdc.github.io/hackthenews/archive.html"><img alt="Archive" src="https://img.shields.io/badge/editions-1-555555?style=for-the-badge"></a>
+  <a href="https://hackwithdc.github.io/newsploit/"><img alt="Read today's edition" src="https://img.shields.io/badge/read-today's%20edition-d7261e?style=for-the-badge"></a>
+  <a href="https://hackwithdc.github.io/newsploit/subscribe.html"><img alt="Subscribe free" src="https://img.shields.io/badge/subscribe-free-111111?style=for-the-badge"></a>
+  <a href="https://hackwithdc.github.io/newsploit/archive.html"><img alt="Archive" src="https://img.shields.io/badge/editions-1-555555?style=for-the-badge"></a>
 </p>
 
-<p align="center"><b>Latest edition:</b> <a href="https://hackwithdc.github.io/hackthenews/editions/2026-12-21/">Monday, 21 December 2026</a></p>
+<p align="center"><b>Latest edition:</b> <a href="https://hackwithdc.github.io/newsploit/editions/2026-12-21/">Monday, 21 December 2026</a></p>
 
 ---
 
-## What is hackthenews?
+## What is newsploit?
 
-**hackthenews** is a free daily cyber security newspaper. Every morning it reads 13 of the most trusted security sources, then explains every story properly instead of skimming headlines.
+**newsploit** is a free daily cyber security newspaper. Every morning it reads 13 of the most trusted security sources, then explains every story properly instead of skimming headlines.
 
 Each story answers four questions:
 
@@ -39,9 +39,9 @@ Every edition opens with the date, the day and the headlines, then gives one pag
 
 ## Get it every morning
 
-- **Read online:** [hackwithdc.github.io/hackthenews](https://hackwithdc.github.io/hackthenews/)
-- **By email:** [subscribe free](https://hackwithdc.github.io/hackthenews/subscribe.html). One email a day, unsubscribe any time.
-- **Past editions:** [the archive](https://hackwithdc.github.io/hackthenews/archive.html)
+- **Read online:** [hackwithdc.github.io/newsploit](https://hackwithdc.github.io/newsploit/)
+- **By email:** [subscribe free](https://hackwithdc.github.io/newsploit/subscribe.html). One email a day, unsubscribe any time.
+- **Past editions:** [the archive](https://hackwithdc.github.io/newsploit/archive.html)
 
 ## Who it's for
 
@@ -63,6 +63,6 @@ subscribe.html           email signup
 
 Created and edited by **[hackwithdc](https://github.com/hackwithdc)**.
 
-Found a mistake, or want a source added? [Open an issue](https://github.com/hackwithdc/hackthenews/issues).
+Found a mistake, or want a source added? [Open an issue](https://github.com/hackwithdc/newsploit/issues).
 
-<sub>hackthenews summarises and links to public reporting. All original articles belong to their publishers. Nothing here is legal or professional advice.</sub>
+<sub>newsploit summarises and links to public reporting. All original articles belong to their publishers. Nothing here is legal or professional advice.</sub>
