@@ -241,6 +241,63 @@ const MAXN=Math.max(...S.map(s=>s.kevt?s.kevt.length:ncount(s)),1);
 const icon=(m,s)=>`<span class="ic" style="--c:${m.color||"var(--hot)"}"><b>${esc(m.mono||s.name.slice(0,2))}</b>${m.domain?`<img src="https://icons.duckduckgo.com/ip3/${m.domain}.ico" alt="" loading="lazy" onload="this.classList.add('ok')" onerror="this.remove()">`:""}</span>`;
 const orb=s=>{const m=META[s.id]||{},n=s.kevt?s.kevt.length:ncount(s);
  return `<a class="orb" href="#${s.id}" style="--c:${m.color||"var(--hot)"};--p:${Math.round(n/MAXN*100)}"><span class="ring"></span>${icon(m,s)}<strong>${esc(m.short||s.name)}</strong><small>${s.kevt?n+" CVEs":s.dbir?"report":n+" news"} · ${mins(s)} min</small></a>`};
+const MONI={Jan:0,Feb:1,Mar:2,Apr:3,May:4,Jun:5,Jul:6,Aug:7,Sep:8,Oct:9,Nov:10,Dec:11};
+const kdate=str=>{const m=String(str).match(/(\d{1,2}) ([A-Z][a-z]{2})(?: (\d{4}))?/);if(!m)return null;const ey=new Date(ED).getUTCFullYear();let y=m[3]?+m[3]:ey,t=Date.UTC(y,MONI[m[2]],+m[1],12);if(!m[3]&&t<ED-200*864e5)t=Date.UTC(y+1,MONI[m[2]],+m[1],12);return t};
+const kids=c=>{const parts=String(c).split(/,\s*/);let pre="CVE-2026";return parts.map(x=>{x=x.trim();const f=x.match(/^(CVE-\d{4})-\d+$/);if(f){pre=f[1];return x}if(/^-\d+$/.test(x))return pre+x;return x}).filter(x=>/^CVE-\d{4}-\d+$/.test(x))};
+const WEAK=[[/command injection/i,"Command injection","The attacker slips their own system commands into the app, and the server runs them."],[/sql injection/i,"SQL injection","The attacker sends database commands through a form or web address to read or change data."],[/privilege escalation|root\b/i,"Privilege escalation","Someone with a normal account, or a foothold, becomes admin or root."],[/authori[sz]ation/i,"Authorization flaw","The product doesn't properly check whether you're allowed to do something."],[/authentication bypass|signature verification/i,"Authentication bypass","The attacker gets in without a valid login."],[/hard-coded credential/i,"Hard-coded credentials","A password is built into the product, so anyone who learns it can log in."],[/file upload/i,"Dangerous file upload","The attacker uploads a malicious file, such as a web shell, which the server then runs."],[/path traversal/i,"Path traversal","Tricks like ../ in a path reach files outside the allowed folder."],[/\bRCE\b|code execution/i,"Remote code execution","The attacker can run any code they like on the machine, from the internet."],[/\bXSS\b/i,"Cross-site scripting (XSS)","The attacker's script runs in a victim's browser on a site they trust."],[/open redirect/i,"Open redirect","A trusted link can be made to send people to an attacker's site."],[/request forgery|SSRF/i,"Server-side request forgery","The server is tricked into making requests to internal systems for the attacker."],[/out-of-bounds|memory corruption/i,"Memory corruption","The program writes outside the memory it should, which can let attackers run code."],[/sandbox escape/i,"Sandbox escape","Code breaks out of the browser's safety box onto the computer."],[/reserved username/i,"Identity confusion","Registering a look-alike reserved name gives extra access."],[/privileged API/i,"Admin API abuse","A powerful admin interface can be used to run actions it shouldn't."],[/insecure default/i,"Insecure default","The product ships with an unsafe setting turned on."],[/untrusted search path/i,"Untrusted search path","The program loads files from a place an attacker can control."]];
+const TIP=(w,tip)=>`<button type="button" class="tipb" data-tip="${esc(tip)}">${esc(w)}</button>`;
+const kevRows=s=>s.kevt.map(([added,cve,prod,weak,due],i)=>{const dt=kdate(due),days=dt==null?null:Math.round((dt-ED)/864e5);
+ const st=days==null?"later":days<0?"past":days===0?"today":days<=7?"soon":"later";
+ const label=days==null?esc(due):days<0?`Past due · ${-days} day${days===-1?"":"s"} ago`:days===0?"Due today":`Due in ${days} day${days===1?"":"s"}`;
+ const ids=kids(cve);const vendor=prod.split(" ")[0];const key=/^(Google|Apple|Adobe|Vercel|Ping|Claris)$/.test(vendor)?prod.split(" ")[1]:vendor;
+ const rel=real.filter(x=>x.sid!==s.id&&(ids.some(id=>(x.t+" "+x.sum+" "+x.body.join(" ")).includes(id))||new RegExp("\\b"+key.replace(/[.*+?^${}()|[\]\\]/g,"\\$&")+"\\b").test(x.t))).slice(0,2);
+ const mean=WEAK.filter(([re])=>re.test(weak));
+ return {i,added,cve,prod,weak,due,dt,days,st,label,ids,rel,mean,addT:kdate(added)}});
+const kevCard=r=>`<article class="kv-card ${r.st}" data-st="${r.st}" data-q="${esc((r.prod+" "+r.weak+" "+r.ids.join(" ")).toLowerCase())}" style="--i:${r.i}">
+<header><span class="kv-due">${r.label}</span><span class="kv-add">Added ${esc(r.added)}</span></header>
+<h4>${esc(r.prod)}</h4><p class="kv-w">${esc(r.weak)}</p>
+${r.mean.length?`<ul class="kv-mean">${r.mean.map(([,n,d])=>`<li><b>${esc(n)}:</b> ${esc(d)}</li>`).join("")}</ul>`:""}
+<div class="kv-ids">${r.ids.map(id=>`<span class="cve"><code>${id}</code><button type="button" class="cp" data-cp="${id}" aria-label="Copy ${id}" title="Copy">⧉</button><a href="https://nvd.nist.gov/vuln/detail/${id}" target="_blank" rel="noopener" title="Details on the US National Vulnerability Database">NVD ↗</a></span>`).join("")}</div>
+<footer>${r.rel.length?`<span class="kv-rl">In today's news:</span>${r.rel.map(x=>`<a href="#${x.sid}" data-go="${x.sid}-${x.ix}">${esc(short(x.t))}</a>`).join("")}`:`<a href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=${encodeURIComponent(r.ids[0]||r.prod)}" target="_blank" rel="noopener">See it in CISA's catalog ↗</a>`}</footer></article>`;
+const kevHTML=s=>{const R=kevRows(s),n=k=>R.filter(r=>r.st===k).length,ncve=R.reduce((a,r)=>a+Math.max(1,r.ids.length),0);
+ const dts=[...new Set(R.map(r=>r.days).filter(d=>d!=null))].sort((a,b)=>a-b),lo=Math.min(-3,dts[0]),hi=Math.max(dts[dts.length-1],7),span=hi-lo||1;
+ const dd=d=>{const x=new Date(ED+d*864e5);return x.getUTCDate()+" "+["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"][x.getUTCMonth()]};
+ return `<div class="band"><div class="wrap kv">
+<section class="kv-intro">
+ <div class="kv-ex"><span class="kv-ic">📋</span><h4>What is this list?</h4><p>${TIP("CISA","The US Cybersecurity and Infrastructure Security Agency.")} keeps a list called ${TIP("KEV","Known Exploited Vulnerabilities: security flaws that attackers are already using in real attacks.")}. A flaw only goes on it when there's proof attackers are using it right now.</p></div>
+ <div class="kv-ex"><span class="kv-ic">🚨</span><h4>Why should I care?</h4><p>Thousands of flaws are found every year, but only a small share are ever used in attacks. If you run any product below, it's a <b>patch-this-first</b> signal, whoever you are.</p></div>
+ <div class="kv-ex"><span class="kv-ic">⏱</span><h4>What's the due date?</h4><p>US federal agencies must fix each flaw by its ${TIP("due date","Set by CISA under Binding Operational Directive 22-01. It only binds US federal agencies, but it's a good speed to aim for.")}, usually within 3 weeks and sometimes within days. Everyone else can use it as a deadline to beat.</p></div>
+</section>
+<div class="kv-stats">
+ <button type="button" data-f="all"><strong>${ncve}</strong><span>flaws added · ${esc(s.kev_when||"this week")}</span></button>
+ <button type="button" data-f="today" class="r"><strong>${n("today")}</strong><span>entries due today</span></button>
+ <button type="button" data-f="past" class="r"><strong>${n("past")}</strong><span>entries past the federal deadline</span></button>
+ <button type="button" data-f="soon"><strong>${n("soon")+n("later")}</strong><span>entries due later</span></button>
+</div>
+<div class="kv-tl" aria-label="Deadline timeline"><p class="label">Deadline timeline · tap a dot to filter</p><div class="kv-axis">
+ <span class="kv-now" style="--x:${((0-lo)/span*100).toFixed(1)}%"><i>Today · ${dd(0)}</i></span>
+ ${dts.map(d=>{const c=R.filter(r=>r.days===d).length;return `<button type="button" class="kv-dot ${d<0?"past":d===0?"today":"later"}" data-d="${d}" style="--x:${((d-lo)/span*100).toFixed(1)}%;--s:${(14+Math.min(c,8)*4)}px" title="${c} due ${dd(d)}"><b>${c}</b><i>${dd(d)}</i></button>`}).join("")}
+</div></div>
+<div class="kv-ctl"><label class="kv-q"><span aria-hidden="true">⌕</span><input type="search" placeholder="Search a product or CVE: Mitel, Chromium, CVE-2025…" aria-label="Search KEV entries"></label>
+<div class="kv-chips">${[["all","All"],["today","Due today"],["past","Past due"],["soon","Due this week"],["later","Later"]].map(([k,l],i)=>`<button type="button" class="chipf" data-f="${k}" aria-pressed="${i===0}">${l}</button>`).join("")}</div>
+<select aria-label="Sort"><option value="due">Deadline: soonest first</option><option value="added">Recently added</option><option value="prod">Product A–Z</option></select></div>
+<p class="kv-count mono"></p>
+<div class="kv-grid">${R.map(kevCard).join("")}</div>
+<div class="kv-help"><h4>Run one of these products? Do this</h4><ol><li><b>Check</b> whether your version is affected (the NVD link lists versions).</li><li><b>Patch</b> or apply the vendor's fix. If you can't yet, take it off the internet.</li><li><b>Hunt</b> for signs of compromise, because a patch doesn't remove an attacker who's already in.</li><li><b>Record</b> what you did and when. Auditors and insurers ask for it.</li></ol></div>
+<details class="acc"><summary>newsploit's notes on this batch</summary><div class="body">${s.kevx}</div></details>
+<div class="note"><b>GRC lesson.</b> ${esc(s.kevg)}</div>
+</div></div>`};
+const kevInit=()=>{const root=main.querySelector(".kv");if(!root)return;const grid=root.querySelector(".kv-grid"),cards=[...grid.children],cnt=root.querySelector(".kv-count");let f="all",q="",dsel=null;
+ const apply=()=>{let v=0;cards.forEach(c=>{const ok=(f==="all"||c.dataset.st===f||(f==="soon"&&c.dataset.st==="soon"))&&(!q||c.dataset.q.includes(q))&&(dsel==null||c.dataset.d===dsel);c.hidden=!ok;if(ok)v++});
+  cnt.textContent=`Showing ${v} of ${cards.length} entries`+(dsel!=null?" · one deadline selected (tap it again to clear)":"");root.querySelectorAll(".chipf").forEach(b=>b.setAttribute("aria-pressed",b.dataset.f===f));root.querySelectorAll(".kv-dot").forEach(b=>b.classList.toggle("sel",b.dataset.d===dsel))};
+ const R=kevRows(S.find(z=>z.kevt));cards.forEach((c,i)=>{c.dataset.d=R[i].days;c.dataset.dt=R[i].dt||9e15;c.dataset.at=R[i].addT||0;c.dataset.p=R[i].prod});
+ root.querySelectorAll("[data-f]").forEach(b=>b.addEventListener("click",()=>{f=b.dataset.f;dsel=null;apply()}));
+ root.querySelectorAll(".kv-dot").forEach(b=>b.addEventListener("click",()=>{dsel=dsel===b.dataset.d?null:b.dataset.d;f="all";apply()}));
+ root.querySelector(".kv-q input").addEventListener("input",e=>{q=e.target.value.trim().toLowerCase();apply()});
+ root.querySelector("select").addEventListener("change",e=>{const k=e.target.value;cards.sort((a,b)=>k==="prod"?a.dataset.p.localeCompare(b.dataset.p):k==="added"?b.dataset.at-a.dataset.at:a.dataset.dt-b.dataset.dt).forEach(c=>grid.append(c))});
+ root.addEventListener("click",e=>{const b=e.target.closest(".cp");if(!b)return;navigator.clipboard&&navigator.clipboard.writeText(b.dataset.cp).then(()=>{b.textContent="✓";setTimeout(()=>b.textContent="⧉",1200)})});
+ root.querySelector("select").dispatchEvent(new Event("change"));apply()};
+
 const front=`<section class="view" id="v-front"><div class="band"><div class="wrap">
 <div class="stats">
  <div><strong>${cnt("must")}</strong><span>must-know news</span></div>
@@ -272,8 +329,9 @@ const front=`<section class="view" id="v-front"><div class="band"><div class="wr
 <p class="key">Built from the news text: a country lights up when a news item names it or its people. It is a map of today's reporting, not a live attack feed.</p></div>
 <div class="sect"><div class="hd"><h3>Must know</h3><span class="mono" style="font-size:12px;color:var(--soft)">Exploited, breached or under attack</span></div>
 <div class="cards">${pickTop(6).map(x=>`<a class="card panel" href="#${x.sid}" data-go="${x.sid}-${x.ix}">${tags(x)}<h4>${esc(x.t)}</h4><p>${esc(x.sum)}</p><span class="src">${esc(sname(x.sid))} · ${esc(x.d)}</span></a>`).join("")}</div></div>
-${KEV?`<div class="sect"><div class="hd"><h3>Exploited in the wild · CISA KEV</h3><a href="#${KEV.id}">All ${KEV.kevt.length} entries</a></div>
-<div class="scroll"><table class="stack"><thead><tr><th>Added</th><th>CVE</th><th>Product</th><th>Weakness</th><th>Federal due date</th></tr></thead><tbody>${KEV.kevt.slice(0,5).map(r=>`<tr>${r.map((c,j)=>`<td${j===4&&/today/i.test(c)?' class="due"':''}>${esc(c)}</td>`).join("")}</tr>`).join("")}</tbody></table></div></div>`:""}
+${KEV?`<div class="sect"><div class="hd"><h3>Exploited in the wild · CISA KEV</h3><a href="#${KEV.id}">See all ${KEV.kevt.length} entries, explained ▸</a></div>
+<p class="key" style="margin:0 0 14px">Flaws the US government has confirmed attackers are using right now. If you run one of these products, patch it first.</p>
+<div class="kv-grid kv-home">${kevRows(KEV).sort((a,b)=>(a.dt||9e15)-(b.dt||9e15)).filter(r=>r.days==null||r.days>=0).slice(0,3).map(kevCard).join("")}</div></div>`:""}
 <div class="sect"><div class="hd"><h3>Read by source</h3><span class="mono" style="font-size:12px;color:var(--soft)">Tap a source to flip through its news as flashcards · ring = its share of today's news</span></div>
 <div class="orbs">${S.map(orb).join("")}</div>
 <p class="key"><b style="color:var(--red)">Must know</b>: exploited flaws, breaches and attacks. <b style="color:var(--ink)">Worth knowing</b>: patches, research and industry news. <b style="color:var(--blue)">Learn something</b>: standards, policy and background. <b>New</b>: last 3 days; <b>Recent</b>: last 10 days; <b>Background</b>: older but still relevant. These are editorial labels, not CVSS scores. <a href="../../method.html">How we make newsploit</a>.</p></div>
@@ -281,12 +339,6 @@ ${KEV?`<div class="sect"><div class="hd"><h3>Exploited in the wild · CISA KEV</
 
 
 const dbirHTML=D.dbir_html||"";
-
-const kevHTML=s=>`<div class="band"><div class="wrap" style="padding-block:24px">
-<div class="scroll"><table class="stack"><thead><tr><th>Added</th><th>CVE</th><th>Product</th><th>Weakness</th><th>Federal due date</th></tr></thead><tbody>${s.kevt.map(r=>`<tr>${r.map((c,j)=>`<td${j===4&&/today/i.test(c)?' class="due"':''}>${esc(c)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>
-<div class="body" style="margin-top:18px">${s.kevx}</div>
-<div class="note"><b>GRC lesson.</b> ${esc(s.kevg)}</div>
-</div></div>`;
 
 const pad=n=>String(n).padStart(2,"0");
 const card=(x,i,n)=>`<div class="fc" id="${x.sid}-${i}" role="group" aria-roledescription="flashcard" aria-label="News ${i+1} of ${n}"><div class="inner">
@@ -369,6 +421,7 @@ addEventListener("keydown",e=>{if(e.target.closest("input,textarea")||e.metaKey|
  if(e.key==="ArrowRight"){d.set(d.k+1);e.preventDefault()}else if(e.key==="ArrowLeft"){d.set(d.k-1);e.preventDefault()}else if(e.key==="f"||e.key==="F")d.flip()});
 const refit=()=>Object.values(decks).forEach(d=>d.fit());addEventListener("resize",refit);if(document.fonts)document.fonts.ready.then(refit);
 window.newsploitDecks=decks;
+kevInit();
 
 {const key="np-todo-"+D.date,box=main.querySelector(".todo");let st={};try{st=JSON.parse(localStorage.getItem(key)||"{}")}catch(e){}
  const upd=()=>{box.querySelector(".dn").textContent=box.querySelectorAll("input:checked").length};
