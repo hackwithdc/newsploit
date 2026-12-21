@@ -122,7 +122,8 @@ def render(d, prefix):
                 .replace("{{DAY_PLAIN}}", day.strftime("%A %-d %B %Y"))
                 .replace("{{NSRC}}", str(len(d["sources"])))
                 .replace("{{DATE}}", d["date"])
-                .replace("{{READ_ON}}", html.escape(d["read_on"])))
+                .replace("{{READ_ON}}", html.escape(d["read_on"]))
+                .replace("{{ROOT}}", prefix))
     if prefix:
         for p in SITE_PAGES:
             page = page.replace(f'href="{p}"', f'href="{prefix}{p}"')

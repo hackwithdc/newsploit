@@ -1,0 +1,73 @@
+/* newsploit hacker theme: header rain, scroll reveal, count-up and typing effects */
+(() => {
+  const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  document.querySelectorAll(".yr").forEach(e => { e.textContent = new Date().getFullYear(); });
+
+  // matrix-style rain behind the masthead
+  const mast = document.querySelector("header.mast");
+  if (mast && !still) {
+    const c = document.createElement("canvas");
+    c.id = "rain"; c.setAttribute("aria-hidden", "true");
+    mast.prepend(c);
+    const x = c.getContext("2d"), glyphs = "01アイウエオカキクケコサシスセソ<>/{}[]#$%&*+=ABCDEF0123456789";
+    let cols = [], fs = 14, w = 0, h = 0, last = 0;
+    const size = () => {
+      const r = devicePixelRatio || 1;
+      w = mast.clientWidth; h = mast.clientHeight;
+      c.width = w * r; c.height = h * r; x.setTransform(r, 0, 0, r, 0, 0);
+      cols = Array.from({ length: Math.ceil(w / fs) }, () => Math.random() * -h / fs);
+    };
+    size(); addEventListener("resize", size);
+    const tick = t => {
+      requestAnimationFrame(tick);
+      if (t - last < 60 || document.hidden) return; last = t;
+      x.fillStyle = "rgba(4,8,6,.18)"; x.fillRect(0, 0, w, h);
+      x.font = `${fs}px "JetBrains Mono", monospace`;
+      cols.forEach((y, i) => {
+        x.fillStyle = Math.random() > .96 ? "#c8ffe0" : "#00ff88";
+        x.fillText(glyphs[(Math.random() * glyphs.length) | 0], i * fs, y * fs);
+        cols[i] = y * fs > h && Math.random() > .95 ? 0 : y + 1;
+      });
+    };
+    requestAnimationFrame(tick);
+  }
+
+  // reveal blocks as they scroll into view
+  const sel = ".stats>div,.lead>*,.sect,.card,.srcgrid a,.subband .in>*,main.w>*,footer.site .top>*,.ph,.big div";
+  const io = still ? null : new IntersectionObserver(es => es.forEach(e => {
+    if (!e.isIntersecting) return;
+    e.target.classList.add("in"); io.unobserve(e.target);
+  }), { rootMargin: "0px 0px -6% 0px" });
+  const arm = root => {
+    if (!io) return;
+    root.querySelectorAll(sel).forEach((el, i) => {
+      if (el.classList.contains("rv")) return;
+      el.classList.add("rv"); el.style.transitionDelay = Math.min(i % 6, 5) * 60 + "ms"; io.observe(el);
+    });
+  };
+
+  // count numbers up from zero
+  const count = root => root.querySelectorAll(".stats strong").forEach(el => {
+    const end = parseInt(el.textContent, 10); if (!end || still) return;
+    const t0 = performance.now(), d = 900;
+    const step = t => { const p = Math.min(1, (t - t0) / d); el.textContent = Math.round(end * (1 - Math.pow(1 - p, 3))); if (p < 1) requestAnimationFrame(step); };
+    el.textContent = "0"; requestAnimationFrame(step);
+  });
+
+  // type the lead headline like a terminal
+  const type = root => root.querySelectorAll("[data-type]").forEach(el => {
+    if (el.dataset.typed) return; el.dataset.typed = 1;
+    const full = el.textContent, cur = document.createElement("span"); cur.className = "cur"; cur.setAttribute("aria-hidden", "true");
+    if (still) { el.append(cur); return; }
+    el.setAttribute("aria-label", full);
+    const box = document.createElement("span"); box.setAttribute("aria-hidden", "true");
+    el.style.minHeight = el.offsetHeight + "px";
+    el.textContent = ""; el.append(box, cur);
+    let i = 0; const go = () => { i += 2; box.textContent = full.slice(0, i); if (i < full.length) setTimeout(go, 18); };
+    setTimeout(go, 250);
+  });
+
+  const run = root => { arm(root); count(root); type(root); };
+  window.newsploitFX = run;
+  if (document.readyState !== "loading") run(document); else addEventListener("DOMContentLoaded", () => run(document));
+})();
