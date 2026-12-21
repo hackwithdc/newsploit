@@ -1,5 +1,68 @@
-# hackthenews
+<p align="center">
+  <a href="https://hackwithdc.github.io/hackthenews/"><img src="assets/banner.svg" alt="hackthenews: daily cyber security news, explained" width="100%"></a>
+</p>
 
-A daily cyber security newsletter: every story from 13 sources, explained.
+<p align="center">
+  <a href="https://hackwithdc.github.io/hackthenews/"><img alt="Read today's edition" src="https://img.shields.io/badge/read-today's%20edition-d7261e?style=for-the-badge"></a>
+  <a href="https://hackwithdc.github.io/hackthenews/subscribe.html"><img alt="Subscribe free" src="https://img.shields.io/badge/subscribe-free-111111?style=for-the-badge"></a>
+  <a href="https://hackwithdc.github.io/hackthenews/archive.html"><img alt="Archive" src="https://img.shields.io/badge/editions-1-555555?style=for-the-badge"></a>
+</p>
 
-Latest edition: `index.html`. Every edition lives in `editions/YYYY-MM-DD/` with its `daily-edition.json`. The list of editions is `data/editions.json`.
+<p align="center"><b>Latest edition:</b> <a href="https://hackwithdc.github.io/hackthenews/editions/2026-12-21/">Monday, 21 December 2026</a></p>
+
+---
+
+## What is hackthenews?
+
+**hackthenews** is a free daily cyber security newspaper. Every morning it reads 13 of the most trusted security sources, then explains every story properly instead of skimming headlines.
+
+Each story answers four questions:
+
+| | |
+|---|---|
+| 📰 **What happened** | The story in plain language, written the way the source reported it, with a link to the original. |
+| 🧠 **Technical terms** | Every acronym and concept explained (CVE, RCE, KEV, PQC, web shell...), plus a growing glossary. |
+| 🏛️ **The GRC lesson** | What it means for governance, risk and compliance: which control failed, which rule or framework applies. |
+| 👤 **Who's involved** | The people, companies, threat groups and authors behind the story. |
+
+Every edition opens with the date, the day and the headlines, then gives one page per source.
+
+## The 13 sources
+
+| News | Government and standards | Deep dives |
+|---|---|---|
+| [The Hacker News](https://thehackernews.com/) | [CISA KEV catalog](https://www.cisa.gov/known-exploited-vulnerabilities-catalog) | [Krebs on Security](https://krebsonsecurity.com/) |
+| [BleepingComputer](https://www.bleepingcomputer.com/) | [NIST CSRC](https://csrc.nist.gov/news) | [Darknet Diaries](https://darknetdiaries.com/) |
+| [Dark Reading](https://www.darkreading.com/) | [ENISA](https://www.enisa.europa.eu/news) | [Risky Business](https://risky.biz/) |
+| [SANS NewsBites](https://www.sans.org/newsletters/newsbites/) | [CERT-In advisories](https://www.cert-in.org.in/) | [Verizon DBIR](https://www.verizon.com/business/resources/reports/dbir/) |
+| | [IAPP](https://iapp.org/news/) | |
+
+## Get it every morning
+
+- **Read online:** [hackwithdc.github.io/hackthenews](https://hackwithdc.github.io/hackthenews/)
+- **By email:** [subscribe free](https://hackwithdc.github.io/hackthenews/subscribe.html). One email a day, unsubscribe any time.
+- **Past editions:** [the archive](https://hackwithdc.github.io/hackthenews/archive.html)
+
+## Who it's for
+
+Security analysts, SOC teams, GRC and compliance professionals, students preparing for security certifications, and anyone who wants to understand cyber news, not just scroll past it.
+
+## How it's made
+
+Each edition is researched and written with AI assistance from the original sources, then reviewed and approved by the editor before it is published here and sent by email. Every claim links back to the source it came from.
+
+```
+editions/YYYY-MM-DD/     one folder per edition (page + daily-edition.json)
+data/editions.json       the list of every edition
+index.html               always the latest edition
+archive.html             every past edition
+subscribe.html           email signup
+```
+
+## About
+
+Created and edited by **[hackwithdc](https://github.com/hackwithdc)**.
+
+Found a mistake, or want a source added? [Open an issue](https://github.com/hackwithdc/hackthenews/issues).
+
+<sub>hackthenews summarises and links to public reporting. All original articles belong to their publishers. Nothing here is legal or professional advice.</sub>
