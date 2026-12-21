@@ -121,6 +121,7 @@ def render(d, prefix):
     page = (page.replace("{{DAY}}", html.escape(d["day"]))
                 .replace("{{DAY_PLAIN}}", day.strftime("%A %-d %B %Y"))
                 .replace("{{NSRC}}", str(len(d["sources"])))
+                .replace("{{DATE}}", d["date"])
                 .replace("{{READ_ON}}", html.escape(d["read_on"])))
     if prefix:
         for p in SITE_PAGES:
@@ -143,7 +144,7 @@ def update_lists(d):
                     for e in lst)
     arch = ROOT / "archive.html"
     a = arch.read_text()
-    a, n = re.subn(r"(<h2>Archive</h2><ol>).*?(</ol>)", lambda m: m.group(1) + items + m.group(2), a, count=1, flags=re.S)
+    a, n = re.subn(r"(<ol class=\"arch\">).*?(</ol>)", lambda m: m.group(1) + items + m.group(2), a, count=1, flags=re.S)
     if n != 1:
         fail("could not find the list in archive.html")
     arch.write_text(a)
