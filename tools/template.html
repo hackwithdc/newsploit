@@ -7,7 +7,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
-<meta name="theme-color" content="#0d1117">
+<meta name="theme-color" content="#040806">
 <meta name="description" content="newsploit: the day's cyber security news from 13 trusted sources, explained. Exploited vulnerabilities, breaches, and the GRC lesson behind each story.">
 <style>
 :root{color-scheme:dark;--bg:#0d1117;--panel:#11161d;--panel2:#161b22;--line:#262c36;--ink:#e6edf3;--body:#c9d1d9;--soft:#8b949e;--hot:#ff6b4a;--hotx:#ff8a65;--hotbg:#3d1410;--blue:#79c0ff;--bluebg:#0f2540;--mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,monospace}
@@ -167,14 +167,15 @@ footer{border-top:1px solid var(--line);padding-block:24px 40px;font-size:13px;l
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 @media(max-width:700px){.mast .tag .x{display:none}.tl ol{grid-template-columns:minmax(0,1fr);gap:2px}.tl li{display:block;margin-bottom:10px}.tl b{display:block}.brand i{display:none}.sitenav{gap:0 16px}}
 </style>
+<link rel="stylesheet" href="{{ROOT}}assets/hack.css">
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
 <body>
 <header class="mast band">
  <div class="wrap">
   <div class="bar">
-   <a class="brand" href="index.html" aria-label="newsploit home"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#ff6b4a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6l8-3z"/><path d="M9 12l2 2 4-4"/></svg><b>news<span>ploit</span></b><i>DAILY BRIEF · {{DATE}}</i></a>
-   <nav class="sitenav" aria-label="Site"><a href="index.html">Latest</a><a href="archive.html">Archive</a><a href="method.html">How we work</a><a href="about.html">About</a><a class="cta" href="subscribe.html">Subscribe free</a></nav>
+   <a class="brand" href="index.html" aria-label="newsploit home"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#00ff88" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6l8-3z"/><path d="M9 12l2 2 4-4"/></svg><b>news<span>ploit</span></b><i>DAILY BRIEF · {{DATE}}</i></a>
+   <nav class="sitenav" aria-label="Site"><a href="index.html" aria-current="page">Home</a><a href="archive.html">Archive</a><a href="method.html">How we work</a><a href="about.html">About</a><a class="cta" href="subscribe.html">Subscribe free</a></nav>
   </div>
   <p class="tag">{{DAY}} · {{NSRC}} sources read<span class="x"> · Every story explained: the attack, the terms, the people and the compliance lesson.</span></p>
  </div>
@@ -184,8 +185,13 @@ footer{border-top:1px solid var(--line);padding-block:24px 40px;font-size:13px;l
 <section class="subband" id="subscribe"><div class="in"><div><h2>Get the brief every morning</h2><p>The exploited flaws, breaches and policy changes from {{NSRC}} sources, each one explained. Free, one email a day.</p></div><form class="sub" action="https://buttondown.com/api/emails/embed-subscribe/hackwithdc" method="post" target="_blank">
 <label for="bn">Your name</label><input id="bn" name="metadata__name" type="text" autocomplete="name" placeholder="Your name">
 <label for="be">Email</label><input id="be" name="email" type="email" required autocomplete="email" placeholder="you@example.com">
-<input type="hidden" name="embed" value="1"><button type="submit">Subscribe free</button></form></div></section><footer class="band"><div class="wrap">
- newsploit, edition of {{DAY_PLAIN}}. Compiled from the {{NSRC}} public sources named on each page, read on {{READ_ON}} (India time). Facts are as reported by each source; every story links to the original. Where a source had nothing new, its page says so and gives its latest items with their dates.
+<input type="hidden" name="embed" value="1"><button type="submit">Subscribe free</button></form></div></section><footer class="site"><div class="in"><div class="top">
+<div class="about"><a class="brand" href="index.html" aria-label="newsploit home"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#00ff88" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6l8-3z"/><path d="M9 12l2 2 4-4"/></svg><b>news<span>ploit</span></b></a><p>Daily cyber security intelligence from 13 trusted sources. Every story explained: the attack, the terms, the people and the compliance lesson.</p><span class="status"><i></i>Edition {{DATE}} · live</span></div>
+<div><h5>Read</h5><ul><li><a href="index.html">Home</a></li><li><a href="archive.html">Archive</a></li><li><a href="#glossary">Glossary</a></li><li><a href="subscribe.html">Subscribe</a></li></ul></div>
+<div><h5>Project</h5><ul><li><a href="method.html">How we work</a></li><li><a href="about.html">About</a></li><li><a href="https://github.com/hackwithdc/newsploit">Source code</a></li><li><a href="https://github.com/hackwithdc/newsploit/issues">Report a mistake</a></li></ul></div>
+<div><h5>Sources</h5><ul><li><a href="#thn">The Hacker News</a></li><li><a href="#bc">BleepingComputer</a></li><li><a href="#kev">CISA KEV catalog</a></li><li><a href="#nist">NIST CSRC</a></li><li><a href="#krebs">Krebs on Security</a></li><li><a href="about.html">All 13 sources →</a></li></ul></div>
+</div>
+<div class="legal"><p>Edition of {{DAY_PLAIN}}, compiled from {{NSRC}} public sources read on {{READ_ON}} (India time). Facts are as reported by each source, and every story links to its original. GRC lessons are educational, not legal advice.</p><p class="fine">© <span class="yr">2026</span> newsploit · <a href="https://github.com/hackwithdc/newsploit/blob/main/LICENSE">MIT License</a></p></div>
 </div></footer>
 
 <script>
@@ -194,7 +200,7 @@ const D=/*__DATA__*/null;
 const S=D.sources,G=D.glossary,F=D.front;
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const nav=document.getElementById("nav"),main=document.getElementById("main");
-nav.innerHTML=[`<a href="#front">Front page</a>`,...S.map(s=>`<a href="#${s.id}">${esc(s.name)}</a>`),`<a href="#glossary">Glossary</a>`].join("");
+nav.innerHTML=[`<a href="#front">Home</a>`,...S.map(s=>`<a href="#${s.id}">${esc(s.name)}</a>`),`<a href="#glossary">Glossary</a>`].join("");
 
 const groupDays=st=>{const m=[];st.forEach((x,i)=>{let g=m.find(y=>y.d===x.d);if(!g)m.push(g={d:x.d,items:[]});g.items.push([x,i])});return m};
 
@@ -238,7 +244,7 @@ const front=`<section class="view" id="v-front"><div class="band"><div class="wr
 <div class="lead">
  <div>
   <p class="chips"><span class="chip hot">Lead story</span><span class="chip">${esc(F.kicker.replace(/^Lead story,?\s*/i,""))}</span></p>
-  <h2>${esc(F.headline)}</h2>
+  <h2 data-type>${esc(F.headline)}</h2>
   <p class="dek">${esc(F.dek)}</p>
   ${F.read_on&&F.read_on.length?`<p class="on">Read it on ${F.read_on.map(id=>S.find(z=>z.id===id)?`<a href="#${id}">${esc(sname(id))}</a>`:"").filter(Boolean).join(", ")}</p>`:""}
   ${F.timeline?`<div class="tl panel" aria-label="${esc(F.timeline.label||F.timeline.title)}">
@@ -247,33 +253,22 @@ const front=`<section class="view" id="v-front"><div class="band"><div class="wr
    ${F.timeline.sources?`<p class="src">Sources: ${esc(F.timeline.sources)}</p>`:""}
   </div>`:""}
  </div>
- <aside class="todo panel" aria-label="What to do today">
-  <p class="label hot">What to do today</p>
-  <ol>${F.todo.map(([a,b])=>`<li><div><b>${esc(a)}</b><span>${esc(b)}</span></div></li>`).join("")}</ol>
+ <aside class="todo panel" aria-labelledby="todo-h">
+  <p class="label hot" id="todo-h">Action checklist</p>
+  <p class="help">Practical steps for anyone who runs or defends systems, taken from today's stories. Tick each one off as you go. Your ticks stay in this browser only.</p>
+  <ol>${F.todo.map(([a,b],i)=>`<li><label><input type="checkbox" data-k="${i}"><div><b>${esc(a)}</b><span>${esc(b)}</span></div></label></li>`).join("")}</ol>
+  <p class="done"><span class="dn">0</span> of ${F.todo.length} done</p>
  </aside>
 </div>
 <div class="sect"><div class="hd"><h3>Must know</h3><span class="mono" style="font-size:12px;color:var(--soft)">Exploited, breached or under attack</span></div>
 <div class="cards">${pickTop(6).map(x=>`<a class="card panel" href="#${x.sid}" data-go="${x.sid}-${x.ix}">${tags(x)}<h4>${esc(x.t)}</h4><p>${esc(x.sum)}</p><span class="src">${esc(sname(x.sid))} · ${esc(x.d)}</span></a>`).join("")}</div></div>
 ${KEV?`<div class="sect"><div class="hd"><h3>Exploited in the wild · CISA KEV</h3><a href="#${KEV.id}">All ${KEV.kevt.length} entries</a></div>
 <div class="scroll"><table class="stack"><thead><tr><th>Added</th><th>CVE</th><th>Product</th><th>Weakness</th><th>Federal due date</th></tr></thead><tbody>${KEV.kevt.slice(0,5).map(r=>`<tr>${r.map((c,j)=>`<td${j===4&&/today/i.test(c)?' class="due"':''}>${esc(c)}</td>`).join("")}</tr>`).join("")}</tbody></table></div></div>`:""}
-<div class="sect"><div class="hd"><h3>Read by source</h3><span class="mono" style="font-size:12px;color:var(--soft)">about ${S.reduce((a,s)=>a+mins(s),0)} min for everything</span></div>
-<div class="srcgrid">${S.map(s=>`<a class="panel" href="#${s.id}">${esc(s.name)}<span>${s.kevt?s.kevt.length+" CVEs":s.dbir?"report":((k=>k+(k===1?" story":" stories"))(s.st.filter(x=>!ROUND.test(x.t)).length))} · ${mins(s)} min</span></a>`).join("")}</div>
+<div class="sect"><div class="hd"><h3>Read by source</h3><span class="mono" style="font-size:12px;color:var(--soft)">Pick a source to flip through its stories as flashcards</span></div>
+<div class="srcgrid">${S.map(s=>`<a class="panel" href="#${s.id}">${esc(s.name)}<span>${s.kevt?s.kevt.length+" CVEs":s.dbir?"report":((k=>k+(k===1?" story":" stories"))(s.st.filter(x=>!ROUND.test(x.t)).length))} · ${mins(s)} min</span><em>Open flashcards</em></a>`).join("")}</div>
 <p class="key"><b style="color:var(--hotx)">Must know</b>: exploited flaws, breaches and attacks. <b style="color:var(--ink)">Worth knowing</b>: patches, research and industry news. <b style="color:var(--blue)">Learn something</b>: standards, policy and background. <b>New</b>: last 3 days; <b>Recent</b>: last 10 days; <b>Background</b>: older but still relevant. These are editorial labels, not CVSS scores. <a href="method.html">How we make newsploit</a>.</p></div>
-<div class="idx"><div class="hd sect" style="padding:0;margin-bottom:16px"><h3 style="font-size:20px;font-weight:600">All headlines</h3></div>
- <div class="cols">${S.map(s=>`<div class="blk"><h4><a href="#${s.id}">${esc(s.name)}</a></h4><ul>${s.st.length?s.st.filter(x=>!/^(Also|Other|Earlier)/.test(x.t)).map(x=>`<li><i>${esc(x.d)}</i>${esc(x.t)}</li>`).join(""):s.kevt?`<li><i>${esc(s.kev_when||"")}</i>${esc(s.kev_line||(s.kevt.length+" vulnerabilities added"))}</li>`:`<li><i>${esc(s.dbir_when||"")}</i>${esc(s.dbir_line||"")}</li>`}</ul></div>`).join("")}</div>
-</div>
 </div></div></section>`;
 
-const story=(x,i)=>`<article class="st" id="${x.sid}-${i}">
-<div>${tags(x)}<h3>${esc(x.t)}</h3>
-<div class="by">${esc(x.d)}${yr(x.d)} · ${esc(x.by)} · <a href="${esc(x.u)}">Read the original</a></div>
-<p class="sum">${esc(x.sum)}</p>
-<div class="body">${x.body.join("")}</div></div>
-<div class="side">
-${x.terms&&x.terms.length?`<section><h4>Terms explained</h4><dl>${x.terms.map(([a,b])=>`<dt>${esc(a)}</dt><dd>${esc(b)}</dd>`).join("")}</dl></section>`:""}
-<section><h4>People and groups</h4><p style="margin:0">${esc(x.who)}</p></section>
-<section class="grc"><h4>GRC lesson</h4><p style="margin:0">${esc(x.grc)}</p></section>
-</div></article>`;
 
 const dbirHTML=D.dbir_html||"";
 
@@ -283,33 +278,79 @@ const kevHTML=s=>`<div class="band"><div class="wrap" style="padding-block:24px"
 <div class="note"><b>GRC lesson.</b> ${esc(s.kevg)}</div>
 </div></div>`;
 
+const pad=n=>String(n).padStart(2,"0");
+const card=(x,i,n)=>`<div class="fc" id="${x.sid}-${i}" role="group" aria-roledescription="flashcard" aria-label="Story ${i+1} of ${n}"><div class="inner">
+<div class="face front"><span class="num">${pad(i+1)}/${pad(n)}</span>${tags(x)}<h3>${esc(x.t)}</h3>
+<div class="by">${esc(x.d)}${yr(x.d)} · ${esc(x.by)}</div><p class="sum">${esc(x.sum)}</p>
+<div class="acts"><button class="btn readb" type="button" aria-expanded="false">▾ Read full story</button><button class="btn flipb" type="button">⟲ Terms + GRC lesson</button><a class="btn" href="${esc(x.u)}" target="_blank" rel="noopener">Original ↗</a></div></div>
+<div class="face back"><span class="num">${pad(i+1)}/${pad(n)}</span>
+${x.terms&&x.terms.length?`<section><h4>Terms explained</h4><dl>${x.terms.map(([a,b])=>`<dt>${esc(a)}</dt><dd>${esc(b)}</dd>`).join("")}</dl></section>`:""}
+<section><h4>People and groups</h4><p style="margin:0">${esc(x.who)}</p></section>
+<section class="grc"><h4>GRC lesson</h4><p style="margin:0">${esc(x.grc)}</p></section>
+<div class="acts"><button class="btn flipb" type="button">⟲ Back to the story</button></div></div>
+</div></div>`;
+const deckHTML=s=>`<div class="band"><div class="wrap deck" data-sid="${s.id}">
+<div class="deckbar"><span>Story <b class="ix">01</b> / ${pad(s.st.length)}</span><div class="prog"><i></i></div><span class="dk">← → move · F flip</span></div>
+<div class="stage">${s.st.map((x,i)=>card(x,i,s.st.length)).join("")}</div>
+<div class="ctrl"><button class="btn prev" type="button" aria-label="Previous story">← Prev</button><button class="btn pri next" type="button">Next story →</button></div>
+<p class="hint">Swipe or use the arrow keys to move between cards</p>
+<div class="full"><div><div class="body"></div></div></div>
+</div></div>`;
+
 const page=(s,k)=>{s.st.forEach(x=>x.sid=s.id);const prev=k?S[k-1]:null,next=S[k+1];
 return `<section class="view" id="v-${s.id}"><div class="band"><div class="wrap">
 <div class="ph"><p class="kicker">${esc(s.kind)}</p><h2>${esc(s.name)}</h2>
 <div class="meta"><span>Coverage: ${esc(s.span)}</span><a href="${esc(s.url)}">${esc(s.url.replace(/^https:\/\//,""))}</a></div>
 <p>${esc(s.intro)}</p></div>
-${s.st.length?`<div class="hl"><h3>Headlines</h3>${groupDays(s.st).map(g=>`<p class="day">${esc(g.d)}${yr(g.d)}</p><ol>${g.items.map(([x,i])=>`<li><a href="#${s.id}" data-j="${s.id}-${i}">${esc(x.t)}</a></li>`).join("")}</ol>`).join("")}</div>`:""}
 </div></div>
-${s.kevt?kevHTML(s):s.dbir?dbirHTML:`<div class="band"><div class="wrap">${s.st.map(story).join("")}</div></div>`}
-<div class="band"><div class="wrap pn">${prev?`<a href="#${prev.id}">Previous: ${esc(prev.name)}</a>`:`<a href="#front">Back to front page</a>`}${next?`<a href="#${next.id}">Next: ${esc(next.name)}</a>`:`<a href="#glossary">Next: Glossary</a>`}</div></div>
+${s.kevt?kevHTML(s):s.dbir?dbirHTML:s.st.length?deckHTML(s):""}
+<div class="band"><div class="wrap pn">${prev?`<a href="#${prev.id}">Previous: ${esc(prev.name)}</a>`:`<a href="#front">Back to home</a>`}${next?`<a href="#${next.id}">Next: ${esc(next.name)}</a>`:`<a href="#glossary">Next: Glossary</a>`}</div></div>
 </section>`};
 
 const gloss=`<section class="view" id="v-glossary"><div class="band"><div class="wrap gl"><p class="kicker">Reference</p><h2>Glossary for this edition</h2><dl>${G.map(([a,b])=>`<dt>${esc(a)}</dt><dd>${esc(b)}</dd>`).join("")}</dl></div></div></section>`;
 
 main.innerHTML=front+S.map(page).join("")+gloss;
 
+const decks={};
+main.querySelectorAll(".deck").forEach(el=>{
+ const s=S.find(z=>z.id===el.dataset.sid),cards=[...el.querySelectorAll(".fc")],stage=el.querySelector(".stage"),full=el.querySelector(".full"),fb=full.querySelector(".body"),rb=()=>cards[k].querySelector(".readb");
+ let k=0;
+ const faces=c=>{const f=c.classList.contains("flip");c.querySelector(".front").toggleAttribute("inert",f);c.querySelector(".back").toggleAttribute("inert",!f)};
+ const fit=()=>{const c=cards[k];if(!c||!el.offsetParent)return;const f=c.querySelector(".front"),b=c.querySelector(".back");cards.forEach(z=>z.querySelector(".front").style.minHeight="");const h=c.classList.contains("flip")?Math.max(f.offsetHeight,b.scrollHeight):f.offsetHeight;f.style.minHeight=h+"px";[1,2].forEach(o=>{const z=cards[k+o];if(z)z.querySelector(".front").style.minHeight=h+"px"});stage.style.height=h+"px"};
+ const close=()=>{full.classList.remove("on");cards.forEach(c=>{const r=c.querySelector(".readb");r.setAttribute("aria-expanded","false");r.textContent="▾ Read full story"})};
+ const set=n=>{if(n<0||n>=cards.length)return;k=n;
+  cards.forEach((c,i)=>{const d=i-k;c.className="fc "+(d<0?"out":d===0?"c0":d===1?"c1":d===2?"c2":"cx");c.toggleAttribute("inert",d!==0);if(d===0)faces(c)});
+  el.querySelector(".ix").textContent=pad(k+1);el.querySelector(".prog i").style.width=((k+1)/cards.length*100)+"%";
+  el.querySelector(".prev").disabled=k===0;const nx=el.querySelector(".next");nx.disabled=k===cards.length-1;nx.textContent=k===cards.length-1?"End of source ✓":"Next story →";
+  close();fit()};
+ const flip=()=>{const c=cards[k];c.classList.toggle("flip");faces(c);fit()};
+ const read=()=>{const on=!full.classList.contains("on");if(on)fb.innerHTML=s.st[k].body.join("");full.classList.toggle("on",on);rb().setAttribute("aria-expanded",on);rb().textContent=on?"▴ Hide full story":"▾ Read full story";if(on)setTimeout(()=>full.scrollIntoView({behavior:"smooth",block:"nearest"}),80)};
+ el.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;
+  if(b.classList.contains("next"))set(k+1);else if(b.classList.contains("prev"))set(k-1);else if(b.classList.contains("flipb"))flip();else if(b.classList.contains("readb"))read()});
+ let x0=null;stage.addEventListener("pointerdown",e=>{if(e.target.closest("button,a"))return;x0=e.clientX});
+ stage.addEventListener("pointerup",e=>{if(x0==null)return;const dx=e.clientX-x0;x0=null;if(Math.abs(dx)>50)set(k+(dx<0?1:-1))});
+ decks[s.id]={set,fit,flip,el,get k(){return k}};set(0);
+});
+addEventListener("keydown",e=>{if(e.target.closest("input,textarea")||e.metaKey||e.ctrlKey||e.altKey)return;const v=main.querySelector(".view.on .deck");if(!v)return;const d=decks[v.dataset.sid];
+ if(e.key==="ArrowRight"){d.set(d.k+1);e.preventDefault()}else if(e.key==="ArrowLeft"){d.set(d.k-1);e.preventDefault()}else if(e.key==="f"||e.key==="F")d.flip()});
+const refit=()=>Object.values(decks).forEach(d=>d.fit());addEventListener("resize",refit);if(document.fonts)document.fonts.ready.then(refit);
+window.newsploitDecks=decks;
+
+{const key="np-todo-"+D.date,box=main.querySelector(".todo");let st={};try{st=JSON.parse(localStorage.getItem(key)||"{}")}catch(e){}
+ const upd=()=>{box.querySelector(".dn").textContent=box.querySelectorAll("input:checked").length};
+ box.querySelectorAll("input").forEach(i=>{i.checked=!!st[i.dataset.k];i.addEventListener("change",()=>{st[i.dataset.k]=i.checked;try{localStorage.setItem(key,JSON.stringify(st))}catch(e){}upd()})});upd()}
+
 const ids=["front",...S.map(s=>s.id),"glossary"];
 const show=()=>{const h=location.hash.slice(1);const id=ids.includes(h)?h:"front";
  document.querySelectorAll(".view").forEach(v=>v.classList.toggle("on",v.id==="v-"+id));
  nav.querySelectorAll("a").forEach(a=>a.toggleAttribute("aria-current",a.getAttribute("href")==="#"+id)&&a.setAttribute("aria-current","page"));
- const cur=nav.querySelector('[aria-current]');if(cur)cur.scrollIntoView({block:"nearest",inline:"center"});};
+ const cur=nav.querySelector('[aria-current]');if(cur)cur.scrollIntoView({block:"nearest",inline:"center"});if(decks[id])requestAnimationFrame(()=>decks[id].fit());if(window.newsploitFX)newsploitFX(document.getElementById("v-"+id));};
 addEventListener("hashchange",()=>{show();scrollTo(0,0)});
-main.addEventListener("click",e=>{const a=e.target.closest("a[data-j]");if(!a)return;e.preventDefault();const t=document.getElementById(a.dataset.j);if(t)t.scrollIntoView({behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"})});
 show();
 }
 </script>
-<script>document.addEventListener("click",e=>{const a=e.target.closest("a[data-go]");if(!a)return;e.preventDefault();const id=a.getAttribute("href").slice(1),j=a.dataset.go;
-if(location.hash!=="#"+id)location.hash=id;setTimeout(()=>{const t=document.getElementById(j);if(t)t.scrollIntoView()},60)})</script><div id="pop" role="dialog" aria-modal="true" aria-labelledby="popt"><div class="box"><button class="x" type="button" aria-label="Close">×</button><h2 id="popt">news<span>ploit</span>, every morning</h2><p>One email a day with the stories that matter and what to do about them. Free.</p><form class="sub" action="https://buttondown.com/api/emails/embed-subscribe/hackwithdc" method="post" target="_blank">
+<script>document.addEventListener("click",e=>{const a=e.target.closest("a[data-go]");if(!a)return;e.preventDefault();const id=a.getAttribute("href").slice(1),j=+a.dataset.go.split("-").pop();
+if(location.hash!=="#"+id)location.hash=id;setTimeout(()=>{const d=(window.newsploitDecks||{})[id];if(d){d.set(j);d.el.scrollIntoView({block:"start"})}},60)})</script><div id="pop" role="dialog" aria-modal="true" aria-labelledby="popt"><div class="box"><button class="x" type="button" aria-label="Close">×</button><h2 id="popt">news<span>ploit</span>, every morning</h2><p>One email a day with the stories that matter and what to do about them. Free.</p><form class="sub" action="https://buttondown.com/api/emails/embed-subscribe/hackwithdc" method="post" target="_blank">
 <label for="pn">Your name</label><input id="pn" name="metadata__name" type="text" autocomplete="name" placeholder="Your name">
 <label for="pe">Email</label><input id="pe" name="email" type="email" required autocomplete="email" placeholder="you@example.com">
 <input type="hidden" name="embed" value="1"><button type="submit">Subscribe free</button></form><button class="later" type="button">Maybe later</button></div></div>
@@ -318,5 +359,5 @@ const close=()=>{p.classList.remove("on");try{localStorage.setItem("htn-sub",Dat
 if(!seen)setTimeout(()=>p.classList.add("on"),2500);
 p.querySelector(".x").addEventListener("click",close);p.querySelector(".later").addEventListener("click",close);
 p.addEventListener("click",e=>{if(e.target===p)close()});addEventListener("keydown",e=>{if(e.key==="Escape")close()});
-document.querySelectorAll("form.sub").forEach(f=>f.addEventListener("submit",()=>{try{localStorage.setItem("htn-sub","yes")}catch(e){};setTimeout(()=>{p.classList.remove("on");f.innerHTML='<p style="margin:0;font-size:18px"><b>Almost done.</b> A Buttondown tab just opened to confirm your signup. Then check your inbox (and spam folder) for a confirmation email and click the link in it. No email within a few minutes? Try again or check the address.</p>'},300)}))}</script></body>
+document.querySelectorAll("form.sub").forEach(f=>f.addEventListener("submit",()=>{try{localStorage.setItem("htn-sub","yes")}catch(e){};setTimeout(()=>{p.classList.remove("on");f.innerHTML='<p style="margin:0;font-size:18px"><b>Almost done.</b> A Buttondown tab just opened to confirm your signup. Then check your inbox (and spam folder) for a confirmation email and click the link in it. No email within a few minutes? Try again or check the address.</p>'},300)}))}</script><script src="{{ROOT}}assets/hack.js" defer></script></body>
 </html>
