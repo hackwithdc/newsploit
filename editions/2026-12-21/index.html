@@ -332,7 +332,7 @@ const front=`<section class="view" id="v-front"><div class="band"><div class="wr
 ${KEV?`<div class="sect"><div class="hd"><h3>Exploited in the wild · CISA KEV</h3><a href="#${KEV.id}">See all ${KEV.kevt.length} entries, explained ▸</a></div>
 <p class="key" style="margin:0 0 14px">Flaws the US government has confirmed attackers are using right now. If you run one of these products, patch it first.</p>
 <div class="kv-grid kv-home">${kevRows(KEV).sort((a,b)=>(a.dt||9e15)-(b.dt||9e15)).filter(r=>r.days==null||r.days>=0).slice(0,3).map(kevCard).join("")}</div></div>`:""}
-<div class="sect"><div class="hd"><h3>Read by source</h3><span class="mono" style="font-size:12px;color:var(--soft)">Tap a source to flip through its news as flashcards · ring = its share of today's news</span></div>
+<div class="sect"><div class="hd"><h3>Read by source</h3><span class="mono" style="font-size:12px;color:var(--soft)">Tap a source to read its news · ring = its share of today's news</span></div>
 <div class="orbs">${S.map(orb).join("")}</div>
 <p class="key"><b style="color:var(--red)">Must know</b>: exploited flaws, breaches and attacks. <b style="color:var(--ink)">Worth knowing</b>: patches, research and industry news. <b style="color:var(--blue)">Learn something</b>: standards, policy and background. <b>New</b>: last 3 days; <b>Recent</b>: last 10 days; <b>Background</b>: older but still relevant. These are editorial labels, not CVSS scores. <a href="../../method.html">How we make newsploit</a>.</p></div>
 </div></div></section>`;
@@ -341,24 +341,25 @@ ${KEV?`<div class="sect"><div class="hd"><h3>Exploited in the wild · CISA KEV</
 const dbirHTML=D.dbir_html||"";
 
 const pad=n=>String(n).padStart(2,"0");
-const card=(x,i,n)=>`<div class="fc" id="${x.sid}-${i}" role="group" aria-roledescription="flashcard" aria-label="News ${i+1} of ${n}"><div class="inner">
-<div class="face front"><span class="num">${pad(i+1)}/${pad(n)}</span>${tags(x)}<h3>${esc(x.t)}</h3>
-<div class="by">${esc(x.d)}${yr(x.d)} · ${esc(x.by)}</div><p class="sum">${esc(x.sum)}</p>
-<div class="acts"><button class="btn readb" type="button" aria-expanded="false">▾ Read the full news</button><button class="btn flipb" type="button">⟲ Terms + GRC lesson</button><button class="btn noteb" type="button">✎ Add to my notes</button><a class="btn" href="${esc(x.u)}" target="_blank" rel="noopener">Original ↗</a></div></div>
-<div class="face back"><span class="num">${pad(i+1)}/${pad(n)}</span>
-${x.terms&&x.terms.length?`<section><h4>Terms explained</h4><dl>${x.terms.map(([a,b])=>`<dt>${esc(a)}</dt><dd>${esc(b)}</dd>`).join("")}</dl></section>`:""}
-<section><h4>People and groups</h4><p style="margin:0">${esc(x.who)}</p></section>
-<section class="grc"><h4>GRC lesson</h4><p style="margin:0">${esc(x.grc)}</p></section>
-<div class="acts"><button class="btn flipb" type="button">⟲ Back to the news</button></div></div>
-</div></div>`;
-const deckHTML=s=>`<div class="band"><div class="wrap deck" data-sid="${s.id}">
-<div class="deckbar"><span>News <b class="ix">01</b> / ${pad(s.st.length)}</span><div class="prog"><i></i></div><span class="dk">← → move · F flip</span></div>
-<div class="stage">${s.st.map((x,i)=>card(x,i,s.st.length)).join("")}</div>
-<div class="ctrl"><button class="btn prev" type="button" aria-label="Previous news">← Prev</button><button class="btn pri next" type="button">Next news →</button></div>
-<p class="hint">Swipe or use the arrow keys to move between cards</p>
-<div class="full"><div><div class="body"></div></div></div>
-</div></div>`;
-
+const rdItem=(x,i,n)=>{const p=pri(x),f=fresh(x);return `<button class="rd-it${p?" p-"+p[0]:""}" style="--d:${Math.min(i,12)*40}" type="button" id="${x.sid}-${i}" data-i="${i}" role="tab" aria-selected="false" data-must="${p&&p[0]==="must"?1:0}" data-q="${esc((x.t+" "+x.sum+" "+x.by).toLowerCase())}">
+<span class="rd-n">${pad(i+1)}</span><span class="rd-tx"><span class="rd-tl">${esc(x.t)}</span><span class="rd-mt">${p?`<em class="tg ${p[0]}">${p[1]}</em>`:""}${f?`<em class="tg ${f[0]}">${f[1]}</em>`:""}<span>${esc(x.d)}</span><span>· ${Math.max(1,Math.round(words(x)/230))} min</span></span></span><span class="rd-ck" aria-hidden="true">✓</span></button>`};
+const rdPane=x=>{const tb=[["news","The news"]].concat(x.terms&&x.terms.length?[["terms","Terms ("+x.terms.length+")"]]:[]).concat(x.who?[["who","People"]]:[]).concat(x.grc?[["grc","GRC lesson"]]:[]);
+return `<div class="rd-top"><span class="rd-pos"></span><div class="rd-bar"><i></i></div></div>${tags(x)}<h3>${esc(x.t)}</h3><div class="by">${esc(x.d)}${yr(x.d)} · ${esc(x.by)}</div>
+<p class="rd-sum"><b>In short:</b> ${esc(x.sum)}</p>
+<div class="rd-tabs" role="tablist">${tb.map(([k,l],j)=>`<button type="button" role="tab" data-tab="${k}" aria-selected="${!j}">${l}</button>`).join("")}</div>
+<div class="rd-panel on" data-p="news">${x.body.join("")}</div>
+${x.terms&&x.terms.length?`<div class="rd-panel" data-p="terms"><dl>${x.terms.map(([a,b])=>`<dt>${esc(a)}</dt><dd>${esc(b)}</dd>`).join("")}</dl></div>`:""}
+${x.who?`<div class="rd-panel" data-p="who"><p>${esc(x.who)}</p></div>`:""}
+${x.grc?`<div class="rd-panel grc" data-p="grc"><p>${esc(x.grc)}</p></div>`:""}
+<div class="acts"><button class="btn rd-prev" type="button">← Previous</button><button class="btn pri rd-next" type="button">Next news →</button><button class="btn noteb" type="button">✎ Add to my notes</button><a class="btn" href="${esc(x.u)}" target="_blank" rel="noopener">Original ↗</a></div>`};
+const deckHTML=s=>{const must=s.st.filter(x=>(pri(x)||[])[0]==="must").length;return `<div class="band"><div class="wrap deck rd" data-sid="${s.id}">
+<div class="rd-tools"><div class="rd-chips" role="group" aria-label="Show"><button type="button" data-f="all" aria-pressed="true">All <b>${s.st.length}</b></button>${must?`<button type="button" data-f="must" aria-pressed="false">Must know <b>${must}</b></button>`:""}<button type="button" data-f="unread" aria-pressed="false">Unread <b class="rd-un">${s.st.length}</b></button></div>
+<label class="rd-q"><span aria-hidden="true">⌕</span><input type="search" placeholder="Search this source" aria-label="Search this source's news"></label>
+<span class="rd-done mono"><b class="rd-rc">0</b> / ${s.st.length} read</span></div>
+<div class="rd-grid"><div class="rd-list" role="tablist" aria-label="News from ${esc(s.name)}">${s.st.map((x,i)=>rdItem(x,i,s.st.length)).join("")}<p class="rd-empty" hidden>No news matches.</p></div>
+<article class="rd-pane" aria-live="polite"></article></div>
+<p class="hint">Pick a news item to read it · ↑ ↓ or J K to move</p>
+</div></div>`};
 const page=(s,k)=>{s.st.forEach(x=>x.sid=s.id);const prev=k?S[k-1]:null,next=S[k+1];
 return `<section class="view" id="v-${s.id}"><div class="band"><div class="wrap">
 <div class="ph"><p class="kicker">${esc(s.kind)}</p><h2>${esc(s.name)}</h2>
@@ -398,28 +399,40 @@ snav.querySelector(".snav-q input").addEventListener("input",e=>{const q=e.targe
  nav.querySelectorAll(".ng").forEach(g=>{let n=g.nextElementSibling,any=false;while(n&&n.tagName==="A"){if(!n.hidden)any=true;n=n.nextElementSibling}g.hidden=!!q&&!any})});
 
 const decks={};
+const readK="np-read-"+D.date;let readM={};try{readM=JSON.parse(localStorage.getItem(readK)||"{}")}catch(e){}
+const narrow=matchMedia("(max-width:900px)");
 main.querySelectorAll(".deck").forEach(el=>{
- const s=S.find(z=>z.id===el.dataset.sid),cards=[...el.querySelectorAll(".fc")],stage=el.querySelector(".stage"),full=el.querySelector(".full"),fb=full.querySelector(".body"),rb=()=>cards[k].querySelector(".readb");
- let k=0;
- const faces=c=>{const f=c.classList.contains("flip");c.querySelector(".front").toggleAttribute("inert",f);c.querySelector(".back").toggleAttribute("inert",!f)};
- const fit=()=>{const c=cards[k];if(!c||!el.offsetParent)return;const f=c.querySelector(".front"),b=c.querySelector(".back");cards.forEach(z=>z.querySelector(".front").style.minHeight="");const h=c.classList.contains("flip")?Math.max(f.offsetHeight,b.scrollHeight):f.offsetHeight;f.style.minHeight=h+"px";[1,2].forEach(o=>{const z=cards[k+o];if(z)z.querySelector(".front").style.minHeight=h+"px"});stage.style.height=h+"px"};
- const close=()=>{full.classList.remove("on");cards.forEach(c=>{const r=c.querySelector(".readb");r.setAttribute("aria-expanded","false");r.textContent="▾ Read the full news"})};
- const set=(n,quiet)=>{if(n<0||n>=cards.length)return;if(!quiet&&n!==k&&window.npSound)npSound("swipe");k=n;
-  cards.forEach((c,i)=>{const d=i-k;c.className="fc "+(d<0?"out":d===0?"c0":d===1?"c1":d===2?"c2":"cx");c.toggleAttribute("inert",d!==0);if(d===0)faces(c)});
-  el.querySelector(".ix").textContent=pad(k+1);el.querySelector(".prog i").style.width=((k+1)/cards.length*100)+"%";
-  el.querySelector(".prev").disabled=k===0;const nx=el.querySelector(".next");nx.disabled=k===cards.length-1;nx.textContent=k===cards.length-1?"End of source ✓":"Next news →";
-  close();fit()};
- const flip=()=>{const c=cards[k];c.classList.toggle("flip");faces(c);fit();window.npSound&&npSound("flip")};
- const read=()=>{const on=!full.classList.contains("on");if(on)fb.innerHTML=s.st[k].body.join("");full.classList.toggle("on",on);rb().setAttribute("aria-expanded",on);rb().textContent=on?"▴ Hide the full news":"▾ Read the full news";if(on)setTimeout(()=>full.scrollIntoView({behavior:"smooth",block:"nearest"}),80)};
- el.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;
-  if(b.classList.contains("next"))set(k+1);else if(b.classList.contains("prev"))set(k-1);else if(b.classList.contains("flipb"))flip();else if(b.classList.contains("readb"))read();else if(b.classList.contains("noteb")&&window.npNotes){const x=s.st[k];npNotes.open({title:x.t,link:location.origin+location.pathname+"#"+s.id,src:s.name})}});
- let x0=null;stage.addEventListener("pointerdown",e=>{if(e.target.closest("button,a"))return;x0=e.clientX});
- stage.addEventListener("pointerup",e=>{if(x0==null)return;const dx=e.clientX-x0;x0=null;if(Math.abs(dx)>50)set(k+(dx<0?1:-1))});
- decks[s.id]={set,fit,flip,el,get k(){return k}};set(0,true);
+ const s=S.find(z=>z.id===el.dataset.sid),items=[...el.querySelectorAll(".rd-it")],pane=el.querySelector(".rd-pane"),list=el.querySelector(".rd-list"),grid=el.querySelector(".rd-grid");
+ let k=-1,filt="all",q="";
+ const paintRead=()=>{let c=0;items.forEach(it=>{const r=!!readM[it.id];it.classList.toggle("read",r);if(r)c++});el.querySelector(".rd-rc").textContent=c;el.querySelector(".rd-un").textContent=items.length-c};
+ const vis=()=>items.filter(it=>!it.hidden);
+ const place=()=>{if(narrow.matches&&k>=0)items[k].after(pane);else if(pane.parentNode!==grid)grid.appendChild(pane)};
+ const set=(n,quiet,scroll)=>{if(n<0||n>=items.length)return;if(!quiet&&n!==k&&window.npSound)npSound("swipe");
+  if(narrow.matches&&n===k&&!quiet){items[k].setAttribute("aria-selected","false");items[k].classList.remove("on");pane.classList.remove("on");k=-1;place();return}
+  k=n;const x=s.st[k];items.forEach((it,i)=>{it.setAttribute("aria-selected",i===k);it.classList.toggle("on",i===k)});
+  pane.innerHTML=rdPane(x);pane.querySelector(".rd-pos").textContent=`News ${pad(k+1)} of ${pad(items.length)}`;pane.querySelector(".rd-bar i").style.width=((k+1)/items.length*100)+"%";
+  pane.querySelector(".rd-prev").disabled=k===0;const nx=pane.querySelector(".rd-next");nx.disabled=k===items.length-1;nx.textContent=k===items.length-1?"End of source ✓":"Next news →";
+  place();pane.classList.remove("on");void pane.offsetWidth;pane.classList.add("on");
+  if(!quiet&&!readM[items[k].id]){readM[items[k].id]=1;try{localStorage.setItem(readK,JSON.stringify(readM))}catch(e){}paintRead()}
+  if(scroll){const tgt=narrow.matches?items[k]:pane;requestAnimationFrame(()=>{const r=tgt.getBoundingClientRect();if(r.top<70||r.top>innerHeight*.6)tgt.scrollIntoView({behavior:"smooth",block:"start"})})}
+  if(!narrow.matches){const r=items[k].getBoundingClientRect(),L=list.getBoundingClientRect();if(list.scrollHeight>list.clientHeight&&(r.top<L.top||r.bottom>L.bottom))list.scrollTop+=r.top-L.top-L.height/3}};
+ const step=d=>{const v=vis();if(!v.length)return;const at=v.indexOf(items[k]);const nx=v[at<0?0:Math.min(v.length-1,Math.max(0,at+d))];set(+nx.dataset.i,false,true)};
+ const apply=()=>{let any=false;items.forEach(it=>{const ok=(filt==="all"||(filt==="must"&&it.dataset.must==="1")||(filt==="unread"&&!readM[it.id]))&&(!q||it.dataset.q.includes(q));it.hidden=!ok;if(ok)any=true});el.querySelector(".rd-empty").hidden=any;
+  if(narrow.matches&&k>=0&&items[k].hidden){pane.classList.remove("on");grid.appendChild(pane)}};
+ el.querySelector(".rd-chips").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;filt=b.dataset.f;el.querySelectorAll(".rd-chips button").forEach(z=>z.setAttribute("aria-pressed",z===b));apply();window.npSound&&npSound("click")});
+ el.querySelector(".rd-q input").addEventListener("input",e=>{q=e.target.value.trim().toLowerCase();apply()});
+ list.addEventListener("click",e=>{const it=e.target.closest(".rd-it");if(it)set(+it.dataset.i,false,true)});
+ pane.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;
+  if(b.dataset.tab){pane.querySelectorAll("[data-tab]").forEach(z=>z.setAttribute("aria-selected",z===b));pane.querySelectorAll(".rd-panel").forEach(p=>p.classList.toggle("on",p.dataset.p===b.dataset.tab));window.npSound&&npSound("click")}
+  else if(b.classList.contains("rd-next"))step(1);else if(b.classList.contains("rd-prev"))step(-1);
+  else if(b.classList.contains("noteb")&&window.npNotes){const x=s.st[k];npNotes.open({title:x.t,link:location.origin+location.pathname+"#"+s.id,src:s.name})}});
+ narrow.addEventListener("change",()=>{if(!narrow.matches&&k<0)set(0,true);place()});
+ paintRead();if(!narrow.matches)set(0,true);
+ decks[s.id]={set:j=>set(j,false,true),fit:()=>{},flip:()=>{},el,get k(){return k}};
 });
 addEventListener("keydown",e=>{if(e.target.closest("input,textarea")||e.metaKey||e.ctrlKey||e.altKey)return;const v=main.querySelector(".view.on .deck");if(!v)return;const d=decks[v.dataset.sid];
- if(e.key==="ArrowRight"){d.set(d.k+1);e.preventDefault()}else if(e.key==="ArrowLeft"){d.set(d.k-1);e.preventDefault()}else if(e.key==="f"||e.key==="F")d.flip()});
-const refit=()=>Object.values(decks).forEach(d=>d.fit());addEventListener("resize",refit);if(document.fonts)document.fonts.ready.then(refit);
+ const dir=e.key==="ArrowDown"||e.key==="j"||e.key==="J"?1:e.key==="ArrowUp"||e.key==="k"||e.key==="K"?-1:0;if(!dir)return;
+ const its=[...v.querySelectorAll(".rd-it:not([hidden])")];const at=its.findIndex(it=>+it.dataset.i===d.k);const nx=its[at<0?0:Math.min(its.length-1,Math.max(0,at+dir))];if(nx){d.set(+nx.dataset.i);e.preventDefault()}});
 window.newsploitDecks=decks;
 kevInit();
 
@@ -465,7 +478,7 @@ show();
 }
 </script>
 <script>document.addEventListener("click",e=>{const a=e.target.closest("a[data-go]");if(!a)return;e.preventDefault();const id=a.getAttribute("href").slice(1),j=+a.dataset.go.split("-").pop();
-if(location.hash!=="#"+id)location.hash=id;setTimeout(()=>{const d=(window.newsploitDecks||{})[id];if(d){d.set(j);d.el.scrollIntoView({block:"start"})}},60)})</script><div id="pop" role="dialog" aria-modal="true" aria-labelledby="popt"><div class="box"><button class="x" type="button" aria-label="Close">×</button><h2 id="popt">news<span>ploit</span>, every morning</h2><p>One email a day with the news that matters and what to do about them. Free.</p><form class="sub" action="https://buttondown.com/api/emails/embed-subscribe/hackwithdc" method="post" target="_blank">
+if(location.hash!=="#"+id)location.hash=id;setTimeout(()=>{const d=(window.newsploitDecks||{})[id];if(d){d.set(j)}},60)})</script><div id="pop" role="dialog" aria-modal="true" aria-labelledby="popt"><div class="box"><button class="x" type="button" aria-label="Close">×</button><h2 id="popt">news<span>ploit</span>, every morning</h2><p>One email a day with the news that matters and what to do about them. Free.</p><form class="sub" action="https://buttondown.com/api/emails/embed-subscribe/hackwithdc" method="post" target="_blank">
 <label for="pn">Your name</label><input id="pn" name="metadata__name" type="text" autocomplete="name" placeholder="Your name">
 <label for="pe">Email</label><input id="pe" name="email" type="email" required autocomplete="email" placeholder="you@example.com">
 <input type="hidden" name="embed" value="1"><button type="submit">Subscribe free</button></form><button class="later" type="button">Maybe later</button></div></div>

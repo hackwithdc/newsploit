@@ -18,7 +18,7 @@ straight to `main`.
 3. Run `python3 tools/build.py --check YYYY-MM-DD`, fix anything it reports, then
    `python3 tools/build.py YYYY-MM-DD`. This writes the edition page, the JSON export,
    the home page, `data/editions.json`, `archive.html` and the README links.
-4. Open the built page in a browser and look at the Home page and flip through a few source flashcard decks.
+4. Open the built page in a browser and look at the Home page and open a few source pages to read through their news.
 5. Commit on `edition/YYYY-MM-DD` and push the branch. If a pull request tool is
    available, open one titled `Edition: <weekday, D Month YYYY>: <lead headline>` whose
    description lists the lead story, the action checklist items and anything uncertain
