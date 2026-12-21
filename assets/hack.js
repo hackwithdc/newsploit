@@ -1,4 +1,4 @@
-/* newsploit hacker theme: header rain, scroll reveal, count-up and typing effects */
+/* newsploit theme: themes, sounds, notes, scroll reveal, count-up and typing effects */
 (() => {
   const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
@@ -43,39 +43,6 @@
   applyTheme(root.dataset.theme);
 
   document.querySelectorAll(".yr").forEach(e => { e.textContent = new Date().getFullYear(); });
-
-  // matrix-style rain behind the masthead
-  const mast = document.querySelector("header.mast");
-  if (mast && !still) {
-    const c = document.createElement("canvas");
-    c.id = "rain"; c.setAttribute("aria-hidden", "true");
-    mast.prepend(c);
-    const x = c.getContext("2d"), glyphs = "01アイウエオカキクケコサシスセソ<>/{}[]#$%&*+=ABCDEF0123456789";
-    let cols = [], fs = 14, w = 0, h = 0, last = 0, ca = "#00e5ff", cb = "#ff2bd6", bg = "4,8,6";
-    const tint = () => { const s = getComputedStyle(document.documentElement); ca = s.getPropertyValue("--hot").trim(); cb = s.getPropertyValue("--blue").trim();
-      const m = s.getPropertyValue("--bg").trim().match(/\w\w/g); if (m) bg = m.map(v => parseInt(v, 16)).join(","); x.clearRect(0, 0, w, h); };
-    addEventListener("np-theme", tint);
-    const size = () => {
-      const r = devicePixelRatio || 1;
-      w = mast.clientWidth; h = mast.clientHeight;
-      c.width = w * r; c.height = h * r; x.setTransform(r, 0, 0, r, 0, 0);
-      cols = Array.from({ length: Math.ceil(w / fs) }, () => Math.random() * -h / fs);
-    };
-    size(); tint(); addEventListener("resize", size);
-    const tick = t => {
-      requestAnimationFrame(tick);
-      if (t - last < 60 || document.hidden) return; last = t;
-      x.fillStyle = `rgba(${bg},.18)`; x.fillRect(0, 0, w, h);
-      x.font = `${fs}px "JetBrains Mono", monospace`;
-      cols.forEach((y, i) => {
-        x.fillStyle = Math.random() > .9 ? cb : ca;
-        x.fillText(glyphs[(Math.random() * glyphs.length) | 0], i * fs, y * fs);
-        cols[i] = y * fs > h && Math.random() > .95 ? 0 : y + 1;
-      });
-    };
-    requestAnimationFrame(tick);
-  }
-
 
   // ---- sounds (off unless the reader turns them on) ----
   let AC = null, soundOn = false;
