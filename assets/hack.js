@@ -44,6 +44,26 @@
 
   document.querySelectorAll(".yr").forEach(e => { e.textContent = new Date().getFullYear(); });
 
+
+  // ---- animated aurora + pointer spotlight ----
+  const au = document.createElement("div"); au.className = "aurora"; au.setAttribute("aria-hidden", "true"); au.innerHTML = "<i></i><i></i><i></i><i></i>";
+  const sp = document.createElement("div"); sp.className = "spot"; sp.setAttribute("aria-hidden", "true");
+  document.body.prepend(au, sp);
+  if (!still) {
+    let raf = 0, px = 0, py = 0;
+    addEventListener("pointermove", e => {
+      px = e.clientX; py = e.clientY;
+      if (raf) return;
+      raf = requestAnimationFrame(() => {
+        raf = 0;
+        sp.style.setProperty("--mx", px + "px"); sp.style.setProperty("--my", py + "px");
+        const el = document.elementFromPoint(px, py);
+        const c = el && el.closest(".card,.kv-card,.ecard,.panel,.maker,.part,.lbl,.kv-ex,.face");
+        if (c) { const r = c.getBoundingClientRect(); c.classList.add("edge"); c.style.setProperty("--gx", (px - r.left) + "px"); c.style.setProperty("--gy", (py - r.top) + "px"); }
+      });
+    }, { passive: true });
+  }
+
   // ---- sounds (off unless the reader turns them on) ----
   let AC = null, soundOn = false;
   try { soundOn = localStorage.getItem("np-sound") === "on"; } catch (e) {}
