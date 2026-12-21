@@ -1,0 +1,30 @@
+/* The 13 newsploit sources: short names, sites, colours and one-line descriptions.
+   Used by the Home page "Read by source" circles and the About page. */
+window.NP_SOURCES = [
+  { id: "thn", name: "The Hacker News", short: "THN", mono: "TH", domain: "thehackernews.com", url: "https://thehackernews.com/", color: "#3d8bff", kind: "Daily news",
+    blurb: "Fast, technical write-ups of new vulnerabilities, malware campaigns and breaches." },
+  { id: "bc", name: "BleepingComputer", short: "Bleeping", mono: "BC", domain: "bleepingcomputer.com", url: "https://www.bleepingcomputer.com/", color: "#5fb4ff", kind: "Daily news",
+    blurb: "Breaking breach, ransomware and Windows security news, often first with confirmations." },
+  { id: "dr", name: "Dark Reading", short: "Dark Reading", mono: "DR", domain: "darkreading.com", url: "https://www.darkreading.com/", color: "#b18cff", kind: "Daily news",
+    blurb: "Enterprise security news and analysis written for security leaders and CISOs." },
+  { id: "sans", name: "SANS NewsBites", short: "SANS", mono: "SA", domain: "sans.org", url: "https://www.sans.org/newsletters/newsbites", color: "#ff7a45", kind: "Weekly digest",
+    blurb: "Twice-weekly digest where practitioners add short editor notes on what to actually do." },
+  { id: "risky", name: "Risky Business", short: "Risky Biz", mono: "RB", domain: "risky.biz", url: "https://risky.biz/", color: "#ff4d8d", kind: "Weekly digest",
+    blurb: "A long-running security podcast and bulletin that explains the week's big stories." },
+  { id: "kev", name: "CISA Known Exploited Vulnerabilities", short: "CISA KEV", mono: "KEV", domain: "cisa.gov", url: "https://www.cisa.gov/known-exploited-vulnerabilities-catalog", color: "#ff4d5e", kind: "Government catalog",
+    blurb: "The US government's list of flaws confirmed exploited in the wild, with patch deadlines." },
+  { id: "nist", name: "NIST CSRC", short: "NIST", mono: "NI", domain: "nist.gov", url: "https://csrc.nist.gov/news", color: "#2ee6c5", kind: "Standards body",
+    blurb: "Where security standards such as the Cybersecurity Framework and post-quantum crypto are published." },
+  { id: "enisa", name: "ENISA", short: "ENISA", mono: "EN", domain: "enisa.europa.eu", url: "https://www.enisa.europa.eu/", color: "#4d7cff", kind: "EU agency",
+    blurb: "The EU cyber security agency: threat landscape reports, advisories and EU rules in practice." },
+  { id: "iapp", name: "IAPP", short: "IAPP", mono: "IA", domain: "iapp.org", url: "https://iapp.org/news", color: "#7fd34e", kind: "Privacy law",
+    blurb: "The privacy profession's news desk, tracking data protection laws around the world." },
+  { id: "certin", name: "CERT-In", short: "CERT-In", mono: "CI", domain: "cert-in.org.in", url: "https://www.cert-in.org.in/", color: "#ffa63d", kind: "Government advisories",
+    blurb: "India's national computer emergency response team and its security advisories." },
+  { id: "krebs", name: "Krebs on Security", short: "Krebs", mono: "KO", domain: "krebsonsecurity.com", url: "https://krebsonsecurity.com/", color: "#ffd23d", kind: "Investigations",
+    blurb: "Brian Krebs's deep investigations into cyber crime and the people behind it." },
+  { id: "dd", name: "Darknet Diaries", short: "Darknet Diaries", mono: "DD", domain: "darknetdiaries.com", url: "https://darknetdiaries.com/", color: "#c86bff", kind: "True stories",
+    blurb: "A podcast of true stories from the dark side of the internet." },
+  { id: "dbir", name: "Verizon DBIR", short: "DBIR", mono: "VZ", domain: "verizon.com", url: "https://www.verizon.com/business/resources/reports/dbir/", color: "#ff3b3b", kind: "Annual report",
+    blurb: "Verizon's yearly Data Breach Investigations Report: how breaches really happen, in numbers." }
+];

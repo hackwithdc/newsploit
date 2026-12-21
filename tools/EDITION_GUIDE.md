@@ -90,7 +90,9 @@ Copy `name`, `url` and `kind` from the previous edition so they stay consistent.
       "items": [["8 Dec", "What happened"], ["Within hours", "…"]],
       "sources": "BleepingComputer, SANS NewsBites."
     },
-    "todo": [["Short action title", "One or two sentences on what to do and why."]]
+    "todo": [["Short action title", "One or two sentences on what to do and why.",
+              ["thn-4", "kev"]]]          // third item: links to the news it comes from,
+                                          // "<source id>-<news index>" or a source id alone
   },
   "sources": [
     {
