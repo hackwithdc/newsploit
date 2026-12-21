@@ -3,6 +3,18 @@
     "date": "2026-12-21",
     "day": "Monday, 21 December 2026",
     "headline": "AI attack kits turned one IIS patch into a two-week breach wave",
-    "url": "editions/2026-12-21/"
+    "dek": "Microsoft fixed NemesIIS, a one-request takeover of IIS web servers, on 8 December. Within hours, attackers using ARTEX-style AI agents were inside government servers, a security vendor and insurers. The lesson every source repeats: the attacks are not clever, they are fast, and they feed on forgotten systems.",
+    "url": "editions/2026-12-21/",
+    "news": 61,
+    "must": 25,
+    "sources": 13,
+    "kev": 19,
+    "top": [
+      "Five fake Meta Muse apps on Apple's App Store hijack Facebook accounts despite 2FA",
+      "Hackers exploit Acronis Backup plugin flaws on Linux hosting servers (two stories)",
+      "New Rust-based SUOMIRAT backdoor with worming capabilities deployed via ClickFix attacks",
+      "Hackers exploit eight Mitel MiCollab and MiVoice flaws, including critical RCE bugs",
+      "Critical LiteLLM proxy flaws enable admin takeover and AI provider API key theft"
+    ]
   }
 ]

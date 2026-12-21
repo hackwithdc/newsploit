@@ -23,6 +23,18 @@ ROOT = Path(__file__).resolve().parent.parent
 TEMPLATE = ROOT / "tools" / "template.html"
 SITE_PAGES = ["index.html", "archive.html", "about.html", "method.html", "subscribe.html"]
 PRI = {"must", "worth", "learn"}
+ROUND = re.compile(r"^(Also|Other|Earlier|Internet Storm Center)")
+LEARN = {"nist", "enisa", "iapp", "dd", "dbir"}
+MUST = re.compile(r"exploit|under attack|breach|hacker|\bhack\b|zero-day|ransomware|hijack|cyberattack|stole|theft|compromis|\battacks?\b|malware|backdoor|infostealer|fined", re.I)
+
+
+def priority(sid, x):
+    """Same rule the page uses to label news: must, worth or learn."""
+    if x.get("pri") in PRI:
+        return x["pri"]
+    if sid in LEARN or (sid == "certin" and not re.search("vulnerabilit", x["t"], re.I)):
+        return "learn"
+    return "must" if MUST.search(x["t"]) else "worth"
 
 
 def fail(msg):
@@ -43,14 +55,20 @@ def validate(d):
     for k in ["kicker", "headline", "dek", "todo"]:
         if not f.get(k):
             fail(f"front.{k} is empty")
-    if not all(isinstance(t, list) and len(t) == 2 for t in f["todo"]):
-        fail("front.todo items must be [title, text]")
+    if not all(isinstance(t, list) and len(t) in (2, 3) for t in f["todo"]):
+        fail("front.todo items must be [title, text] or [title, text, [links]]")
     if f.get("timeline"):
         if not all(isinstance(t, list) and len(t) == 2 for t in f["timeline"].get("items", [])):
             fail("front.timeline.items must be [when, text]")
     ids = [s.get("id") for s in d["sources"]]
     if len(set(ids)) != len(ids):
         fail("source ids must be unique")
+    for t in f["todo"]:
+        for ref in (t[2] if len(t) == 3 else []):
+            sid, _, ix = ref.partition("-")
+            src = next((s for s in d["sources"] if s.get("id") == sid), None)
+            if not src or (ix and not (ix.isdigit() and int(ix) < len(src["st"]))):
+                fail(f"front.todo link '{ref}' does not match a source or news item")
     for rid in f.get("read_on", []):
         if rid not in ids:
             fail(f"front.read_on names unknown source '{rid}'")
@@ -136,8 +154,13 @@ def update_lists(d):
     lst_path = ROOT / "data" / "editions.json"
     lst = json.loads(lst_path.read_text()) if lst_path.exists() else []
     lst = [e for e in lst if e["date"] != d["date"]]
+    items = [(s["id"], x) for s in d["sources"] for x in s["st"] if not ROUND.match(x["t"])]
     lst.append({"date": d["date"], "day": d["day"], "headline": d["front"]["headline"],
-                "url": f"editions/{d['date']}/"})
+                "dek": d["front"]["dek"], "url": f"editions/{d['date']}/",
+                "news": len(items), "must": sum(1 for sid, x in items if priority(sid, x) == "must"),
+                "sources": len(d["sources"]),
+                "kev": sum(len(s.get("kevt") or []) for s in d["sources"]),
+                "top": [x["t"] for sid, x in items if priority(sid, x) == "must"][:5]})
     lst.sort(key=lambda e: e["date"], reverse=True)
     lst_path.write_text(json.dumps(lst, ensure_ascii=False, indent=2) + "\n")
 
