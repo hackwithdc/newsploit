@@ -97,13 +97,28 @@ footer{border-top:4px double var(--rule);padding-block:22px 40px;font:500 14px/1
 @media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;font-weight:600}.stack td:empty{display:none}}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
-<style>.sitenav a{color:inherit;font-weight:600}.sitenav{white-space:nowrap}</style><style>.sub{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto;gap:10px;align-items:end;font-family:"Instrument Sans",system-ui,sans-serif}.sub label{position:absolute;left:-9999px}.sub input{font:16px "Instrument Sans",system-ui,sans-serif;padding:12px 14px;min-height:48px;border:2px solid currentColor;background:transparent;color:inherit;border-radius:0}.sub button{font:600 16px "Instrument Sans",system-ui,sans-serif;min-height:48px;padding:0 22px;border:0;background:#d7261e;color:#fff;cursor:pointer}.sub button:focus-visible,.sub input:focus-visible{outline:3px solid #d7261e;outline-offset:2px}@media(max-width:640px){.sub{grid-template-columns:minmax(0,1fr)}}
+<style>
+.tags{margin:0 0 8px;display:flex;flex-wrap:wrap;gap:6px}
+.tg{font:600 11.5px/1 "Instrument Sans",system-ui,sans-serif;letter-spacing:.05em;text-transform:uppercase;padding:5px 7px 4px;border:1px solid currentColor;white-space:nowrap}
+.tg.must{background:var(--red);border-color:var(--red);color:#fff}.tg.worth{color:var(--ink)}.tg.learn{color:var(--soft);border-style:dashed}
+.tg.new{color:var(--red)}.tg.recent{color:var(--ink)}.tg.bg{color:var(--soft)}
+.toc{padding-block:26px;border-bottom:1px solid var(--rule)}.toc h3{font-size:30px;margin:0 0 6px}
+.toc .rt{font:500 15px "Instrument Sans",system-ui,sans-serif;color:var(--soft);margin:0 0 12px}
+.toc .grid{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:20px 40px;margin-top:16px}
+@media (max-width:760px){.toc .grid{grid-template-columns:1fr}}
+.toc h4{font:600 13px "Instrument Sans",system-ui,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--red);margin:0 0 8px}
+.toc ol,.toc ul{margin:0;padding:0;list-style:none}.toc li{border-top:1px solid var(--hair);padding:8px 0}
+.toc .top a{font-weight:600;text-decoration:none}.toc .top a:hover{text-decoration:underline}
+.toc .srcs{columns:1}.toc .srcs li{break-inside:avoid;display:flex;justify-content:space-between;gap:10px}
+.toc .srcs a{font-weight:600;text-decoration:none}.toc .srcs span{font:500 13px "Instrument Sans",system-ui,sans-serif;color:var(--soft);text-align:right;flex:none}
+.toc .key{font:500 13.5px/1.5 "Instrument Sans",system-ui,sans-serif;color:var(--soft);margin:14px 0 0}
+</style><style>.sitenav a{color:inherit;font-weight:600}.sitenav{white-space:nowrap}</style><style>.sub{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto;gap:10px;align-items:end;font-family:"Instrument Sans",system-ui,sans-serif}.sub label{position:absolute;left:-9999px}.sub input{font:16px "Instrument Sans",system-ui,sans-serif;padding:12px 14px;min-height:48px;border:2px solid currentColor;background:transparent;color:inherit;border-radius:0}.sub button{font:600 16px "Instrument Sans",system-ui,sans-serif;min-height:48px;padding:0 22px;border:0;background:#d7261e;color:#fff;cursor:pointer}.sub button:focus-visible,.sub input:focus-visible{outline:3px solid #d7261e;outline-offset:2px}@media(max-width:640px){.sub{grid-template-columns:minmax(0,1fr)}}
 .subband{background:#111;color:#fff;padding:clamp(28px,4vw,52px) max(5vw,16px)}.subband .in{max-width:1240px;margin:0 auto}.subband h2{font:800 clamp(32px,4.5vw,48px)/1.05 "Sofia Sans Condensed","Arial Narrow",sans-serif;margin:0 0 8px;color:#fff}.subband p{margin:0 0 18px;max-width:60ch;color:#e6e6e6}
 #pop{position:fixed;inset:0;z-index:50;display:none;align-items:center;justify-content:center;background:rgba(0,0,0,.55);padding:16px}#pop.on{display:flex}#pop .box{background:#fff;color:#111;max-width:520px;width:100%;padding:28px;border-top:8px solid #d7261e;position:relative}#pop h2{font:800 38px/1.05 "Sofia Sans Condensed","Arial Narrow",sans-serif;margin:0 0 8px;color:#111}#pop h2 span{color:#d7261e}#pop p{margin:0 0 16px;font-size:16px}#pop .sub{grid-template-columns:minmax(0,1fr)}#pop .x{position:absolute;top:8px;right:8px;width:44px;height:44px;border:0;background:none;font-size:28px;cursor:pointer;color:#111}#pop .later{background:none;border:0;color:#555;text-decoration:underline;font:500 14px "Instrument Sans",sans-serif;margin-top:10px;min-height:44px;cursor:pointer}</style></head>
 <body>
 <header class="mast band">
  <div class="wrap">
-  <div class="top"><span>Monday, 21 December 2026</span><span>Edition for hackwithdc</span><span>13 sources read · <span class="sitenav"><a href="../../index.html">Latest</a> · <a href="../../archive.html">Archive</a> · <a href="../../about.html">About</a> · <a href="../../subscribe.html">Subscribe</a></span></span></div>
+  <div class="top"><span>Monday, 21 December 2026</span><span>Edition for hackwithdc</span><span>13 sources read · <span class="sitenav"><a href="../../index.html">Latest</a> · <a href="../../archive.html">Archive</a> · <a href="../../about.html">About</a> · <a href="../../method.html">How we work</a> · <a href="../../subscribe.html">Subscribe</a></span></span></div>
   <h1>news<span>ploit</span></h1>
   <p class="tag">Every story from every source, explained: the attack, the terms, the people and the compliance lesson.</p>
  </div>
@@ -533,6 +548,31 @@ nav.innerHTML=[`<a href="#front">Front page</a>`,...S.map(s=>`<a href="#${s.id}"
 
 const groupDays=st=>{const m=[];st.forEach((x,i)=>{let g=m.find(y=>y.d===x.d);if(!g)m.push(g={d:x.d,items:[]});g.items.push([x,i])});return m};
 
+
+const ED=Date.parse("2026-12-21T12:00:00Z"),MON={Jan:0,Feb:1,Mar:2,Apr:3,May:4,Jun:5,Jul:6,Aug:7,Sep:8,Oct:9,Nov:10,Dec:11};
+S.forEach(s=>s.st.forEach((x,i)=>{x.sid=s.id;x.ix=i}));
+const ageOf=x=>{const m=[...String(x.d).matchAll(/(\d{1,2}) ([A-Z][a-z]{2})/g)];if(!m.length)return null;let b=-Infinity;const y=new Date(ED).getUTCFullYear();
+ for(const [,dd,mm] of m){if(!(mm in MON))continue;let t=Date.UTC(y,MON[mm],+dd,12);if(t>ED+864e5)t=Date.UTC(y-1,MON[mm],+dd,12);b=Math.max(b,t)}return b===-Infinity?null:Math.round((ED-b)/864e5)};
+const fresh=x=>{const a=ageOf(x);return a==null?null:a<=3?["new","New"]:a<=10?["recent","Recent"]:["bg","Background"]};
+const ROUND=/^(Also|Other|Earlier|Internet Storm Center)/;
+const LEARN=new Set(["nist","enisa","iapp","dd","dbir"]);
+const PRI={must:["must","Must know"],worth:["worth","Worth knowing"],learn:["learn","Learn something"]};
+const pri=x=>{if(ROUND.test(x.t))return null;if(x.pri&&PRI[x.pri])return PRI[x.pri];
+ if(LEARN.has(x.sid)||(x.sid==="certin"&&!/vulnerabilit/i.test(x.t)))return PRI.learn;
+ return /exploit|under attack|breach|hacker|\bhack\b|zero-day|ransomware|hijack|cyberattack|stole|theft|compromis|\battacks?\b|malware|backdoor|infostealer|fined/i.test(x.t)?PRI.must:PRI.worth};
+const tags=x=>{if(ROUND.test(x.t))return "";const f=fresh(x),p=pri(x);return f||p?`<p class="tags">${p?`<span class="tg ${p[0]}">${p[1]}</span>`:""}${f?`<span class="tg ${f[0]}">${f[1]}</span>`:""}</p>`:""};
+const wc=t=>String(t||"").replace(/<[^>]+>/g," ").split(/\s+/).filter(Boolean).length;
+const words=x=>wc(x.t)+wc(x.sum)+wc(x.body.join(" "))+wc((x.terms||[]).flat().join(" "))+wc(x.who)+wc(x.grc);
+const mins=s=>Math.max(1,Math.round((s.st.reduce((a,x)=>a+words(x),0)+wc(s.intro)+(s.kevt?wc(s.kevx)+60*s.kevt.length/5:0)+(s.dbir?400:0))/230));
+const contents=()=>{const real=S.flatMap(s=>s.st).filter(x=>!ROUND.test(x.t));const n=k=>real.filter(x=>(pri(x)||[])[0]===k).length;
+ const nw=real.filter(x=>(fresh(x)||[])[0]==="new").length;const total=S.reduce((a,s)=>a+mins(s),0);
+ const top=real.filter(x=>(pri(x)||[])[0]==="must"&&(fresh(x)||[])[0]==="new").slice(0,8);
+ return `<div class="toc"><h3>In this edition</h3>
+<p class="rt">${real.length} stories from ${S.length} sources · about 3 minutes for the headlines · about ${total} minutes to read everything</p>
+<p class="tags"><span class="tg must">${n("must")} must know</span><span class="tg worth">${n("worth")} worth knowing</span><span class="tg learn">${n("learn")} learn something</span><span class="tg new">${nw} new in the last 3 days</span></p>
+<div class="grid"><div class="top"><h4>Must know, and new</h4><ol>${top.map(x=>`<li><a href="#${x.sid}" data-go="${x.sid}-${x.ix}">${esc(x.t)}</a></li>`).join("")}</ol></div>
+<div><h4>Read by source</h4><ul class="srcs">${S.map(s=>`<li><a href="#${s.id}">${esc(s.name)}</a><span>${s.kevt?s.kevt.length+" CVEs":s.dbir?"report":((k=>k+(k===1?" story":" stories"))(s.st.filter(x=>!ROUND.test(x.t)).length))} · ${mins(s)} min</span></li>`).join("")}</ul></div></div>
+<p class="key"><b>Must know</b>: exploited flaws, breaches and attacks. <b>Worth knowing</b>: patches, research and industry news. <b>Learn something</b>: standards, policy and background. <b>New</b>: published in the last 3 days; <b>Recent</b>: last 10 days; <b>Background</b>: older but still relevant. These are our editorial labels, not CVSS severity scores. <a href="../../method.html">How we make newsploit</a>.</p></div>`};
 const front=`<section class="view" id="v-front"><div class="band"><div class="wrap">
 <div class="lead">
  <div>
@@ -563,14 +603,14 @@ const front=`<section class="view" id="v-front"><div class="band"><div class="wr
   <li><b>Start the PQC inventory</b>NSA, CERT-In and CISOs all say begin now; browsers stop trusting ECDSA P-256 CA keys on 15 March 2027.</li>
  </ul>
 </div>
-<div class="idx">
+${contents()}<div class="idx">
  <h3>All headlines, source by source</h3>
  <div class="cols">${S.map(s=>`<div class="blk"><h4><a href="#${s.id}">${esc(s.name)}</a></h4><ul>${s.st.length?s.st.filter(x=>!/^(Also|Other|Earlier)/.test(x.t)).map(x=>`<li><i>${esc(x.d)}</i>${esc(x.t)}</li>`).join(""):s.kevt?`<li><i>16 to 18 Dec</i>25 vulnerabilities added; Mitel batch due today</li>`:`<li><i>2026 edition</i>Vulnerabilities overtake stolen passwords as the top way in</li>`}</ul></div>`).join("")}</div>
 </div>
 </div></div></section>`;
 
 const story=(x,i)=>`<article class="st" id="${x.sid}-${i}">
-<div><h3>${esc(x.t)}</h3>
+<div>${tags(x)}<h3>${esc(x.t)}</h3>
 <div class="by">${esc(x.d)} 2026 · ${esc(x.by)} · <a href="${esc(x.u)}">Read the original</a></div>
 <p class="sum">${esc(x.sum)}</p>
 <div class="body">${x.body.join("")}</div></div>
@@ -623,7 +663,8 @@ main.addEventListener("click",e=>{const a=e.target.closest("a[data-j]");if(!a)re
 show();
 }
 </script>
-<div id="pop" role="dialog" aria-modal="true" aria-labelledby="popt"><div class="box"><button class="x" type="button" aria-label="Close">×</button><h2 id="popt">news<span>ploit</span>, every morning</h2><p>Write your name and email and we’ll update you every time the news is updated.</p><form class="sub" action="https://buttondown.com/api/emails/embed-subscribe/hackwithdc" method="post" target="_blank">
+<script>document.addEventListener("click",e=>{const a=e.target.closest("a[data-go]");if(!a)return;e.preventDefault();const id=a.getAttribute("href").slice(1),j=a.dataset.go;
+if(location.hash!=="#"+id)location.hash=id;setTimeout(()=>{const t=document.getElementById(j);if(t)t.scrollIntoView()},60)})</script><div id="pop" role="dialog" aria-modal="true" aria-labelledby="popt"><div class="box"><button class="x" type="button" aria-label="Close">×</button><h2 id="popt">news<span>ploit</span>, every morning</h2><p>Write your name and email and we’ll update you every time the news is updated.</p><form class="sub" action="https://buttondown.com/api/emails/embed-subscribe/hackwithdc" method="post" target="_blank">
 <label for="pn">Your name</label><input id="pn" name="metadata__name" type="text" autocomplete="name" placeholder="Your name">
 <label for="pe">Email</label><input id="pe" name="email" type="email" required autocomplete="email" placeholder="you@example.com">
 <input type="hidden" name="embed" value="1"><button type="submit">Subscribe free</button></form><button class="later" type="button">Maybe later</button></div></div>
@@ -632,5 +673,5 @@ const close=()=>{p.classList.remove("on");try{localStorage.setItem("htn-sub",Dat
 if(!seen)setTimeout(()=>p.classList.add("on"),2500);
 p.querySelector(".x").addEventListener("click",close);p.querySelector(".later").addEventListener("click",close);
 p.addEventListener("click",e=>{if(e.target===p)close()});addEventListener("keydown",e=>{if(e.key==="Escape")close()});
-document.querySelectorAll("form.sub").forEach(f=>f.addEventListener("submit",()=>{try{localStorage.setItem("htn-sub","yes")}catch(e){};setTimeout(()=>{p.classList.remove("on");f.innerHTML='<p style="margin:0;font-size:18px">Thanks! Check your inbox to confirm your subscription.</p>'},300)}))}</script></body>
+document.querySelectorAll("form.sub").forEach(f=>f.addEventListener("submit",()=>{try{localStorage.setItem("htn-sub","yes")}catch(e){};setTimeout(()=>{p.classList.remove("on");f.innerHTML='<p style="margin:0;font-size:18px"><b>Almost done.</b> A Buttondown tab just opened to confirm your signup. Then check your inbox (and spam folder) for a confirmation email and click the link in it. No email within a few minutes? Try again or check the address.</p>'},300)}))}</script></body>
 </html>

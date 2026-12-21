@@ -42,6 +42,7 @@ Every edition opens with the date, the day and the headlines, then gives one pag
 - **Read online:** [hackwithdc.github.io/newsploit](https://hackwithdc.github.io/newsploit/)
 - **By email:** [subscribe free](https://hackwithdc.github.io/newsploit/subscribe.html). One email a day, unsubscribe any time.
 - **Past editions:** [the archive](https://hackwithdc.github.io/newsploit/archive.html)
+- **How it's made and checked:** [how we work](https://hackwithdc.github.io/newsploit/method.html)
 
 ## Who it's for
 
@@ -57,6 +58,7 @@ data/editions.json       the list of every edition
 index.html               always the latest edition
 archive.html             every past edition
 subscribe.html           email signup
+method.html              how editions are made, labelled and corrected
 ```
 
 ## About
@@ -64,5 +66,9 @@ subscribe.html           email signup
 Created and edited by **[hackwithdc](https://github.com/hackwithdc)**.
 
 Found a mistake, or want a source added? [Open an issue](https://github.com/hackwithdc/newsploit/issues).
+
+## License
+
+Site code: [MIT](LICENSE). Edition text: [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/), free to share with credit for non-commercial use.
 
 <sub>newsploit summarises and links to public reporting. All original articles belong to their publishers. Nothing here is legal or professional advice.</sub>
