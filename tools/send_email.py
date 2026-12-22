@@ -63,8 +63,8 @@ def compose(d):
             if by_src[k] and len(top) < 8:
                 top.append(by_src[k].pop(0))
 
-    lines = [f"**{d['day']}** · {len(real)} stories from {len(d['sources'])} sources, each one explained.", "",
-             f"## {f['headline']}", "", f["dek"], "", f"[Read the lead story and the full edition]({url})", "",
+    lines = [f"**{d['day']}** · {len(real)} news items from {len(d['sources'])} sources, each one explained.", "",
+             f"## {f['headline']}", "", f["dek"], "", f"[Read the lead news and the full edition]({url})", "",
              "## What to do today", ""]
     lines += [f"- **{a}.** {b}" for a, b, *_ in f["todo"]]
     if top:
@@ -75,9 +75,9 @@ def compose(d):
         n = len([x for x in s["st"] if not ROUND.match(x["t"])])
         what = (f"{len(s['kevt'])} exploited vulnerabilities listed" if s.get("kevt")
                 else "the annual breach report" if s.get("dbir")
-                else f"{n} {'story' if n == 1 else 'stories'}")
+                else f"{n} {'news item' if n == 1 else 'news items'}")
         lines.append(f"- [{s['name']}]({url}#{s['id']}): {what}")
-    lines += ["", "Every story links to its original source. Terms explained and GRC lessons are newsploit's own; "
+    lines += ["", "Every news item links to its original source. Terms explained and GRC lessons are newsploit's own; "
               "they are not legal advice. [How we make newsploit](" + SITE + "method.html)"]
     subject = f"newsploit, {ed.strftime('%-d %B')}: {f['headline']}"
     return subject, "\n".join(lines) + "\n"
