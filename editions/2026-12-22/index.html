@@ -1,12 +1,12 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8"><script>try{document.documentElement.dataset.theme=localStorage.getItem("np-theme")||"neon"}catch(e){document.documentElement.dataset.theme="neon"}</script>
+<meta charset="utf-8"><script>try{var t=localStorage.getItem("np-theme");document.documentElement.dataset.theme=["paper","briefing","broadsheet","desk"].indexOf(t)<0?"paper":t}catch(e){document.documentElement.dataset.theme="paper"}</script>
 <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>newsploit daily edition</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
 <meta name="theme-color" content="#07060f">
 <meta name="description" content="newsploit: the day's cyber security news from 13 trusted sources, explained. Exploited vulnerabilities, breaches, and the GRC lesson behind each news item.">
 <style>
@@ -182,7 +182,7 @@ footer{border-top:1px solid var(--line);padding-block:24px 40px;font-size:13px;l
  </div>
 </header>
 <div class="shell"><aside class="snav" id="snav" aria-label="Sections"><div class="snav-in">
-<div class="snav-hd"><span class="mono">// sections</span><button class="snav-col" type="button" aria-label="Collapse sidebar" title="Collapse sidebar">«</button><button class="snav-x" type="button" aria-label="Close sections">×</button></div>
+<div class="snav-hd"><span class="mono">Sections</span><button class="snav-col" type="button" aria-label="Collapse sidebar" title="Collapse sidebar">«</button><button class="snav-x" type="button" aria-label="Close sections">×</button></div>
 <label class="snav-q"><span aria-hidden="true">⌕</span><input type="search" placeholder="Filter sources…" aria-label="Filter sources"></label>
 <nav id="nav"></nav>
 <div class="snav-ft"><div class="snav-prog"><i></i></div><span class="snav-pt"></span></div>
@@ -230,6 +230,7 @@ const mins=s=>Math.max(1,Math.round((s.st.reduce((a,x)=>a+words(x),0)+wc(s.intro
 const real=S.flatMap(s=>s.st).filter(x=>!ROUND.test(x.t)),cnt=k=>real.filter(x=>(pri(x)||[])[0]===k).length;
 const nNew=real.filter(x=>(fresh(x)||[])[0]==="new").length,KEV=S.find(s=>s.kevt&&s.kevt.length);
 const pickTop=n=>{const hot=real.filter(x=>(pri(x)||[])[0]==="must"&&(fresh(x)||[])[0]==="new"),pool=hot.length>=3?hot:real.filter(x=>(pri(x)||[])[0]==="must"),by={};pool.forEach(x=>(by[x.sid]=by[x.sid]||[]).push(x));const out=[];while(out.length<n&&Object.values(by).some(a=>a.length))for(const k in by)if(by[k].length&&out.length<n)out.push(by[k].shift());return out};
+const byDate=[...real].sort((a,b)=>(ageOf(a)??99)-(ageOf(b)??99)||((pri(a)||[])[0]==='must'?-1:0)-((pri(b)||[])[0]==='must'?-1:0));
 const sname=id=>{const s=S.find(z=>z.id===id);return s?(s.short||s.name):id};
 const META=Object.fromEntries((window.NP_SOURCES||[]).map(m=>[m.id,m]));
 const ROOT="../../";
@@ -299,39 +300,40 @@ const kevInit=()=>{const root=main.querySelector(".kv");if(!root)return;const gr
  root.querySelector("select").dispatchEvent(new Event("change"));apply()};
 
 const front=`<section class="view" id="v-front"><div class="band"><div class="wrap">
-<div class="stats">
- <div><strong>${cnt("must")}</strong><span>must-know news</span></div>
- <div><strong>${nNew}</strong><span>new in the last 3 days</span></div>
- <div><strong>${KEV?KEV.kevt.length:0}</strong><span>exploited CVEs listed by CISA</span></div>
- <div><strong>${S.length}</strong><span>sources read · ${real.length} news items</span></div>
-</div>
-<div class="lead">
- <div>
-  <p class="chips"><span class="chip hot">Top news</span><span class="chip">${esc(F.kicker.replace(/^Lead story,?\s*/i,""))}</span></p>
-  <h2 data-type>${esc(F.headline)}</h2>
+<div class="ticker" aria-label="Latest headlines"><div class="in"><b>LATEST</b><div class="tr"><div class="tk">${[0,1].map(k=>byDate.slice(0,10).map(x=>`<a href="#${x.sid}" data-go="${x.sid}-${x.ix}"${k?' tabindex="-1" aria-hidden="true"':""}><em>${esc(sname(x.sid))}</em>${esc(x.t)}</a>`).join("")).join("")}</div></div></div></div>
+<div class="nr-top">
+ <div class="nr-lead">
+  <span class="kick">${esc(F.kicker)}</span>
+  <h2>${esc(F.headline)}</h2>
   <p class="dek">${esc(F.dek)}</p>
-  ${F.read_on&&F.read_on.length?`<p class="on">Read it on ${F.read_on.map(id=>S.find(z=>z.id===id)?`<a href="#${id}">${esc(sname(id))}</a>`:"").filter(Boolean).join(", ")}</p>`:""}
-  ${F.timeline?`<div class="tl panel" aria-label="${esc(F.timeline.label||F.timeline.title)}">
+  <p class="on">${esc(D.day)} · ${real.length} news items from ${S.length} sources${F.read_on&&F.read_on.length?` · Read it on ${F.read_on.map(id=>S.find(z=>z.id===id)?`<a href="#${id}">${esc(sname(id))}</a>`:"").filter(Boolean).join(", ")}`:""}</p>
+  ${F.timeline?`<div class="tl" aria-label="${esc(F.timeline.label||F.timeline.title)}">
    <p class="label">${esc(F.timeline.title)}</p>
    <ol>${F.timeline.items.map(([a,b])=>`<li><b>${esc(a)}</b><span>${esc(b)}</span></li>`).join("")}</ol>
    ${F.timeline.sources?`<p class="src">Sources: ${esc(F.timeline.sources)}</p>`:""}
   </div>`:""}
+  <div class="todo" aria-labelledby="todo-h">
+   <h3 id="todo-h" style="border:0;padding:0;margin-bottom:6px">Do this today</h3>
+   <p class="help">Steps for anyone who runs or defends systems. Ticks stay in this browser.</p>
+   <ol>${F.todo.map(([a,b,refs],i)=>`<li><label><input type="checkbox" data-k="${i}"><div><b>${esc(a)}</b><span>${esc(b)}</span></div></label>${todoLinks(refs)}</li>`).join("")}</ol>
+   <p class="done"><span class="dn">0</span> of ${F.todo.length} done</p>
+  </div>
  </div>
- <aside class="todo panel" aria-labelledby="todo-h">
-  <p class="label hot" id="todo-h">Action checklist</p>
-  <p class="help">Practical steps for anyone who runs or defends systems, taken from today's news. Tap a link under a step to read the news behind it. Tick each one off as you go. Your ticks stay in this browser only.</p>
-  <ol>${F.todo.map(([a,b,refs],i)=>`<li><label><input type="checkbox" data-k="${i}"><div><b>${esc(a)}</b><span>${esc(b)}</span></div></label>${todoLinks(refs)}</li>`).join("")}</ol>
-  <p class="done"><span class="dn">0</span> of ${F.todo.length} done</p>
+ <aside class="nr-rail">
+  <h3>Must know</h3>
+  <ol>${pickTop(5).map(x=>`<li><a href="#${x.sid}" data-go="${x.sid}-${x.ix}"><span><b>${esc(x.t)}</b><small>${esc(sname(x.sid))} · ${esc(x.d)}</small></span></a></li>`).join("")}</ol>
+  ${KEV?`<div class="nr-kev"><h3>Patch first · CISA KEV</h3>${(()=>{const R=kevRows(KEV).sort((a,b)=>(a.dt||9e15)-(b.dt||9e15));const up=R.filter(r=>r.days!=null&&r.days>=0),late=R.filter(r=>r.days!=null&&r.days<0);return [...up.slice(0,3),...late.slice(-2)].map(r=>`<a href="#${KEV.id}"><span>${esc(r.prod)}</span><em class="${r.days<0?"late":""}">${r.days<0?"Past due":r.days===0?"Due today":"Due in "+r.days+"d"}</em></a>`).join("")})()}<p>Flaws the U.S. government confirms are being exploited. <a href="#${KEV.id}">See all ${KEV.kevt.length}</a></p></div>`:""}
  </aside>
 </div>
-<div class="sect" id="mapsect"><div class="hd"><h3>Where today's news hit</h3><span class="mono" style="font-size:12px;color:var(--soft)">Countries named in today's news · tap one to see the news</span></div>
-<div class="mapbox panel"><div class="map" id="map"><p class="maploading">Loading map…</p></div><aside class="mapside" id="mapside"></aside></div>
-<p class="key">Built from the news text: a country lights up when a news item names it or its people. It is a map of today's reporting, not a live attack feed.</p></div>
-<div class="sect"><div class="hd"><h3>Must know</h3><span class="mono" style="font-size:12px;color:var(--soft)">Exploited, breached or under attack</span></div>
-<div class="cards">${pickTop(6).map(x=>`<a class="card panel" href="#${x.sid}" data-go="${x.sid}-${x.ix}">${tags(x)}<h4>${esc(x.t)}</h4><p>${esc(x.sum)}</p><span class="src">${esc(sname(x.sid))} · ${esc(x.d)}</span></a>`).join("")}</div></div>
+<div class="nr-sh"><h3>Latest news</h3><div class="nr-filt" role="group" aria-label="Show"><button type="button" data-nf="all" aria-pressed="true">All</button><button type="button" data-nf="must" aria-pressed="false">Must know</button><button type="button" data-nf="new" aria-pressed="false">New</button></div></div>
+<div class="nr-grid">${byDate.map((x,i)=>{const p=pri(x),f=fresh(x),m=META[x.sid]||{};return `<a class="nr-card" href="#${x.sid}" data-go="${x.sid}-${x.ix}" data-p="${p?p[0]:""}" data-f="${f?f[0]:""}" style="--c:${m.color||"var(--hot)"}"${i>=12?" hidden data-more":""}><span class="src">${esc(sname(x.sid))}</span><h4>${esc(x.t)}</h4><p>${esc(x.sum)}</p><span class="m">${p&&p[0]==="must"?`<span class="tg must">Must know</span>`:""}<span>${esc(x.d)}</span><span>· ${Math.max(1,Math.round(words(x)/230))} min read</span></span></a>`}).join("")}</div>
+<button class="btn nr-more" type="button">Show all ${real.length} news items</button>
 ${KEV?`<div class="sect"><div class="hd"><h3>Exploited in the wild · CISA KEV</h3><a href="#${KEV.id}">See all ${KEV.kevt.length} entries, explained ▸</a></div>
 <p class="key" style="margin:0 0 14px">Flaws the US government has confirmed attackers are using right now. If you run one of these products, patch it first.</p>
 <div class="kv-grid kv-home">${kevRows(KEV).sort((a,b)=>(a.dt||9e15)-(b.dt||9e15)).filter(r=>r.days==null||r.days>=0).slice(0,3).map(kevCard).join("")}</div></div>`:""}
+<div class="sect" id="mapsect"><div class="hd"><h3>Where today's news hit</h3><span class="mono" style="font-size:12px;color:var(--soft)">Countries named in today's news · tap one to see the news</span></div>
+<div class="mapbox panel"><div class="map" id="map"><p class="maploading">Loading map…</p></div><aside class="mapside" id="mapside"></aside></div>
+<p class="key">Built from the news text: a country lights up when a news item names it or its people. It is a map of today's reporting, not a live attack feed.</p></div>
 <div class="sect"><div class="hd"><h3>Read by source</h3><span class="mono" style="font-size:12px;color:var(--soft)">Tap a source to read its news · ring = its share of today's news</span></div>
 <div class="orbs">${S.map(orb).join("")}</div>
 <p class="key"><b style="color:var(--red)">Must know</b>: exploited flaws, breaches and attacks. <b style="color:var(--ink)">Worth knowing</b>: patches, research and industry news. <b style="color:var(--blue)">Learn something</b>: standards, policy and background. <b>New</b>: last 3 days; <b>Recent</b>: last 10 days; <b>Background</b>: older but still relevant. These are editorial labels, not CVSS scores. <a href="../../method.html">How we make newsploit</a>.</p></div>
@@ -434,6 +436,10 @@ addEventListener("keydown",e=>{if(e.target.closest("input,textarea")||e.metaKey|
  const dir=e.key==="ArrowDown"||e.key==="j"||e.key==="J"?1:e.key==="ArrowUp"||e.key==="k"||e.key==="K"?-1:0;if(!dir)return;
  const its=[...v.querySelectorAll(".rd-it:not([hidden])")];const at=its.findIndex(it=>+it.dataset.i===d.k);const nx=its[at<0?0:Math.min(its.length-1,Math.max(0,at+dir))];if(nx){d.set(+nx.dataset.i);e.preventDefault()}});
 window.newsploitDecks=decks;
+{const g=main.querySelector(".nr-grid"),more=main.querySelector(".nr-more");if(g){let all=false,f="all";
+ const apply=()=>{let n=0;g.querySelectorAll(".nr-card").forEach(c=>{const ok=f==="all"||(f==="must"&&c.dataset.p==="must")||(f==="new"&&c.dataset.f==="new");const show=ok&&(all||f!=="all"||n<12);c.hidden=!show;if(ok)n++});more.hidden=all||f!=="all"};
+ main.querySelector(".nr-filt").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;f=b.dataset.nf;main.querySelectorAll(".nr-filt button").forEach(z=>z.setAttribute("aria-pressed",z===b));apply()});
+ more.addEventListener("click",()=>{all=true;apply()});apply()}}
 kevInit();
 
 {const key="np-todo-"+D.date,box=main.querySelector(".todo");let st={};try{st=JSON.parse(localStorage.getItem(key)||"{}")}catch(e){}

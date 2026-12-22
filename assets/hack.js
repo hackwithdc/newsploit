@@ -4,17 +4,15 @@
 
   // colour themes
   const THEMES = [
-    ["neon", "Cyberpunk neon", "Cyan and magenta on midnight", "#00e5ff", "#ff2bd6"],
-    ["synth", "Synthwave", "Hot pink and sunset orange", "#ff5fb0", "#ffa63d"],
-    ["amber", "Amber terminal", "Classic phosphor amber", "#ffb000", "#ff7a3d"],
-    ["ice", "Ice blue SOC", "Calm blue and teal, red alerts", "#4da3ff", "#2ee6c5"],
-    ["matrix", "Matrix green", "The original green terminal", "#00ff88", "#3fd8ff"],
-    ["mono", "Black and white", "Plain monochrome, no colour", "#ffffff", "#5a5a5a"]
+    ["paper", "Newsroom", "Light: white page, serif headlines", "#ffffff", "#c8102e"],
+    ["briefing", "Briefing", "Dark slate, calm blue accent", "#11161c", "#5aa7ff"],
+    ["broadsheet", "Broadsheet", "Warm paper, newspaper style", "#f6f3ec", "#0b6e6e"],
+    ["desk", "Threat Desk", "Dark navy, blue and orange", "#0d1117", "#ff7a45"]
   ];
   const root = document.documentElement;
   const meta = document.querySelector('meta[name="theme-color"]');
   const applyTheme = id => {
-    if (!THEMES.some(t => t[0] === id)) id = "neon";
+    if (!THEMES.some(t => t[0] === id)) id = "paper";
     root.dataset.theme = id;
     try { localStorage.setItem("np-theme", id); } catch (e) {}
     if (meta) meta.content = getComputedStyle(root).getPropertyValue("--bg").trim();
@@ -44,72 +42,6 @@
 
   document.querySelectorAll(".yr").forEach(e => { e.textContent = new Date().getFullYear(); });
 
-
-  // ---- animated aurora + pointer spotlight ----
-  const au = document.createElement("div"); au.className = "aurora"; au.setAttribute("aria-hidden", "true"); au.innerHTML = "<i></i><i></i><i></i><i></i>";
-  const sp = document.createElement("div"); sp.className = "spot"; sp.setAttribute("aria-hidden", "true");
-  document.body.prepend(au, sp);
-  if (!still) {
-    let raf = 0, px = 0, py = 0;
-    addEventListener("pointermove", e => {
-      px = e.clientX; py = e.clientY;
-      if (raf) return;
-      raf = requestAnimationFrame(() => {
-        raf = 0;
-        sp.style.setProperty("--mx", px + "px"); sp.style.setProperty("--my", py + "px");
-        const el = document.elementFromPoint(px, py);
-        const c = el && el.closest(".card,.kv-card,.ecard,.panel,.maker,.part,.lbl,.kv-ex,.face");
-        if (c) { const r = c.getBoundingClientRect(); c.classList.add("edge"); c.style.setProperty("--gx", (px - r.left) + "px"); c.style.setProperty("--gy", (py - r.top) + "px"); }
-      });
-    }, { passive: true });
-  }
-
-
-  // ---- interactive flow field: silky light trails that follow the cursor and ripple on click ----
-  if (!still) {
-    const cv = document.createElement("canvas"); cv.className = "flow"; cv.setAttribute("aria-hidden", "true");
-    document.body.prepend(cv);
-    const g = cv.getContext("2d");
-    let W = 0, H = 0, DPR = 1, P = [], cA = "#00e5ff", cB = "#ff2bd6", mx = -1e4, my = -1e4, mOn = false, waves = [], T = 0;
-    const N = () => Math.round(Math.min(520, (innerWidth * innerHeight) / 3600));
-    const spawn = p => { p.x = Math.random() * W; p.y = Math.random() * H; p.vx = 0; p.vy = 0; p.life = 200 + Math.random() * 300; p.c = Math.random() < .62 ? 0 : 1; return p; };
-    const size = () => { DPR = Math.min(devicePixelRatio || 1, 1.5); W = innerWidth; H = innerHeight; cv.width = W * DPR; cv.height = H * DPR; g.setTransform(DPR, 0, 0, DPR, 0, 0); P = Array.from({ length: N() }, () => spawn({})); };
-    const tint = () => { const s = getComputedStyle(document.documentElement); cA = s.getPropertyValue("--hot").trim() || cA; cB = s.getPropertyValue("--blue").trim() || cB; g.clearRect(0, 0, W, H); };
-    size(); tint();
-    addEventListener("resize", size); addEventListener("np-theme", tint);
-    addEventListener("pointermove", e => { mx = e.clientX; my = e.clientY; mOn = true; }, { passive: true });
-    document.addEventListener("pointerleave", () => { mOn = false; });
-    addEventListener("pointerdown", e => { waves.push({ x: e.clientX, y: e.clientY, r: 0 }); if (waves.length > 4) waves.shift(); }, { passive: true });
-    const field = (x, y) => Math.sin(x * .0021 + T * .00031) * 1.7 + Math.cos(y * .0026 - T * .00023) * 1.7 + Math.sin((x + y) * .0012 + T * .00017);
-    const frame = () => {
-      requestAnimationFrame(frame);
-      if (document.hidden) return;
-      T += 16;
-      g.globalCompositeOperation = "destination-out"; g.fillStyle = "rgba(0,0,0,.075)"; g.fillRect(0, 0, W, H);
-      g.globalCompositeOperation = "lighter"; g.lineWidth = 1.1; g.lineCap = "round";
-      waves.forEach(w => { w.r += 9; }); waves = waves.filter(w => w.r < Math.max(W, H));
-      const B = [[], [], [], [], [], [], [], []];
-      for (const p of P) {
-        const a = field(p.x, p.y);
-        let ax = Math.cos(a) * .12, ay = Math.sin(a) * .12;
-        if (mOn) {
-          const dx = p.x - mx, dy = p.y - my, d2 = dx * dx + dy * dy;
-          if (d2 < 40000) { const d = Math.sqrt(d2) || 1, f = (1 - d / 200); ax += (-dy / d) * f * .9 + (dx / d) * f * .35; ay += (dx / d) * f * .9 + (dy / d) * f * .35; }
-        }
-        for (const w of waves) { const dx = p.x - w.x, dy = p.y - w.y, d = Math.hypot(dx, dy) || 1, k = 1 - Math.abs(d - w.r) / 60; if (k > 0) { ax += dx / d * k * 2.2; ay += dy / d * k * 2.2; } }
-        p.vx = (p.vx + ax) * .93; p.vy = (p.vy + ay) * .93;
-        const ox = p.x, oy = p.y; p.x += p.vx * 1.6; p.y += p.vy * 1.6;
-        const lv = Math.min(3, (Math.hypot(p.vx, p.vy) / 2.2 * 4) | 0);
-        B[p.c * 4 + lv].push(ox, oy, p.x, p.y);
-        if (--p.life < 0 || p.x < -20 || p.x > W + 20 || p.y < -20 || p.y > H + 20) spawn(p);
-      }
-      B.forEach((L, i) => { if (!L.length) return; g.strokeStyle = i < 4 ? cA : cB; g.globalAlpha = .06 + (i % 4) * .11; g.beginPath(); for (let j = 0; j < L.length; j += 4) { g.moveTo(L[j], L[j + 1]); g.lineTo(L[j + 2], L[j + 3]); } g.stroke(); });
-      g.globalAlpha = 1;
-      for (const w of waves) { g.strokeStyle = cA; g.globalAlpha = Math.max(0, .18 * (1 - w.r / 600)); g.lineWidth = 1.5; g.beginPath(); g.arc(w.x, w.y, w.r, 0, 6.283); g.stroke(); }
-      g.globalAlpha = 1;
-    };
-    requestAnimationFrame(frame);
-  }
 
   // ---- sounds (off unless the reader turns them on) ----
   let AC = null, soundOn = false;
@@ -153,18 +85,6 @@
   });
   document.addEventListener("pointerover", e => { if (e.pointerType === "mouse" && e.target.closest(".orb,.card,.ecard,.node,.rk,nav.sec a,.sitenav a")) window.npSound("tick"); });
   addEventListener("np-theme", () => window.npSound("ding"));
-
-  // ---- 3D tilt on cards ----
-  if (!still && matchMedia("(hover: hover)").matches) {
-    document.addEventListener("pointermove", e => {
-      const el = e.target.closest(".card,.ecard,.maker,.bigmark");
-      document.querySelectorAll(".tilt").forEach(t => { if (t !== el) { t.style.transform = ""; t.classList.remove("tilt"); } });
-      if (!el) return;
-      const r = el.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5;
-      el.classList.add("tilt");
-      el.style.transform = `perspective(900px) rotateX(${(-y * 5).toFixed(2)}deg) rotateY(${(x * 6).toFixed(2)}deg) translateY(-3px)`;
-    });
-  }
 
   // ---- private notes, kept only in this browser ----
   const NK = "np-notes";
