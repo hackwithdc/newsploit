@@ -46,6 +46,7 @@ To test, run the workflow by hand from the Actions tab with mode `draft`.
 - **"Terms explained" and "GRC lesson" are newsploit's own explanation.** GRC lessons
   describe good practice and say plainly when something is an actual legal requirement.
   They are not legal advice.
+- **When an article will not open**, do not summarise it: list its headline in an "Also on the page" item and link the headline to the original article (`<a href="…" target="_blank" rel="noopener">`).
 - **When a source has nothing new, say so** in its intro and give its latest items with dates.
 - **Labels** are worked out by the page from the story date and headline. Set `"pri"` on a
   story only to override: `must` (exploited flaws, breaches, active attacks), `worth`
