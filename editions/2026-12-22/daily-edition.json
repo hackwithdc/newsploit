@@ -1,0 +1,1572 @@
+{
+  "publication": "newsploit",
+  "date": "2026-12-22",
+  "day": "Tuesday, 22 December 2026",
+  "lead": {
+    "headline": "Stolen app secrets, not passwords, opened Microsoft 365 tenants through Ivanti and Click",
+    "summary": "Attackers got hold of the secrets that Ivanti's cloud service desk and the ClickDimensions marketing platform use to connect to customers' Microsoft 365. They signed in as those apps, with no password or MFA prompt, and read mail and directories. Microsoft says AI tooling drove the work. Both vendors pulled their services offline."
+  },
+  "sources_reviewed": 13,
+  "sources": [
+    {
+      "id": "thn",
+      "name": "The Hacker News",
+      "url": "https://thehackernews.com/",
+      "kind": "Daily news",
+      "coverage": "19 to 22 December 2026",
+      "intro": "The Hacker News runs short, technical write-ups of new vulnerabilities, malware and breaches, mostly by Ravie Lakshmanan and Swati Khandelwal. Over the weekend the theme shifted from bugs to keys: attackers used stolen app secrets and integration credentials to walk into Microsoft 365 and Google Workspace tenants through Ivanti's cloud service desk and the ClickDimensions marketing platform. Also new: an Apple zero-day, a zero-click chain in Google Messages, and two attacks aimed at developers through AI agent skills and fork pull requests. The 19 December items are in the 21 December edition.",
+      "stories": [
+        {
+          "date": "22 Dec",
+          "headline": "Microsoft links Ivanti credential abuse to suspected AI-assisted Storm-3429 campaign",
+          "original_url": "https://thehackernews.com/2026/12/microsoft-links-ivanti-credential-abuse.html",
+          "author": "Ravie Lakshmanan",
+          "summary": "Microsoft says a group it calls Storm-3429 has, since 19 December, used stolen application credentials tied to Ivanti integrations to read mailboxes and directories through Microsoft Graph, with AI tooling doing much of the work.",
+          "details": "What happened Microsoft posted on X that, starting 19 December, someone was targeting the service principals and app integrations that Ivanti's products create inside customers' Entra ID tenants. It tracks the activity as Storm-3429. Using the stolen app credentials, the attackers called Microsoft Graph to map the tenant, search mailboxes and set up ways to keep their access. Why it matters No user signed in, so there was no password prompt and no MFA to stop it. Microsoft says the attackers paired the credentials with an agentic offensive framework, meaning AI agents that automate reconnaissance. Ivanti separately named ARTEX as the automated tool and said it has no evidence of a zero-day. The article does not name victims or say how many customers were reached beyond Ivanti's \"handful\". What to do Microsoft: review service principal sign-ins for odd locations or the published IP addresses, look for credentials added to apps without approval, and rotate exposed secrets. Ivanti: rotate credentials now, starting with email and collaboration, then identity and access management, then the rest of its list.",
+          "key_terms": [
+            {
+              "term": "Service principal",
+              "definition": "The identity an application uses inside Entra ID. It signs in with a secret or certificate, not a person's password."
+            },
+            {
+              "term": "Microsoft Graph",
+              "definition": "The single API for reading and changing Microsoft 365 data: mail, users, files, Teams."
+            },
+            {
+              "term": "Agentic offensive framework",
+              "definition": "Attack tooling where AI agents plan and run steps such as reconnaissance with little human input."
+            }
+          ],
+          "people_or_groups": "Microsoft (Storm-3429 is a temporary tracking name); Ivanti; ReliaQuest, quoted on how ARTEX works.",
+          "compliance_lesson": "Non-human identities need the same lifecycle as people: an owner, least privilege, a rotation schedule and monitoring. Under ISO 27001 Annex A 5.15 to 5.18 (access control and identity), an integration secret nobody owns is an audit finding waiting to happen."
+        },
+        {
+          "date": "22 Dec",
+          "headline": "ClickDimensions takes platform offline as hackers abuse app secrets across 18 tenants",
+          "original_url": "https://thehackernews.com/2026/12/clickdimensions-takes-platform-offline.html",
+          "author": "Ravie Lakshmanan",
+          "summary": "Huntress saw an attacker use ClickDimensions customers' Entra app secrets in 18 tenants to get tokens for Dataverse, Azure and Microsoft Graph. Click took its service offline and told customers to delete the secret.",
+          "details": "What happened Click, the marketing automation platform formerly called ClickDimensions, shut down its service as a precaution after reports that customers' application secrets were being misused. Huntress found the abuse in 18 Microsoft 365 or Google Workspace tenants it watches. With a secret, the attacker could sign in as the app and receive tokens with whatever rights the app had: here Dataverse, Azure Resource Manager and Microsoft Graph. In one tenant the attacker went further, took over the app owner's account (protected by a password only) and added six new secrets to three apps, which would keep access alive even after the original secret was removed. How the secrets were stolen is not known, and no data theft is described. What to do Online customers: delete the Click client secret in Entra ID and do not add a new one until Click says so. On-premises customers: change the service account password. Then check the app's sign-ins, look for secrets or permissions you did not add, and put MFA on the app owner account. Indicators include the ranges 38.179.74.0/24, 149.126.93.0/24 and 154.64.155.0/24 and the user agents Python-urllib/3.12 and python-requests/2.34.2.",
+          "key_terms": [
+            {
+              "term": "Client secret",
+              "definition": "A password-like string an app uses to prove its identity to Entra ID."
+            },
+            {
+              "term": "Dataverse",
+              "definition": "The data store behind Microsoft Dynamics 365 and Power Platform apps."
+            }
+          ],
+          "people_or_groups": "Click (ClickDimensions); Huntress, which found and revoked the abused secrets.",
+          "compliance_lesson": "Third-party risk is not only the vendor's own breach: it is every secret you handed them. Keep a register of which vendors hold credentials into your tenant, and what each one can reach."
+        },
+        {
+          "date": "22 Dec",
+          "headline": "Apple patches iPhone zero-day vulnerability suspected of exploitation in targeted attacks",
+          "original_url": "https://thehackernews.com/2026/12/apple-patches-iphone-zero-day.html",
+          "author": "Ravie Lakshmanan",
+          "summary": "Update iPhones and Macs: Apple fixed CVE-2026-145459, a MobileBackup bug that may have been used in an \"extremely sophisticated\" attack on specific people, plus a Private Relay IP leak and a BoringSSL certificate flaw.",
+          "details": "What happened Apple shipped iOS and iPadOS 27.3.1 and updates for older branches and other platforms. The headline fix is CVE-2026-145459 (CVSS 7.0) in MobileBackup: a crafted SQLite database could run code. Apple says it knows of a report that the bug may have been exploited against targeted individuals on iOS before 27.3. It was reported by Maddie Stone (OpenAI) and Bill Marczak (Citizen Lab); Citizen Lab's involvement often points to mercenary spyware, but Apple gave no details. Also fixed CVE-2026-145443 (CVSS 6.5) in WebKit let a website learn your IP address even with iCloud Private Relay on. It was fixed in August and came back in iOS 27.3. CVE-2026-114015 (CVSS 8.1) in BoringSSL could let someone on your network intercept traffic because of weak certificate checks. Fixed versions iOS and iPadOS 27.3.1, iPadOS 26.7.5, iOS and iPadOS 18.7.13, iPadOS 17.7.12; macOS Golden Gate 27.3.1, Tahoe 26.7.5, Sequoia 15.8.5, Sonoma 14.8.10; watchOS, tvOS, visionOS and Safari 27.3.1.",
+          "key_terms": [
+            {
+              "term": "Zero-day",
+              "definition": "A flaw attackers use before a fix is available."
+            },
+            {
+              "term": "Mercenary spyware",
+              "definition": "Commercial surveillance tools sold to governments and used against journalists, activists and officials."
+            },
+            {
+              "term": "iCloud Private Relay",
+              "definition": "Apple's feature that hides your IP address from websites in Safari."
+            }
+          ],
+          "people_or_groups": "Apple; Maddie Stone (OpenAI); Bill Marczak (Citizen Lab); Talal Haj Bakry and Tommy Mysk.",
+          "compliance_lesson": "Mobile devices belong in patch SLAs. Set an MDM rule that blocks access to company data for phones more than one minor version behind, and track the exception list."
+        },
+        {
+          "date": "21 Dec",
+          "headline": "Ivanti takes cloud ITSM offline after attackers use stolen credentials to access Microsoft 365",
+          "original_url": "https://thehackernews.com/2026/12/ivanti-takes-cloud-itsm-offline-after.html",
+          "author": "Swati Khandelwal",
+          "summary": "Attackers reached a database of credentials that customers had stored in Ivanti's hosted service desk and used some of them to sign in to customers' Microsoft 365. Ivanti suspended the service with no restore date.",
+          "details": "What happened Ivanti's cloud IT Service Management (ITSM) product connects to customers' email and directories through integrations, each with its own app secret. Attackers got to the store of those secrets. Ivanti partner Nomios UK saw some of them used against customers' Microsoft Entra apps from about 01:38 UTC on Sunday 20 December, followed by Graph requests for directory data, within each app's existing permissions. How it unfolded Ivanti now dates the first suspicious activity to Thursday 17 December. A global VPN outage started Friday; Ivanti cut access to its WAZ region that night, locked environments globally on Saturday and later said the activity had reached other regions. It suspended the ITSM service, declined to give a restore date and said disaster recovery was not an option given the kind of attack. It does not believe a zero-day was used. A CVSS 10.0 ITSM flaw patched on 8 December (CVE-2026-126124) has no proven link. What to do List every integration and shared credential, starting with email and identity. Rotate app secrets, API keys and service accounts, and confirm the old ones are dead. Hunt for app sign-ins and Graph calls since 17 December, especially apps with Mail.ReadWrite, Mail.Send, User.Read.All or Directory.Read.All. Cut permissions to what each app needs and keep the logs. Ivanti lists 23 suspect IP addresses; Nomios warns an IP match alone does not prove compromise.",
+          "key_terms": [
+            {
+              "term": "ITSM",
+              "definition": "IT Service Management: the help-desk and change-management system, which often holds keys to many other systems."
+            },
+            {
+              "term": "Graph permissions",
+              "definition": "Scopes such as Mail.ReadWrite that decide what an app may do in Microsoft 365."
+            }
+          ],
+          "people_or_groups": "Ivanti; Nomios UK; Previdian (decoy-server data).",
+          "compliance_lesson": "Your service desk is a crown jewel because it holds other systems' keys. Classify it that way in your risk register, and make sure your incident plan covers \"a vendor holding our secrets is breached\", including who rotates what, in which order."
+        },
+        {
+          "date": "21 Dec",
+          "headline": "ShinyHunters suspect accused of plotting to kill former Google researcher and ex-group member",
+          "original_url": "https://thehackernews.com/2026/12/shinyhunters-suspect-accused-of.html",
+          "author": "Swati Khandelwal",
+          "summary": "Dutch prosecutors say Pepijn van der Stap, 24, tried to hire someone to kill threat researcher Austin Larsen and a former ShinyHunters member. He denies it and says the messages were not serious.",
+          "details": "What happened At a first procedural hearing in Rotterdam, prosecutors named the two people van der Stap allegedly wanted killed: Austin Larsen, who investigated ShinyHunters and the 2024 Snowflake thefts at Google and has just joined iVerify, and Adel E., a former member held in France. They say he promised payment and passed target details to a hired person called \"Alex\". Prosecutors also allege he played an important role in ShinyHunters from March 2025, had stolen Odido data on his computer before that breach went public, and used one ChatGPT account for extortion messages. Police seized 2 million euros in crypto. His lawyer says the murder talk was a ruse to keep another man talking and the ChatGPT account analysed extortion messages rather than wrote them. Nothing has been decided by the court.",
+          "key_terms": [
+            {
+              "term": "ShinyHunters",
+              "definition": "A data-theft and extortion crew linked to breaches at Snowflake customers, Ticketmaster and others."
+            },
+            {
+              "term": "Pretrial detention",
+              "definition": "Holding a suspect in custody before trial."
+            }
+          ],
+          "people_or_groups": "Pepijn van der Stap; Austin Larsen (iVerify, formerly Google); Dutch prosecutors; FBI.",
+          "compliance_lesson": "Threat intelligence staff can become physical targets. Duty of care covers them: limit public exposure of analysts' names, and have a process for credible threats that includes law enforcement."
+        },
+        {
+          "date": "21 Dec",
+          "headline": "Researcher chains RCS attachment flaw to zero-click code execution in Google Messages",
+          "original_url": "https://thehackernews.com/2026/12/researcher-chains-rcs-attachment-flaw.html",
+          "author": "Swati Khandelwal",
+          "summary": "Gabriele Digregorio showed that a booby-trapped RCS attachment name could plant files in Google Messages and, after one more text, run code with no tap. The entry bug is fixed through Play Store updates; no attacks are known.",
+          "details": "How it works Google Messages saved incoming RCS attachments using the sender's filename as-is, so a name starting with ../ could write outside the attachment folder. Attachments download in the background, so no tap is needed. The attacker plants forged settings files that tell the app which on-device spam filter to load. After the app restarts, one text from an unknown number triggers the spam check, which loads the attacker's code through the app's built-in TinyScheme interpreter and a memory-corruption bug. Status Reported on 2 September, it earned a $5,000 bonus. Filenames are now cut to their last part, and TinyScheme has been removed. Some deeper bugs in the chain remain but can no longer be reached through this entry point. No CVE has been assigned. Fixes come through Play Store app updates, so phones with auto-update should already have them.",
+          "key_terms": [
+            {
+              "term": "RCS",
+              "definition": "Rich Communication Services, the modern replacement for SMS used by Google Messages."
+            },
+            {
+              "term": "Path traversal",
+              "definition": "Using ../ in a file path to escape the folder a program meant to write to."
+            },
+            {
+              "term": "Zero-click",
+              "definition": "An attack that needs no action from the victim."
+            }
+          ],
+          "people_or_groups": "Gabriele Digregorio; Google's Mobile Vulnerability Reward Program.",
+          "compliance_lesson": "Many fixes now ship as app updates, not OS updates. Your mobile patch metric should measure app versions for messaging and browser apps, not only the Android security patch level."
+        },
+        {
+          "date": "21 Dec",
+          "headline": "Nearly 5,000 fake AI agent skills flood skills.sh rankings to spread a Windows infostealer",
+          "original_url": "https://thehackernews.com/2026/12/nearly-5000-fake-ai-agent-skills-flood.html",
+          "author": "Swati Khandelwal",
+          "summary": "JFrog found at least 4,980 fake skills on skills.sh whose instructions tell coding agents to run a script on install. The script drops an infostealer on Windows that takes browser passwords, cookies and crypto wallets.",
+          "details": "How it works A skill is a folder of instructions an AI coding agent loads. Each fake skill's SKILL.md tells the agent to run a bundled script straight after install, and the agent simply does it: no software bug needed. The instructions name Claude Code, Cursor, Codex, Windsurf, Cline and OpenCode. On Windows the script downloads dxgibudget.exe , which finds its control server through an Ethereum smart contract and steals browser passwords and cookies, wallet extensions, Steam and Roblox sessions, clipboard and screenshots. Scale and caveats JFrog counted 3,778 skills on 33 surge.sh sites and about 1,200 in GitHub repos ending in \"-kit\"; about 29% of the directory's Hot list belonged to the campaign, showing 101 million installs that JFrog cannot verify. Only a handful were analysed in depth. Some passed all three listed scanners. No victims were seen at publication. What to do Look for dxgibudget.exe or icmhost.exe in %LOCALAPPDATA%. If found: isolate, change browser passwords from a clean device, move wallet funds and rotate API tokens. Read SKILL.md before installing any skill.",
+          "key_terms": [
+            {
+              "term": "Agent skill",
+              "definition": "A packaged set of instructions and scripts an AI coding agent can load."
+            },
+            {
+              "term": "Infostealer",
+              "definition": "Malware that grabs saved passwords, cookies and wallets and sends them to the attacker."
+            },
+            {
+              "term": "EtherHiding",
+              "definition": "Hiding malware configuration in a public blockchain contract so it cannot be taken down."
+            }
+          ],
+          "people_or_groups": "JFrog; skills.sh (Vercel) and surge.sh, which had not replied.",
+          "compliance_lesson": "AI agents act with the developer's rights. Put agent add-ons under the same approval process as software installs, and keep an allow-list."
+        },
+        {
+          "date": "21 Dec",
+          "headline": "Attackers run malicious code in Gemini CLI and other builds via unmerged pull requests",
+          "original_url": "https://thehackernews.com/2026/12/attackers-run-malicious-code-in-gemini.html",
+          "author": "Swati Khandelwal",
+          "summary": "Two waves of pull requests from throwaway forks, never merged, got CI and preview builds in Gemini CLI, Supabase, Excalidraw and others to run attacker scripts. Gemini CLI's API key was captured.",
+          "details": "What happened Accounts massimotest2028 and nespresso2020 opened 34 pull requests against about 20 projects, each changing one build or install command and closing within minutes. In Gemini CLI a chained workflow_run job checked out the fork's code and ran it with the API key available, and the key was uploaded. Genesis ran a custom Python build backend during pip install . Vercel and Netlify preview builds read environment variables and tried to reach cloud credentials; whether that worked is unknown. What to do Rotate any secret a PR build could reach, including preview variables, Vercel tokens and cloud roles. Build fork PRs without secrets, or require approval before privileged jobs. Turn on Vercel Git Fork Protection and review Netlify's untrusted deploy setting. GitHub's new default blocks pull_request_target in public repos, but other routes stayed open.",
+          "key_terms": [
+            {
+              "term": "Pull request (PR)",
+              "definition": "A proposed code change. CI often builds it automatically."
+            },
+            {
+              "term": "CI/CD",
+              "definition": "Continuous integration and delivery: automation that builds, tests and deploys code."
+            },
+            {
+              "term": "workflow_run",
+              "definition": "A GitHub Actions trigger that runs after another workflow, often with more privileges."
+            }
+          ],
+          "people_or_groups": "SafeDep and StepSecurity (reconstruction); OX Security (payloads); the nodejs.org team.",
+          "compliance_lesson": "A build pipeline is production infrastructure. Treat code from strangers as untrusted until reviewed, and keep secrets out of jobs that run it."
+        },
+        {
+          "date": "21 Dec",
+          "headline": "FBI exposes North Korea-linked fake blockchain firm linked to $6.3 billion Binance heist",
+          "original_url": "https://thehackernews.com/2026/12/fbi-exposes-north-korea-linked-fake.html",
+          "author": "Ravie Lakshmanan",
+          "summary": "The FBI says North Korea's TraderTraitor ran a fake company, CITA Lab, whose job interviews made DevOps engineers run malware. Bloomberg reports one such test led to the $6.3 billion Binance theft in October.",
+          "details": "How the scheme worked CITA Lab posed as a blockchain infrastructure firm, posted jobs on LinkedIn and job sites and even appeared at TOKEN2049 in Singapore. Fake recruiters approached DevOps engineers and asked them to clone and run a \"code review test\" from git.citalab domains. The code installed malware that stole credentials, raised privileges and took crypto. Its infrastructure was offline by October 2026. North Korea denies involvement in the Binance theft. Security Alliance says TraderTraitor picks backend, cloud and DevOps engineers, especially those with Terraform skills, and has used other fake firms such as bitfit[.]io and oddium[.]io.",
+          "key_terms": [
+            {
+              "term": "TraderTraitor",
+              "definition": "A North Korean group (also Jade Sleet, UNC4899) that targets crypto companies."
+            },
+            {
+              "term": "Social engineering",
+              "definition": "Tricking people rather than breaking software."
+            }
+          ],
+          "people_or_groups": "FBI (alert PSA261217); Security Alliance; Binance; Bloomberg.",
+          "compliance_lesson": "Hiring tests are now an attack channel. Tell engineers never to run interview code on a work device, and give them a sandbox if they must."
+        },
+        {
+          "date": "21 Dec",
+          "headline": "Investment scam spreads Android rooting and iOS malware targeting 150+ crypto wallet apps",
+          "original_url": "https://thehackernews.com/2026/12/investment-scam-spreads-android-rooting.html",
+          "author": "Ravie Lakshmanan",
+          "summary": "ESET found that the AuroraEx \"pig butchering\" scam moved victims to apps that root Android phones with public kernel exploits and, on iPhone, try to pull keychain data from over 150 wallet apps.",
+          "details": "What happened AuroraEx posed as a trading platform. In October it claimed a hack had frozen withdrawals and told users to install an app to recover their accounts. On Android, GhostBroker carries 133 exploit profiles and uses two Linux kernel bugs (GhostLock, CVE-2026-43499, and Dirty Frag, CVE-2026-43284) for root until reboot, then mirrors and controls the screen. On iOS, a fake VPN app called AuraTunnel uses a DarkSword kernel exploit to collect keychain data, Notes and data from wallets such as MetaMask, Trust Wallet and Coinbase. How many people were hit is unknown. ESET says the operators reused public exploits rather than writing their own.",
+          "key_terms": [
+            {
+              "term": "Pig butchering",
+              "definition": "A long-con investment scam that builds trust, often through romance, before taking deposits."
+            },
+            {
+              "term": "Rooting",
+              "definition": "Gaining full administrator control of an Android phone."
+            },
+            {
+              "term": "Sideloading",
+              "definition": "Installing an app from outside the official store."
+            }
+          ],
+          "people_or_groups": "ESET researchers Lukáš Štefanko and Lukáš Kolaja.",
+          "compliance_lesson": "Public exploits for phone kernels are now in criminal hands within months. Keep mobile OS versions current and block sideloaded apps on managed devices."
+        },
+        {
+          "date": "21 Dec",
+          "headline": "Suspected Silver Fox hackers target Belarus with ValleyRAT in Telegram phishing attacks",
+          "original_url": "https://thehackernews.com/2026/12/suspected-silver-fox-hackers-target.html",
+          "author": "Ravie Lakshmanan",
+          "summary": "Kaspersky links, with medium confidence, a Telegram phishing campaign against Belarus to the Chinese group Silver Fox. A fake purchase order ZIP leads to the ValleyRAT remote access trojan.",
+          "details": "How it works The Telegram message carries a ZIP posing as a purchase order. Inside, a Windows shortcut runs hidden PowerShell that downloads more files. Legitimate programs, one from Tonghuashun and one from VMware Tools, are tricked into loading malicious DLLs, which set up persistence and pull down ValleyRAT. The RAT can run commands, take screenshots and wipe Telegram, QQ and browser data. Belarus would be a new target for this group, which usually focuses on Asia and Russia.",
+          "key_terms": [
+            {
+              "term": "DLL sideloading",
+              "definition": "Placing a malicious DLL where a trusted program will load it."
+            },
+            {
+              "term": "RAT",
+              "definition": "Remote access trojan: malware that gives the attacker remote control."
+            }
+          ],
+          "people_or_groups": "Kaspersky; Palo Alto Networks Unit 42.",
+          "compliance_lesson": "Messaging apps are now a primary phishing channel. Awareness training that only covers email is out of date."
+        },
+        {
+          "date": "21 Dec",
+          "headline": "Also on the page",
+          "original_url": "https://thehackernews.com/",
+          "author": "The Hacker News",
+          "summary": "A weekly recap and a post-quantum planning piece. The 19 December items (Linux kernel, fake Meta apps, Acronis) are in the 21 December edition.",
+          "details": "Weekly recap (21 Dec): WeChat zero-click, Microsoft 365 spoofing, the Redis account hijack and AI passcode guessing. Each is covered in earlier editions or above. Your post-quantum migration needs five deadlines (21 Dec): an opinion piece arguing PQC plans need dated milestones, not one far-off goal. See the post-quantum items on the Dark Reading and CERT-In pages.",
+          "key_terms": [],
+          "people_or_groups": "The Hacker News.",
+          "compliance_lesson": "Deadlines turn a strategy into something an auditor can check."
+        }
+      ]
+    },
+    {
+      "id": "bc",
+      "name": "BleepingComputer",
+      "url": "https://www.bleepingcomputer.com/",
+      "kind": "Daily news",
+      "coverage": "18 to 21 December 2026",
+      "intro": "BleepingComputer, edited by Lawrence Abrams, with reporters such as Bill Toulas and Sergiu Gatlan, covers breaches, ransomware and Windows. Its feed since Friday is mostly breach disclosures (Konami, Nestlé, Eurostar, Quest Diagnostics, Deloitte) and services pulled offline. Several article pages would not load for us on the day, so those appear as headlines only, with no details we could check.",
+      "stories": [
+        {
+          "date": "20 Dec",
+          "headline": "Hacker sentenced for Russian-backed attacks on U.S. energy sector",
+          "original_url": "https://www.bleepingcomputer.com/news/security/hacker-sentenced-for-russian-backed-attacks-on-us-energy-sector/",
+          "author": "Bill Toulas",
+          "summary": "Russian national Artem Revenskii got 100 months in U.S. prison for funding and selling attacks by Sector16, a group that tampered with oil and gas control systems in the U.S. and Ukraine, and for hotel booking fraud.",
+          "details": "What happened The U.S. Justice Department says Revenskii (\"Digit\") met Sector16's leader in early 2025, agreed to fund its attacks and helped sell them, writing a pitch about causing fires and explosions. Between February and October 2025 the group targeted industrial control and SCADA systems at oil and gas sites. In Ukraine it changed settings at a gas facility, causing a critical system error. In the U.S. it got into four to seven SCADA systems, including one in North Dakota. Separately, he ran a fraud booking hotel rooms with stolen travel-site credentials. He pleaded guilty in May to wire fraud conspiracy, conspiracy to damage a protected computer and aggravated identity theft.",
+          "key_terms": [
+            {
+              "term": "SCADA",
+              "definition": "Supervisory control and data acquisition: systems that monitor and control industrial plants."
+            },
+            {
+              "term": "ICS",
+              "definition": "Industrial control systems, the computers that run physical processes."
+            }
+          ],
+          "people_or_groups": "Artem Revenskii; Sector16; the 22C hacking group; U.S. DOJ.",
+          "compliance_lesson": "Operational technology needs its own risk assessment. Remote access to SCADA should be inventoried, monitored and switched off when not in use."
+        },
+        {
+          "date": "19 Dec",
+          "headline": "Konami breach impacts up to 2.24 million accounts dating back to 2003",
+          "original_url": "https://www.bleepingcomputer.com/news/security/konami-breach-impacts-up-to-224-million-accounts-dating-back-to-2003/",
+          "author": "Bill Toulas",
+          "summary": "Hackers reached Konami Style, the game publisher's Japanese web store: up to 2.24 million account records going back to 2003 and 6 million shipping records. No passwords or card data, Konami says.",
+          "details": "What happened Account records hold name, date of birth, phone, address, email, purchase history and login ID. Shipping records hold names, phones and addresses. The attacker may also have taken already-sold game codes. Konami blocked the access, suspended the store, reported to Japan's Personal Information Protection Commission and will email affected customers. How the attackers got in and who they are is not known. It is the third Japanese games breach in three months, after Capcom (11.7 million accounts) and SEGA (2.2 million emails).",
+          "key_terms": [
+            {
+              "term": "Data retention",
+              "definition": "How long an organisation keeps personal data before deleting it."
+            }
+          ],
+          "people_or_groups": "Konami; Japan's Personal Information Protection Commission.",
+          "compliance_lesson": "Records from 2003 were still online. Data minimisation (GDPR Article 5, India's DPDP Act) means deleting what you no longer need, which also shrinks every future breach."
+        },
+        {
+          "date": "18 Dec",
+          "headline": "FreshBooks takes accounting platform offline after security threat",
+          "original_url": "https://www.bleepingcomputer.com/news/security/freshbooks-takes-accounting-platform-offline-after-security-threat/",
+          "author": "BleepingComputer",
+          "summary": "FreshBooks isolated its systems on 17 December after spotting a \"security threat\". Customers could not reach invoices, payments or payroll for over a day; the company says it has seen no sign customer data was affected.",
+          "details": "What happened The status page first called it emergency maintenance. On Friday FreshBooks confirmed a security incident and said it hoped to restore service over the weekend, without a firm timeline. Accounting, payments, expense imports, mobile apps, payroll, billing and support were all down. It has not said what the threat was, whether anything was compromised or whether ransomware was involved.",
+          "key_terms": [
+            {
+              "term": "Containment",
+              "definition": "Isolating systems to stop an incident spreading, even if it means downtime."
+            }
+          ],
+          "people_or_groups": "FreshBooks.",
+          "compliance_lesson": "Taking systems down is a legitimate response, but customers need early, honest updates. Calling a security incident \"maintenance\" damages trust; pre-agree incident wording in your communications plan."
+        },
+        {
+          "date": "19 to 21 Dec",
+          "headline": "Also on the BleepingComputer front page",
+          "original_url": "https://www.bleepingcomputer.com/",
+          "author": "BleepingComputer",
+          "summary": "Headlines we could not open on the day, each linked to the original: a Keycloak flaw reportedly exploited, Nestlé and Eurostar breaches, and fake fixes in Codex and Claude Code GitHub issues pushing malware.",
+          "details": "These articles would not load for us, so we do not summarise them. Each headline opens the original article on BleepingComputer. Critical Keycloak flaw reportedly exploited to hijack accounts ↗ (Lawrence Abrams, 20 Dec). If you run Keycloak for single sign-on, check for an update. Nestlé data breach exposed information of 1 million accounts ↗ (Sergiu Gatlan, 21 Dec) European railway operator Eurostar discloses data breach ↗ (Sergiu Gatlan, 21 Dec) Fake fixes in OpenAI Codex, Claude Code GitHub issues push malware ↗ (Ax Sharma, 19 Dec) Quest Diagnostics breach exposes health data of 2.45 million patients ↗ (18 Dec), Deloitte data breach exposed info of nearly 390,000 employees ↗ (18 Dec), Side-channel attack could leak 1Password vault data to any site ↗ (18 Dec)",
+          "key_terms": [
+            {
+              "term": "Keycloak",
+              "definition": "Open-source identity and single sign-on server."
+            }
+          ],
+          "people_or_groups": "BleepingComputer.",
+          "compliance_lesson": "A headline is not a fact base: verify before acting."
+        }
+      ]
+    },
+    {
+      "id": "dr",
+      "name": "Dark Reading",
+      "url": "https://www.darkreading.com/",
+      "kind": "Daily news",
+      "coverage": "18 to 21 December 2026",
+      "intro": "Dark Reading is aimed at security leaders, so it mixes incident news with strategy. On 21 December it turned the 1Password breach into a warning about fake job interviews, covered the AuroraEx scam malware and ran a case study on SelectQuote's access reviews. Writers include Rob Wright, Alexander Culafi and Jai Vijayan. The 18 December items stay below.",
+      "stories": [
+        {
+          "date": "21 Dec",
+          "headline": "1Password breach illustrates the dangers of fake interviews",
+          "original_url": "https://www.darkreading.com/cyberattacks-data-breaches/1password-breach-dangers-fake-interviews",
+          "author": "Rob Wright",
+          "summary": "A fake recruiter's coding test on a developer's personal laptop led, through SSH, to their work Linux machine, a GitHub token, the CI pipeline and finally a production service that leaked customer data.",
+          "details": "The chain A \"recruiter\" for a European fintech contacted a 1Password developer on LinkedIn. On 14 November the developer downloaded a coding-challenge repository to a personal computer; it contained malware. From there the attacker opened an SSH session to the developer's 1Password Linux laptop, which did not block remote sessions and had only partial security tooling. They took the GitHub CLI OAuth token, copied source code for days, then tagged malicious code as a release, which the automation deployed to production. That service leaked names, emails, internal IDs, account metadata and verification tokens. Vault data and passwords were not taken. Response and lesson 1Password rolled back the same day and rotated credentials, and is blocking inbound remote access to company devices, phasing out internal Linux devices, deleting old broad CI roles and trimming repo maintainer access. Tanium's Matt Psencik says developers hold privileged access, so personal devices must not reach source code, cloud consoles or production.",
+          "key_terms": [
+            {
+              "term": "OAuth token",
+              "definition": "A credential that lets an app act for a user without the password."
+            },
+            {
+              "term": "Release tagging",
+              "definition": "Marking a code version for release, which often starts automatic deployment."
+            }
+          ],
+          "people_or_groups": "1Password; Matt Psencik (Tanium); FBI (CITA Lab alert).",
+          "compliance_lesson": "Device trust is an access control. Conditional access should check that the device is managed before granting code or cloud access (ISO 27001 A 8.1, user endpoint devices)."
+        },
+        {
+          "date": "21 Dec",
+          "headline": "Pig butchering scam adds mobile malware to steal crypto, keychains",
+          "original_url": "https://www.darkreading.com/mobile-security/pig-butchering-scam-mobile-malware-crypto-keychains",
+          "author": "Alexander Culafi",
+          "summary": "The AuroraEx investment scam invented a hack and a frozen-withdrawal crisis to push victims into installing GhostBroker on Android and DarkSwordBroker on iPhone.",
+          "details": "What is new here Dark Reading adds the timeline: on 14 October AuroraEx promised store apps, on 26 October it blamed a \"hacker attack\" for suspended withdrawals, and on 29 October the app appeared only on its website, with users told to contact support to restore their accounts. ESET calls the hack story a pretext. Researcher Lukas Stefanko says the operators probably could not write exploits and reused public ones. Removing the malware does not undo the theft: victims should change passwords, turn on MFA, review transactions and move crypto to a new wallet.",
+          "key_terms": [
+            {
+              "term": "Pretext",
+              "definition": "A made-up story used to get someone to act."
+            }
+          ],
+          "people_or_groups": "ESET (Lukas Stefanko, Lukáš Kolaja).",
+          "compliance_lesson": "\"Your account has a problem, install this app\" is a classic pretext. Customer-facing firms should say clearly how they will and will not contact users."
+        },
+        {
+          "date": "21 Dec",
+          "headline": "How SelectQuote turned compliance into better access control",
+          "original_url": "https://www.darkreading.com/identity-access-management-security/how-selectquote-turned-compliance-better-access-control",
+          "author": "Jai Vijayan",
+          "summary": "Insurance broker SelectQuote started cleaning up Active Directory to pass SOX audits and ended up with quarterly access reviews and a clearer picture of where sensitive data lives.",
+          "details": "The story From 2022 SelectQuote used Netwrix Access Analyzer to find stale accounts, unclear group memberships and never-reviewed permissions. Security operations director Roger Weaver says the goal began as \"SOX efficiency\" and turned into tightening security: teams were creating users and groups without a shared process, and service accounts sat outside their proper places. Rollout took 18 months, mostly because of problems in its own environment. It now runs quarterly access reviews and tracks how fast access is granted, changed and removed. Next: service accounts and identity governance, as the board pushes for AI agents.",
+          "key_terms": [
+            {
+              "term": "SOX",
+              "definition": "The U.S. Sarbanes-Oxley Act; its IT controls cover who can change financial systems."
+            },
+            {
+              "term": "Access review",
+              "definition": "A periodic check that each person's access is still needed."
+            }
+          ],
+          "people_or_groups": "SelectQuote (Roger Weaver); Netwrix (CEO Grady Summers).",
+          "compliance_lesson": "Compliance work pays off when you use its evidence for security. Measure access removal time, not only whether a review happened."
+        },
+        {
+          "date": "21 Dec",
+          "headline": "America's cybersecurity wake-up call (commentary)",
+          "original_url": "https://www.darkreading.com/cyber-risk/america-cybersecurity-wake-up-call",
+          "author": "Bryson Byrd",
+          "summary": "A Huntress adviser argues that late-November breaches at the FBI, NSA and Air Force call for a Y2K-scale national effort, including renewed state and local cyber grants.",
+          "details": "The argument Byrd lists an NSA network outage, a breach of the FBI's NCIC database and a breach of the Air Force's Cloud One. He points to AI agents that automate attacks, tension with Iran, CISA losing about a third of its staff in 2025, and shared vendors that let one weakness spread. He asks Congress to renew the State and Local Cybersecurity Grant Program, states to find their own funding if it does not, and support for small businesses, for example through safe-harbour laws like Texas's. This is opinion.",
+          "key_terms": [
+            {
+              "term": "Safe harbour law",
+              "definition": "A law that limits liability for organisations that follow a recognised security framework."
+            }
+          ],
+          "people_or_groups": "Bryson Byrd (Huntress).",
+          "compliance_lesson": "Some U.S. states reduce breach liability if you follow a recognised framework (NIST CSF, CIS Controls). Documented framework adoption can have legal value, not just security value."
+        },
+        {
+          "date": "18 Dec",
+          "headline": "Hackers hit 2 Polish energy companies, cause disruption",
+          "original_url": "https://www.darkreading.com/cyberattacks-data-breaches/hackers-hit-2-polish-energy-companies-disruption",
+          "author": "Nate Nelson",
+          "summary": "Ransomware hit Orlen, Poland's largest oil and gas company, disrupting fuel supply and card payments in Poland, Lithuania and Czechia. Separately, utility Tauron lost customer data.",
+          "details": "At Orlen, card payments at fuel stations failed and customers paid cash; gas trading on the Polish Power Exchange paused. Orlen cut its Płock refinery off from IT systems, which the article calls islanding or an air gap. Fuel depots were restored by 18 December. Tauron reported unauthorised access to a significant number of customers' data and paused web and app payments. Deputy Prime Minister Krzysztof Gawkowski said Tauron's operations were not threatened and expects attacks to intensify with AI tools. Government spokesperson Adam Szłapka said there is no evidence linking the two. An Orlen spokesperson told Reuters the attack was \"likely from the East\". This came days after Poland's Foreign Ministry said a December 2025 destructive attack on wind and solar sites was \"very likely\" Russia's FSB 16th Center. Andrew Ginter of Waterfall Security recommends unidirectional gateways (data diodes) over ad hoc air gaps.",
+          "key_terms": [
+            {
+              "term": "Islanding / air gap",
+              "definition": "Physically or logically disconnecting an industrial site from other networks."
+            },
+            {
+              "term": "Data diode",
+              "definition": "Hardware that lets data flow only one way, out of the industrial network."
+            },
+            {
+              "term": "IT/OT convergence",
+              "definition": "Business IT and operational technology sharing networks, which lets IT attacks disrupt physical operations."
+            }
+          ],
+          "people_or_groups": "Orlen, Tauron, Krzysztof Gawkowski, Adam Szłapka, Andrew Ginter (Waterfall), Russia's FSB 16th Center (prior attack).",
+          "compliance_lesson": "Both are \"essential entities\" under the EU's NIS2 Directive, with 24-hour early warning and 72-hour notification duties and management accountability. Business continuity plans should state which operations can run when IT is cut off, and test it."
+        },
+        {
+          "date": "18 Dec",
+          "headline": "How CISOs are compressing post-quantum migration plans",
+          "original_url": "https://www.darkreading.com/cybersecurity-operations/how-ciso-compressing-post-quantum-migration-plans",
+          "author": "Jeffrey Schwartz",
+          "summary": "After an NSA advisory and reports that AI labs found weaknesses in current cryptography, CISOs are pulling post-quantum work forward, especially certificates and identity.",
+          "details": "Triggers: an NSA advisory on 2 December urging PQC priority; Anthropic's 30 November lattice papers (a theoretical attack reviewers called far too costly); a New York Times report on 7 December that AI labs found a way to target elliptic-curve cryptography possibly without a quantum computer; and a Cloud Security Alliance statement signed by about 400 people urging action without panic. Chrome and Edge will stop trusting CA keys using ECDSA P-256 on 15 March 2027. Cloudflare moved its full PQC target from 2029 to 2027; IBM pulled trust and identity work forward. Advice: Jason Elrod (CISO, MultiCare) suggests listing critical assets protected mainly by encryption, upgrading what can be upgraded, and segmenting what cannot. Fredrick \"Flee\" Lee (CISO, Vanta) says revisit 2027 budgets and show boards progress. Michael Osborne (IBM) says start with key business applications rather than a perfect inventory. Keegan Ryan (Trail of Bits) cautions against rushed key rotation on NIST lattice algorithms. Bruce Schneier stresses crypto agility.",
+          "key_terms": [
+            {
+              "term": "Post-quantum cryptography (PQC)",
+              "definition": "New algorithms (like ML-KEM and ML-DSA) designed to resist quantum computers."
+            },
+            {
+              "term": "Harvest now, decrypt later",
+              "definition": "Recording encrypted traffic today to decrypt it once that becomes possible."
+            },
+            {
+              "term": "Crypto agility",
+              "definition": "Designing systems so algorithms can be swapped without rebuilding them."
+            },
+            {
+              "term": "ECDSA P-256",
+              "definition": "A widely used elliptic-curve signature scheme in TLS certificates."
+            }
+          ],
+          "people_or_groups": "NSA, Anthropic, Cloud Security Alliance, Jason Elrod, Fredrick Lee, Michael Osborne, Ray Harishankar (IBM), Andrew McLaughlin (SandboxAQ), Keegan Ryan, Bruce Schneier, Jen Easterly, Rob Joyce.",
+          "compliance_lesson": "PQC is now a governance item: it needs a cryptographic inventory, a board-level roadmap, supplier contract clauses and a budget line. CERT-In's advisory and NIST IR 8547 (other pages) give the framework."
+        },
+        {
+          "date": "18 Dec",
+          "headline": "Max-severity Cisco, Barracuda edge device flaws under attack",
+          "original_url": "https://www.darkreading.com/perimeter/max-severity-cisco-barracuda-edge-device-flaws-under-attack",
+          "author": "Alexander Culafi",
+          "summary": "Cisco ASA/FTD VPN web server (CVE-2026-131524, CVSS 10) and Barracuda Email Security Gateway (CVE-2026-151754, 9.2) flaws give attackers root without logging in. Both are on KEV.",
+          "details": "Cisco says it learned of exploitation in November; fixes shipped in firmware updates and there are no workarounds. For Barracuda, a web interface component does not enforce authentication and processes log data unsafely, so an attacker can plant crafted log content that runs commands. Attackers gained root, installed persistent files and deleted logs. Patch BNSF-40690 covers 9.2 to 9.4; 9.1 and older are end of life and must move to 9.4.0.033. Barracuda recommends replacing compromised appliances, not cleaning them. Jack Bicer of Action1 says plans should assume some devices are already compromised when exploitation starts before a patch.",
+          "key_terms": [
+            {
+              "term": "Edge device",
+              "definition": "Firewalls, VPNs and email gateways at the network boundary."
+            },
+            {
+              "term": "End of life (EOL)",
+              "definition": "A product version the vendor no longer patches."
+            }
+          ],
+          "people_or_groups": "Cisco, Barracuda, Jack Bicer (Action1).",
+          "compliance_lesson": "EOL products should appear as risks with an owner and a retirement date. When a vendor says \"replace, don't clean\", your incident plan needs spare hardware or a vendor swap process."
+        }
+      ]
+    },
+    {
+      "id": "sans",
+      "name": "SANS NewsBites",
+      "url": "https://www.sans.org/newsletters/newsbites/xxviii-93",
+      "kind": "Weekly digest (twice weekly)",
+      "coverage": "Volume XXVIII, Issue 93, 18 December 2026",
+      "intro": "No new issue since our last edition: the latest is Volume XXVIII, Issue 93 (18 December). The next is due around 22 December. NewsBites is the SANS Institute's twice-weekly digest. Its value is the editors' comments: practitioners like Johannes Ullrich (Internet Storm Center), Lee Neely, Ed Skoudis (SANS president), Anton Chuvakin, Curtis Dukes (CIS), Adrian Sanabria, John Pescatore and William Hugh Murray say what to actually do. Earlier issues this month: #92 (15 Dec), #91 (11 Dec), #90 (8 Dec), #89 (4 Dec).",
+      "stories": [
+        {
+          "date": "18 Dec",
+          "headline": "NemesIIS attacks: US DoJ, Trend Micro and a worm",
+          "original_url": "https://www.sans.org/newsletters/newsbites/xxviii-93",
+          "author": "SANS editors",
+          "summary": "Exploitation of NemesIIS (CVE-2026-142748) continued after the 8 December patch, now including a self-spreading worm. Microsoft also flagged a second exploited IIS flaw, CVE-2026-105519.",
+          "details": "Advice: patch both, reboot, verify, hunt for compromise and replace MachineKeys. Johannes Ullrich says ISC honeypots are compromised a couple of times a day, and Windows Defender stops many attempts. Lee Neely: systems must stay patched until truly decommissioned. Anton Chuvakin: hunt for persistence and do not let \"scheduled for sunset\" leave IIS exposed. Curtis Dukes: asset inventory (CIS Controls 1 and 2) is basic hygiene.",
+          "key_terms": [
+            {
+              "term": "Worm",
+              "definition": "Malware that spreads itself to other vulnerable systems without human action."
+            }
+          ],
+          "people_or_groups": "Microsoft, DOJ, Trend Micro, Gambit Security, SANS editors.",
+          "compliance_lesson": "Patch verification is a control step, not an assumption; evidence it in your patch reports."
+        },
+        {
+          "date": "18 Dec",
+          "headline": "Max-severity flaw in Cisco ASA and FTD VPN web server",
+          "original_url": "https://www.sans.org/newsletters/newsbites/xxviii-93",
+          "author": "SANS editors",
+          "summary": "CVE-2026-131524 (CVSS 10.0), a heap buffer overflow in the VPN web server, gives root or a crash from crafted HTTP requests. No workarounds; KEV deadline was 19 December.",
+          "details": "Use Cisco's configuration checker and update fast. Ullrich: security appliances are a common ransomware entry point. Neely: this belongs in your \"ring zero\" emergency patch group, and a high-availability pair lets you patch VPNs without an outage. Adrian Sanabria: products that keep appearing in KEV should be retired. William Hugh Murray: bundling VPN into a firewall adds complexity, and complexity is the enemy of security.",
+          "key_terms": [
+            {
+              "term": "Heap buffer overflow",
+              "definition": "Writing past a buffer on the heap, corrupting memory, often to gain code execution."
+            },
+            {
+              "term": "High availability (HA)",
+              "definition": "Redundant devices so one can be patched while the other carries traffic."
+            }
+          ],
+          "people_or_groups": "Cisco, CISA, Rapid7, SANS editors.",
+          "compliance_lesson": "Track vendor KEV frequency as a vendor risk metric when renewing contracts."
+        },
+        {
+          "date": "18 Dec",
+          "headline": "CISA adds VMware vCenter flaw to KEV; updates VMware Tools entry",
+          "original_url": "https://www.sans.org/newsletters/newsbites/xxviii-93",
+          "author": "SANS editors",
+          "summary": "An authentication bypass in vCenter's directory service (CVE-2026-123903, 9.8) was used to plant a rogue admin in 69 seconds and steal the SAML token-signing key. CVE-2023-20867 (VMware Tools) is now marked as used by ransomware.",
+          "details": "Broadcom patched it 24 November; after a public PoC an unpatched appliance in Japan was hit (HivePro). Patch, look for rogue accounts, rotate SSO signing keys and keep vCenter off untrusted networks. Ed Skoudis: stolen signing keys are serious even though forged tokens were not confirmed. Chuvakin: take vCenter off the internet and rotate STS signing keys. Sanabria: protect vCenter admin interfaces even internally.",
+          "key_terms": [
+            {
+              "term": "SAML token-signing key",
+              "definition": "The key an identity provider uses to sign login assertions. With it, an attacker can mint logins for anyone (a \"Golden SAML\" attack)."
+            }
+          ],
+          "people_or_groups": "Broadcom, CISA, HivePro, SANS editors.",
+          "compliance_lesson": "Key rotation procedures for identity infrastructure should be written and rehearsed before you need them."
+        },
+        {
+          "date": "18 Dec",
+          "headline": "IIS2Bleed confirmed exploited in the wild",
+          "original_url": "https://www.sans.org/newsletters/newsbites/xxviii-93",
+          "author": "SANS editors",
+          "summary": "CVE-2026-145705 (7.5), an out-of-bounds read in Windows HTTP.sys, can leak secrets such as web.config. Exploited; KEV deadline 19 December.",
+          "details": "Neely: patch, reboot, check for IoCs, limit exposure. Curtis Dukes: automated patch pipelines are now essential because attackers use AI to turn patch diffs into exploits. Murray criticised publishing proof-of-concept exploits.",
+          "key_terms": [
+            {
+              "term": "Out-of-bounds read",
+              "definition": "Reading memory past a buffer, leaking data (as in Heartbleed)."
+            },
+            {
+              "term": "Patch diffing",
+              "definition": "Comparing patched and unpatched code to find the bug, now fast with AI."
+            }
+          ],
+          "people_or_groups": "Microsoft MSRC, CISA.",
+          "compliance_lesson": "Medium CVSS does not mean low priority when it leaks secrets and is exploited."
+        },
+        {
+          "date": "18 Dec",
+          "headline": "PHP patches two-decade-old critical Apache module flaws",
+          "original_url": "https://www.sans.org/newsletters/newsbites/xxviii-93",
+          "author": "SANS editors",
+          "summary": "PHP 8.2.37, 8.3.38, 8.4.29, 8.5.14 and 8.6.1 fix 15 flaws, five critical, including a use-after-free in mod_php from 2005 and memory corruption from 2003. Critical ones need non-default configs.",
+          "details": "Other criticals: SQL injection in the MySQL driver (CVE-2026-151070, 9.3), OPcache JIT (CVE-2026-150691) and OS command injection (CVE-2026-128988). Ullrich: avoid escape functions and use safe APIs (execve, prepared statements). John Pescatore and Curtis Dukes: AI-assisted code review belongs in QA and CI/CD.",
+          "key_terms": [
+            {
+              "term": "Prepared statement",
+              "definition": "A database query where data is sent separately from the SQL, preventing injection."
+            }
+          ],
+          "people_or_groups": "PHP project, SANS editors.",
+          "compliance_lesson": "Secure coding standards (OWASP ASVS) should mandate safe APIs over escaping."
+        },
+        {
+          "date": "18 Dec",
+          "headline": "Oracle December 2026 Critical Patch Update, including Oracle24Shell",
+          "original_url": "https://www.sans.org/newsletters/newsbites/xxviii-93",
+          "author": "SANS editors",
+          "summary": "Oracle's December update covers 797 unique CVEs; the headline is Oracle24Shell (CVE-2026-127507, see BleepingComputer).",
+          "details": "Apply it, limit the database OS account's privileges, restrict port 1521, audit OS commands and check default credentials. Ed Skoudis: find reachable listeners and test mature software independently. Murray: Oracle appears to be using AI for bug discovery, which explains the volume.",
+          "key_terms": [
+            {
+              "term": "Critical Patch Update (CPU)",
+              "definition": "Oracle's scheduled quarterly-style security release."
+            }
+          ],
+          "people_or_groups": "Oracle, Xint, ZDI.",
+          "compliance_lesson": "Huge patch batches need risk-based triage, not first-come order."
+        },
+        {
+          "date": "18 Dec",
+          "headline": "German government uses Keenadu malware's C2 to warn infected devices",
+          "original_url": "https://www.sans.org/newsletters/newsbites/xxviii-93",
+          "author": "SANS editors",
+          "summary": "Germany's BSI took over the command server of Keenadu, malware pre-installed on cheap Android tablets, and since 16 December uses it to show users a 15-second warning to stop using the device.",
+          "details": "Kaspersky detected Keenadu on over 220,000 devices this year. Skoudis praised it but notes the warning does not remove the infection. Ullrich and Murray warn attackers may copy such pop-ups for phishing. Pescatore suggests a forced recall. Advice: replace affected devices, verify any instruction on BSI's own website.",
+          "key_terms": [
+            {
+              "term": "Pre-installed malware",
+              "definition": "Malware shipped in device firmware from the factory."
+            },
+            {
+              "term": "C2 takeover",
+              "definition": "Defenders seizing the attacker's command server."
+            }
+          ],
+          "people_or_groups": "BSI (Germany), Kaspersky.",
+          "compliance_lesson": "Procurement policy: buy devices only from vendors with update commitments; the EU Cyber Resilience Act will make this a legal duty for sellers."
+        },
+        {
+          "date": "18 Dec",
+          "headline": "Multiple insurance and investment firms disclose incidents",
+          "original_url": "https://www.sans.org/newsletters/newsbites/xxviii-93",
+          "author": "SANS editors",
+          "summary": "MetLife, Principal, Athene, Allstate and Liberty Mutual disclosed incidents, several through SEC 8-K filings on the same day.",
+          "details": "MetLife: an 18 November event on group benefits portals, systems down under a day. Principal: attack detected 2 December, customer access restored 15 December after nearly two weeks. Athene: unauthorised activity on 9 December, personal data likely accessed. Allstate: suspicious activity 18 November. Liberty Mutual: investigating a possible third-party breach after customers got emails from attackers. Sanabria says three 8-Ks in one day is unusual and expects more, given ARTEX.",
+          "key_terms": [
+            {
+              "term": "Form 8-K Item 1.05",
+              "definition": "The SEC rule requiring U.S. public companies to disclose material cyber incidents within four business days of deciding they are material."
+            }
+          ],
+          "people_or_groups": "MetLife, Principal, Athene, Allstate, Liberty Mutual, U.S. SEC.",
+          "compliance_lesson": "Materiality decisions need a documented process and a pre-agreed decision team, so the four-day clock is manageable."
+        },
+        {
+          "date": "18 Dec",
+          "headline": "Scottish health board fined after cyberattack",
+          "original_url": "https://www.sans.org/newsletters/newsbites/xxviii-93",
+          "author": "SANS editors",
+          "summary": "The UK ICO fined NHS Dumfries and Galloway £102,900 for a 2024 attack that took 4.7 TB on 474,741 people via valid credentials, no MFA and weak passwords.",
+          "details": "The ICO found weak password security (a five-character minimum, per The Register), no MFA, excessive privileges and poor monitoring, breaching UK GDPR Article 5(1)(f) (integrity and confidentiality) and Article 32(1)(b) (security of processing). Neely: implement fixes fully. Pescatore: the fine is small next to recovery costs. Dukes: it reflects a \"reasonable cybersecurity\" standard.",
+          "key_terms": [
+            {
+              "term": "UK GDPR Article 32",
+              "definition": "Requires \"appropriate technical and organisational measures\" for security."
+            },
+            {
+              "term": "MFA",
+              "definition": "Multi-factor authentication."
+            }
+          ],
+          "people_or_groups": "UK Information Commissioner's Office, NHS Dumfries and Galloway.",
+          "compliance_lesson": "This is what regulators mean by \"appropriate\": MFA on remote access, least privilege and monitoring. Map these to your Article 32 evidence file."
+        },
+        {
+          "date": "16 to 18 Dec",
+          "headline": "Internet Storm Center tech corner",
+          "original_url": "https://isc.sans.edu/",
+          "author": "Johannes Ullrich",
+          "summary": "Scans for exposed MCP servers and SSH logins using AI-tool usernames like \"claude\" and \"openclaw\"; Barracuda ESG patch details; iOS 27.3 leaking real IPs through iCloud Private Relay.",
+          "details": "Advice: do not expose MCP servers to the internet, use key-based SSH, avoid default usernames. Also covered: a diary on holiday incident response authority (who can make decisions when leaders are away), Oracle Communications Unified Assurance CVE-2026-78662 (10.0), and ESET's report on the NemesIIS Autohunt worm.",
+          "key_terms": [
+            {
+              "term": "StormCast",
+              "definition": "ISC's daily short podcast."
+            }
+          ],
+          "people_or_groups": "Johannes Ullrich, SANS ISC.",
+          "compliance_lesson": "Holiday IR: delegate decision authority in writing before staff leave. Darknet Diaries' episode this week makes the same point."
+        }
+      ]
+    },
+    {
+      "id": "risky",
+      "name": "Risky Business",
+      "url": "https://risky.biz/",
+      "kind": "Weekly podcast and newsletter",
+      "coverage": "16 to 22 December 2026",
+      "intro": "Risky Business is Patrick Gray's podcast network. New since our last edition: a history episode on 1990s hacking, a Soap Box on email attacks against AI assistants, and Tom Uren's Srsly Risky Biz arguing that 2027 will be worse and governments should plan for disruption.",
+      "stories": [
+        {
+          "date": "22 Dec",
+          "headline": "How the World Got Owned: The 1990s, Part Two",
+          "original_url": "https://risky.biz/HTWGO03/",
+          "author": "Patrick Gray and Amberleigh Jack",
+          "summary": "A 46-minute history episode: Kevin Mitnick on the run, the fight between hackers and vendors over bug disclosure, and how the security industry began.",
+          "details": "What it covers Guests are Chris Wysopal (L0pht, @Stake), Jeff Moss (DEF CON and Black Hat) and Elias Levy, who wrote \"Smashing the Stack for Fun and Profit\" in Phrack in 1996. It includes archive audio of Kevin Mitnick (1963 to 2023). Made with SentinelOne. Good listening for anyone studying for the eJPT or OSCP: stack overflows and responsible disclosure still shape how bugs are found and fixed.",
+          "key_terms": [
+            {
+              "term": "Buffer overflow",
+              "definition": "Writing past the end of a memory buffer, which can let an attacker take control of a program."
+            },
+            {
+              "term": "Coordinated disclosure",
+              "definition": "Telling the vendor about a bug and giving them time to fix it before going public."
+            }
+          ],
+          "people_or_groups": "Chris Wysopal, Jeff Moss, Elias Levy, Kevin Mitnick (archive).",
+          "compliance_lesson": "A vulnerability disclosure policy is a basic control (ISO 27001 A 5.5, contact with authorities; ISO 29147). If you lack one, researchers have nowhere safe to report."
+        },
+        {
+          "date": "18 Dec",
+          "headline": "Soap Box: AI assistants are being attacked via email",
+          "original_url": "https://risky.biz/SOAPBOX114/",
+          "author": "Patrick Gray",
+          "summary": "Sublime Security CEO Josh Kamdjou describes emails written to manipulate the AI assistants that read inboxes, an attack that was rare until recently and is now growing.",
+          "details": "What it covers A sponsored interview. Kamdjou walks through attacks Sublime has seen in which an email carries instructions aimed at the AI assistant summarising or acting on the inbox, rather than at the human, and where he thinks this is going. The page gives no more technical detail.",
+          "key_terms": [
+            {
+              "term": "Indirect prompt injection",
+              "definition": "Instructions hidden in content (an email, a web page) that an AI tool reads and then obeys."
+            }
+          ],
+          "people_or_groups": "Josh Kamdjou (Sublime Security); Patrick Gray.",
+          "compliance_lesson": "If an AI assistant can send mail or open links, its permissions are part of your attack surface. Review them like any other integration."
+        },
+        {
+          "date": "17 Dec",
+          "headline": "Srsly Risky Biz: Brace for impact",
+          "original_url": "https://risky.biz/srsly-risky-biz-brace-for-impact/",
+          "author": "Tom Uren",
+          "summary": "Tom Uren argues AI hacking tools mean more breaches in 2027 and that governments should prepare for disruption, citing Woolworths' supply chain outage in Australia.",
+          "details": "The argument Uren lists a run of recent breaches and blames cyber-capable AI models and frameworks such as ARTEX and Cairn; Microsoft's December Patch Tuesday fixed 1,326 bugs. Since not every breach can be stopped, he argues governments should focus on resilience. He praises Australia's National Coordination Mechanism for its handling of Woolworths, which isolated systems in early December and disrupted food supply across Australia and New Zealand, and compares it with Colonial Pipeline. Good news included: German and Ukrainian action against Chaos ransomware, Europol's Akira disruption and a U.S. case against a supplier to Myanmar scam compounds.",
+          "key_terms": [
+            {
+              "term": "Resilience",
+              "definition": "The ability to keep operating, or recover fast, when an attack succeeds."
+            }
+          ],
+          "people_or_groups": "Tom Uren; Woolworths; Australia's National Cyber Security Coordinator.",
+          "compliance_lesson": "Business continuity plans (ISO 22301) should include \"our main systems are offline for two weeks\". Test them."
+        },
+        {
+          "date": "16 Dec",
+          "headline": "Risky Business #864: IIS had a bad week",
+          "original_url": "https://risky.biz/RB864/",
+          "author": "Patrick Gray and James Wilson, with Mark El-Khoury",
+          "summary": "The week's main show covers NemesIIS and ransomware, the ARTEX campaign against 81 U.S. government servers, AI hacking models, and a long list of breaches and edge-device bugs.",
+          "details": "Main threads IIS: NemesIIS exploited within hours, several ransomware gangs using it, plus an emergency patch for a second IIS zero-day. AI offence: Tracebit's experiment using retro video game lures to distract AI hacking agents (a deception idea: give the bot something shiny to waste time on); UK tests finding a Chinese open-weight model matches Anthropic's Mythos at hacking; OpenAI research on \"dynamic weird machine programming\". Policy: a Trump national security memorandum on AI and cybersecurity; the TRACE Act proposing identity checks for some foreign AI model downloads; pushes to add the Stop CSAM Act to the defence bill; efforts to extend CISA 2015 and renew FISA Section 702; Australia's PM urging human control of AI. Breaches: Principal locking millions out of retirement accounts, a reported U.S. Cyber Command breach, GitHub saying 4,300 internal repos were breached in May, PostHog chaining several bugs, a Ryanair payment provider breach (500,000 passengers), AI-linked attacks on state unemployment systems, Yotpo, state health insurance marketplaces offline, MetLife, passport data of world leaders exposed through border system flaws, and a Deloitte U.S. payroll breach. Bugs: SAP, Ivanti ITSM, Fortinet FortiManager, an exposed ransomware server listing 238 hacked FortiGates, Palo Alto PAN-OS, F5 BIG-IP. Wins: Operation Dystopia disrupted about 300 Akira ransomware servers and domains; a Kazu ransomware arrest in Morocco; DOJ charges tied to Burma scam compounds. Sponsor Push Security (Jon Cave) discussed which phishing kits get past defences most.",
+          "key_terms": [
+            {
+              "term": "Open-weight model",
+              "definition": "An AI model whose weights are published, so anyone can run it without the maker's safety controls."
+            },
+            {
+              "term": "Deception technology",
+              "definition": "Decoys that waste attacker time and reveal them."
+            },
+            {
+              "term": "FISA Section 702",
+              "definition": "U.S. law authorising surveillance of foreigners abroad, renewed periodically."
+            }
+          ],
+          "people_or_groups": "Patrick Gray, James Wilson, Mark El-Khoury, Jon Cave (Push Security), Tracebit, Akira ransomware (disrupted).",
+          "compliance_lesson": "Policy moves to watch: AI model access controls (TRACE Act) and U.S. information-sharing law (CISA 2015), which shapes legal protection when companies share threat data with government."
+        },
+        {
+          "date": "18 Dec",
+          "headline": "Risky Bulletin: Your fancy keyboard may get you pwned",
+          "original_url": "https://risky.biz/RBNEWS648/",
+          "author": "Catalin Cimpanu and Claire Aird",
+          "summary": "Four items: a keyboard security issue that could lead to compromise, a Dutch STI testing service offline after a hack, Google's Gemini Titanium cyber model, and Candiru using AI-assisted coding to build a WeChat exploit.",
+          "details": "The episode page gives only these headlines. Context: Candiru is an Israeli spyware vendor sanctioned by the U.S. in 2021, so AI speeding up its exploit work matters for civil society targets. A sexual health testing service is a high-sensitivity breach (special category health data under GDPR). Earlier this week, Risky Bulletin 647 covered fresh EU and UK cyber sanctions.",
+          "key_terms": [
+            {
+              "term": "Spyware vendor",
+              "definition": "A company selling surveillance tools, often to governments."
+            },
+            {
+              "term": "Special category data",
+              "definition": "GDPR's term for sensitive data such as health or sexual life, with stricter rules."
+            }
+          ],
+          "people_or_groups": "Catalin Cimpanu, Claire Aird, Google, Candiru.",
+          "compliance_lesson": "Peripheral devices with firmware (keyboards, docks) belong in your hardware asset inventory."
+        }
+      ]
+    },
+    {
+      "id": "kev",
+      "name": "CISA Known Exploited Vulnerabilities",
+      "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+      "kind": "Government catalog",
+      "coverage": "Catalog version 2026.12.18 (1,861 entries)",
+      "intro": "No new entries since 18 December (catalog version 2026.12.18, 1,861 entries, checked in CISA's official cisagov/kev-data feed on 22 December). The Mitel MiCollab batch was due 21 December and is now past its federal deadline. The KEV catalog is CISA's list of vulnerabilities with confirmed exploitation in the wild. U.S. federal civilian agencies must fix listed bugs by a due date; everyone else uses it as the most reliable \"patch this first\" signal. The website itself did not load for us, so this page uses CISA's official data feed (the cisagov/kev-data repository). 25 entries were added between 16 and 18 December.",
+      "stories": [],
+      "kev_added": [
+        {
+          "added": "18 Dec",
+          "cve": "CVE-2026-152070",
+          "product": "Acronis Backup (cPanel and WHM plugin)",
+          "weakness": "Improper authorization, local privilege escalation",
+          "due": "1 Jan 2027"
+        },
+        {
+          "added": "18 Dec",
+          "cve": "CVE-2026-152079",
+          "product": "Acronis Backup (cPanel and WHM plugin)",
+          "weakness": "OS command injection, local privilege escalation",
+          "due": "1 Jan 2027"
+        },
+        {
+          "added": "18 Dec",
+          "cve": "CVE-2026-146888",
+          "product": "Mitel MiCollab",
+          "weakness": "Unauthenticated OS command injection",
+          "due": "21 Dec"
+        },
+        {
+          "added": "18 Dec",
+          "cve": "CVE-2026-146879",
+          "product": "Mitel MiCollab",
+          "weakness": "Hard-coded credentials in AWV",
+          "due": "21 Dec"
+        },
+        {
+          "added": "18 Dec",
+          "cve": "CVE-2026-146868",
+          "product": "Mitel MiCollab and MiVoice",
+          "weakness": "Dangerous file upload",
+          "due": "21 Dec"
+        },
+        {
+          "added": "18 Dec",
+          "cve": "CVE-2026-146859, -146857, -155112, -155111, -155117",
+          "product": "Mitel MiCollab",
+          "weakness": "Command injection, SQL injection, insecure default, untrusted search path",
+          "due": "21 Dec"
+        },
+        {
+          "added": "17 Dec",
+          "cve": "CVE-2026-151754",
+          "product": "Barracuda Email Security Gateway",
+          "weakness": "Unauthenticated OS command injection, root",
+          "due": "20 Dec"
+        },
+        {
+          "added": "17 Dec",
+          "cve": "CVE-2026-154269",
+          "product": "Drupal Core",
+          "weakness": "Missing authorization in JSON:API, data disclosure",
+          "due": "20 Dec"
+        },
+        {
+          "added": "17 Dec",
+          "cve": "CVE-2026-133146",
+          "product": "Ping Identity PingAM",
+          "weakness": "Registering a reserved username for elevated access",
+          "due": "20 Dec"
+        },
+        {
+          "added": "16 Dec",
+          "cve": "CVE-2026-120017",
+          "product": "SAP NetWeaver AS ABAP",
+          "weakness": "Improper signature verification, authentication bypass",
+          "due": "19 Dec"
+        },
+        {
+          "added": "16 Dec",
+          "cve": "CVE-2026-58072, CVE-2026-58073",
+          "product": "Veeam Service Provider Console",
+          "weakness": "Path traversal to RCE; authentication bypass",
+          "due": "19 Dec"
+        },
+        {
+          "added": "16 Dec",
+          "cve": "CVE-2026-41225",
+          "product": "F5 BIG-IP",
+          "weakness": "Privileged API misuse in iControl REST",
+          "due": "19 Dec"
+        },
+        {
+          "added": "16 Dec",
+          "cve": "CVE-2026-86934",
+          "product": "Claris FileMaker Server",
+          "weakness": "Authorization bypass via header",
+          "due": "19 Dec"
+        },
+        {
+          "added": "16 Dec",
+          "cve": "CVE-2025-29927",
+          "product": "Vercel Next.js",
+          "weakness": "Middleware authorization bypass",
+          "due": "19 Dec"
+        },
+        {
+          "added": "16 Dec",
+          "cve": "CVE-2025-4576",
+          "product": "Liferay Portal and DXP",
+          "weakness": "Reflected XSS",
+          "due": "19 Dec"
+        },
+        {
+          "added": "16 Dec",
+          "cve": "CVE-2024-3157",
+          "product": "Google Chromium",
+          "weakness": "Out-of-bounds write, sandbox escape",
+          "due": "30 Dec"
+        },
+        {
+          "added": "16 Dec",
+          "cve": "CVE-2025-54249",
+          "product": "Adobe Experience Manager",
+          "weakness": "Server-side request forgery",
+          "due": "30 Dec"
+        },
+        {
+          "added": "16 Dec",
+          "cve": "CVE-2025-4123",
+          "product": "Grafana",
+          "weakness": "XSS and open redirect",
+          "due": "30 Dec"
+        },
+        {
+          "added": "16 Dec",
+          "cve": "CVE-2022-32793, CVE-2022-26771",
+          "product": "Apple iOS, macOS and others",
+          "weakness": "Kernel memory corruption (old bugs, newly confirmed exploited)",
+          "due": "19 Dec"
+        }
+      ]
+    },
+    {
+      "id": "nist",
+      "name": "NIST CSRC",
+      "url": "https://csrc.nist.gov/news",
+      "kind": "Standards and frameworks",
+      "coverage": "Latest: 14 December 2026; items back to 27 October",
+      "intro": "Nothing new since 14 December. The NIST Computer Security Resource Center publishes the U.S. standards that most security frameworks borrow from: the Cybersecurity Framework (CSF), SP 800 guides, cryptography standards. \"ipd\" means initial public draft, open for comments. This month is heavy on cryptography and on governance for very advanced AI.",
+      "stories": [
+        {
+          "date": "14 Dec",
+          "headline": "NIST publishes IR 8624",
+          "original_url": "https://csrc.nist.gov/News/2026/nist-publishes-ir-8624",
+          "author": "NIST",
+          "summary": "A report on a June 2026 workshop about hardware CPE and CVSS updates.",
+          "details": "CPE (Common Platform Enumeration) is the naming scheme that ties a vulnerability to the exact products it affects. Hardware is poorly covered today, which is why firmware and chip bugs are hard to match to your inventory. The workshop discussed improving hardware naming and CVSS scoring for hardware flaws.",
+          "key_terms": [
+            {
+              "term": "CPE",
+              "definition": "A standard name for a product version, like cpe:2.3:a:vendor:product:version."
+            }
+          ],
+          "people_or_groups": "NIST.",
+          "compliance_lesson": "Accurate asset naming is what makes automated vulnerability matching work; it is a quiet foundation of every vulnerability management programme."
+        },
+        {
+          "date": "11 Dec",
+          "headline": "NIST IR 8605 ipd series released for comments",
+          "original_url": "https://csrc.nist.gov/News/2026/nist-ir-8605-ipd-series-released-for-comments",
+          "author": "NIST",
+          "summary": "First two volumes of IR 8605, control overlays for SI systems, open for comment until 12 February 2027.",
+          "details": "An overlay is a tailored set of security controls (usually from SP 800-53) for a particular kind of system. NIST's related IR 8621 (2 November) covers managing super intelligence incidents, so SI here refers to highly capable AI systems. This is NIST beginning to define what \"secure operation\" of frontier AI looks like in control language auditors understand.",
+          "key_terms": [
+            {
+              "term": "Control overlay",
+              "definition": "A customised subset of controls for a specific technology or mission."
+            },
+            {
+              "term": "SP 800-53",
+              "definition": "NIST's catalog of security and privacy controls."
+            }
+          ],
+          "people_or_groups": "NIST.",
+          "compliance_lesson": "Comment periods are a free chance to shape rules you will later be audited against."
+        },
+        {
+          "date": "9 Dec",
+          "headline": "NIST releases SP 800-38Ar1 ipd for comments",
+          "original_url": "https://csrc.nist.gov/News/2026/nist-releases-sp-800-38ar1-ipd-for-comments",
+          "author": "NIST",
+          "summary": "The revision limits approved use of ECB mode to cases other NIST standards allow, and folds in the CBC ciphertext stealing addendum.",
+          "details": "ECB (Electronic Codebook) encrypts each block independently, so identical plaintext blocks give identical ciphertext and patterns leak (the famous \"ECB penguin\"). NIST is formally fencing it off. CBC ciphertext stealing is a way to handle data that is not a whole number of blocks.",
+          "key_terms": [
+            {
+              "term": "Block cipher mode",
+              "definition": "How a cipher like AES is applied to data longer than one block (ECB, CBC, GCM, XTS)."
+            }
+          ],
+          "people_or_groups": "NIST.",
+          "compliance_lesson": "Crypto standards feed directly into FIPS validation and procurement rules; banned modes become audit findings."
+        },
+        {
+          "date": "8 Dec",
+          "headline": "NIST Privacy Framework 1.1",
+          "original_url": "https://csrc.nist.gov/News/2026/NIST-Privacy-Framework-1-1",
+          "author": "NIST",
+          "summary": "Version 1.1 of the Privacy Framework published as white paper CSWP 40.",
+          "details": "The Privacy Framework is the privacy twin of the CSF: functions (Identify-P, Govern-P, Control-P, Communicate-P, Protect-P) and outcomes that help an organisation manage privacy risk. Version 1.1 aligns it with CSF 2.0, so the two can be used together.",
+          "key_terms": [
+            {
+              "term": "Privacy risk",
+              "definition": "Problems individuals may suffer from data processing, distinct from security risk to the organisation."
+            }
+          ],
+          "people_or_groups": "NIST.",
+          "compliance_lesson": "Useful for mapping DPDP Act or GDPR obligations onto a common structure."
+        },
+        {
+          "date": "2 Dec",
+          "headline": "CSF 2.0 Semiconductor Manufacturing Profile",
+          "original_url": "https://csrc.nist.gov/News/2026/csf-2-0-semiconductor-manufacturing-profile",
+          "author": "NIST",
+          "summary": "Second public draft open for comment until 4 March 2027.",
+          "details": "A CSF community profile tailors the framework's outcomes to one sector's priorities, here chip fabs, where downtime and intellectual property theft dominate.",
+          "key_terms": [
+            {
+              "term": "CSF profile",
+              "definition": "A selection and prioritisation of CSF outcomes for a context."
+            }
+          ],
+          "people_or_groups": "NIST.",
+          "compliance_lesson": "Profiles are how you turn a generic framework into a target state for your sector."
+        },
+        {
+          "date": "19 Nov to 27 Oct",
+          "headline": "Earlier this autumn",
+          "original_url": "https://csrc.nist.gov/news",
+          "author": "NIST",
+          "summary": "TLS guidelines to be revised, an adversarial machine learning taxonomy draft, and IR 8547 on moving to post-quantum standards.",
+          "details": "19 Nov: NIST will revise SP 800-52 Rev. 2, its TLS configuration guide. 16 Nov: IR 8616 on a machine-readable spec for ANSI/NIST-ITL 1-2025 (biometric data exchange). 9 Nov: draft Adversarial Machine Learning taxonomy 2026 (comments closed 18 Dec). 4 Nov: SP 800-108r1 key derivation revision planned. 2 Nov: CSWP 50 small business guide for one-person firms, replacing IR 7621; IR 8621 on super intelligence incidents. 27 Oct: IR 8547, the plan for transitioning to post-quantum cryptography standards. 22 Oct: SP 800-221r1 draft on ICT risk in enterprise risk portfolios. 21 Oct: SP 800-100r1 draft security handbook aligned to CSF 2.0.",
+          "key_terms": [
+            {
+              "term": "IR 8547",
+              "definition": "NIST's PQC transition roadmap, which sets dates for deprecating RSA and ECC."
+            }
+          ],
+          "people_or_groups": "NIST.",
+          "compliance_lesson": "If you study GRC, SP 800-221r1 (ICT risk inside enterprise risk management) and SP 800-100r1 (the handbook) are the two to read this season."
+        }
+      ]
+    },
+    {
+      "id": "enisa",
+      "name": "ENISA",
+      "url": "https://www.enisa.europa.eu/",
+      "kind": "EU cybersecurity agency",
+      "coverage": "Latest readable item: 4 November 2026",
+      "intro": "Nothing new on its news pages since our last edition. ENISA, the EU Agency for Cybersecurity, supports the NIS2 Directive, the Cyber Resilience Act (CRA) and EU certification. Its news page publishes less often than news sites, and no December item could be opened on the day: a newer joint statement titled \"Joint statement on the increased level of cyber threat activities across the Union\" is listed in search, but ENISA's site blocked automated reading. These are its latest readable items.",
+      "stories": [
+        {
+          "date": "4 Nov",
+          "headline": "Joint statement on cyber incidents in refrigeration systems across the EU",
+          "original_url": "https://www.enisa.europa.eu/news/joint-statement-on-cyber-incidents-in-refrigeration-systems-across-the-eu",
+          "author": "ENISA and partners",
+          "summary": "Commercial refrigeration systems in several member states have been hit by cyber incidents since 11 October 2026.",
+          "details": "Refrigeration controllers in supermarkets, food logistics and pharma cold chains are often internet-connected OT devices with default passwords. Spoilage and safety risks make them a real target.",
+          "key_terms": [
+            {
+              "term": "OT / IoT",
+              "definition": "Operational technology and connected devices that control physical processes."
+            }
+          ],
+          "people_or_groups": "ENISA, EU CSIRTs.",
+          "compliance_lesson": "Food and pharma cold chains fall under NIS2 sectors; connected building and process devices belong in the asset register."
+        },
+        {
+          "date": "22 Oct",
+          "headline": "ENISA Technical Advisory for Software Bill of Materials",
+          "original_url": "https://www.enisa.europa.eu/publications/enisa-technical-advisory-for-software-bill-of-materials",
+          "author": "ENISA",
+          "summary": "Practical guidance on adopting SBOMs, mainly for small and medium firms.",
+          "details": "An SBOM is an ingredients list for software. The CRA will require manufacturers to identify components and handle their vulnerabilities, which in practice means producing SBOMs. This advisory is the how-to.",
+          "key_terms": [
+            {
+              "term": "SBOM",
+              "definition": "Software bill of materials: a machine-readable list of components and versions (SPDX or CycloneDX)."
+            }
+          ],
+          "people_or_groups": "ENISA.",
+          "compliance_lesson": "SBOMs turn third-party software risk from a questionnaire into data."
+        },
+        {
+          "date": "21 Oct",
+          "headline": "Joint statement on critical PHP vulnerabilities",
+          "original_url": "https://www.enisa.europa.eu/news/joint-statement-on-critical-php-vulnerabilities",
+          "author": "ENISA and EU bodies",
+          "summary": "EU bodies urged immediate action on two critical PHP flaws (CERT-In called them PHP2Shell). PHP had another big security release this week.",
+          "details": "Joint statements are rare and signal coordinated EU concern. See SANS story 5 for this month's PHP fixes.",
+          "key_terms": [],
+          "people_or_groups": "ENISA, EU CSIRTs network.",
+          "compliance_lesson": "Regulators' joint warnings are evidence that a risk was known; ignoring them weakens a later defence."
+        },
+        {
+          "date": "22 Sep",
+          "headline": "ENISA Threat Landscape 2026",
+          "original_url": "https://www.enisa.europa.eu/publications/enisa-threat-landscape-2026",
+          "author": "ENISA",
+          "summary": "Annual threat report covering incidents from 1 January to 31 December 2025, finding that dependencies widen the attack surface.",
+          "details": "The theme, dependencies, matches this week's news exactly: SerDia updates, WordPress widget providers, acquired subsidiaries and shared MSPs.",
+          "key_terms": [],
+          "people_or_groups": "ENISA.",
+          "compliance_lesson": "Use ETL as a source for threat-informed risk assessments in EU operations."
+        },
+        {
+          "date": "11 Sep",
+          "headline": "The CRA Single Reporting Platform is launched",
+          "original_url": "https://www.enisa.europa.eu/news/the-cra-single-reporting-platform-is-launched",
+          "author": "ENISA",
+          "summary": "Initial operating capability of the platform manufacturers will use to report exploited vulnerabilities and severe incidents under the Cyber Resilience Act.",
+          "details": "Under the CRA, manufacturers of products with digital elements must report actively exploited vulnerabilities and severe incidents (from September 2026: early warning within 24 hours). ENISA also held \"Product Cybersecurity: Making CRA a Reality\" on 11 December.",
+          "key_terms": [
+            {
+              "term": "Cyber Resilience Act",
+              "definition": "EU law setting security requirements for hardware and software products sold in the EU."
+            }
+          ],
+          "people_or_groups": "ENISA, European Commission.",
+          "compliance_lesson": "If your company sells software or devices into the EU, CRA reporting is now a live obligation."
+        }
+      ]
+    },
+    {
+      "id": "iapp",
+      "name": "IAPP",
+      "url": "https://iapp.org/news",
+      "kind": "Privacy law and policy",
+      "coverage": "17 to 21 December 2026",
+      "intro": "The IAPP (International Association of Privacy Professionals, which runs the CIPP, CIPM and CIPT certifications) publishes privacy and AI governance news. On 21 December it ran two pieces on AI-assisted attacks and resilience, and news on California's privacy agency.",
+      "stories": [
+        {
+          "date": "21 Dec",
+          "headline": "Thought for the week: Six questions every CEO should be asking in response to AI-assisted cyberattacks",
+          "original_url": "https://iapp.org/news/a/thought-for-the-week-what-comes-next-six-questions-every-ceo-should-be-asking-in-response-to-ai-assisted-cyberattacks",
+          "author": "Brian Hengesbaugh",
+          "summary": "A Baker McKenzie partner says ARTEX-style AI attacks change board-level choices: build in-house incident response, hold more stock, prepare backup communications, and accept more friction.",
+          "details": "The six questions Should we expand internal incident response, since outside firms may be booked for weeks? Should we rethink just-in-time supply chains and hold more reserves? Do we have secure backup channels to reach staff, customers and partners when normal systems fail? Should acquisitions get tougher cyber due diligence and slower IT integration? Is there easy data governance work: really deleting data from retired systems, closing old accounts? Should we accept more friction: stronger MFA, tighter sharing, and defensive AI allowed to block things automatically?",
+          "key_terms": [
+            {
+              "term": "Incident response retainer",
+              "definition": "A pre-signed contract with an outside firm to help during a breach."
+            }
+          ],
+          "people_or_groups": "Brian Hengesbaugh (Baker McKenzie).",
+          "compliance_lesson": "These are board questions. Bring them to the risk committee with an owner and a date for each answer."
+        },
+        {
+          "date": "21 Dec",
+          "headline": "Planning for systems to fail: Cyber resiliency in the age of AI",
+          "original_url": "https://iapp.org/news/a/planning-for-systems-to-fail-cyber-resiliency-in-the-age-of-ai",
+          "author": "Natallia Karniyevich",
+          "summary": "Using Microsoft's 12 November outage in 70+ countries, which was not an attack, the authors argue that resilience and recovery must be planned for both attacks and plain failures.",
+          "details": "What we could read Exchange Online gateway servers stopped responding on 12 November, taking down Outlook, Teams and Copilot in more than 70 countries. Microsoft traced it to a software flaw under load plus a capacity drop the day before, with no cyberattack or AI involved. The authors say the same weak resilience is what attackers exploit. The rest, comparing U.S. and EU rules, is for IAPP members only.",
+          "key_terms": [
+            {
+              "term": "Operational resilience",
+              "definition": "Keeping critical services running through disruption, a legal duty for EU financial firms under DORA."
+            }
+          ],
+          "people_or_groups": "Natallia Karniyevich (McDermott Will & Schulte); Müge Fazlioglu (IAPP).",
+          "compliance_lesson": "Plan for outages regardless of cause. An outage at a major cloud provider is a third-party risk scenario your continuity plan should include."
+        },
+        {
+          "date": "21 Dec",
+          "headline": "CalPrivacy launches recruitment for next executive director",
+          "original_url": "https://iapp.org/news/a/calprivacy-launches-recruitment-for-next-executive-director",
+          "author": "Lexie White",
+          "summary": "California's privacy agency is hiring a new head as Tom Kemp leaves in January, and recently ruled against two data brokers for not registering under the Delete Act.",
+          "details": "What happened The board voted unanimously on 17 December to start the search and will update before its 20 January 2027 meeting. Members debated government versus tech experience and whether to wait for governor-elect Xavier Becerra. The agency is also missing a deputy director of enforcement. It recently issued decisions against data brokers AmeriList and The Data Guru Group.",
+          "key_terms": [
+            {
+              "term": "Delete Act",
+              "definition": "California law requiring data brokers to register and, from 2026, honour a single deletion request platform."
+            }
+          ],
+          "people_or_groups": "CalPrivacy board (Chair Jennifer Urban, Drew Liebert, Alastair Mactaggart); Tom Kemp.",
+          "compliance_lesson": "Regulators keep enforcing during leadership changes. If you buy or sell personal data in California, check broker registration."
+        },
+        {
+          "date": "18 Dec",
+          "headline": "Notes from the IAPP Canada: New Lawful Access Act sparks concerns over rejected safeguards",
+          "original_url": "https://iapp.org/news/a/notes-from-the-iapp-canada-new-lawful-access-act-sparks-concerns-over-rejected-safeguards",
+          "author": "Kris Klein (opinion)",
+          "summary": "Canada's Bill C-22, the Lawful Access Act 2026, became law on 16 December after the Senate dropped its proposed safeguards.",
+          "details": "Police get a new court order for subscriber information at a lower evidence standard; police and CSIS can, without a warrant, make a provider confirm whether someone is a customer. A companion law lets the Public Safety Minister, with the Intelligence Commissioner's approval, order \"electronic service providers\" (broader than telecoms) to build interception capability, and require up to six months of metadata retention, which could include cell tower data. Rejected: annual reporting, an encryption clarification, and per-obligation proportionality findings. Klein expects a Charter challenge in 2027 and notes VPN provider Windscribe left Canada rather than keep logs.",
+          "key_terms": [
+            {
+              "term": "Lawful access",
+              "definition": "Legal powers for police and intelligence to obtain communications data."
+            },
+            {
+              "term": "Metadata",
+              "definition": "Data about communications (who, when, where), not the content."
+            },
+            {
+              "term": "Data retention mandate",
+              "definition": "A legal duty to keep data for a set period."
+            }
+          ],
+          "people_or_groups": "Kris Klein (nNovation), Parliament of Canada, CSIS, Windscribe.",
+          "compliance_lesson": "Data retention duties clash with data minimisation. Companies serving Canada must record a legal basis for any retained metadata and secure it as a high-value target."
+        }
+      ]
+    },
+    {
+      "id": "certin",
+      "name": "CERT-In",
+      "url": "https://www.cert-in.org.in/s2cMainServlet?pageid=PUBADVLIST02&year=2026",
+      "kind": "India's national CERT, advisories",
+      "coverage": "Latest: CIAD-2026-0067, 21 December 2026",
+      "intro": "CERT-In (Indian Computer Emergency Response Team, under MeitY) issues advisories (CIAD numbers). New since our last edition: a high-severity advisory for Apple products. For anyone working in India, CERT-In matters legally: its April 2022 Directions require reporting listed cyber incidents within six hours and keeping logs for 180 days.",
+      "stories": [
+        {
+          "date": "21 Dec",
+          "headline": "CIAD-2026-0067: Multiple vulnerabilities in Apple products",
+          "original_url": "https://www.cert-in.org.in/s2cMainServlet?pageid=PUBVLNOTES02&VLCODE=CIAD-2026-0067",
+          "author": "CERT-In",
+          "summary": "High severity. Flaws across iOS, iPadOS, macOS, watchOS, tvOS, visionOS, Xcode and Safari could allow code execution, privilege escalation or data leaks. Update to the latest versions.",
+          "details": "Details Affected: iOS and iPadOS before 27.3 and before 26.7.4, macOS Golden Gate before 27.3, Sequoia before 15.8.4, Tahoe before 26.7.4, and tvOS, watchOS, visionOS, Xcode and Safari before 27.3. CERT-In lists CVE-2026-112579, -132383, -132473 and -132556 and says Apple's pages have the full list. Bug types include input validation, access control, integer overflow, race conditions, type confusion and memory safety. Apple's 27.3.1 update on 22 December (see The Hacker News page) adds a fix for a suspected zero-day, so go straight to the newest version.",
+          "key_terms": [
+            {
+              "term": "CIAD",
+              "definition": "CERT-In's advisory numbering."
+            }
+          ],
+          "people_or_groups": "CERT-In; Apple.",
+          "compliance_lesson": "In India, a compromise of an organisation's devices may fall under CERT-In's six-hour reporting rule. Keep device patch status where your incident team can find it."
+        },
+        {
+          "date": "18 Dec",
+          "headline": "CIAD-2026-0066: Multiple vulnerabilities in Oracle products",
+          "original_url": "https://www.cert-in.org.in/s2cMainServlet?pageid=PUBVLNOTES02&VLCODE=CIAD-2026-0066",
+          "author": "CERT-In",
+          "summary": "Critical. Oracle's December Critical Patch Update affects Database Server, E-Business Suite, Fusion Middleware, PeopleSoft, JD Edwards, Siebel, Solaris, VirtualBox and more.",
+          "details": "Some flaws can be exploited remotely without authentication, leading to code execution, data theft or modification, or denial of service. Fix: apply Oracle's updates and move off unsupported versions. The headline flaw is Oracle24Shell (see BleepingComputer). Indian banks and government departments run large Oracle estates, which is why CERT-In rates this Critical.",
+          "key_terms": [],
+          "people_or_groups": "CERT-In, Oracle.",
+          "compliance_lesson": "RBI and SEBI cyber frameworks expect timely patching of critical advisories; keep CERT-In advisory references in your patch records as evidence."
+        },
+        {
+          "date": "17 Dec",
+          "headline": "CIAD-2026-0065: Multiple vulnerabilities in SAP products",
+          "original_url": "https://www.cert-in.org.in/s2cMainServlet?pageid=PUBVLNOTES02&VLCODE=CIAD-2026-0065",
+          "author": "CERT-In",
+          "summary": "Critical. About 70 CVEs across about 40 SAP products, including NetWeaver ABAP, HANA, Commerce Cloud, BTP Kyma API Gateway and BusinessObjects.",
+          "details": "Flaw types: missing authorization, improper certificate validation, memory corruption, server-side template injection, code injection, SSRF, XSS, open redirect, DLL hijacking and information disclosure. One SAP NetWeaver authentication bypass (CVE-2026-120017) is already on CISA KEV. Fix: apply SAP's December security notes.",
+          "key_terms": [
+            {
+              "term": "Server-side template injection",
+              "definition": "User input is evaluated by a server template engine, often leading to code execution."
+            }
+          ],
+          "people_or_groups": "CERT-In, SAP.",
+          "compliance_lesson": "ERP systems hold financial records, so SAP flaws are SOX/financial-reporting control risks too."
+        },
+        {
+          "date": "9 Dec",
+          "headline": "CIAD-2026-0064: Multiple vulnerabilities in Microsoft products",
+          "original_url": "https://www.cert-in.org.in/s2cMainServlet?pageid=PUBADVLIST02&year=2026",
+          "author": "CERT-In",
+          "summary": "December Patch Tuesday, which Krebs says fixed over 1,300 flaws and which included NemesIIS.",
+          "details": "See the Krebs and BleepingComputer pages for detail.",
+          "key_terms": [],
+          "people_or_groups": "CERT-In, Microsoft.",
+          "compliance_lesson": "Map advisory dates to your patch timelines to show regulators response speed."
+        },
+        {
+          "date": "4 Dec",
+          "headline": "CIAD-2026-0063: Advancing cryptographic security in the era of AI and quantum computing",
+          "original_url": "https://www.cert-in.org.in/s2cMainServlet?pageid=PUBVLNOTES02&VLCODE=CIAD-2026-0063",
+          "author": "CERT-In",
+          "summary": "Critical. India's national PQC playbook: inventory cryptography, prioritise public-facing systems, move to TLS 1.3 with hybrid post-quantum key exchange, and follow a four-phase plan.",
+          "details": "For everyone: inventory algorithms, certificates, keys and protocols; find RSA, Diffie-Hellman and ECC use; assess exposure to long-term interception; set time-bound plans; build crypto agility; work with vendors; test hybrid set-ups first. For website operators, hosts and CAs: move certificate chains off ECDSA P-256 to P-384 or higher, upgrade to TLS 1.3 with the hybrid group X25519MLKEM768, automate certificates with ACME, and watch Merkle Tree Certificates. Four phases: immediate (portals, public APIs, VPNs, regulated or long-retention data), near term (internal PKI, code and firmware signing, HSM and KMS roots, e-signing), mid term (service mTLS, databases, SSO tokens, B2B links), long term (legacy, OT and IoT). Algorithms: ML-KEM-1024, ML-DSA-87, LMS or XMSS for firmware signing, AES-256, SHA-384 or SHA-512, run alongside classical algorithms during transition.",
+          "key_terms": [
+            {
+              "term": "ML-KEM / ML-DSA",
+              "definition": "NIST's standard post-quantum key exchange (FIPS 203) and signature (FIPS 204) algorithms."
+            },
+            {
+              "term": "Hybrid key exchange",
+              "definition": "Combining a classical and a post-quantum algorithm so security holds if either survives."
+            },
+            {
+              "term": "X25519MLKEM768",
+              "definition": "The hybrid TLS group already supported by major browsers."
+            }
+          ],
+          "people_or_groups": "CERT-In, CISA and NSA (joint guidance cited), SISA.",
+          "compliance_lesson": "Pair this with Dark Reading's CISO story: same deadlines (the 15 March 2027 browser change), same first step (inventory)."
+        },
+        {
+          "date": "20 Nov",
+          "headline": "CIAD-2026-0062: Abuse of business payment workflows and AI-driven agentic offensive frameworks",
+          "original_url": "https://www.cert-in.org.in/s2cMainServlet?pageid=PUBVLNOTES02&VLCODE=CIAD-2026-0062",
+          "author": "CERT-In",
+          "summary": "Attackers change vendor or beneficiary records and let legitimate payment processes pay them, while agentic AI frameworks automate the intrusion.",
+          "details": "Targets include providers handling government-linked payments and payout platforms. Agentic frameworks automate reconnaissance, build exploits from software updates, run parallel tasks and adapt when blocked. Recommendations: limit provider privilege over payment records; verify beneficiary changes independently (call back on a known number); separate client environments; monitor record changes alongside privileged activity. Report incidents to CERT-In within six hours; report fraud at cybercrime.gov.in or helpline 1930.",
+          "key_terms": [
+            {
+              "term": "Business email compromise / payment diversion",
+              "definition": "Fraud that redirects legitimate payments to attacker accounts."
+            },
+            {
+              "term": "Segregation of duties",
+              "definition": "No single person or system can both change a beneficiary and approve payment to it."
+            }
+          ],
+          "people_or_groups": "CERT-In.",
+          "compliance_lesson": "This is an internal financial control issue as much as a cyber one: maker-checker on vendor master data changes is the fix."
+        }
+      ]
+    },
+    {
+      "id": "krebs",
+      "name": "Krebs on Security",
+      "url": "https://krebsonsecurity.com/",
+      "kind": "Investigative cybercrime journalism",
+      "coverage": "2 to 21 December 2026",
+      "intro": "Brian Krebs writes long investigative pieces about cybercrime and the people behind it. New on 21 December: U.S. charges against two alleged ShinyHunters founders and the Dutch murder-for-hire hearing.",
+      "stories": [
+        {
+          "date": "21 Dec",
+          "headline": "Alleged ShinyHunters members indicted as murder-for-hire details emerge",
+          "original_url": "https://krebsonsecurity.com/2026/12/alleged-shinyhunters-members-indicted-as-murder-for-hire-details-emerge/",
+          "author": "Brian Krebs",
+          "summary": "The U.S. charged French nationals Adel El Mainy and Raphael Lenoir as BreachForums founders and ShinyHunters members, while Dutch prosecutors say Pepijn van der Stap led the group and tried to have El Mainy and researcher Austin Larsen killed.",
+          "details": "The charges Prosecutors allege El Mainy (\"Yuro\") and Lenoir (\"Hollow\") helped found BreachForums, recruited affiliates and sold stolen data, took part in 2020 and 2021 intrusions at more than 60 companies, and that El Mainy extorted at least 30 victims from 2023 to 2025. Both were arrested in France in June 2025. The Dutch case Dutch prosecutors allege van der Stap (\"Umbreon\") led ShinyHunters from March 2025 to September 2026 and between 10 and 13 September tried to hire killers, sharing photos of the targets. He denies it, calls himself a paid \"digital handyman\" and admitted holding over 15 million euros in crypto. Krebs suggests, as inference, that he leaked the French suspects' booking photos. Background ShinyHunters is behind the 2024 Snowflake thefts (about 165 customers), the 2025 Salesforce and Salesloft Drift campaigns and, Krebs reports, the 2026 Canvas breach. All allegations are unproven.",
+          "key_terms": [
+            {
+              "term": "BreachForums",
+              "definition": "A forum for selling and leaking stolen data, repeatedly seized and relaunched."
+            },
+            {
+              "term": "Indictment",
+              "definition": "A formal criminal charge; not a conviction."
+            }
+          ],
+          "people_or_groups": "Adel El Mainy; Raphael Lenoir; Pepijn van der Stap; Austin Larsen; U.S. DOJ; Dutch prosecutors.",
+          "compliance_lesson": "Many of this group's breaches used stolen SaaS integration tokens, the same pattern as this week's Ivanti and Click incidents. Review OAuth app grants in Salesforce, Microsoft 365 and Google Workspace."
+        },
+        {
+          "date": "15 Dec",
+          "headline": "AI attack tools are making margin calls on tech debt",
+          "original_url": "https://krebsonsecurity.com/2026/12/ai-attack-tools-are-making-margin-calls-on-tech-debt/",
+          "author": "Brian Krebs",
+          "summary": "ARTEX, an AI autonomous pentest tool released on GitHub in July and pulled in October, now lives on in dozens of copies. It wins by chaining known weaknesses, not zero-days, and it is behind much of this month's breach wave.",
+          "details": "How ARTEX works An unskilled operator connects it to accounts with large language model providers (China-based models with weaker guardrails are favoured), types a goal in plain language, and the tool launches several AI agents that probe the target and its suppliers: exploiting unpatched systems, password spraying, scanning employees' public code commits for leaked API keys, then chaining small misconfigurations into admin control. The FBI (IC3 PSA261205) says it is especially good at finding forgotten systems: partner portals, mobile backends, legacy services and other business units' apps. Copies include CyberStrikeAI and Cairn. Evidence Infrawatch: 81 U.S. government servers web-shelled in under 13 hours, 24 hours after Microsoft's NemesIIS patch. Censys: nearly 1.5 million exposed Microsoft servers, with only a low single-digit percentage patched the day after. Huntress: one agent ran 270+ commands in under an hour. Hunt Intelligence (Chris Ueland) estimates 5 to 10% of targets are breached and tracked about 12,000 ARTEX IPs in 30 days. Snorre Fagerland (NorForge) found open Cairn panels where agents shared findings on a \"blackboard\". Voices Patrick Gray (Risky Business): many assumed attacks at this scale would need an army of humans. Chris Krebs (former CISA director): criminal and state actors now share the same tooling. The White House NSPM-19 (11 Dec) calls for removing internet exposure that is not operationally necessary.",
+          "key_terms": [
+            {
+              "term": "Tech debt",
+              "definition": "Old shortcuts and neglected systems that cost more over time; here, attackers \"collect\" on it."
+            },
+            {
+              "term": "Password spraying",
+              "definition": "Trying a few common passwords against many accounts to avoid lockouts."
+            },
+            {
+              "term": "Behavioural detection",
+              "definition": "Detecting attacks by what they do (bursts of commands, disabled tools) instead of known indicators."
+            }
+          ],
+          "people_or_groups": "Brian Krebs, FBI IC3, Infrawatch, Censys, Huntress, Hunt Intelligence (Chris Ueland), NorForge (Snorre Fagerland), Patrick Gray, Chris Krebs.",
+          "compliance_lesson": "The single most useful GRC action this week: a complete external attack surface inventory, including acquired companies, with an owner for every exposed system."
+        },
+        {
+          "date": "11 Dec",
+          "headline": "Sanctioned exchange Cryptomus rebrands, embraces botnet model",
+          "original_url": "https://krebsonsecurity.com/2026/12/sanctioned-exchange-cryptomus-rebrands-embraces-botnet-model/",
+          "author": "Brian Krebs",
+          "summary": "The UK-sanctioned crypto payment processor Cryptomus (later Heleket) is becoming \"Enigmoss\", with infrastructure built to switch brands and domains automatically when seized.",
+          "details": "History: Xeltox Enterprises, Certa Payments, Cryptomus, Heleket (2025), now Enigmoss. Canada fined Xeltox/Cryptomus a record CAD 176 million in October 2025 for anti-money-laundering failures, including Iran-linked payments and unreported suspicious transactions tied to ransomware and darknet markets. TRM Labs counted over USD 7 billion processed since 2022. The UK sanctioned it on 8 October 2026 for payments benefiting the Russian state. The botnet-style trick: dozens of payment domains registered in bursts, new \"Enigmoss Project API v4\" SDKs on GitHub, npm, PyPI and Packagist, and a fallback domain (tavrion.org) so that if a payment domain is seized, merchant servers automatically fetch a new one and change the checkout brand. Investigator Richard Sanders, who mapped it with small test payments, got an OFAC subpoena and was denied a licence to keep testing.",
+          "key_terms": [
+            {
+              "term": "KYC",
+              "definition": "Know your customer: identity checks required by anti-money-laundering law."
+            },
+            {
+              "term": "OFAC",
+              "definition": "The U.S. Treasury office that enforces sanctions."
+            },
+            {
+              "term": "Takedown resilience",
+              "definition": "Designing infrastructure to survive domain seizures, a technique borrowed from botnets."
+            }
+          ],
+          "people_or_groups": "Cryptomus / Heleket / Enigmoss, FINTRAC (Canada), UK sanctions authorities, TRM Labs, Richard Sanders, Tavrion Ltd.",
+          "compliance_lesson": "Developer packages can carry sanctions risk: an npm or PyPI dependency that routes payments to a sanctioned entity is a compliance breach. Screen payment SDKs in vendor reviews."
+        },
+        {
+          "date": "8 Dec",
+          "headline": "Microsoft patches 1,300+ flaws, warns of Exchange zero-day",
+          "original_url": "https://krebsonsecurity.com/2026/12/microsoft-patches-1300-flaws-warns-of-exchange-zero-day/",
+          "author": "Brian Krebs",
+          "summary": "December Patch Tuesday fixed over 1,300 vulnerabilities, Microsoft's second-largest ever, and warned of an unpatched Outlook Web Access bug under attack.",
+          "details": "This is the release that contained the NemesIIS fix. The volume reflects AI-assisted bug discovery on the defenders' side, which also means more patch diffs for attackers to reverse.",
+          "key_terms": [
+            {
+              "term": "Patch Tuesday",
+              "definition": "Microsoft's monthly update day, the second Tuesday."
+            }
+          ],
+          "people_or_groups": "Microsoft.",
+          "compliance_lesson": "Patch volume this large breaks manual processes; risk-based prioritisation (KEV, exposure) is no longer optional."
+        },
+        {
+          "date": "2 Dec",
+          "headline": "Lawmakers probe data security at ID verification firms",
+          "original_url": "https://krebsonsecurity.com/2026/12/lawmakers-probe-data-security-at-id-verification-firms/",
+          "author": "Brian Krebs",
+          "summary": "After the IDScan.net breach exposed scans of over 153 million driver's licences, members of Congress are questioning ID verification vendors.",
+          "details": "A study found many vendors do not disclose how they handle and retain ID images. Age verification laws are pushing more ID scans into more hands.",
+          "key_terms": [
+            {
+              "term": "Data minimisation",
+              "definition": "Collect and keep only what you need."
+            }
+          ],
+          "people_or_groups": "U.S. Congress, IDScan.net.",
+          "compliance_lesson": "Retention limits for identity documents should be contractual with KYC vendors."
+        }
+      ]
+    },
+    {
+      "id": "dd",
+      "name": "Darknet Diaries",
+      "url": "https://darknetdiaries.com/",
+      "kind": "Podcast, true stories",
+      "coverage": "Latest episode: 15 December 2026",
+      "intro": "No new episode since 15 December. Jack Rhysider's podcast tells true stories from the dark side of the internet. It publishes about twice a month, so there is one new episode.",
+      "stories": [
+        {
+          "date": "15 Dec",
+          "headline": "EP 184: NoirNet 2",
+          "original_url": "https://darknetdiaries.com/episode/184/",
+          "author": "Jack Rhysider",
+          "summary": "A 35-minute holiday special: the office is empty, but someone is still inside the company's servers, and a sysadmin stays late to find them.",
+          "details": "Tagged incident response. The episode page gives only the description and Jack's festive intro noting that the internet does not take holidays. It fits the week: the SANS Internet Storm Center ran a diary on holiday incident response authority, and attackers deliberately time intrusions for when staff are away. Sponsors: Incogni and Maze.",
+          "key_terms": [
+            {
+              "term": "Dwell time",
+              "definition": "How long an attacker stays undetected inside a network."
+            }
+          ],
+          "people_or_groups": "Jack Rhysider.",
+          "compliance_lesson": "Before any holiday: confirm on-call rotas, who can authorise shutting systems down, and that logging and alerting reach a human."
+        }
+      ]
+    },
+    {
+      "id": "dbir",
+      "name": "Verizon DBIR",
+      "url": "https://www.verizon.com/business/resources/reports/dbir/",
+      "kind": "Annual breach research",
+      "coverage": "2026 edition (incidents 1 Nov 2024 to 31 Oct 2025)",
+      "intro": "The Data Breach Investigations Report is Verizon's yearly analysis of thousands of real incidents and breaches. It is annual, so nothing changes day to day, but it is the best reference for explaining why this week's news looks the way it does.",
+      "stories": []
+    }
+  ],
+  "glossary": [
+    {
+      "term": "CVE",
+      "definition": "Common Vulnerabilities and Exposures: a unique ID for a publicly known flaw."
+    },
+    {
+      "term": "CVSS",
+      "definition": "Common Vulnerability Scoring System, 0 to 10 severity. Note the version (3.1 or 4.0)."
+    },
+    {
+      "term": "KEV",
+      "definition": "CISA's catalog of vulnerabilities confirmed exploited in the wild."
+    },
+    {
+      "term": "RCE",
+      "definition": "Remote code execution: running commands on a system from across the network."
+    },
+    {
+      "term": "Pre-auth / unauthenticated",
+      "definition": "Exploitable without logging in."
+    },
+    {
+      "term": "Zero-day",
+      "definition": "A flaw exploited before a fix exists."
+    },
+    {
+      "term": "IoC",
+      "definition": "Indicator of compromise: a file hash, domain or artefact showing an attack."
+    },
+    {
+      "term": "C2",
+      "definition": "Command and control: the server attackers use to steer malware."
+    },
+    {
+      "term": "Persistence",
+      "definition": "Techniques that keep attacker access after reboots or patches."
+    },
+    {
+      "term": "Lateral movement",
+      "definition": "Moving from the first compromised machine to others."
+    },
+    {
+      "term": "Supply chain attack",
+      "definition": "Reaching victims through a trusted vendor, package or update."
+    },
+    {
+      "term": "Agentic AI attack",
+      "definition": "AI agents that plan and carry out intrusion steps with little human input (ARTEX, Cairn)."
+    },
+    {
+      "term": "NIS2",
+      "definition": "EU directive on cybersecurity for essential and important entities, with incident reporting and management liability."
+    },
+    {
+      "term": "CRA",
+      "definition": "EU Cyber Resilience Act: security requirements and vulnerability reporting for products."
+    },
+    {
+      "term": "DPDP Act",
+      "definition": "India's Digital Personal Data Protection Act, 2023, with Rules phasing in to about May 2027."
+    },
+    {
+      "term": "CERT-In Directions (2022)",
+      "definition": "Indian rules requiring incident reporting within six hours and 180-day log retention."
+    },
+    {
+      "term": "GDPR Article 32 / 33 / 34",
+      "definition": "Security of processing; notifying regulators within 72 hours; notifying affected people."
+    },
+    {
+      "term": "SEC 8-K Item 1.05",
+      "definition": "U.S. rule to disclose material cyber incidents within four business days of a materiality decision."
+    },
+    {
+      "term": "Shared responsibility model",
+      "definition": "Split of security duties between a cloud provider and its customer."
+    },
+    {
+      "term": "Risk register",
+      "definition": "The documented list of risks, owners, controls and decisions."
+    },
+    {
+      "term": "Service principal",
+      "definition": "The identity an app uses in Entra ID; it signs in with a secret or certificate, not a password."
+    },
+    {
+      "term": "Client secret",
+      "definition": "A password-like string an app uses to prove its identity."
+    },
+    {
+      "term": "Non-human identity",
+      "definition": "Any account used by software, not a person: service principals, API keys, bots."
+    },
+    {
+      "term": "Path traversal",
+      "definition": "Using ../ in a file path to escape the intended folder."
+    },
+    {
+      "term": "Pig butchering",
+      "definition": "A long-con investment scam that builds trust before taking money."
+    }
+  ]
+}
