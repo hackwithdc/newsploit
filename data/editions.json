@@ -1,5 +1,23 @@
 [
   {
+    "date": "2026-12-22",
+    "day": "Tuesday, 22 December 2026",
+    "headline": "Stolen app secrets, not passwords, opened Microsoft 365 tenants through Ivanti and Click",
+    "dek": "Attackers got hold of the secrets that Ivanti's cloud service desk and the ClickDimensions marketing platform use to connect to customers' Microsoft 365. They signed in as those apps, with no password or MFA prompt, and read mail and directories. Microsoft says AI tooling drove the work. Both vendors pulled their services offline.",
+    "url": "editions/2026-12-22/",
+    "news": 61,
+    "must": 21,
+    "sources": 13,
+    "kev": 19,
+    "top": [
+      "Microsoft links Ivanti credential abuse to suspected AI-assisted Storm-3429 campaign",
+      "ClickDimensions takes platform offline as hackers abuse app secrets across 18 tenants",
+      "Apple patches iPhone zero-day vulnerability suspected of exploitation in targeted attacks",
+      "Ivanti takes cloud ITSM offline after attackers use stolen credentials to access Microsoft 365",
+      "Nearly 5,000 fake AI agent skills flood skills.sh rankings to spread a Windows infostealer"
+    ]
+  },
+  {
     "date": "2026-12-21",
     "day": "Monday, 21 December 2026",
     "headline": "AI attack kits turned one IIS patch into a two-week breach wave",
