@@ -66,7 +66,7 @@ def compose(d):
     lines = [f"**{d['day']}** · {len(real)} stories from {len(d['sources'])} sources, each one explained.", "",
              f"## {f['headline']}", "", f["dek"], "", f"[Read the lead story and the full edition]({url})", "",
              "## What to do today", ""]
-    lines += [f"- **{a}.** {b}" for a, b in f["todo"]]
+    lines += [f"- **{a}.** {b}" for a, b, *_ in f["todo"]]
     if top:
         lines += ["", "## Must know, and new", ""]
         lines += [f"- {x['t']} *({s.get('short') or s['name']})*" for s, x in top]
