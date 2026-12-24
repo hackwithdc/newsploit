@@ -167,8 +167,8 @@ footer{border-top:1px solid var(--line);padding-block:24px 40px;font-size:13px;l
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 @media(max-width:700px){.mast .tag .x{display:none}.tl ol{grid-template-columns:minmax(0,1fr);gap:2px}.tl li{display:block;margin-bottom:10px}.tl b{display:block}.brand i{display:none}.sitenav{gap:0 16px}}
 </style>
-<link rel="stylesheet" href="../../assets/hack.css?v=fa228749">
-<script src="../../assets/icons.js?v=fa228749"></script><script src="../../assets/art.js?v=fa228749"></script><script src="../../assets/sources.js?v=fa228749"></script><script src="../../assets/whoswho.js?v=fa228749"></script><script src="../../assets/morning.js?v=fa228749" defer></script>
+<link rel="stylesheet" href="../../assets/hack.css?v=742721dd">
+<script src="../../assets/icons.js?v=742721dd"></script><script src="../../assets/art.js?v=742721dd"></script><script src="../../assets/sources.js?v=742721dd"></script><script src="../../assets/whoswho.js?v=742721dd"></script><script src="../../assets/morning.js?v=742721dd" defer></script>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
 <body>
@@ -311,7 +311,7 @@ const front=`<section class="view" id="v-front"><div class="band"><div class="wr
 <p class="key">Built from the news text: a country lights up when a news item names it or its people. It is a map of today's reporting, not a live attack feed.</p></div>
 <div class="nr-top">
  <div class="nr-lead">
-  ${window.npArt?`<figure class="nr-hero">${npArt(F.headline+"\n"+F.dek)}<figcaption>Illustration: ${esc(npArtType(F.headline+"\n"+F.dek))}</figcaption></figure>`:""}
+  ${window.npCover?`<div class="nr-hero">${npCover(F.headline,F.dek,{lead:true})}</div>`:""}
   <span class="kick">${esc(F.kicker)}</span>
   <h2>${esc(F.headline)}</h2>
   <p class="dek">${esc(F.dek)}</p>
@@ -336,7 +336,7 @@ const front=`<section class="view" id="v-front"><div class="band"><div class="wr
  </aside>
 </div>
 <div class="nr-sh"><h3>Latest news</h3><div class="nr-filt" role="group" aria-label="Show"><button type="button" data-nf="all" aria-pressed="true">All</button><button type="button" data-nf="must" aria-pressed="false">Must know</button><button type="button" data-nf="new" aria-pressed="false">New</button></div></div>
-<div class="nr-grid">${byDate.map((x,i)=>{const p=pri(x),f=fresh(x),m=META[x.sid]||{};return `<a class="nr-card" href="#${x.sid}" data-go="${x.sid}-${x.ix}" data-p="${p?p[0]:""}" data-f="${f?f[0]:""}" data-rid="${x.sid}-${x.ix}" style="--c:${m.color||"var(--hot)"}"${i>=12?" hidden data-more":""}><button type="button" class="ckt" data-rid="${x.sid}-${x.ix}" aria-label="Mark as read" title="Mark as read">✓</button>${window.npArt?`<span class="thumb">${npArt(x.t+"\n"+(x.sum||""))}</span>`:""}<span class="src">${esc(sname(x.sid))}</span><h4>${esc(x.t)}</h4><p>${esc(x.simple||x.sum)}</p><span class="m">${p&&p[0]==="must"?`<span class="tg must">Must know</span>`:""}<span>${esc(x.d)}</span><span>· ${Math.max(1,Math.round(words(x)/230))} min read</span></span></a>`}).join("")}</div>
+<div class="nr-grid">${byDate.map((x,i)=>{const p=pri(x),f=fresh(x),m=META[x.sid]||{};return `<a class="nr-card" href="#${x.sid}" data-go="${x.sid}-${x.ix}" data-p="${p?p[0]:""}" data-f="${f?f[0]:""}" data-rid="${x.sid}-${x.ix}" style="--c:${m.color||"var(--hot)"}"${i>=12?" hidden data-more":""}><button type="button" class="ckt" data-rid="${x.sid}-${x.ix}" aria-label="Mark as read" title="Mark as read">✓</button>${window.npCover?`<span class="thumb">${npCover(x.t,x.sum)}</span>`:""}<span class="src">${esc(sname(x.sid))}</span><h4>${esc(x.t)}</h4><p>${esc(x.simple||x.sum)}</p><span class="m">${p&&p[0]==="must"?`<span class="tg must">Must know</span>`:""}<span>${esc(x.d)}</span><span>· ${Math.max(1,Math.round(words(x)/230))} min read</span></span></a>`}).join("")}</div>
 <button class="btn nr-more" type="button">Show all ${real.length} news items</button>
 ${KEV?`<div class="sect"><div class="hd"><h3>Exploited in the wild · CISA KEV</h3><a href="#${KEV.id}">See all ${KEV.kevt.length} entries, explained ▸</a></div>
 <p class="key" style="margin:0 0 14px">Flaws the US government has confirmed attackers are using right now. If you run one of these products, patch it first.</p>
@@ -477,7 +477,7 @@ if(window.npWho)document.querySelectorAll(".nr-lead .dek,.nr-lead .simple,.nr-le
  const max=rank.length?rank[0][1].length:1;
  side.innerHTML=`<p class="label">Countries in today's news</p><div class="ranks">${rank.slice(0,12).map(([n,L])=>`<button type="button" class="rk" data-n="${esc(n)}"><span>${esc(n==="United States of America"?"United States":n)}</span><i style="--w:${Math.round(L.length/max*100)}%"></i><b>${L.length}</b></button>`).join("")}</div><div class="list"></div>`;
  side.querySelectorAll(".rk").forEach(b=>b.addEventListener("click",()=>pick(b.dataset.n)));
- fetch(ROOT+"assets/world.json?v=fa228749").then(r=>r.json()).then(W=>{
+ fetch(ROOT+"assets/world.json?v=742721dd").then(r=>r.json()).then(W=>{
   const byN=Object.fromEntries(W.c.map(c=>[c.n,c]));
   box.innerHTML=`<svg viewBox="0 0 ${W.w} ${W.h}" role="img" aria-label="World map of countries named in today's news"><defs><radialGradient id="mg"><stop offset="0" style="stop-color:var(--hot);stop-opacity:.9"/><stop offset="1" style="stop-color:var(--hot);stop-opacity:0"/></radialGradient><linearGradient id="swg" x1="0" x2="1"><stop offset="0" style="stop-color:var(--hot);stop-opacity:0"/><stop offset=".85" style="stop-color:var(--hot);stop-opacity:.16"/><stop offset="1" style="stop-color:var(--hot);stop-opacity:0"/></linearGradient><pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M24 0H0V24" fill="none" style="stroke:var(--line)" stroke-width=".5"/></pattern></defs>
 <path d="${W.sphere}" class="sph"/><path d="${W.sphere}" fill="url(#grid)" opacity=".6"/>
@@ -511,5 +511,5 @@ const close=()=>{p.classList.remove("on");try{localStorage.setItem("htn-sub",Dat
 if(!seen)setTimeout(()=>p.classList.add("on"),2500);
 p.querySelector(".x").addEventListener("click",close);p.querySelector(".later").addEventListener("click",close);
 p.addEventListener("click",e=>{if(e.target===p)close()});addEventListener("keydown",e=>{if(e.key==="Escape")close()});
-document.querySelectorAll("form.sub").forEach(f=>f.addEventListener("submit",()=>{try{localStorage.setItem("htn-sub","yes")}catch(e){};setTimeout(()=>{p.classList.remove("on");f.innerHTML='<p style="margin:0;font-size:18px"><b>Almost done.</b> A Buttondown tab just opened to confirm your signup. Then check your inbox (and spam folder) for a confirmation email and click the link in it. No email within a few minutes? Try again or check the address.</p>'},300)}))}</script><script src="../../assets/hack.js?v=fa228749" defer></script></body>
+document.querySelectorAll("form.sub").forEach(f=>f.addEventListener("submit",()=>{try{localStorage.setItem("htn-sub","yes")}catch(e){};setTimeout(()=>{p.classList.remove("on");f.innerHTML='<p style="margin:0;font-size:18px"><b>Almost done.</b> A Buttondown tab just opened to confirm your signup. Then check your inbox (and spam folder) for a confirmation email and click the link in it. No email within a few minutes? Try again or check the address.</p>'},300)}))}</script><script src="../../assets/hack.js?v=742721dd" defer></script></body>
 </html>

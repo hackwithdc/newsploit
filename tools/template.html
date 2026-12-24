@@ -311,7 +311,7 @@ const front=`<section class="view" id="v-front"><div class="band"><div class="wr
 <p class="key">Built from the news text: a country lights up when a news item names it or its people. It is a map of today's reporting, not a live attack feed.</p></div>
 <div class="nr-top">
  <div class="nr-lead">
-  ${window.npArt?`<figure class="nr-hero">${npArt(F.headline+"\n"+F.dek)}<figcaption>Illustration: ${esc(npArtType(F.headline+"\n"+F.dek))}</figcaption></figure>`:""}
+  ${window.npCover?`<div class="nr-hero">${npCover(F.headline,F.dek,{lead:true})}</div>`:""}
   <span class="kick">${esc(F.kicker)}</span>
   <h2>${esc(F.headline)}</h2>
   <p class="dek">${esc(F.dek)}</p>
@@ -336,7 +336,7 @@ const front=`<section class="view" id="v-front"><div class="band"><div class="wr
  </aside>
 </div>
 <div class="nr-sh"><h3>Latest news</h3><div class="nr-filt" role="group" aria-label="Show"><button type="button" data-nf="all" aria-pressed="true">All</button><button type="button" data-nf="must" aria-pressed="false">Must know</button><button type="button" data-nf="new" aria-pressed="false">New</button></div></div>
-<div class="nr-grid">${byDate.map((x,i)=>{const p=pri(x),f=fresh(x),m=META[x.sid]||{};return `<a class="nr-card" href="#${x.sid}" data-go="${x.sid}-${x.ix}" data-p="${p?p[0]:""}" data-f="${f?f[0]:""}" data-rid="${x.sid}-${x.ix}" style="--c:${m.color||"var(--hot)"}"${i>=12?" hidden data-more":""}><button type="button" class="ckt" data-rid="${x.sid}-${x.ix}" aria-label="Mark as read" title="Mark as read">✓</button>${window.npArt?`<span class="thumb">${npArt(x.t+"\n"+(x.sum||""))}</span>`:""}<span class="src">${esc(sname(x.sid))}</span><h4>${esc(x.t)}</h4><p>${esc(x.simple||x.sum)}</p><span class="m">${p&&p[0]==="must"?`<span class="tg must">Must know</span>`:""}<span>${esc(x.d)}</span><span>· ${Math.max(1,Math.round(words(x)/230))} min read</span></span></a>`}).join("")}</div>
+<div class="nr-grid">${byDate.map((x,i)=>{const p=pri(x),f=fresh(x),m=META[x.sid]||{};return `<a class="nr-card" href="#${x.sid}" data-go="${x.sid}-${x.ix}" data-p="${p?p[0]:""}" data-f="${f?f[0]:""}" data-rid="${x.sid}-${x.ix}" style="--c:${m.color||"var(--hot)"}"${i>=12?" hidden data-more":""}><button type="button" class="ckt" data-rid="${x.sid}-${x.ix}" aria-label="Mark as read" title="Mark as read">✓</button>${window.npCover?`<span class="thumb">${npCover(x.t,x.sum)}</span>`:""}<span class="src">${esc(sname(x.sid))}</span><h4>${esc(x.t)}</h4><p>${esc(x.simple||x.sum)}</p><span class="m">${p&&p[0]==="must"?`<span class="tg must">Must know</span>`:""}<span>${esc(x.d)}</span><span>· ${Math.max(1,Math.round(words(x)/230))} min read</span></span></a>`}).join("")}</div>
 <button class="btn nr-more" type="button">Show all ${real.length} news items</button>
 ${KEV?`<div class="sect"><div class="hd"><h3>Exploited in the wild · CISA KEV</h3><a href="#${KEV.id}">See all ${KEV.kevt.length} entries, explained ▸</a></div>
 <p class="key" style="margin:0 0 14px">Flaws the US government has confirmed attackers are using right now. If you run one of these products, patch it first.</p>
