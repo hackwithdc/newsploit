@@ -359,14 +359,13 @@ const dbirHTML=D.dbir_html||"";
 const pad=n=>String(n).padStart(2,"0");
 const rdItem=(x,i,n)=>{const p=pri(x),f=fresh(x);return `<button class="rd-it${p?" p-"+p[0]:""}" style="--d:${Math.min(i,12)*40}" type="button" id="${x.sid}-${i}" data-i="${i}" role="tab" aria-selected="false" data-must="${p&&p[0]==="must"?1:0}" data-q="${esc((x.t+" "+x.sum+" "+x.by).toLowerCase())}">
 <span class="rd-n">${pad(i+1)}</span><span class="rd-tx"><span class="rd-tl">${esc(x.t)}</span><span class="rd-mt">${p?`<em class="tg ${p[0]}">${p[1]}</em>`:""}${f?`<em class="tg ${f[0]}">${f[1]}</em>`:""}<span>${esc(x.d)}</span><span>· ${Math.max(1,Math.round(words(x)/230))} min</span></span></span><span class="rd-ck" title="Mark as read" aria-hidden="true">✓</span></button>`};
-const rdPane=x=>{const tb=[["news","The news"]].concat(x.terms&&x.terms.length?[["terms","Terms ("+x.terms.length+")"]]:[]).concat(x.who?[["who","People"]]:[]).concat(x.grc?[["grc","GRC lesson"]]:[]);
+const whoLink=n=>{const W=window.NP_WHO||[];const key=n.replace(/\(.*?\)/g,"").trim();const hit=W.find(e=>e[0].split("|").some(z=>z.toLowerCase()===key.toLowerCase()||key.toLowerCase().startsWith(z.toLowerCase()+" ")));return hit?`<a class="rd-chip" href="{{ROOT}}start.html#who=${encodeURIComponent(hit[0].split("|")[0])}" title="${esc(hit[2])}">${esc(n)} <i>›</i></a>`:`<span class="rd-chip">${esc(n)}</span>`};
+const rdPane=x=>{const people=(x.who||"").replace(/\.$/,"").split(/;\s*/).map(z=>z.trim()).filter(Boolean);
 return `<div class="rd-top"><span class="rd-pos"></span><div class="rd-bar"><i></i></div><button type="button" class="rd-mark" aria-pressed="false"><b aria-hidden="true">✓</b><span>Mark as read</span></button></div>${tags(x)}<h3>${esc(x.t)}</h3><div class="by">${esc(x.d)}${yr(x.d)} · ${esc(x.by)}</div>
-${x.simple?`<div class="simple"><b>In simple words</b><p>${esc(x.simple)}</p></div>`:""}<p class="rd-sum"><b>In short:</b> ${esc(x.sum)}</p>
-<div class="rd-tabs" role="tablist">${tb.map(([k,l],j)=>`<button type="button" role="tab" data-tab="${k}" aria-selected="${!j}">${l}</button>`).join("")}</div>
-<div class="rd-panel on" data-p="news">${x.body.join("")}</div>
-${x.terms&&x.terms.length?`<div class="rd-panel" data-p="terms"><dl>${x.terms.map(([a,b])=>`<dt>${esc(a)}</dt><dd>${esc(b)}</dd>`).join("")}</dl></div>`:""}
-${x.who?`<div class="rd-panel" data-p="who"><p>${esc(x.who)}</p></div>`:""}
-${x.grc?`<div class="rd-panel grc" data-p="grc"><p>${esc(x.grc)}</p></div>`:""}
+<section class="rd-s rd-what"><h5>What happened</h5><p class="rd-lead">${esc(x.simple||x.sum)}</p>
+${x.body&&x.body.length?`<details class="rd-more"><summary>Read the technical details</summary>${x.simple?`<p>${esc(x.sum)}</p>`:""}${x.body.join("")}</details>`:""}</section>
+${x.grc?`<section class="rd-s rd-grc"><h5>What it teaches · GRC view</h5><p>${esc(x.grc)}</p></section>`:""}
+${people.length||(x.terms&&x.terms.length)?`<section class="rd-s rd-ppl"><h5>People and technology</h5>${people.length?`<div class="rd-chips2">${people.map(whoLink).join("")}</div>`:""}${x.terms&&x.terms.length?`<dl class="rd-terms">${x.terms.map(([a,b])=>`<div><dt>${esc(a)}</dt><dd>${esc(b)}</dd></div>`).join("")}</dl>`:""}</section>`:""}
 <div class="acts"><button class="btn rd-prev" type="button">← Previous</button><button class="btn pri rd-next" type="button">Next news →</button><button class="btn noteb" type="button">✎ Add to my notes</button><a class="btn" href="${esc(x.u)}" target="_blank" rel="noopener">Original ↗</a></div>`};
 const deckHTML=s=>{const must=s.st.filter(x=>(pri(x)||[])[0]==="must").length;return `<div class="band"><div class="wrap deck rd" data-sid="${s.id}">
 <div class="rd-tools"><div class="rd-chips" role="group" aria-label="Show"><button type="button" data-f="all" aria-pressed="true">All <b>${s.st.length}</b></button>${must?`<button type="button" data-f="must" aria-pressed="false">Must know <b>${must}</b></button>`:""}<button type="button" data-f="unread" aria-pressed="false">Unread <b class="rd-un">${s.st.length}</b></button></div>
@@ -423,7 +422,7 @@ main.querySelectorAll(".deck").forEach(el=>{
  const paintRead=()=>{let c=0;items.forEach(it=>{const r=!!readM[it.id];it.classList.toggle("read",r);if(r)c++});el.querySelector(".rd-rc").textContent=c;el.querySelector(".rd-un").textContent=items.length-c};
  const vis=()=>items.filter(it=>!it.hidden);
  const paintMark=()=>{const m=pane.querySelector(".rd-mark");if(m&&k>=0){const r=npRead.has(items[k].id);m.classList.toggle("on",r);m.setAttribute("aria-pressed",r);m.querySelector("span").textContent=r?"Read":"Mark as read"}};
- addEventListener("np-read",()=>{paintRead();paintMark()});
+ addEventListener("np-read",()=>{paintRead();paintMark();if(filt==="unread")apply()});
  const place=()=>{if(narrow.matches&&k>=0)items[k].after(pane);else if(pane.parentNode!==grid)grid.appendChild(pane)};
  const set=(n,quiet,scroll)=>{if(n<0||n>=items.length)return;if(!quiet&&n!==k&&window.npSound)npSound("swipe");
   if(narrow.matches&&n===k&&!quiet){items[k].setAttribute("aria-selected","false");items[k].classList.remove("on");pane.classList.remove("on");k=-1;place();return}
