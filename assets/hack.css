@@ -1048,3 +1048,18 @@ a.rd-chip i{font-style:normal;color:var(--blue);font-weight:800}
 .rd-terms dt{font-weight:700;color:var(--ink)}
 .rd-terms dd{margin:0;color:var(--body)}
 @media(max-width:600px){.rd-lead{font-size:18px}.rd-terms div{grid-template-columns:1fr;gap:2px}}
+
+/* ===== sticky top menu ===== */
+header.mast{position:sticky!important;top:0;z-index:60!important;transition:box-shadow .2s}
+header.mast.stuck{box-shadow:0 4px 18px -12px rgba(0,0,0,.35)}
+header.mast.stuck .tag{display:none}
+header.mast.stuck .bar{padding-block:8px}
+html{scroll-padding-top:calc(var(--mh,64px) + 12px)}
+@media(min-width:901px){.snav{top:var(--mh,64px)!important;height:calc(100vh - var(--mh,64px))!important}}
+@media(max-width:700px){
+ header.mast.stuck .bar{flex-wrap:nowrap;gap:10px}
+ header.mast.stuck .brand b,header.mast.stuck .brand i{display:none}
+ header.mast.stuck .sitenav{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;gap:4px 14px}
+ header.mast.stuck .sitenav::-webkit-scrollbar{display:none}
+ header.mast.stuck .sitenav>*{flex:none}
+}
