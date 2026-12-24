@@ -56,7 +56,7 @@
       '<div class="mb-in"><div class="mb-l">' +
       '<p class="mb-hi"><span class="mb-cup">' + I(g[0]) + '</span>' + g[1] + '</p>' +
       '<h2>Your cyber news for ' + esc(D.day.replace(/ \d{4}$/, "")) + '</h2>' +
-      '<p class="mb-sub">Grab a coffee. Today there are <b>' + total + ' news items</b> from ' + E.S.length + ' sources, and <b>' + must.length + ' are must-know</b>. ' +
+      '<p class="mb-sub">Grab a coffee. Today there are <b>' + real.filter(function (x) { return !(E.isRep && E.isRep(x)); }).length + ' new news items</b> from ' + E.S.length + ' sources, and <b>' + must.length + ' are must-know</b>. ' +
       'Your briefing covers the ' + top.length + ' that matter most, in simple words, in about <b>' + mins + ' minutes</b>.</p>' +
       '<div class="mb-btns"><button type="button" class="btn pri mb-start">' + (bdone && bdone < top.length ? "Continue my briefing (" + bdone + "/" + top.length + ")" : bdone >= top.length ? "Go through the briefing again" : "Start my morning briefing") + '</button>' +
       '<button type="button" class="btn mb-quiz">' + I("quiz") + ' ' + (q ? "Quiz: " + q.score + "/" + q.of + " · try again" : "1-minute quiz") + '</button></div></div>' +

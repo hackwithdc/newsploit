@@ -51,7 +51,11 @@ def compose(d):
     ed = dt.date.fromisoformat(d["date"])
     url = f"{SITE}editions/{d['date']}/"
     f = d["front"]
-    real = [(s, x) for s in d["sources"] for x in s["st"] if not ROUND.match(x["t"])]
+    sys.path.insert(0, str(ROOT / "tools"))
+    from build import mark_repeats
+    mark_repeats(d)
+    real = [(s, x) for s in d["sources"] for x in s["st"]
+            if not ROUND.match(x["t"]) and (x.get("update") or not x.get("seen"))]
     hot = [(s, x) for s, x in real if priority(x, s["id"]) == "must" and (age(x["d"], ed) or 0) <= 3]
     # take one story per source in turn, so the list is not all from one site
     by_src = {}
@@ -69,7 +73,7 @@ def compose(d):
     lines += [f"- **{a}.** {b}" for a, b, *_ in f["todo"]]
     if top:
         lines += ["", "## Must know, and new", ""]
-        lines += [f"- {x['t']} *({s.get('short') or s['name']})*" for s, x in top]
+        lines += [f"- {x['t']} (original reporting: [{s.get('short') or s['name']}]({x['u']}))" for s, x in top]
     lines += ["", "## Read by source", ""]
     for s in d["sources"]:
         n = len([x for x in s["st"] if not ROUND.match(x["t"])])
@@ -77,8 +81,9 @@ def compose(d):
                 else "the annual breach report" if s.get("dbir")
                 else f"{n} {'news item' if n == 1 else 'news items'}")
         lines.append(f"- [{s['name']}]({url}#{s['id']}): {what}")
-    lines += ["", "Every news item links to its original source. Terms explained and GRC lessons are newsploit's own; "
-              "they are not legal advice. [How we make newsploit](" + SITE + "method.html)"]
+    lines += ["", "newsploit writes short summaries, with AI help, of reporting by the sources above. The reporting "
+              "belongs to them, and every news item links to the original. Terms explained and GRC lessons are "
+              "newsploit's own and are not legal advice. [How we make newsploit](" + SITE + "method.html)"]
     subject = f"newsploit, {ed.strftime('%-d %B')}: {f['headline']}"
     return subject, "\n".join(lines) + "\n"
 

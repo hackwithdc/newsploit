@@ -50,7 +50,7 @@ Security analysts, SOC teams, GRC and compliance professionals, students prepari
 
 ## How it's made
 
-Each edition is researched and written with AI assistance from the original sources, then reviewed and approved by the editor before it is published here and sent by email. Every claim links back to the source it came from.
+Each edition is researched and written with AI assistance from the original sources, then approved by the editor before it is published here and sent by email. Every claim links back to the source it came from.
 
 ```
 editions/YYYY-MM-DD/     one folder per edition: edition.json (the source data),

@@ -1063,3 +1063,18 @@ html{scroll-padding-top:calc(var(--mh,64px) + 12px)}
  header.mast.stuck .sitenav::-webkit-scrollbar{display:none}
  header.mast.stuck .sitenav>*{flex:none}
 }
+
+/* credit line: newsploit wrote the summary, the source did the reporting */
+.rd .credit{font-size:14px;color:var(--soft);margin:2px 0 16px;line-height:1.5}
+.rd .credit b{color:var(--ink);font-weight:600}
+.rd .credit a{color:var(--hot);font-weight:600;text-decoration:underline;text-underline-offset:3px}
+
+/* news that already ran in an earlier edition */
+.tg.seen{background:transparent;color:var(--soft);border:1px dashed var(--line)}
+.rd-sep{margin:14px 4px 6px;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--soft);border-top:1px solid var(--line);padding-top:12px}
+.rd-it:has(.tg.seen){opacity:.72}
+.rd-upd{border:1px solid var(--line);border-left:3px solid var(--hot);border-radius:8px;padding:10px 14px;margin:0 0 16px;background:var(--panel)}
+.rd-upd b{display:block;font-size:13px;letter-spacing:.04em;text-transform:uppercase;color:var(--hot);margin-bottom:4px}
+.rd-upd p{margin:0;font-size:15px;line-height:1.55}
+.rd-upd.rep{border-left-color:var(--soft)}
+.rd-upd.rep b{color:var(--soft)}
