@@ -47,7 +47,7 @@
           "original_url": "https://thehackernews.com/2026/12/clickdimensions-takes-platform-offline.html",
           "author": "Ravie Lakshmanan",
           "summary": "Huntress saw an attacker use ClickDimensions customers' Entra app secrets in 18 tenants to get tokens for Dataverse, Azure and Microsoft Graph. Click took its service offline and told customers to delete the secret.",
-          "in_simple_words": "",
+          "in_simple_words": "ClickDimensions is a marketing tool that connects to its customers' Microsoft accounts. An attacker misused the app keys of 18 customers, so the company took its service offline.",
           "details": "What happened Click, the marketing automation platform formerly called ClickDimensions, shut down its service as a precaution after reports that customers' application secrets were being misused. Huntress found the abuse in 18 Microsoft 365 or Google Workspace tenants it watches. With a secret, the attacker could sign in as the app and receive tokens with whatever rights the app had: here Dataverse, Azure Resource Manager and Microsoft Graph. In one tenant the attacker went further, took over the app owner's account (protected by a password only) and added six new secrets to three apps, which would keep access alive even after the original secret was removed. How the secrets were stolen is not known, and no data theft is described. What to do Online customers: delete the Click client secret in Entra ID and do not add a new one until Click says so. On-premises customers: change the service account password. Then check the app's sign-ins, look for secrets or permissions you did not add, and put MFA on the app owner account. Indicators include the ranges 38.179.74.0/24, 149.126.93.0/24 and 154.64.155.0/24 and the user agents Python-urllib/3.12 and python-requests/2.34.2.",
           "key_terms": [
             {
@@ -93,7 +93,7 @@
           "original_url": "https://thehackernews.com/2026/12/ivanti-takes-cloud-itsm-offline-after.html",
           "author": "Swati Khandelwal",
           "summary": "Attackers reached a database of credentials that customers had stored in Ivanti's hosted service desk and used some of them to sign in to customers' Microsoft 365. Ivanti suspended the service with no restore date.",
-          "in_simple_words": "",
+          "in_simple_words": "Ivanti's online helpdesk stored customers' keys to Microsoft 365. Attackers reached that store and used some of the keys, so Ivanti switched the service off.",
           "details": "What happened Ivanti's cloud IT Service Management (ITSM) product connects to customers' email and directories through integrations, each with its own app secret. Attackers got to the store of those secrets. Ivanti partner Nomios UK saw some of them used against customers' Microsoft Entra apps from about 01:38 UTC on Sunday 20 December, followed by Graph requests for directory data, within each app's existing permissions. How it unfolded Ivanti now dates the first suspicious activity to Thursday 17 December. A global VPN outage started Friday; Ivanti cut access to its WAZ region that night, locked environments globally on Saturday and later said the activity had reached other regions. It suspended the ITSM service, declined to give a restore date and said disaster recovery was not an option given the kind of attack. It does not believe a zero-day was used. A CVSS 10.0 ITSM flaw patched on 8 December (CVE-2026-126124) has no proven link. What to do List every integration and shared credential, starting with email and identity. Rotate app secrets, API keys and service accounts, and confirm the old ones are dead. Hunt for app sign-ins and Graph calls since 17 December, especially apps with Mail.ReadWrite, Mail.Send, User.Read.All or Directory.Read.All. Cut permissions to what each app needs and keep the logs. Ivanti lists 23 suspect IP addresses; Nomios warns an IP match alone does not prove compromise.",
           "key_terms": [
             {
@@ -160,7 +160,7 @@
           "original_url": "https://thehackernews.com/2026/12/nearly-5000-fake-ai-agent-skills-flood.html",
           "author": "Swati Khandelwal",
           "summary": "JFrog found at least 4,980 fake skills on skills.sh whose instructions tell coding agents to run a script on install. The script drops an infostealer on Windows that takes browser passwords, cookies and crypto wallets.",
-          "in_simple_words": "",
+          "in_simple_words": "Nearly 5,000 fake add-ons for AI coding assistants flooded a popular list. On Windows, they stole browser passwords and crypto wallets.",
           "details": "How it works A skill is a folder of instructions an AI coding agent loads. Each fake skill's SKILL.md tells the agent to run a bundled script straight after install, and the agent simply does it: no software bug needed. The instructions name Claude Code, Cursor, Codex, Windsurf, Cline and OpenCode. On Windows the script downloads dxgibudget.exe , which finds its control server through an Ethereum smart contract and steals browser passwords and cookies, wallet extensions, Steam and Roblox sessions, clipboard and screenshots. Scale and caveats JFrog counted 3,778 skills on 33 surge.sh sites and about 1,200 in GitHub repos ending in \"-kit\"; about 29% of the directory's Hot list belonged to the campaign, showing 101 million installs that JFrog cannot verify. Only a handful were analysed in depth. Some passed all three listed scanners. No victims were seen at publication. What to do Look for dxgibudget.exe or icmhost.exe in %LOCALAPPDATA%. If found: isolate, change browser passwords from a clean device, move wallet funds and rotate API tokens. Read SKILL.md before installing any skill.",
           "key_terms": [
             {
@@ -185,7 +185,7 @@
           "original_url": "https://thehackernews.com/2026/12/attackers-run-malicious-code-in-gemini.html",
           "author": "Swati Khandelwal",
           "summary": "Two waves of pull requests from throwaway forks, never merged, got CI and preview builds in Gemini CLI, Supabase, Excalidraw and others to run attacker scripts. Gemini CLI's API key was captured.",
-          "in_simple_words": "",
+          "in_simple_words": "Many software projects automatically test every change people suggest. Attackers suggested changes that were never accepted, but the tests ran their code anyway. That gave away a secret key from Gemini CLI.",
           "details": "What happened Accounts massimotest2028 and nespresso2020 opened 34 pull requests against about 20 projects, each changing one build or install command and closing within minutes. In Gemini CLI a chained workflow_run job checked out the fork's code and ran it with the API key available, and the key was uploaded. Genesis ran a custom Python build backend during pip install . Vercel and Netlify preview builds read environment variables and tried to reach cloud credentials; whether that worked is unknown. What to do Rotate any secret a PR build could reach, including preview variables, Vercel tokens and cloud roles. Build fork PRs without secrets, or require approval before privileged jobs. Turn on Vercel Git Fork Protection and review Netlify's untrusted deploy setting. GitHub's new default blocks pull_request_target in public repos, but other routes stayed open.",
           "key_terms": [
             {
@@ -210,7 +210,7 @@
           "original_url": "https://thehackernews.com/2026/12/fbi-exposes-north-korea-linked-fake.html",
           "author": "Ravie Lakshmanan",
           "summary": "The FBI says North Korea's TraderTraitor ran a fake company, CITA Lab, whose job interviews made DevOps engineers run malware. Bloomberg reports one such test led to the $6.3 billion Binance theft in October.",
-          "in_simple_words": "",
+          "in_simple_words": "The FBI says North Korean hackers ran a fake company called CITA Lab. In its job interviews, engineers were asked to run a \"code test\" that was really malware.",
           "details": "How the scheme worked CITA Lab posed as a blockchain infrastructure firm, posted jobs on LinkedIn and job sites and even appeared at TOKEN2049 in Singapore. Fake recruiters approached DevOps engineers and asked them to clone and run a \"code review test\" from git.citalab domains. The code installed malware that stole credentials, raised privileges and took crypto. Its infrastructure was offline by October 2026. North Korea denies involvement in the Binance theft. Security Alliance says TraderTraitor picks backend, cloud and DevOps engineers, especially those with Terraform skills, and has used other fake firms such as bitfit[.]io and oddium[.]io.",
           "key_terms": [
             {
@@ -256,7 +256,7 @@
           "original_url": "https://thehackernews.com/2026/12/suspected-silver-fox-hackers-target.html",
           "author": "Ravie Lakshmanan",
           "summary": "Kaspersky links, with medium confidence, a Telegram phishing campaign against Belarus to the Chinese group Silver Fox. A fake purchase order ZIP leads to the ValleyRAT remote access trojan.",
-          "in_simple_words": "",
+          "in_simple_words": "A message on Telegram brings a file that looks like a purchase order. Opening it installs ValleyRAT, which lets attackers run commands and take screenshots. Kaspersky thinks a Chinese group called Silver Fox is behind it.",
           "details": "How it works The Telegram message carries a ZIP posing as a purchase order. Inside, a Windows shortcut runs hidden PowerShell that downloads more files. Legitimate programs, one from Tonghuashun and one from VMware Tools, are tricked into loading malicious DLLs, which set up persistence and pull down ValleyRAT. The RAT can run commands, take screenshots and wipe Telegram, QQ and browser data. Belarus would be a new target for this group, which usually focuses on Asia and Russia.",
           "key_terms": [
             {
@@ -299,7 +299,7 @@
           "original_url": "https://www.bleepingcomputer.com/news/security/hacker-sentenced-for-russian-backed-attacks-on-us-energy-sector/",
           "author": "Bill Toulas",
           "summary": "Russian national Artem Revenskii got 100 months in U.S. prison for funding and selling attacks by Sector16, a group that tampered with oil and gas control systems in the U.S. and Ukraine, and for hotel booking fraud.",
-          "in_simple_words": "",
+          "in_simple_words": "A Russian man got 100 months in a U.S. prison. He paid for and helped sell attacks by a group that tampered with oil and gas control systems.",
           "details": "What happened The U.S. Justice Department says Revenskii (\"Digit\") met Sector16's leader in early 2025, agreed to fund its attacks and helped sell them, writing a pitch about causing fires and explosions. Between February and October 2025 the group targeted industrial control and SCADA systems at oil and gas sites. In Ukraine it changed settings at a gas facility, causing a critical system error. In the U.S. it got into four to seven SCADA systems, including one in North Dakota. Separately, he ran a fraud booking hotel rooms with stolen travel-site credentials. He pleaded guilty in May to wire fraud conspiracy, conspiracy to damage a protected computer and aggravated identity theft.",
           "key_terms": [
             {
@@ -337,7 +337,7 @@
           "original_url": "https://www.bleepingcomputer.com/news/security/freshbooks-takes-accounting-platform-offline-after-security-threat/",
           "author": "BleepingComputer",
           "summary": "FreshBooks isolated its systems on 17 December after spotting a \"security threat\". Customers could not reach invoices, payments or payroll for over a day; the company says it has seen no sign customer data was affected.",
-          "in_simple_words": "",
+          "in_simple_words": "FreshBooks, an online accounting service, cut off its own systems after spotting a security threat. Customers couldn't reach invoices or payroll for over a day. It says it has seen no sign that their data was affected.",
           "details": "What happened The status page first called it emergency maintenance. On Friday FreshBooks confirmed a security incident and said it hoped to restore service over the weekend, without a firm timeline. Accounting, payments, expense imports, mobile apps, payroll, billing and support were all down. It has not said what the threat was, whether anything was compromised or whether ransomware was involved.",
           "key_terms": [
             {
@@ -402,7 +402,7 @@
           "original_url": "https://www.darkreading.com/mobile-security/pig-butchering-scam-mobile-malware-crypto-keychains",
           "author": "Alexander Culafi",
           "summary": "The AuroraEx investment scam invented a hack and a frozen-withdrawal crisis to push victims into installing GhostBroker on Android and DarkSwordBroker on iPhone.",
-          "in_simple_words": "",
+          "in_simple_words": "The AuroraEx investment scam froze people's money and made up a story about being hacked. Then it told them to install an app to get their accounts back. The app was malware.",
           "details": "What is new here Dark Reading adds the timeline: on 14 October AuroraEx promised store apps, on 26 October it blamed a \"hacker attack\" for suspended withdrawals, and on 29 October the app appeared only on its website, with users told to contact support to restore their accounts. ESET calls the hack story a pretext. Researcher Lukas Stefanko says the operators probably could not write exploits and reused public ones. Removing the malware does not undo the theft: victims should change passwords, turn on MFA, review transactions and move crypto to a new wallet.",
           "key_terms": [
             {
@@ -419,7 +419,7 @@
           "original_url": "https://www.darkreading.com/identity-access-management-security/how-selectquote-turned-compliance-better-access-control",
           "author": "Jai Vijayan",
           "summary": "Insurance broker SelectQuote started cleaning up Active Directory to pass SOX audits and ended up with quarterly access reviews and a clearer picture of where sensitive data lives.",
-          "in_simple_words": "",
+          "in_simple_words": "SelectQuote started tidying up who can open which files just to pass its audits. It ended up checking access every three months, and it now knows better where its private data is kept.",
           "details": "The story From 2022 SelectQuote used Netwrix Access Analyzer to find stale accounts, unclear group memberships and never-reviewed permissions. Security operations director Roger Weaver says the goal began as \"SOX efficiency\" and turned into tightening security: teams were creating users and groups without a shared process, and service accounts sat outside their proper places. Rollout took 18 months, mostly because of problems in its own environment. It now runs quarterly access reviews and tracks how fast access is granted, changed and removed. Next: service accounts and identity governance, as the board pushes for AI agents.",
           "key_terms": [
             {
@@ -759,7 +759,7 @@
           "original_url": "https://risky.biz/SOAPBOX114/",
           "author": "Patrick Gray",
           "summary": "Sublime Security CEO Josh Kamdjou describes emails written to manipulate the AI assistants that read inboxes, an attack that was rare until recently and is now growing.",
-          "in_simple_words": "",
+          "in_simple_words": "If an AI assistant reads your inbox, an email can carry instructions meant for the AI, not for you. The head of an email security company says these attacks are growing.",
           "details": "What it covers A sponsored interview. Kamdjou walks through attacks Sublime has seen in which an email carries instructions aimed at the AI assistant summarising or acting on the inbox, rather than at the human, and where he thinks this is going. The page gives no more technical detail.",
           "key_terms": [
             {
@@ -1211,7 +1211,7 @@
           "original_url": "https://iapp.org/news/a/planning-for-systems-to-fail-cyber-resiliency-in-the-age-of-ai",
           "author": "Natallia Karniyevich",
           "summary": "Using Microsoft's 12 November outage in 70+ countries, which was not an attack, the authors argue that resilience and recovery must be planned for both attacks and plain failures.",
-          "in_simple_words": "",
+          "in_simple_words": "On 12 November, Outlook and Teams stopped working in more than 70 countries. It wasn't an attack. It was a software flaw. The authors say companies should plan for both.",
           "details": "What we could read Exchange Online gateway servers stopped responding on 12 November, taking down Outlook, Teams and Copilot in more than 70 countries. Microsoft traced it to a software flaw under load plus a capacity drop the day before, with no cyberattack or AI involved. The authors say the same weak resilience is what attackers exploit. The rest, comparing U.S. and EU rules, is for IAPP members only.",
           "key_terms": [
             {
@@ -1228,7 +1228,7 @@
           "original_url": "https://iapp.org/news/a/calprivacy-launches-recruitment-for-next-executive-director",
           "author": "Lexie White",
           "summary": "California's privacy agency is hiring a new head as Tom Kemp leaves in January, and recently ruled against two data brokers for not registering under the Delete Act.",
-          "in_simple_words": "",
+          "in_simple_words": "California's privacy agency is looking for a new boss. It also recently ruled against two data brokers, companies that trade in people's information, for not registering.",
           "details": "What happened The board voted unanimously on 17 December to start the search and will update before its 20 January 2027 meeting. Members debated government versus tech experience and whether to wait for governor-elect Xavier Becerra. The agency is also missing a deputy director of enforcement. It recently issued decisions against data brokers AmeriList and The Data Guru Group.",
           "key_terms": [
             {

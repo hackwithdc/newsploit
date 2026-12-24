@@ -198,6 +198,25 @@ Do not use emoji anywhere: not in headlines, summaries, "In simple words" lines,
 - Every news item gets its own page at `editions/<date>/n/<source>-<n>/` with share buttons,
   and goes into `topics.html` (and `interview.html` if it has a tip) and `feed.xml`. `build.py` makes these; nothing to write.
 
+## "Guess first" question (4 to 6 items a day, not the top 5)
+
+Topics shows each topic as a short set of cards. A card with a `guess` asks the question
+before it shows the news, and the headline and "In simple words" text are the answer:
+
+```json
+"guess": {
+  "q": "Someone got into accounts on a games shop using an old database. How old?",
+  "o": ["A few weeks", "About a year", "More than ten years"],
+  "a": 2
+}
+```
+
+- Pick items from different topics. Items with a `quiz` don't need one.
+- `q`: one curious question under 25 words that doesn't give the answer away. A real situation
+  works well: "A website asks you to run a command to prove you're not a robot. Real or scam?"
+- `o`: 2 or 3 short answers. Exactly one is right, and the item's `simple` text must show why.
+- Never invent facts, never joke about victims, no scores and no blame.
+
 ## "What would you do?" question (required on each of the top 5)
 
 The morning briefing shows today's top 5 as swipeable cards, and each card ends with a

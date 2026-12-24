@@ -490,7 +490,8 @@ if(location.hash!=="#"+id)location.hash=id;setTimeout(()=>{const d=(window.newsp
 <input type="hidden" name="embed" value="1"><button type="submit">Subscribe free</button></form><button class="later" type="button">Maybe later</button></div></div>
 <script>{const p=document.getElementById("pop");let seen=null;try{seen=localStorage.getItem("htn-sub")}catch(e){}
 const close=()=>{p.classList.remove("on");try{localStorage.setItem("htn-sub",Date.now())}catch(e){}};
-if(!seen)setTimeout(()=>p.classList.add("on"),2500);
+const pop=()=>document.documentElement.classList.contains("mb-lock")?setTimeout(pop,2500):p.classList.add("on");
+if(!seen)setTimeout(pop,2500);
 p.querySelector(".x").addEventListener("click",close);p.querySelector(".later").addEventListener("click",close);
 p.addEventListener("click",e=>{if(e.target===p)close()});addEventListener("keydown",e=>{if(e.key==="Escape")close()});
 document.querySelectorAll("form.sub").forEach(f=>f.addEventListener("submit",()=>{try{localStorage.setItem("htn-sub","yes")}catch(e){};setTimeout(()=>{p.classList.remove("on");f.innerHTML='<p style="margin:0;font-size:18px"><b>Almost done.</b> A Buttondown tab just opened to confirm your signup. Then check your inbox (and spam folder) for a confirmation email and click the link in it. No email within a few minutes? Try again or check the address.</p>'},300)}))}</script><script src="{{ROOT}}assets/hack.js" defer></script></body>

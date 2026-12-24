@@ -38,6 +38,8 @@ TOPICS = [
 ]
 TOPIC_NAMES = {k: n for k, n, _, _ in TOPICS} | {"other": "Other news"}
 TOPIC_ABOUT = {k: a for k, _, a, _ in TOPICS} | {"other": "Podcasts, big changes and news that doesn't fit one kind of attack."}
+TOPIC_ICON = {"ransomware": "lock", "vulnerability": "bug", "breach": "door", "phishing": "mail", "malware": "octagon",
+              "identity": "key", "policy": "scale", "ai": "zap", "other": "globe"}
 
 
 def topic_of(x):
@@ -168,12 +170,29 @@ def is_must(s, x):
     return priority(s["id"], x) == "must"
 
 
-def news_row(d, s, i, x, lead=False):
+DECK = 6  # cards in one topic's set
+
+
+def pick_cards(rows):
+    """The short set of cards for a topic: the newest news written in simple words, the ones with a question first."""
+    ready = [r for r in rows if r[3].get("simple")][:DECK * 2]
+    asks = [r for r in ready if r[3].get("guess") or r[3].get("quiz")]
+    keep = (asks + [r for r in ready if r not in asks])[:DECK]
+    return [r for r in ready if r in keep]
+
+
+def news_row(d, s, i, x, lead=False, card=False):
     """One news item in a topic: the headline, what happened in simple words, and where it came from."""
     simple = x.get("simple") or x.get("sum")
     tip = '<i class="ivt">Interview tip</i>' if x.get("interview") else ""
     cover = f'<span class="tpx-cv" data-t="{esc(x["t"])}" data-s="{esc(x.get("sum"))}"></span>' if lead else ""
-    return (f'<a class="tpx-row{" lead" if lead else ""}" href="editions/{d["date"]}/n/{s["id"]}-{i}/" data-ed="{d["date"]}" data-rid="{s["id"]}-{i}">{cover}'
+    ask = ""
+    if card:
+        kind = "guess" if x.get("guess") else "quiz" if x.get("quiz") else ""
+        ask = f' data-card="{kind}" data-s="{esc(x.get("sum"))}" data-day="{day_name(d)}"'
+        if kind:
+            ask += f' data-ask="{esc(json.dumps(x[kind], ensure_ascii=False))}"'
+    return (f'<a class="tpx-row{" lead" if lead else ""}" href="editions/{d["date"]}/n/{s["id"]}-{i}/" data-ed="{d["date"]}" data-rid="{s["id"]}-{i}"{ask}>{cover}'
             f'<span class="tpx-tx"><strong><span class="ul">{esc(x["t"])}</span></strong><span class="tpx-p">{esc(simple)}</span>'
             f'<span class="tpx-by">{esc(s.get("short") or s["name"])}{tip}<i class="tpx-rd">Read</i></span></span></a>')
 
@@ -202,19 +221,21 @@ def build_topics(groups):
     for k in order:  # newest edition first, must-know news first within a day
         groups[k].sort(key=lambda r: (-dt.date.fromisoformat(r[0]["date"]).toordinal(), not is_must(r[1], r[3])))
     count = lambda n: f'{n} news item{"" if n == 1 else "s"}'
+    cards = {k: pick_cards(groups[k]) for k in order}
+    tone = "012120201"
     tiles = "".join(
-        f'<a class="tpx-tile" href="#{k}"><strong>{esc(TOPIC_NAMES[k])}</strong><span class="tpx-about">{esc(TOPIC_ABOUT[k])}</span>'
-        f'<span class="tpx-new"><em>Newest</em>{esc(groups[k][0][3]["t"])}</span><span class="tpx-n">{count(len(groups[k]))}</span></a>' for k in order)
-    rail = "".join(f'<a href="#{k}" data-k="{k}"><span>{esc(TOPIC_NAMES[k])}</span><b>{len(groups[k])}</b></a>' for k in order)
+        f'<a class="tpx-tile c{tone[n % 9]}" href="#{k}" data-ic="{TOPIC_ICON[k]}"><strong>{esc(TOPIC_NAMES[k])}</strong>'
+        f'<span class="tpx-new">{esc((cards[k] or groups[k])[0][3]["t"])}</span><span class="tpx-n">{len(cards[k])} cards</span></a>' for n, k in enumerate(order))
+    rail = "".join(f'<a href="#{k}/all" data-k="{k}"><span>{esc(TOPIC_NAMES[k])}</span><b>{len(groups[k])}</b></a>' for k in order)
     secs = []
     for n, k in enumerate(order):
         rows, nxt = groups[k], order[(n + 1) % len(order)]
         secs.append(
             f'<section class="tpx-sec" id="{k}" aria-labelledby="h-{k}"><header><h2 id="h-{k}" tabindex="-1">{esc(TOPIC_NAMES[k])}</h2><p>{esc(TOPIC_ABOUT[k])}</p>'
-            f'<div class="tpx-prog"><span>{count(len(rows))}</span><i><i></i></i></div></header>'
-            + by_day(rows, lambda d, s, i, x: news_row(d, s, i, x, x is rows[0][3]))
-            + f'<a class="tpx-next" href="#{nxt}"><span>Next topic</span><strong>{esc(TOPIC_NAMES[nxt])}</strong></a></section>')
-    body = (' class="w tpx"><div class="tpx-top"><div><h1>Topics</h1><p class="lede">Pick one kind of attack or change, and read only that.</p></div>'
+            f'<div class="tpx-prog"><span>{count(len(rows))}</span><i><i></i></i></div><a class="btn tpx-play" href="#{k}">Read as cards</a></header>'
+            + by_day(rows, lambda d, s, i, x: news_row(d, s, i, x, x is rows[0][3], any(x is c[3] for c in cards[k])))
+            + f'<a class="tpx-next" href="#{nxt}/all"><span>Next topic</span><strong>{esc(TOPIC_NAMES[nxt])}</strong></a></section>')
+    body = (' class="w tpx"><div class="tpx-top"><div><h1>Topics</h1><p class="lede">Pick a cover. Each one opens a few quick cards from the real news.</p></div>'
             '<label class="tpx-q"><span class="sr">Search all news</span><input type="search" placeholder="Search all news" autocomplete="off"></label></div>'
             f'<div class="tpx-tiles">{tiles}</div>'
             f'<div class="tpx-g"><nav class="tpx-rail" aria-label="Topics"><a class="tpx-back" href="#">All topics</a>{rail}</nav><div class="tpx-m">{"".join(secs)}</div></div>'
