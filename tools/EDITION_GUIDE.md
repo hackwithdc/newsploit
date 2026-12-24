@@ -186,15 +186,17 @@ Do not use emoji anywhere: not in headlines, summaries, "In simple words" lines,
 - **"Must know" is for action, not for every attack.** Set `"pri": "must"` on at most 5 to 6
   items: actively exploited flaws, zero-days, and breaches of services many readers use.
   Everything else is `"worth"` or `"learn"`. The page's "Today's top 5" is built from these.
-- **`"interview"`** on each must-know item: 2 to 3 sentences a student could say in an
-  interview: what happened, and which control or safety step would have helped.
+- **`"interview"`** on each must-know item, and on all 5 of Home's top 5: 2 to 3 sentences a
+  student could say in an interview: what happened, and which control or safety step would
+  have helped. Items that have it get an "Interview tip" mark, and `build.py` collects every
+  tip from every edition in `interview.html`. Write it to make sense on its own there.
 - **`"india"`** only where something true and specific can be said (a CERT-In rule, an Indian
   company or users affected, a DPDP or RBI angle). Leave it out otherwise. Never guess.
 - **`"primary"`**: `["Company's own notice", "https://…"]` when the affected company, CISA or a
   government body published its own statement or advisory, and its link came from a listing
   or article you read. Leave it out otherwise.
 - Every news item gets its own page at `editions/<date>/n/<source>-<n>/` with share buttons,
-  and goes into `topics.html` and `feed.xml`. `build.py` makes these; nothing to write.
+  and goes into `topics.html` (and `interview.html` if it has a tip) and `feed.xml`. `build.py` makes these; nothing to write.
 
 ## "What would you do?" question (required on each of the top 5)
 
