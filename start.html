@@ -1,5 +1,5 @@
 <!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><script>try{var t=localStorage.getItem("np-theme");document.documentElement.dataset.theme=["paper","briefing","broadsheet","desk"].indexOf(t)<0?"paper":t}catch(e){document.documentElement.dataset.theme="paper"}</script><link rel="icon" href="assets/favicon.svg" type="image/svg+xml"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Start here: security news basics · newsploit</title>
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet"><meta name="theme-color" content="#07060f"><link rel="stylesheet" href="assets/site.css?v=6a0b5ee1"><link rel="stylesheet" href="assets/hack.css?v=6a0b5ee1"></head><body>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet"><meta name="theme-color" content="#07060f"><link rel="stylesheet" href="assets/site.css?v=1d2707f1"><link rel="stylesheet" href="assets/hack.css?v=1d2707f1"></head><body>
 <header class="mast band"><div class="wrap"><div class="bar"><a class="brand" href="index.html" aria-label="newsploit home"><svg class="logo" width="30" height="30" viewBox="0 0 32 32" aria-hidden="true"><defs><linearGradient id="npg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" style="stop-color:var(--hot)"/><stop offset="1" style="stop-color:var(--blue)"/></linearGradient></defs><path class="lg-shield" d="M16 3.5 26 7.3v7.4c0 6.4-4.2 11.5-10 13.6-5.8-2.1-10-7.2-10-13.6V7.3z" fill="none" stroke="url(#npg)" stroke-width="2.2" stroke-linejoin="round"/><path class="lg-crack" d="M20.6 5.2l-1.5 2.9 2.1 1.3-1.3 2.4" fill="none" style="stroke:var(--blue)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path class="lg-chev" d="M10.8 12.6l3.8 3.3-3.8 3.3" fill="none" style="stroke:var(--hot)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path class="lg-cur" d="M16.4 20.2h4.8" style="stroke:var(--blue)" stroke-width="2.2" stroke-linecap="round"/></svg><b>news<span>ploit</span></b><i>DAILY BRIEF</i></a><nav class="sitenav" aria-label="Site"><a href="index.html">Home</a><a href="start.html" aria-current="page">Start here</a><a href="archive.html">Archive</a><a href="method.html">How we work</a><a href="about.html">About</a><a class="cta" href="subscribe.html">Subscribe free</a></nav></div></div></header><main class="w wide st-page"><p class="kicker">Start here</p><h1>New to security news? Start here.</h1>
 <p class="lede">Security news is full of company names and jargon. This page explains the basics in everyday words, so the daily news makes sense even if you're just starting out.</p>
 
@@ -44,7 +44,7 @@
 <div class="st-grid" id="stgrid"></div>
 
 <h2>Who's who: companies and organisations in the news</h2>
-<p>Every name below is also explained when you hover over or tap it inside the news.</p>
+<p>Tap <b>Breaches and news</b> on any company to see the real attacks it has suffered, with sources, and every newsploit news item that mentions it. These names are also explained when you hover over or tap them inside the news.</p>
 <label class="st-q"><span aria-hidden="true">⌕</span><input type="search" id="swq" placeholder="Search names, e.g. Ivanti" aria-label="Search companies and organisations"></label>
 <div class="st-who" id="stwho"></div>
 </main>
@@ -86,7 +86,28 @@ g.innerHTML=groups.map(function(gr){return '<div class="st-grp"><h3>'+e(gr)+'</h
 document.getElementById("stq").addEventListener("input",function(){var q=this.value.trim().toLowerCase();g.querySelectorAll(".st-card").forEach(function(c){c.hidden=q&&c.dataset.q.indexOf(q)<0});g.querySelectorAll(".st-grp").forEach(function(x){x.hidden=!x.querySelector(".st-card:not([hidden])")})});
 var W=(window.NP_WHO||[]).map(function(x,i){return [x[0].split("|")[0],x,i]}).sort(function(a,b){return a[0].localeCompare(b[0])});
 var w=document.getElementById("stwho");
-w.innerHTML=W.map(function(x){var r=x[1];return '<article class="st-wc" data-q="'+e((r[0]+" "+r[2]).toLowerCase())+'"><span class="k">'+e(r[1])+'</span><h4>'+e(x[0])+'</h4><p>'+e(r[2])+'</p>'+(r[3]?'<p class="st-like">'+e(r[3])+'</p>':"")+'</article>'}).join("");
+var BR=window.NP_BREACH||{};
+w.innerHTML=W.map(function(x){var r=x[1],nb=(BR[x[0]]||[]).length;return '<article class="st-wc" id="who-'+e(x[0].replace(/\W+/g,"-"))+'" data-q="'+e((r[0]+" "+r[2]).toLowerCase())+'"><span class="k">'+e(r[1])+'</span><h4>'+e(x[0])+'</h4><p>'+e(r[2])+'</p>'+(r[3]?'<p class="st-like">'+e(r[3])+'</p>':"")+'<button type="button" class="st-more" data-n="'+e(x[0])+'">Breaches and news →'+(nb?'<span class="st-n">'+nb+' past</span>':'')+'</button></article>'}).join("");
+var NEWS=null;
+function loadNews(){if(NEWS)return NEWS;NEWS=fetch("data/editions.json").then(function(r){return r.json()}).then(function(L){return Promise.all(L.map(function(ed){return fetch(ed.url+"daily-edition.json").then(function(r){return r.json()}).then(function(d){return {ed:ed,d:d}}).catch(function(){return null})}))}).then(function(A){return A.filter(Boolean)}).catch(function(){return []});return NEWS}
+function esc2(s){return String(s).replace(/[.*+?^${}()|[\]\\]/g,"\\$&")}
+var ov=null;function closeCo(){if(ov){ov.remove();ov=null;document.documentElement.classList.remove("mb-lock");if(location.hash.indexOf("#who=")===0)history.replaceState(null,"",location.pathname)}}
+function openCo(name){var row=W.find(function(x){return x[0]===name});if(!row)return;var r=row[1],past=BR[name]||[];closeCo();
+ ov=document.createElement("div");ov.className="mb-ov on";ov.setAttribute("role","dialog");ov.setAttribute("aria-modal","true");
+ ov.innerHTML='<div class="mb-sheet co"><button type="button" class="mb-x" aria-label="Close">✕</button><span class="k">'+e(r[1])+'</span><h3>'+e(name)+'</h3><p class="what">'+e(r[2])+'</p>'+(r[3]?'<p class="uses">'+e(r[3])+'</p>':'')+
+ '<h4>Past breaches and major attacks</h4>'+(past.length?'<ol class="co-tl">'+past.map(function(b){return '<li><span class="d">'+e(b[0])+'</span><b>'+e(b[1])+'</b><p>'+e(b[2])+'</p><a href="'+e(b[3])+'" target="_blank" rel="noopener">Source: '+e(b[4])+' ↗</a></li>'}).join("")+'</ol>':'<p class="co-none">We haven\'t found a well-documented breach of '+e(name)+' itself. Attacks on its products or customers appear below when newsploit covers them.</p>')+
+ '<h4>In newsploit</h4><div class="co-news"><p class="co-none">Searching past editions…</p></div></div>';
+ document.body.appendChild(ov);document.documentElement.classList.add("mb-lock");
+ ov.addEventListener("click",function(ev){if(ev.target===ov||ev.target.closest(".mb-x"))closeCo()});
+ var re=new RegExp("(^|[^\\w-])("+r[0].split("|").map(esc2).join("|")+")(?![\\w-])");
+ loadNews().then(function(A){if(!ov)return;var hits=[];A.forEach(function(o){(o.d.sources||[]).forEach(function(s){(s.stories||[]).forEach(function(x){if(/^(Also|Other|Earlier|Internet Storm Center)/.test(x.headline))return;if(re.test([x.headline,x.summary,x.in_simple_words||""].join(" ")))hits.push({ed:o.ed,s:s,x:x})})})});
+  var box=ov.querySelector(".co-news");
+  box.innerHTML=hits.length?'<ol class="co-tl">'+hits.slice(0,12).map(function(h){return '<li><span class="d">'+e(h.x.date)+' · '+e(h.s.name)+'</span><b>'+e(h.x.headline)+'</b><p>'+e(h.x.in_simple_words||h.x.summary)+'</p><a href="'+e(h.ed.url)+'#'+e(h.s.id)+'">Read it in the '+e(h.ed.day.replace(/^\w+, /,""))+' edition →</a></li>'}).join("")+'</ol>':'<p class="co-none">No newsploit news has mentioned '+e(name)+' yet.</p>'});
+}
+w.addEventListener("click",function(ev){var b=ev.target.closest(".st-more");if(b)openCo(b.dataset.n)});
+addEventListener("keydown",function(ev){if(ev.key==="Escape")closeCo()});
+function fromHash(){var m=location.hash.match(/^#who=(.+)$/);if(m)openCo(decodeURIComponent(m[1]))}
+addEventListener("hashchange",fromHash);fromHash();
 document.getElementById("swq").addEventListener("input",function(){var q=this.value.trim().toLowerCase();w.querySelectorAll(".st-wc").forEach(function(c){c.hidden=q&&c.dataset.q.indexOf(q)<0})});
 });
 </script>
@@ -112,4 +133,4 @@ const close=()=>{p.classList.remove("on");try{localStorage.setItem("htn-sub",Dat
 if(!seen)setTimeout(()=>p.classList.add("on"),2500);
 p.querySelector(".x").addEventListener("click",close);p.querySelector(".later").addEventListener("click",close);
 p.addEventListener("click",e=>{if(e.target===p)close()});addEventListener("keydown",e=>{if(e.key==="Escape")close()});
-document.querySelectorAll("form.sub").forEach(f=>f.addEventListener("submit",()=>{try{localStorage.setItem("htn-sub","yes")}catch(e){};setTimeout(()=>{p.classList.remove("on");f.innerHTML='<p style="margin:0;font-size:18px"><b>Almost done.</b> A Buttondown tab just opened to confirm your signup. Then check your inbox (and spam folder) for a confirmation email and click the link in it. No email within a few minutes? Try again or check the address.</p>'},300)}))}</script><script src="assets/whoswho.js?v=6a0b5ee1"></script><script src="assets/hack.js?v=6a0b5ee1" defer></script></body></html>
+document.querySelectorAll("form.sub").forEach(f=>f.addEventListener("submit",()=>{try{localStorage.setItem("htn-sub","yes")}catch(e){};setTimeout(()=>{p.classList.remove("on");f.innerHTML='<p style="margin:0;font-size:18px"><b>Almost done.</b> A Buttondown tab just opened to confirm your signup. Then check your inbox (and spam folder) for a confirmation email and click the link in it. No email within a few minutes? Try again or check the address.</p>'},300)}))}</script><script src="assets/breaches.js?v=1d2707f1"></script><script src="assets/whoswho.js?v=1d2707f1"></script><script src="assets/hack.js?v=1d2707f1" defer></script></body></html>
