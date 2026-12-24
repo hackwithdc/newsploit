@@ -103,7 +103,7 @@
           '<p class="mb-note">Still have your coffee? Test yourself, or explore the rest of today\'s news by country.</p>' +
           '<div class="mb-acts"><button type="button" class="btn pri mb-toquiz">🧠 Take the 1-minute quiz</button><button type="button" class="btn mb-tomap">🌍 Read by country</button><button type="button" class="btn mb-again">↺ Start over</button></div></div>';
       } else if (cards[k].lead) {
-        html = '<div class="mb-card lead"><p class="mb-k">Lead news · ' + esc(F.kicker || "") + '</p><h3>' + esc(F.headline) + '</h3>' +
+        html = '<div class="mb-card mb-lead"><p class="mb-k">' + esc(F.kicker || "Lead news") + '</p><h3>' + esc(F.headline) + '</h3>' +
           '<div class="simple"><b>In simple words</b><p>' + esc(F.simple || F.dek) + '</p></div>' +
           ((F.todo || []).length ? '<div class="mb-why"><b>What people are doing about it today</b><ul>' + F.todo.map(function (t) { return '<li>' + esc(t[0]) + '</li>'; }).join("") + '</ul></div>' : "") +
           '<div class="mb-acts"><button type="button" class="btn pri mb-next">Got it · next →</button></div></div>';

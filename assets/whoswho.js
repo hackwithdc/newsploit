@@ -65,6 +65,7 @@ window.NP_WHO = [
 
 /* Wrap the first mention of each known name inside an element with a button that opens a small card. */
 (function () {
+  var BASE = (document.currentScript && document.currentScript.src || "").replace(/assets\/whoswho\.js.*$/, "");
   var W = window.NP_WHO || [], list = [];
   W.forEach(function (e, i) { e[0].split("|").forEach(function (n) { list.push([n, i]); }); });
   list.sort(function (a, b) { return b[0].length - a[0].length; });
@@ -104,7 +105,8 @@ window.NP_WHO = [
   function open(b) {
     close(); var e = W[+b.dataset.who]; if (!e) return; owner = b;
     card = document.createElement("div"); card.className = "who-card"; card.setAttribute("role", "dialog");
-    card.innerHTML = '<span class="k"></span><strong></strong><p class="w"></p>' + (e[3] ? '<p class="u"></p>' : "");
+    card.innerHTML = '<span class="k"></span><strong></strong><p class="w"></p>' + (e[3] ? '<p class="u"></p>' : "") + '<a class="go"></a>';
+    var go = card.querySelector(".go"); go.textContent = "Breaches and news →"; go.href = BASE + "start.html#who=" + encodeURIComponent(e[0].split("|")[0]);
     card.querySelector(".k").textContent = e[1]; card.querySelector("strong").textContent = e[0].split("|")[0];
     card.querySelector(".w").textContent = e[2]; if (e[3]) card.querySelector(".u").textContent = e[3];
     document.body.appendChild(card);
