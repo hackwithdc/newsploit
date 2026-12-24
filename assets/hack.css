@@ -114,7 +114,7 @@ th{background:var(--panel2)}td:nth-child(2){color:var(--hot)}
 /* footer */
 footer.site{border-top:1px solid var(--line);background:linear-gradient(180deg,var(--panel),var(--deep));padding:56px max(4vw,16px) 0;font-size:14px;color:var(--soft);position:relative}
 footer.site::before{content:"";position:absolute;left:0;right:0;top:-1px;height:1px;background:linear-gradient(90deg,transparent,var(--hot),transparent);opacity:.6}
-footer.site .in{max-width:1200px;margin:0 auto}
+footer.site>.in{max-width:1200px;margin:0 auto}
 footer.site .top{display:grid;grid-template-columns:minmax(0,1.6fr) repeat(3,minmax(0,1fr));gap:36px 40px;padding-bottom:40px}
 @media(max-width:860px){footer.site .top{grid-template-columns:repeat(2,minmax(0,1fr))}footer.site .about{grid-column:1/-1}}
 @media(max-width:480px){footer.site .top{grid-template-columns:minmax(0,1fr)}}
@@ -966,3 +966,33 @@ html.mb-lock{overflow:hidden}
 .mb-stats span .ico{width:18px;height:18px;color:var(--hot)}
 .mb-btns .ico{width:18px;height:18px;margin-right:2px}
 .mb-big .ico{width:44px;height:44px;color:#16a34a}
+
+/* ===== phone layout fixes (24 Dec) ===== */
+.todo .tlinks a i{flex:none}
+.mb-stats li{display:block;line-height:1.4}
+.mb-stats li span{display:inline-block;vertical-align:-3px;margin-right:6px}
+@media(max-width:600px){
+ footer.site{padding-top:36px}
+ footer.site .top{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:28px 20px;padding-bottom:28px}
+ footer.site .top>.about{grid-column:1/-1}
+ footer.site .top>*:last-child{grid-column:1/-1}
+ footer.site .top>*:last-child ul{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 20px}
+ footer.site ul{gap:0}
+ footer.site .legal{padding-bottom:88px}
+ .snav-open,.nfab{height:44px!important;width:44px;padding:0!important;justify-content:center;border-radius:50%!important;left:auto}
+ .snav-open{left:14px;bottom:14px;font-size:18px}
+ .nfab{right:14px;bottom:14px}
+ .snav-open span{display:none}
+ body{padding-bottom:8px}
+ .nr-rail .todo .tlinks,.nr-lead .todo .tlinks{margin-left:0}
+ .todo .tlinks{margin-left:0}
+ .mb-r{gap:14px}
+ .mb-ring{width:88px;height:88px}
+ .mb-stats{font-size:14px;gap:6px}
+ .kv-dot i{display:none}
+ .kv-dot:first-of-type i,.kv-dot:last-of-type i{display:block}
+ .kv-tl{padding-left:24px;padding-right:24px}
+}
+.kv-card footer{padding:6px 0 0!important;margin-bottom:0!important}
+@media(max-width:760px){.cal,.srcinfo{position:static}}
+@media(max-width:480px){.st-life{grid-template-columns:1fr}}
