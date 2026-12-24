@@ -834,3 +834,5 @@ code,kbd,pre,.cve,.kv-cve{font-family:"JetBrains Mono",ui-monospace,monospace!im
 #mapsect .rk.sel{border-color:var(--hot);background:color-mix(in srgb,var(--hot) 12%,var(--panel));color:var(--ink)}
 .v-front-mapfirst,#v-front #mapsect{padding-top:0!important;margin-top:22px!important}
 #v-front #mapsect .hd{margin-top:0}
+.tg.worth{background:color-mix(in srgb,var(--ink) 9%,transparent)!important;color:var(--ink)!important;border-color:transparent!important}
+.mnews small .tg{display:inline-block;vertical-align:1px;margin-left:2px}
