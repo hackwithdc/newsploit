@@ -167,8 +167,8 @@ footer{border-top:1px solid var(--line);padding-block:24px 40px;font-size:13px;l
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 @media(max-width:700px){.mast .tag .x{display:none}.tl ol{grid-template-columns:minmax(0,1fr);gap:2px}.tl li{display:block;margin-bottom:10px}.tl b{display:block}.brand i{display:none}.sitenav{gap:0 16px}}
 </style>
-<link rel="stylesheet" href="../../assets/hack.css?v=7c473531">
-<script src="../../assets/sources.js?v=7c473531"></script><script src="../../assets/whoswho.js?v=7c473531"></script>
+<link rel="stylesheet" href="../../assets/hack.css?v=6a0b5ee1">
+<script src="../../assets/sources.js?v=6a0b5ee1"></script><script src="../../assets/whoswho.js?v=6a0b5ee1"></script><script src="../../assets/morning.js?v=6a0b5ee1" defer></script>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
 <body>
@@ -231,6 +231,10 @@ const real=S.flatMap(s=>s.st).filter(x=>!ROUND.test(x.t)),cnt=k=>real.filter(x=>
 const nNew=real.filter(x=>(fresh(x)||[])[0]==="new").length,KEV=S.find(s=>s.kevt&&s.kevt.length);
 const pickTop=n=>{const hot=real.filter(x=>(pri(x)||[])[0]==="must"&&(fresh(x)||[])[0]==="new"),pool=hot.length>=3?hot:real.filter(x=>(pri(x)||[])[0]==="must"),by={};pool.forEach(x=>(by[x.sid]=by[x.sid]||[]).push(x));const out=[];while(out.length<n&&Object.values(by).some(a=>a.length))for(const k in by)if(by[k].length&&out.length<n)out.push(by[k].shift());return out};
 const byDate=[...real].sort((a,b)=>(ageOf(a)??99)-(ageOf(b)??99)||((pri(a)||[])[0]==='must'?-1:0)-((pri(b)||[])[0]==='must'?-1:0));
+window.npRead=(()=>{const K="np-read-"+D.date;let M={};try{M=JSON.parse(localStorage.getItem(K)||"{}")}catch(e){}
+ const save=()=>{try{localStorage.setItem(K,JSON.stringify(M))}catch(e){}
+  try{const L=JSON.parse(localStorage.getItem("np-days")||"[]"),td=new Date().toLocaleDateString("en-CA");if(Object.keys(M).length&&!L.includes(td)){L.push(td);localStorage.setItem("np-days",JSON.stringify(L.slice(-400)))}}catch(e){}};
+ const api={has:id=>!!M[id],set:(id,v)=>{if(v)M[id]=1;else delete M[id];save();dispatchEvent(new CustomEvent("np-read",{detail:{id,v}}))},toggle:id=>api.set(id,!M[id]),count:()=>Object.keys(M).length,all:()=>({...M})};return api})();
 const sname=id=>{const s=S.find(z=>z.id===id);return s?(s.short||s.name):id};
 const META=Object.fromEntries((window.NP_SOURCES||[]).map(m=>[m.id,m]));
 const ROOT="../../";
@@ -301,6 +305,7 @@ const kevInit=()=>{const root=main.querySelector(".kv");if(!root)return;const gr
 
 const front=`<section class="view" id="v-front"><div class="band"><div class="wrap">
 <div class="ticker" aria-label="Latest headlines"><div class="in"><b>LATEST</b><div class="tr"><div class="tk">${[0,1].map(k=>byDate.slice(0,10).map(x=>`<a href="#${x.sid}" data-go="${x.sid}-${x.ix}"${k?' tabindex="-1" aria-hidden="true"':""}><em>${esc(sname(x.sid))}</em>${esc(x.t)}</a>`).join("")).join("")}</div></div></div></div>
+<section class="mb" id="morning" aria-label="Morning briefing"></section>
 <div class="sect" id="mapsect"><div class="hd"><h3>Read the news by country</h3><span class="mono" style="font-size:12px;color:var(--soft)">Tap a country to see what happened there, in simple words</span></div>
 <div class="mapbox panel"><div class="map" id="map"><p class="maploading">Loading map…</p></div><aside class="mapside" id="mapside"></aside></div>
 <p class="key">Built from the news text: a country lights up when a news item names it or its people. It is a map of today's reporting, not a live attack feed.</p></div>
@@ -330,7 +335,7 @@ const front=`<section class="view" id="v-front"><div class="band"><div class="wr
  </aside>
 </div>
 <div class="nr-sh"><h3>Latest news</h3><div class="nr-filt" role="group" aria-label="Show"><button type="button" data-nf="all" aria-pressed="true">All</button><button type="button" data-nf="must" aria-pressed="false">Must know</button><button type="button" data-nf="new" aria-pressed="false">New</button></div></div>
-<div class="nr-grid">${byDate.map((x,i)=>{const p=pri(x),f=fresh(x),m=META[x.sid]||{};return `<a class="nr-card" href="#${x.sid}" data-go="${x.sid}-${x.ix}" data-p="${p?p[0]:""}" data-f="${f?f[0]:""}" style="--c:${m.color||"var(--hot)"}"${i>=12?" hidden data-more":""}><span class="src">${esc(sname(x.sid))}</span><h4>${esc(x.t)}</h4><p>${esc(x.sum)}</p><span class="m">${p&&p[0]==="must"?`<span class="tg must">Must know</span>`:""}<span>${esc(x.d)}</span><span>· ${Math.max(1,Math.round(words(x)/230))} min read</span></span></a>`}).join("")}</div>
+<div class="nr-grid">${byDate.map((x,i)=>{const p=pri(x),f=fresh(x),m=META[x.sid]||{};return `<a class="nr-card" href="#${x.sid}" data-go="${x.sid}-${x.ix}" data-p="${p?p[0]:""}" data-f="${f?f[0]:""}" data-rid="${x.sid}-${x.ix}" style="--c:${m.color||"var(--hot)"}"${i>=12?" hidden data-more":""}><button type="button" class="ckt" data-rid="${x.sid}-${x.ix}" aria-label="Mark as read" title="Mark as read">✓</button><span class="src">${esc(sname(x.sid))}</span><h4>${esc(x.t)}</h4><p>${esc(x.simple||x.sum)}</p><span class="m">${p&&p[0]==="must"?`<span class="tg must">Must know</span>`:""}<span>${esc(x.d)}</span><span>· ${Math.max(1,Math.round(words(x)/230))} min read</span></span></a>`}).join("")}</div>
 <button class="btn nr-more" type="button">Show all ${real.length} news items</button>
 ${KEV?`<div class="sect"><div class="hd"><h3>Exploited in the wild · CISA KEV</h3><a href="#${KEV.id}">See all ${KEV.kevt.length} entries, explained ▸</a></div>
 <p class="key" style="margin:0 0 14px">Flaws the US government has confirmed attackers are using right now. If you run one of these products, patch it first.</p>
@@ -346,9 +351,9 @@ const dbirHTML=D.dbir_html||"";
 
 const pad=n=>String(n).padStart(2,"0");
 const rdItem=(x,i,n)=>{const p=pri(x),f=fresh(x);return `<button class="rd-it${p?" p-"+p[0]:""}" style="--d:${Math.min(i,12)*40}" type="button" id="${x.sid}-${i}" data-i="${i}" role="tab" aria-selected="false" data-must="${p&&p[0]==="must"?1:0}" data-q="${esc((x.t+" "+x.sum+" "+x.by).toLowerCase())}">
-<span class="rd-n">${pad(i+1)}</span><span class="rd-tx"><span class="rd-tl">${esc(x.t)}</span><span class="rd-mt">${p?`<em class="tg ${p[0]}">${p[1]}</em>`:""}${f?`<em class="tg ${f[0]}">${f[1]}</em>`:""}<span>${esc(x.d)}</span><span>· ${Math.max(1,Math.round(words(x)/230))} min</span></span></span><span class="rd-ck" aria-hidden="true">✓</span></button>`};
+<span class="rd-n">${pad(i+1)}</span><span class="rd-tx"><span class="rd-tl">${esc(x.t)}</span><span class="rd-mt">${p?`<em class="tg ${p[0]}">${p[1]}</em>`:""}${f?`<em class="tg ${f[0]}">${f[1]}</em>`:""}<span>${esc(x.d)}</span><span>· ${Math.max(1,Math.round(words(x)/230))} min</span></span></span><span class="rd-ck" title="Mark as read" aria-hidden="true">✓</span></button>`};
 const rdPane=x=>{const tb=[["news","The news"]].concat(x.terms&&x.terms.length?[["terms","Terms ("+x.terms.length+")"]]:[]).concat(x.who?[["who","People"]]:[]).concat(x.grc?[["grc","GRC lesson"]]:[]);
-return `<div class="rd-top"><span class="rd-pos"></span><div class="rd-bar"><i></i></div></div>${tags(x)}<h3>${esc(x.t)}</h3><div class="by">${esc(x.d)}${yr(x.d)} · ${esc(x.by)}</div>
+return `<div class="rd-top"><span class="rd-pos"></span><div class="rd-bar"><i></i></div><button type="button" class="rd-mark" aria-pressed="false"><b aria-hidden="true">✓</b><span>Mark as read</span></button></div>${tags(x)}<h3>${esc(x.t)}</h3><div class="by">${esc(x.d)}${yr(x.d)} · ${esc(x.by)}</div>
 ${x.simple?`<div class="simple"><b>In simple words</b><p>${esc(x.simple)}</p></div>`:""}<p class="rd-sum"><b>In short:</b> ${esc(x.sum)}</p>
 <div class="rd-tabs" role="tablist">${tb.map(([k,l],j)=>`<button type="button" role="tab" data-tab="${k}" aria-selected="${!j}">${l}</button>`).join("")}</div>
 <div class="rd-panel on" data-p="news">${x.body.join("")}</div>
@@ -403,21 +408,23 @@ snav.querySelector(".snav-q input").addEventListener("input",e=>{const q=e.targe
  nav.querySelectorAll(".ng").forEach(g=>{let n=g.nextElementSibling,any=false;while(n&&n.tagName==="A"){if(!n.hidden)any=true;n=n.nextElementSibling}g.hidden=!!q&&!any})});
 
 const decks={};
-const readK="np-read-"+D.date;let readM={};try{readM=JSON.parse(localStorage.getItem(readK)||"{}")}catch(e){}
+const readM=new Proxy({},{get:(o,id)=>npRead.has(id)});
 const narrow=matchMedia("(max-width:900px)");
 main.querySelectorAll(".deck").forEach(el=>{
  const s=S.find(z=>z.id===el.dataset.sid),items=[...el.querySelectorAll(".rd-it")],pane=el.querySelector(".rd-pane"),list=el.querySelector(".rd-list"),grid=el.querySelector(".rd-grid");
  let k=-1,filt="all",q="";
  const paintRead=()=>{let c=0;items.forEach(it=>{const r=!!readM[it.id];it.classList.toggle("read",r);if(r)c++});el.querySelector(".rd-rc").textContent=c;el.querySelector(".rd-un").textContent=items.length-c};
  const vis=()=>items.filter(it=>!it.hidden);
+ const paintMark=()=>{const m=pane.querySelector(".rd-mark");if(m&&k>=0){const r=npRead.has(items[k].id);m.classList.toggle("on",r);m.setAttribute("aria-pressed",r);m.querySelector("span").textContent=r?"Read":"Mark as read"}};
+ addEventListener("np-read",()=>{paintRead();paintMark()});
  const place=()=>{if(narrow.matches&&k>=0)items[k].after(pane);else if(pane.parentNode!==grid)grid.appendChild(pane)};
  const set=(n,quiet,scroll)=>{if(n<0||n>=items.length)return;if(!quiet&&n!==k&&window.npSound)npSound("swipe");
   if(narrow.matches&&n===k&&!quiet){items[k].setAttribute("aria-selected","false");items[k].classList.remove("on");pane.classList.remove("on");k=-1;place();return}
   k=n;const x=s.st[k];items.forEach((it,i)=>{it.setAttribute("aria-selected",i===k);it.classList.toggle("on",i===k)});
   pane.innerHTML=rdPane(x);if(window.npWho)npWho(pane);pane.querySelector(".rd-pos").textContent=`News ${pad(k+1)} of ${pad(items.length)}`;pane.querySelector(".rd-bar i").style.width=((k+1)/items.length*100)+"%";
-  pane.querySelector(".rd-prev").disabled=k===0;const nx=pane.querySelector(".rd-next");nx.disabled=k===items.length-1;nx.textContent=k===items.length-1?"End of source ✓":"Next news →";
+  pane.querySelector(".rd-prev").disabled=k===0;const nx=pane.querySelector(".rd-next");nx.textContent=k===items.length-1?"✓ Done":"✓ Done · next news →";
   place();pane.classList.remove("on");void pane.offsetWidth;pane.classList.add("on");
-  if(!quiet&&!readM[items[k].id]){readM[items[k].id]=1;try{localStorage.setItem(readK,JSON.stringify(readM))}catch(e){}paintRead()}
+  paintMark();
   if(scroll){const tgt=narrow.matches?items[k]:pane;requestAnimationFrame(()=>{const r=tgt.getBoundingClientRect();if(r.top<70||r.top>innerHeight*.6)tgt.scrollIntoView({behavior:"smooth",block:"start"})})}
   if(!narrow.matches){const r=items[k].getBoundingClientRect(),L=list.getBoundingClientRect();if(list.scrollHeight>list.clientHeight&&(r.top<L.top||r.bottom>L.bottom))list.scrollTop+=r.top-L.top-L.height/3}};
  const step=d=>{const v=vis();if(!v.length)return;const at=v.indexOf(items[k]);const nx=v[at<0?0:Math.min(v.length-1,Math.max(0,at+d))];set(+nx.dataset.i,false,true)};
@@ -425,10 +432,11 @@ main.querySelectorAll(".deck").forEach(el=>{
   if(narrow.matches&&k>=0&&items[k].hidden){pane.classList.remove("on");grid.appendChild(pane)}};
  el.querySelector(".rd-chips").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;filt=b.dataset.f;el.querySelectorAll(".rd-chips button").forEach(z=>z.setAttribute("aria-pressed",z===b));apply();window.npSound&&npSound("click")});
  el.querySelector(".rd-q input").addEventListener("input",e=>{q=e.target.value.trim().toLowerCase();apply()});
- list.addEventListener("click",e=>{const it=e.target.closest(".rd-it");if(it)set(+it.dataset.i,false,true)});
+ list.addEventListener("click",e=>{const it=e.target.closest(".rd-it");if(!it)return;if(e.target.closest(".rd-ck")){e.stopPropagation();npRead.toggle(it.id);window.npSound&&npSound(npRead.has(it.id)?"ding":"click");return}set(+it.dataset.i,false,true)});
  pane.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;
   if(b.dataset.tab){pane.querySelectorAll("[data-tab]").forEach(z=>z.setAttribute("aria-selected",z===b));pane.querySelectorAll(".rd-panel").forEach(p=>p.classList.toggle("on",p.dataset.p===b.dataset.tab));window.npSound&&npSound("click")}
-  else if(b.classList.contains("rd-next"))step(1);else if(b.classList.contains("rd-prev"))step(-1);
+  else if(b.classList.contains("rd-mark")){npRead.toggle(items[k].id);window.npSound&&npSound(npRead.has(items[k].id)?"ding":"click")}
+  else if(b.classList.contains("rd-next")){if(!npRead.has(items[k].id)){npRead.set(items[k].id,1);window.npSound&&npSound("ding")}if(k<items.length-1)step(1)}else if(b.classList.contains("rd-prev"))step(-1);
   else if(b.classList.contains("noteb")&&window.npNotes){const x=s.st[k];npNotes.open({title:x.t,link:location.origin+location.pathname+"#"+s.id,src:s.name})}});
  narrow.addEventListener("change",()=>{if(!narrow.matches&&k<0)set(0,true);place()});
  paintRead();if(!narrow.matches)set(0,true);
@@ -443,6 +451,10 @@ window.newsploitDecks=decks;
  main.querySelector(".nr-filt").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;f=b.dataset.nf;main.querySelectorAll(".nr-filt button").forEach(z=>z.setAttribute("aria-pressed",z===b));apply()});
  more.addEventListener("click",()=>{all=true;apply()});apply()}}
 kevInit();
+window.npEdition={D,S,real,pickTop,sname,META,pri,words,G};
+function paintRid(){document.querySelectorAll("[data-rid]").forEach(e=>{const r=npRead.has(e.dataset.rid);e.classList.toggle("read",r);if(e.classList.contains("ckt")){e.setAttribute("aria-pressed",r);e.title=r?"Read · tap to undo":"Mark as read"}})}
+addEventListener("np-read",paintRid);paintRid();
+document.addEventListener("click",e=>{const b=e.target.closest(".ckt");if(!b)return;e.preventDefault();e.stopPropagation();npRead.toggle(b.dataset.rid);window.npSound&&npSound(npRead.has(b.dataset.rid)?"ding":"click")},true);
 if(window.npWho)document.querySelectorAll(".nr-lead .dek,.nr-lead .simple,.nr-lead .tl,.todo").forEach(npWho);
 
 {const key="np-todo-"+D.date,box=main.querySelector(".todo");let st={};try{st=JSON.parse(localStorage.getItem(key)||"{}")}catch(e){}
@@ -458,13 +470,13 @@ if(window.npWho)document.querySelectorAll(".nr-lead .dek,.nr-lead .simple,.nr-le
  const pick=n=>{const L=hits[n]||[];box.querySelectorAll(".hit").forEach(e=>e.classList.toggle("sel",e.dataset.n===n));
   side.querySelectorAll(".rk").forEach(e=>e.classList.toggle("sel",e.dataset.n===n));
   const nm=n==="United States of America"?"United States":n,srcs=[...new Set(L.map(x=>x.sid))];
-  side.querySelector(".list").innerHTML=`<p class="label">${esc(nm)} · ${L.length} news from ${srcs.length} source${srcs.length===1?"":"s"}</p><p class="msrc">${srcs.map(id=>`<a href="#${id}" style="--c:${(META[id]||{}).color||"var(--hot)"}">${esc(sname(id))}</a>`).join("")}</p><ol class="mnews">${L.map(x=>{const p=pri(x);return `<li style="--c:${(META[x.sid]||{}).color||"var(--hot)"}"><small>${esc(sname(x.sid))} · ${esc(x.d)}${p?` · <em class="tg ${p[0]}">${p[1]}</em>`:""}</small><b>${esc(x.t)}</b><p>${esc(x.simple||x.sum)}</p><a class="mgo" href="#${x.sid}" data-go="${x.sid}-${x.ix}">Read the full news →</a></li>`}).join("")}</ol>`;
-  if(window.npWho)side.querySelectorAll(".mnews p").forEach(npWho);
+  side.querySelector(".list").innerHTML=`<p class="label">${esc(nm)} · ${L.length} news from ${srcs.length} source${srcs.length===1?"":"s"}</p><p class="msrc">${srcs.map(id=>`<a href="#${id}" style="--c:${(META[id]||{}).color||"var(--hot)"}">${esc(sname(id))}</a>`).join("")}</p><ol class="mnews">${L.map(x=>{const p=pri(x);return `<li data-rid="${x.sid}-${x.ix}" style="--c:${(META[x.sid]||{}).color||"var(--hot)"}"><button type="button" class="ckt" data-rid="${x.sid}-${x.ix}" aria-label="Mark as read" title="Mark as read">✓</button><small>${esc(sname(x.sid))} · ${esc(x.d)}${p?` · <em class="tg ${p[0]}">${p[1]}</em>`:""}</small><b>${esc(x.t)}</b><p>${esc(x.simple||x.sum)}</p><a class="mgo" href="#${x.sid}" data-go="${x.sid}-${x.ix}">Read the full news →</a></li>`}).join("")}</ol>`;
+  if(window.npWho)side.querySelectorAll(".mnews p").forEach(npWho);paintRid();
   window.npSound&&npSound("tick")};
  const max=rank.length?rank[0][1].length:1;
  side.innerHTML=`<p class="label">Countries in today's news</p><div class="ranks">${rank.slice(0,12).map(([n,L])=>`<button type="button" class="rk" data-n="${esc(n)}"><span>${esc(n==="United States of America"?"United States":n)}</span><i style="--w:${Math.round(L.length/max*100)}%"></i><b>${L.length}</b></button>`).join("")}</div><div class="list"></div>`;
  side.querySelectorAll(".rk").forEach(b=>b.addEventListener("click",()=>pick(b.dataset.n)));
- fetch(ROOT+"assets/world.json?v=7c473531").then(r=>r.json()).then(W=>{
+ fetch(ROOT+"assets/world.json?v=6a0b5ee1").then(r=>r.json()).then(W=>{
   const byN=Object.fromEntries(W.c.map(c=>[c.n,c]));
   box.innerHTML=`<svg viewBox="0 0 ${W.w} ${W.h}" role="img" aria-label="World map of countries named in today's news"><defs><radialGradient id="mg"><stop offset="0" style="stop-color:var(--hot);stop-opacity:.9"/><stop offset="1" style="stop-color:var(--hot);stop-opacity:0"/></radialGradient><linearGradient id="swg" x1="0" x2="1"><stop offset="0" style="stop-color:var(--hot);stop-opacity:0"/><stop offset=".85" style="stop-color:var(--hot);stop-opacity:.16"/><stop offset="1" style="stop-color:var(--hot);stop-opacity:0"/></linearGradient><pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M24 0H0V24" fill="none" style="stroke:var(--line)" stroke-width=".5"/></pattern></defs>
 <path d="${W.sphere}" class="sph"/><path d="${W.sphere}" fill="url(#grid)" opacity=".6"/>
@@ -498,5 +510,5 @@ const close=()=>{p.classList.remove("on");try{localStorage.setItem("htn-sub",Dat
 if(!seen)setTimeout(()=>p.classList.add("on"),2500);
 p.querySelector(".x").addEventListener("click",close);p.querySelector(".later").addEventListener("click",close);
 p.addEventListener("click",e=>{if(e.target===p)close()});addEventListener("keydown",e=>{if(e.key==="Escape")close()});
-document.querySelectorAll("form.sub").forEach(f=>f.addEventListener("submit",()=>{try{localStorage.setItem("htn-sub","yes")}catch(e){};setTimeout(()=>{p.classList.remove("on");f.innerHTML='<p style="margin:0;font-size:18px"><b>Almost done.</b> A Buttondown tab just opened to confirm your signup. Then check your inbox (and spam folder) for a confirmation email and click the link in it. No email within a few minutes? Try again or check the address.</p>'},300)}))}</script><script src="../../assets/hack.js?v=7c473531" defer></script></body>
+document.querySelectorAll("form.sub").forEach(f=>f.addEventListener("submit",()=>{try{localStorage.setItem("htn-sub","yes")}catch(e){};setTimeout(()=>{p.classList.remove("on");f.innerHTML='<p style="margin:0;font-size:18px"><b>Almost done.</b> A Buttondown tab just opened to confirm your signup. Then check your inbox (and spam folder) for a confirmation email and click the link in it. No email within a few minutes? Try again or check the address.</p>'},300)}))}</script><script src="../../assets/hack.js?v=6a0b5ee1" defer></script></body>
 </html>
