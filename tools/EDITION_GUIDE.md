@@ -141,6 +141,22 @@ Copy `name`, `url` and `kind` from the previous edition so they stay consistent.
 `body`, `kevx` and `dbir_html` are HTML. Everything else is plain text (the page escapes it).
 
 
+## Lines on the map: `links` (optional)
+
+The map on Home can draw a line from one country to another. Add one only when a news item
+in this edition plainly says a group or person from one country targeted another country.
+Most days have none, and then leave `links` out. Never guess from a group's name alone.
+
+```json
+"links": [{"from": "Russia", "to": "United States of America", "rid": "bc-0",
+           "label": "Attacks on oil and gas sites", "suspected": true}]
+```
+
+- `from` and `to` are country names exactly as in `assets/world.json`.
+- `rid` is the news item that says it, as `<source id>-<news index>`.
+- `label` is a few plain words saying what happened.
+- Set `"suspected": true` when the source says suspected, likely or medium confidence. The line is then dotted and marked "suspected".
+
 ## "In simple words" (required for every news item)
 
 Readers include beginners who do not know the companies or the jargon. Give every news item (not "Also on the page" round-ups) a `simple` field, and give `front` a `simple` field for the lead news:

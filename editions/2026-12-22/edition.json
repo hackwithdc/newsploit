@@ -1804,5 +1804,26 @@
    "A long-con investment scam that builds trust before taking money."
   ]
  ],
- "dbir_html": "<div class=\"band\"><div class=\"wrap\" style=\"padding-block:24px\">\n<div class=\"big\">\n <div><strong>31%</strong>of breaches start with exploited software vulnerabilities, now ahead of stolen passwords as the top way in.</div>\n <div><strong>48%</strong>of breaches involve ransomware, but payouts are shrinking and more victims refuse to pay.</div>\n <div><strong>15%</strong>of attack techniques are now boosted by generative AI, from finding gaps to writing malware.</div>\n <div><strong>40%</strong>higher click rates on mobile lures (texts and calls) than on email phishing.</div>\n</div>\n<div class=\"body\">\n<h4>What it means, and how it ties to this week</h4><p>The shift the DBIR describes, from tricking people to exploiting systems, is exactly this week's news. NemesIIS, Cisco ASA, Barracuda ESG, FortiWeb and SonicWall are all \"vulnerability exploitation\" entries, and the speed DBIR warns about is what ARTEX delivers. The 15% generative AI figure covers incidents to 31 October 2025; this month suggests next year's number will be much higher. The mobile figure explains the fake Meta Muse apps and the ShinyHunters phone calls at Abbott: people are less careful on phones.</p>\n<h4>How to use the DBIR in GRC work</h4><p>Use it as an external benchmark in risk assessments (\"31% of breaches start this way, so vulnerability management is a top risk\"), to justify budget, and to pick controls that match how breaches actually happen. Verizon also publishes an executive summary, an SMB infographic and industry snapshots for healthcare, manufacturing, public sector and retail.</p>\n</div></div></div>"
+ "dbir_html": "<div class=\"band\"><div class=\"wrap\" style=\"padding-block:24px\">\n<div class=\"big\">\n <div><strong>31%</strong>of breaches start with exploited software vulnerabilities, now ahead of stolen passwords as the top way in.</div>\n <div><strong>48%</strong>of breaches involve ransomware, but payouts are shrinking and more victims refuse to pay.</div>\n <div><strong>15%</strong>of attack techniques are now boosted by generative AI, from finding gaps to writing malware.</div>\n <div><strong>40%</strong>higher click rates on mobile lures (texts and calls) than on email phishing.</div>\n</div>\n<div class=\"body\">\n<h4>What it means, and how it ties to this week</h4><p>The shift the DBIR describes, from tricking people to exploiting systems, is exactly this week's news. NemesIIS, Cisco ASA, Barracuda ESG, FortiWeb and SonicWall are all \"vulnerability exploitation\" entries, and the speed DBIR warns about is what ARTEX delivers. The 15% generative AI figure covers incidents to 31 October 2025; this month suggests next year's number will be much higher. The mobile figure explains the fake Meta Muse apps and the ShinyHunters phone calls at Abbott: people are less careful on phones.</p>\n<h4>How to use the DBIR in GRC work</h4><p>Use it as an external benchmark in risk assessments (\"31% of breaches start this way, so vulnerability management is a top risk\"), to justify budget, and to pick controls that match how breaches actually happen. Verizon also publishes an executive summary, an SMB infographic and industry snapshots for healthcare, manufacturing, public sector and retail.</p>\n</div></div></div>",
+ "links": [
+  {
+   "from": "Russia",
+   "to": "United States of America",
+   "rid": "bc-0",
+   "label": "Attacks on oil and gas control systems"
+  },
+  {
+   "from": "Russia",
+   "to": "Ukraine",
+   "rid": "bc-0",
+   "label": "Attack on a gas facility"
+  },
+  {
+   "from": "China",
+   "to": "Belarus",
+   "rid": "thn-10",
+   "label": "Fake purchase orders sent on Telegram",
+   "suspected": true
+  }
+ ]
 }
