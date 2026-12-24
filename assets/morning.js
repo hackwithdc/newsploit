@@ -35,6 +35,7 @@
   }
 
   // ---- the card on Home
+  var shown = 0; // where the progress line was, so it fills from there
   function paint() {
     var done = top.filter(function (x) { return npRead.has(rid(x)); }).length, q = LS.get("np-quiz-" + D.date, null);
     box.innerHTML =
@@ -44,9 +45,12 @@
       '<p class="mb-sub">Read it with your coffee: one news item per card, in simple words, with a quick "what would you do?" on each.</p>' +
       '<div class="mb-btns"><button type="button" class="btn pri mb-start">' + (done && done < top.length ? "Continue the briefing" : done >= top.length ? "Go through it again" : "Start the briefing") + '</button>' +
       '<button type="button" class="btn mb-quiz">' + (q ? "Quiz: " + q.score + " of " + q.of + " · try again" : "Take the 1-minute quiz") + '</button></div></div>' +
-      '<div class="mb-kpi"><div class="mb-prog"><span><b>' + done + '</b> of ' + top.length + ' read</span><i class="mb-bar"><i style="width:' + (top.length ? Math.round(done / top.length * 100) : 0) + '%"></i></i></div>' +
+      '<div class="mb-kpi"><div class="mb-prog"><span><b>' + done + '</b> of ' + top.length + ' read</span><i class="mb-bar"><i style="width:' + shown + '%"></i></i></div>' +
       '<ol class="mb-list">' + top.map(function (x, i) { return '<li class="' + (npRead.has(rid(x)) ? "rd" : "") + '"><b>' + (i + 1) + '</b><span>' + esc(x.t) + '</span></li>'; }).join("") + '</ol>' +
       (more ? '<a class="mb-more-l" href="#more-news">' + more + ' more news items today if you want them</a>' : "") + '</div></div>';
+    shown = top.length ? Math.round(done / top.length * 100) : 0;
+    var bar = box.querySelector(".mb-bar > i");
+    void bar.offsetWidth; bar.style.width = shown + "%";
   }
   paint();
   addEventListener("np-read", paint);

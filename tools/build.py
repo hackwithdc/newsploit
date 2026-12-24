@@ -22,7 +22,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 TEMPLATE = ROOT / "tools" / "template.html"
-SITE_PAGES = ["index.html", "start.html", "archive.html", "about.html", "method.html", "subscribe.html", "topics.html"]
+SITE_PAGES = ["index.html", "start.html", "archive.html", "about.html", "method.html", "subscribe.html", "topics.html", "interview.html"]
 ASSET_RE = re.compile(r'(assets/[\w.-]+\.(?:css|js|json))(?:\?v=[0-9a-f]+)?"')
 PRI = {"must", "worth", "learn"}
 ROUND = re.compile(r"^(Also|Other|Earlier|Internet Storm Center)")
@@ -103,9 +103,21 @@ def validate(d):
                 for k in ["app_do", "simple"]:
                     if not x.get(k):
                         fail(f"{where} has apps but no '{k}'")
+            g = x.get("guess")
+            if g is not None and not (isinstance(g, dict) and g.get("q") and isinstance(g.get("o"), list) and len(g["o"]) in (2, 3)
+                                      and g.get("a") in range(len(g["o"])) and x.get("simple")):
+                fail(f"{where}: guess must be {{q, o: [2 or 3 answers], a: index}} and the item needs 'simple'")
             for t in x.get("terms", []):
                 if not (isinstance(t, list) and len(t) == 2):
                     fail(f"{where}: terms must be [term, definition]")
+    world = {c["n"] for c in json.loads((ROOT / "assets" / "world.json").read_text())["c"]}
+    news_ids = {f"{s['id']}-{i}" for s in d["sources"] for i in range(len(s["st"]))}
+    for l in d.get("links", []):
+        for k in ["from", "to"]:
+            if l.get(k) not in world:
+                fail(f"links: '{l.get(k)}' is not a country name in assets/world.json")
+        if l.get("rid") not in news_ids:
+            fail(f"links: rid '{l.get('rid')}' does not match a news item")
     if not all(isinstance(g, list) and len(g) == 2 for g in d["glossary"]):
         fail("glossary items must be [term, definition]")
     if any(s.get("dbir") for s in d["sources"]) and not d.get("dbir_html"):

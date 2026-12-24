@@ -13,27 +13,39 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 SITE = "https://hackwithdc.github.io/newsploit/"
 ROUND = re.compile(r"^(Also|Other|Earlier|Internet Storm Center)")
-LOCAL = ["index.html", "start.html", "archive.html", "about.html", "method.html", "subscribe.html", "topics.html"]
+LOCAL = ["index.html", "start.html", "archive.html", "about.html", "method.html", "subscribe.html", "topics.html", "interview.html"]
 AUDIENCE = "Cyber news you can learn from, for students and people starting in security or GRC."
 
 # Topics, matched against the headline first, then the summary. First match wins.
+# Each one: id, name, a plain line that says what it is, and the words that place news in it.
 TOPICS = [
-    ("ransomware", "Ransomware", r"ransomware|extortion|encrypt(ed|s) files"),
-    ("vulnerability", "Flaws and patches", r"zero-day|0-day|\bcve-|vulnerab|\bflaw|\bbug\b|patch|exploit"),
-    ("breach", "Data breaches", r"breach|leak|exposed|stolen data|data theft|records"),
-    ("phishing", "Phishing and scams", r"phish|scam|fake|social engineering|impersonat|pig butchering"),
-    ("malware", "Malware", r"malware|stealer|trojan|backdoor|botnet|spyware|worm|loader|rat\b"),
-    ("identity", "Stolen access", r"credential|password|secret|token|account takeover|mfa|login|key"),
-    ("policy", "Law, policy and privacy", r"law|regulat|fine[sd]?\b|privacy|gdpr|act\b|court|indict|arrest|sanction|policy|nist|enisa|standard"),
-    ("ai", "AI", r"\bai\b|artificial intelligence|llm|agent|chatbot"),
+    ("ransomware", "Ransomware", "Attackers lock a company's files and ask for money to unlock them.",
+     r"ransomware|extortion|encrypt(ed|s) files"),
+    ("vulnerability", "Flaws and patches", "Weak spots found in software, and the updates that fix them.",
+     r"zero-day|0-day|\bcve-|vulnerab|\bflaw|\bbugs?\b|patch|exploit"),
+    ("breach", "Data breaches", "Someone got in, and private information was seen or taken.",
+     r"breach|leak|exposed|stolen data|data theft|\brecords\b"),
+    ("phishing", "Phishing and scams", "Fake messages and websites that trick people into helping the attacker.",
+     r"phish|\bscam|\bfake|social engineering|impersonat|pig butchering"),
+    ("malware", "Malware", "Harmful software: password stealers, spyware and hidden back doors.",
+     r"malware|stealer|trojan|backdoor|botnet|spyware|\bworm|loader\b|\brats?\b"),
+    ("identity", "Stolen access", "Passwords, keys and logins that end up in the wrong hands.",
+     r"credential|password|\bsecrets?\b|\btokens?\b|account takeover|\bmfa\b|\blogins?\b|\bkeys?\b"),
+    ("policy", "Law, policy and privacy", "New rules, court cases, fines and standards.",
+     r"\blaws?\b|lawmaker|regulat|\bfine[sd]?\b|privacy|gdpr|\bacts?\b|\bcourt|indict|arrest|sentenced|sanction|policy|nist|enisa|standard|complian|\bcsf\b"),
+    ("ai", "AI", "Attacks that use AI, and attacks on AI tools.",
+     r"\bai\b|artificial intelligence|\bllms?\b|\bagents?\b|chatbot"),
 ]
-TOPIC_NAMES = {k: n for k, n, _ in TOPICS} | {"other": "Other news"}
+TOPIC_NAMES = {k: n for k, n, _, _ in TOPICS} | {"other": "Other news"}
+TOPIC_ABOUT = {k: a for k, _, a, _ in TOPICS} | {"other": "Podcasts, big changes and news that doesn't fit one kind of attack."}
+TOPIC_ICON = {"ransomware": "lock", "vulnerability": "bug", "breach": "door", "phishing": "mail", "malware": "octagon",
+              "identity": "key", "policy": "scale", "ai": "zap", "other": "globe"}
 
 
 def topic_of(x):
     for field in ("t", "sum"):
         text = re.sub(r"<[^>]+>", " ", x.get(field) or "")
-        for k, _, rx in TOPICS:
+        for k, _, _, rx in TOPICS:
             if re.search(rx, text, re.I):
                 return k
     return "other"
@@ -99,7 +111,7 @@ def item_body(d, s, i, x, prefix):
     if x.get("india"):
         parts.append(f'<section class="rd-s rd-in"><h5>What this means in India</h5><p>{esc(x["india"])}</p></section>')
     if x.get("interview"):
-        parts.append(f'<section class="rd-s rd-iv"><h5>How to explain this in an interview</h5><p>{esc(x["interview"])}</p></section>')
+        parts.append(f'<section class="rd-s rd-iv"><h5>How to explain this in an interview</h5><p>{esc(x["interview"])}</p><a class="iv-all" href="{prefix}interview.html#{d["date"]}-{s["id"]}-{i}">See all interview tips</a></section>')
     if x.get("grc"):
         parts.append(f'<section class="rd-s rd-grc"><h5>What it teaches · GRC view</h5><p>{esc(x["grc"])}</p></section>')
     if x.get("terms"):
@@ -149,30 +161,126 @@ def build_items(d):
     return n
 
 
+def day_name(d):
+    return dt.date.fromisoformat(d["date"]).strftime("%A %-d %B")
+
+
+def is_must(s, x):
+    from build import priority
+    return priority(s["id"], x) == "must"
+
+
+DECK = 6  # cards in one topic's set
+
+
+def pick_cards(rows):
+    """The short set of cards for a topic: the newest news written in simple words, the ones with a question first."""
+    ready = [r for r in rows if r[3].get("simple")][:DECK * 2]
+    asks = [r for r in ready if r[3].get("guess") or r[3].get("quiz")]
+    keep = (asks + [r for r in ready if r not in asks])[:DECK]
+    return [r for r in ready if r in keep]
+
+
+def news_row(d, s, i, x, lead=False, card=False):
+    """One news item in a topic: the headline, what happened in simple words, and where it came from."""
+    simple = x.get("simple") or x.get("sum")
+    tip = '<i class="ivt">Interview tip</i>' if x.get("interview") else ""
+    cover = f'<span class="tpx-cv" data-t="{esc(x["t"])}" data-s="{esc(x.get("sum"))}"></span>' if lead else ""
+    ask = ""
+    if card:
+        kind = "guess" if x.get("guess") else "quiz" if x.get("quiz") else ""
+        ask = f' data-card="{kind}" data-s="{esc(x.get("sum"))}" data-day="{day_name(d)}"'
+        if kind:
+            ask += f' data-ask="{esc(json.dumps(x[kind], ensure_ascii=False))}"'
+    return (f'<a class="tpx-row{" lead" if lead else ""}" href="editions/{d["date"]}/n/{s["id"]}-{i}/" data-ed="{d["date"]}" data-rid="{s["id"]}-{i}"{ask}>{cover}'
+            f'<span class="tpx-tx"><strong><span class="ul">{esc(x["t"])}</span></strong><span class="tpx-p">{esc(simple)}</span>'
+            f'<span class="tpx-by">{esc(s.get("short") or s["name"])}{tip}<i class="tpx-rd">Read</i></span></span></a>')
+
+
+def by_day(rows, make):
+    """Group (d, s, i, x) rows under their edition's day."""
+    out, last = [], None
+    for r in rows:
+        if r[0]["date"] != last:
+            last = r[0]["date"]
+            out.append(f'{"</div>" if out else ""}<div class="tpx-day"><h3>{day_name(r[0])}</h3>')
+        out.append(make(*r))
+    return "".join(out) + ("</div>" if out else "")
+
+
+def write_page(name, title, desc, body, scripts=""):
+    page = shell("", title, desc, SITE + name, SITE + "assets/og.png", body)
+    page = re.sub(rf'(<nav class="sitenav".*?<a href="{re.escape(name)}")', r'\1 aria-current="page"', page, count=1, flags=re.S)
+    page = page.replace("</head>", '<link rel="stylesheet" href="assets/topics.css"></head>', 1)
+    (ROOT / name).write_text(page.replace("</body>", scripts + "</body>", 1))
+
+
+def build_topics(groups):
+    """topics.html: pick a topic, then read only that one. Without JavaScript every topic simply shows in turn."""
+    order = [k for k in TOPIC_NAMES if k in groups]
+    for k in order:  # newest edition first, must-know news first within a day
+        groups[k].sort(key=lambda r: (-dt.date.fromisoformat(r[0]["date"]).toordinal(), not is_must(r[1], r[3])))
+    count = lambda n: f'{n} news item{"" if n == 1 else "s"}'
+    cards = {k: pick_cards(groups[k]) for k in order}
+    tone = "012120201"
+    tiles = "".join(
+        f'<a class="tpx-tile c{tone[n % 9]}" href="#{k}" data-ic="{TOPIC_ICON[k]}"><strong>{esc(TOPIC_NAMES[k])}</strong>'
+        f'<span class="tpx-new">{esc((cards[k] or groups[k])[0][3]["t"])}</span><span class="tpx-n">{len(cards[k])} cards</span></a>' for n, k in enumerate(order))
+    rail = "".join(f'<a href="#{k}/all" data-k="{k}"><span>{esc(TOPIC_NAMES[k])}</span><b>{len(groups[k])}</b></a>' for k in order)
+    secs = []
+    for n, k in enumerate(order):
+        rows, nxt = groups[k], order[(n + 1) % len(order)]
+        secs.append(
+            f'<section class="tpx-sec" id="{k}" aria-labelledby="h-{k}"><header><h2 id="h-{k}" tabindex="-1">{esc(TOPIC_NAMES[k])}</h2><p>{esc(TOPIC_ABOUT[k])}</p>'
+            f'<div class="tpx-prog"><span>{count(len(rows))}</span><i><i></i></i></div><a class="btn tpx-play" href="#{k}">Read as cards</a></header>'
+            + by_day(rows, lambda d, s, i, x: news_row(d, s, i, x, x is rows[0][3], any(x is c[3] for c in cards[k])))
+            + f'<a class="tpx-next" href="#{nxt}/all"><span>Next topic</span><strong>{esc(TOPIC_NAMES[nxt])}</strong></a></section>')
+    body = (' class="w tpx"><div class="tpx-top"><div><h1>Topics</h1><p class="lede">Pick a cover. Each one opens a few quick cards from the real news.</p></div>'
+            '<label class="tpx-q"><span class="sr">Search all news</span><input type="search" placeholder="Search all news" autocomplete="off"></label></div>'
+            f'<div class="tpx-tiles">{tiles}</div>'
+            f'<div class="tpx-g"><nav class="tpx-rail" aria-label="Topics"><a class="tpx-back" href="#">All topics</a>{rail}</nav><div class="tpx-m">{"".join(secs)}</div></div>'
+            '<section class="tpx-found" aria-live="polite" hidden><h2></h2><div></div></section>')
+    write_page("topics.html", "Browse the news by topic · newsploit",
+               "Every newsploit news item, sorted by topic: ransomware, data breaches, flaws, phishing and more.",
+               body, '<script src="assets/art.js"></script><script src="assets/topics.js"></script>')
+
+
+def tip_card(d, s, i, x):
+    k = topic_of(x)
+    link = f'editions/{d["date"]}/n/{s["id"]}-{i}/'
+    return (f'<article class="ivx" id="{d["date"]}-{s["id"]}-{i}" data-k="{k}"><p class="ivx-k">{esc(TOPIC_NAMES[k])}</p>'
+            f'<h4><a href="{link}">{esc(x["t"])}</a></h4><div class="ivx-say"><b>What you could say</b><p>{esc(x["interview"])}</p></div>'
+            f'<div class="ivx-a"><a href="{link}">Read the news</a><button type="button" class="ivx-copy">Copy</button>'
+            f'<button type="button" class="ivx-note" data-src="{esc(s["name"])}">Save to my notes</button></div></article>')
+
+
+def build_interview(items):
+    """interview.html: every interview tip from every edition, newest first."""
+    rows = [r for r in items if r[3].get("interview")]
+    rows.sort(key=lambda r: (-dt.date.fromisoformat(r[0]["date"]).toordinal(), not is_must(r[1], r[3])))
+    have = [k for k in TOPIC_NAMES if any(topic_of(r[3]) == k for r in rows)]
+    # filters only help once there is something to filter
+    chips = ""
+    if len(rows) > 8 and len(have) > 1:
+        chips = ('<div class="ivx-f" role="group" aria-label="Show"><button type="button" data-k="" aria-pressed="true">All</button>'
+                 + "".join(f'<button type="button" data-k="{k}" aria-pressed="false">{esc(TOPIC_NAMES[k])}</button>' for k in have) + "</div>")
+    body = (' class="w tpx ivp"><div class="tpx-top"><div><h1>Interview tips</h1>'
+            '<p class="lede">Interviewers often ask about a recent attack. Each tip is a short answer you can say in your own words: '
+            'what happened, and what would have helped.</p></div></div>'
+            + chips + (by_day(rows, tip_card) or "<p>The first tips arrive with the next edition.</p>")
+            + '<p class="ivx-end">New tips are added with the top news each day. Look for the <i class="ivt">Interview tip</i> mark on Home and in Topics.</p>')
+    write_page("interview.html", "Interview tips from the news · newsploit",
+               "Short answers you can use when an interviewer asks about a recent cyber attack, from every newsploit edition.",
+               body, '<script src="assets/topics.js"></script>')
+
+
 def build_topics_and_feed():
     items = all_items()
     groups = {}
     for d, s, i, x in items:
         groups.setdefault(topic_of(x), []).append((d, s, i, x))
-    order = [k for k, _, _ in TOPICS] + ["other"]
-    chips = "".join(f'<a href="#{k}">{esc(TOPIC_NAMES[k])} <b>{len(groups[k])}</b></a>' for k in order if k in groups)
-    secs = []
-    for k in order:
-        if k not in groups:
-            continue
-        lis = "".join(
-            f'<li><a href="editions/{d["date"]}/n/{s["id"]}-{i}/"><em>{esc(s.get("short") or s["name"])} · {esc(d["date"])}</em>'
-            f'<strong>{esc(x["t"])}</strong><span>{esc(x.get("simple") or x.get("sum"))}</span></a></li>'
-            for d, s, i, x in groups[k][:40])
-        secs.append(f'<section class="tp" id="{k}"><h2>{esc(TOPIC_NAMES[k])}</h2><ul class="tp-l">{lis}</ul></section>')
-    body = (' class="w wide st-page topics-page"><p class="kicker">Topics</p><h1>Browse the news by topic</h1>'
-            f'<p class="lede">{AUDIENCE} Every news item from every edition, sorted by what kind of attack or change it is. '
-            'Follow along in a news reader app with the <a href="feed.xml">RSS feed</a>.</p>'
-            f'<nav class="tp-chips" aria-label="Topics">{chips}</nav>' + "".join(secs))
-    page = shell("", "Browse the news by topic · newsploit",
-                                            "Every newsploit news item, sorted by topic: ransomware, data breaches, flaws, phishing and more.",
-                                            SITE + "topics.html", SITE + "assets/og.png", body)
-    (ROOT / "topics.html").write_text(page.replace('<a href="topics.html">Topics</a>', '<a href="topics.html" aria-current="page">Topics</a>', 1))
+    build_topics(groups)
+    build_interview(items)
     now = format_datetime(dt.datetime.now(dt.timezone.utc))
     entries = []
     for d, s, i, x in items[:60]:
