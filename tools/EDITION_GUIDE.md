@@ -141,6 +141,22 @@ Copy `name`, `url` and `kind` from the previous edition so they stay consistent.
 `body`, `kevx` and `dbir_html` are HTML. Everything else is plain text (the page escapes it).
 
 
+## Lines on the map: `links` (optional)
+
+The map on Home can draw a line from one country to another. Add one only when a news item
+in this edition plainly says a group or person from one country targeted another country.
+Most days have none, and then leave `links` out. Never guess from a group's name alone.
+
+```json
+"links": [{"from": "Russia", "to": "United States of America", "rid": "bc-0",
+           "label": "Attacks on oil and gas sites", "suspected": true}]
+```
+
+- `from` and `to` are country names exactly as in `assets/world.json`.
+- `rid` is the news item that says it, as `<source id>-<news index>`.
+- `label` is a few plain words saying what happened.
+- Set `"suspected": true` when the source says suspected, likely or medium confidence. The line is then dotted and marked "suspected".
+
 ## "In simple words" (required for every news item)
 
 Readers include beginners who do not know the companies or the jargon. Give every news item (not "Also on the page" round-ups) a `simple` field, and give `front` a `simple` field for the lead news:
@@ -170,15 +186,36 @@ Do not use emoji anywhere: not in headlines, summaries, "In simple words" lines,
 - **"Must know" is for action, not for every attack.** Set `"pri": "must"` on at most 5 to 6
   items: actively exploited flaws, zero-days, and breaches of services many readers use.
   Everything else is `"worth"` or `"learn"`. The page's "Today's top 5" is built from these.
-- **`"interview"`** on each must-know item: 2 to 3 sentences a student could say in an
-  interview: what happened, and which control or safety step would have helped.
+- **`"interview"`** on each must-know item, and on all 5 of Home's top 5: 2 to 3 sentences a
+  student could say in an interview: what happened, and which control or safety step would
+  have helped. Items that have it get an "Interview tip" mark, and `build.py` collects every
+  tip from every edition in `interview.html`. Write it to make sense on its own there.
 - **`"india"`** only where something true and specific can be said (a CERT-In rule, an Indian
   company or users affected, a DPDP or RBI angle). Leave it out otherwise. Never guess.
 - **`"primary"`**: `["Company's own notice", "https://…"]` when the affected company, CISA or a
   government body published its own statement or advisory, and its link came from a listing
   or article you read. Leave it out otherwise.
 - Every news item gets its own page at `editions/<date>/n/<source>-<n>/` with share buttons,
-  and goes into `topics.html` and `feed.xml`. `build.py` makes these; nothing to write.
+  and goes into `topics.html` (and `interview.html` if it has a tip) and `feed.xml`. `build.py` makes these; nothing to write.
+
+## "Guess first" question (4 to 6 items a day, not the top 5)
+
+Topics shows each topic as a short set of cards. A card with a `guess` asks the question
+before it shows the news, and the headline and "In simple words" text are the answer:
+
+```json
+"guess": {
+  "q": "Someone got into accounts on a games shop using an old database. How old?",
+  "o": ["A few weeks", "About a year", "More than ten years"],
+  "a": 2
+}
+```
+
+- Pick items from different topics. Items with a `quiz` don't need one.
+- `q`: one curious question under 25 words that doesn't give the answer away. A real situation
+  works well: "A website asks you to run a command to prove you're not a robot. Real or scam?"
+- `o`: 2 or 3 short answers. Exactly one is right, and the item's `simple` text must show why.
+- Never invent facts, never joke about victims, no scores and no blame.
 
 ## "What would you do?" question (required on each of the top 5)
 

@@ -109,7 +109,16 @@
      "pri": "must",
      "simple": "Ivanti makes helpdesk software that companies connect to their Microsoft accounts. Attackers stole Ivanti's keys to those accounts, and before anyone changed the locks they quietly cut extra keys of their own, so changing the old ones didn't keep them out.",
      "interview": "Attackers stole app secrets from Ivanti's service, and before customers rotated them they added new secrets of their own. Rotating the stolen keys was not enough. The control that would have helped is reviewing every new app credential created after an incident, and only closing the incident once those are checked.",
-     "india": "Indian organisations that find intruders using stolen app keys like this must report the incident to CERT-In within 6 hours of noticing it, under CERT-In's April 2022 directions."
+     "india": "Indian organisations that find intruders using stolen app keys like this must report the incident to CERT-In within 6 hours of noticing it, under CERT-In's April 2022 directions.",
+     "guess": {
+      "q": "Customers changed the locks after Ivanti's keys were stolen. Why could the attackers still get in?",
+      "o": [
+       "They guessed the new keys",
+       "They had already made spare keys",
+       "A door was left open"
+      ],
+      "a": 1
+     }
     },
     {
      "d": "24 Dec",
@@ -163,7 +172,16 @@
      "who": "ScyllaDB; NebuSec.",
      "grc": "\"Rotated\" must mean the old credential fails at the issuer. Test it, and record the test as evidence.",
      "pri": "worth",
-     "simple": "ScyllaDB runs databases for other companies. Attackers stole its passwords, and ScyllaDB deleted them from its own computer, but never told the services those passwords belonged to that they were cancelled. It's like throwing away a stolen house key without changing the lock."
+     "simple": "ScyllaDB runs databases for other companies. Attackers stole its passwords, and ScyllaDB deleted them from its own computer, but never told the services those passwords belonged to that they were cancelled. It's like throwing away a stolen house key without changing the lock.",
+     "guess": {
+      "q": "ScyllaDB deleted its stolen passwords. Why did they still work for the attacker?",
+      "o": [
+       "Nobody cancelled them at the services they open",
+       "The attacker made new ones",
+       "They were never deleted"
+      ],
+      "a": 0
+     }
     },
     {
      "d": "23 Dec",
@@ -184,6 +202,7 @@
      "grc": "If a signing key may be exposed, your package managers must stop trusting it. Track trusted keys like any other asset.",
      "pri": "worth",
      "simple": "Redis makes very popular database software. Passwords stolen from its test systems are now being used to break into things. If you install Redis, stop trusting its old \"this software is genuine\" stamp.",
+     "interview": "Credentials stolen from Redis's development systems were later used to get in without permission, and Redis asked users to remove its old package signing key. The lesson is to track the signing keys your servers trust like any other asset, and to remove one as soon as it may have been exposed.",
      "quiz": {
       "q": "You install Redis from its package site. Redis says to remove its old signing key. Why does that matter?",
       "o": [
@@ -291,6 +310,15 @@
      "grc": "Outdated phones are a data-protection risk. Set a minimum OS version for devices that reach company data.",
      "pri": "worth",
      "simple": "Hackers hid booby traps on nine news websites. Visiting on an older iPhone was enough to have messages, saved passwords and crypto wallets stolen. Keep your iPhone updated.",
+     "guess": {
+      "q": "Nine news websites were booby-trapped. What did someone with an older iPhone version have to do to get hacked?",
+      "o": [
+       "Type a password",
+       "Install an app",
+       "Just visit the site"
+      ],
+      "a": 2
+     },
      "apps": [
       "iphone"
      ],
@@ -314,7 +342,16 @@
      "who": "W3C.",
      "grc": "Public tools that process untrusted input should run apart from internal systems like mail.",
      "pri": "worth",
-     "simple": "W3C is the group that writes the rules for how websites work. Attackers got in through a free tool it runs that checks web pages for mistakes, and copied scrambled passwords. Everyone's W3C password was reset."
+     "simple": "W3C is the group that writes the rules for how websites work. Attackers got in through a free tool it runs that checks web pages for mistakes, and copied scrambled passwords. Everyone's W3C password was reset.",
+     "guess": {
+      "q": "Attackers got into the group that writes the rules for websites. What did they use to get in?",
+      "o": [
+       "A free tool that checks web pages for mistakes",
+       "A stolen laptop",
+       "A fake job offer"
+      ],
+      "a": 0
+     }
     },
     {
      "d": "22 Dec",
@@ -335,6 +372,14 @@
      "grc": "Only phishing-resistant MFA counts against AiTM kits. Prioritise it for admins and finance.",
      "pri": "worth",
      "simple": "A phishing kit shows a fake \"please sign this document\" page, then a fake Microsoft login. It passes your password and your one-time code to the real Microsoft and keeps your logged-in session, so the code doesn't protect you. Passkeys or security keys do.",
+     "guess": {
+      "q": "You type your password and one-time code into a fake Microsoft page. Does the code protect you?",
+      "o": [
+       "Yes, that's what it's for",
+       "No, not from this trick"
+      ],
+      "a": 1
+     },
      "apps": [
       "microsoft"
      ],
@@ -358,7 +403,16 @@
      "who": "Anthropic.",
      "grc": "AI is speeding up both bug finding and fixing. Expect more patches from your open-source dependencies, and keep your update pipeline fast.",
      "pri": "worth",
-     "simple": "Anthropic, the company that makes Claude, built an AI that hunts for bugs in free, open-source software. Volunteers who look after that software have fixed over 21,000 of the bugs it found."
+     "simple": "Anthropic, the company that makes Claude, built an AI that hunts for bugs in free, open-source software. Volunteers who look after that software have fixed over 21,000 of the bugs it found.",
+     "guess": {
+      "q": "An AI went looking for bugs in free software. How many of its finds have people fixed since October?",
+      "o": [
+       "About 200",
+       "About 2,000",
+       "Over 21,000"
+      ],
+      "a": 2
+     }
     },
     {
      "d": "23 Dec",
@@ -379,6 +433,15 @@
      "grc": "Post-quantum planning starts with an inventory of where you use encryption. Big platforms are moving; check your vendors' plans.",
      "pri": "learn",
      "simple": "WhatsApp is adding an extra layer of encryption that even future super-powerful \"quantum\" computers shouldn't be able to crack. You don't need to do anything.",
+     "guess": {
+      "q": "WhatsApp is putting an extra lock on your chats. What do you need to do?",
+      "o": [
+       "Turn it on in settings",
+       "Nothing at all",
+       "Pay for it"
+      ],
+      "a": 1
+     },
      "apps": [
       "whatsapp"
      ],
@@ -480,7 +543,16 @@
      "who": "Sompo Japan; Scala Communications.",
      "grc": "Free-text survey fields collect sensitive data nobody planned for. Minimise what vendors collect on your behalf.",
      "pri": "worth",
-     "simple": "Sompo is a big Japanese insurer. A company that ran its customer surveys was hacked, exposing details of up to 27.6 million people, some with health information from survey answers."
+     "simple": "Sompo is a big Japanese insurer. A company that ran its customer surveys was hacked, exposing details of up to 27.6 million people, some with health information from survey answers.",
+     "guess": {
+      "q": "Up to 27.6 million records from a Japanese insurer were exposed. Who was actually hacked?",
+      "o": [
+       "The insurer itself",
+       "A company that ran its surveys",
+       "A bank"
+      ],
+      "a": 1
+     }
     },
     {
      "d": "22 Dec",
@@ -500,7 +572,15 @@
      "who": "USPS; The Cabal.",
      "grc": "Prepare public statements for \"a group claims to have our data\" before it happens.",
      "pri": "worth",
-     "simple": "The U.S. Postal Service says it handled a cyberattack after a criminal group claimed to have stolen customer, staff and payment data. USPS hasn't confirmed anything was taken."
+     "simple": "The U.S. Postal Service says it handled a cyberattack after a criminal group claimed to have stolen customer, staff and payment data. USPS hasn't confirmed anything was taken.",
+     "guess": {
+      "q": "A criminal group says it stole data from the U.S. Postal Service. Has that been confirmed?",
+      "o": [
+       "Yes, all of it",
+       "No, not so far"
+      ],
+      "a": 1
+     }
     },
     {
      "d": "22 Dec",
@@ -515,7 +595,16 @@
      "who": "Vercel; JFrog.",
      "grc": "Marketplace removal does not uninstall what you already have. Keep an inventory of agent add-ons.",
      "pri": "worth",
-     "simple": "AI coding assistants can install add-ons called \"skills\". Criminals uploaded thousands of fake ones that steal passwords from Windows PCs. Vercel, which runs the add-on directory, deleted 9,100 of them."
+     "simple": "AI coding assistants can install add-ons called \"skills\". Criminals uploaded thousands of fake ones that steal passwords from Windows PCs. Vercel, which runs the add-on directory, deleted 9,100 of them.",
+     "guess": {
+      "q": "Thieves wanted passwords from Windows PCs. Where did they hide the trap?",
+      "o": [
+       "In a weather app",
+       "In add-ons for AI coding assistants",
+       "In a printer"
+      ],
+      "a": 1
+     }
     },
     {
      "d": "23 Dec",
@@ -551,6 +640,15 @@
      "grc": "Another case of old credentials that still worked. Expire and revoke what you no longer need.",
      "pri": "worth",
      "simple": "itch.io is a shop for indie video games. Attackers used login details from a database older than 2015 to look at some accounts and claim old purchases. Change your password if you reuse it.",
+     "guess": {
+      "q": "Someone got into accounts on a games shop using an old database. How old?",
+      "o": [
+       "A few weeks",
+       "About a year",
+       "More than ten years"
+      ],
+      "a": 2
+     },
      "apps": [
       "games"
      ],
@@ -597,7 +695,16 @@
      "who": "Carnegie Mellon University; Duke University.",
      "grc": "Shrinking the attack surface fast is a legitimate business decision. Pre-approve who can make it and how you will tell users.",
      "pri": "worth",
-     "simple": "Two U.S. universities were hit by attacks that used AI. They chose to act as if attackers were already inside: Carnegie Mellon shut off outside access to its systems, and Duke now blocks everything that isn't on an approved list."
+     "simple": "Two U.S. universities were hit by attacks that used AI. They chose to act as if attackers were already inside: Carnegie Mellon shut off outside access to its systems, and Duke now blocks everything that isn't on an approved list.",
+     "guess": {
+      "q": "Duke University now acts as if attackers are already inside. What does it block?",
+      "o": [
+       "Only known bad websites",
+       "Everything that isn't on an approved list",
+       "Nothing, it just watches"
+      ],
+      "a": 1
+     }
     },
     {
      "d": "23 Dec",
@@ -621,7 +728,15 @@
      "who": "Netskope.",
      "grc": "If you take card payments on WordPress, PCI DSS 4.0 requires monitoring scripts on payment pages (requirement 6.4.3).",
      "pri": "worth",
-     "simple": "Criminals put fake plugins on about 1,000 WordPress websites. They trick site owners with fake security warnings, trick visitors with a fake \"I'm not a robot\" check, and copy shoppers' card details at checkout."
+     "simple": "Criminals put fake plugins on about 1,000 WordPress websites. They trick site owners with fake security warnings, trick visitors with a fake \"I'm not a robot\" check, and copy shoppers' card details at checkout.",
+     "guess": {
+      "q": "A website asks you to prove you're not a robot by running a command on your computer. Real or scam?",
+      "o": [
+       "Real",
+       "Scam"
+      ],
+      "a": 1
+     }
     },
     {
      "d": "22 Dec",
@@ -1410,6 +1525,15 @@
      "grc": "A policy you do not enforce can be worse than none: regulators fine the gap.",
      "pri": "learn",
      "simple": "In 2026 regulators focused on checking users' ages online. Reddit was fined for banning under-13s without actually checking.",
+     "guess": {
+      "q": "Reddit had a rule banning children under 13. So why was it fined?",
+      "o": [
+       "It banned too many people",
+       "It didn't really check anyone's age",
+       "The rule was too strict"
+      ],
+      "a": 1
+     },
      "apps": [
       "reddit"
      ],
