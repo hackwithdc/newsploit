@@ -154,6 +154,34 @@ def bust_site_pages():
             f.write_text(bust(f.read_text(), v))
 
 
+def mark_repeats(d):
+    """Mark news items whose article already ran in an earlier edition.
+
+    An item keeps its place as new news only when it carries an "update" field
+    saying what changed since it last ran. Others get "seen": the date it first ran.
+    """
+    first = {}
+    for f in sorted((ROOT / "editions").glob("*/edition.json")):
+        date = f.parent.name
+        if date >= d["date"]:
+            continue
+        for s in json.loads(f.read_text())["sources"]:
+            for x in s["st"]:
+                if x.get("u"):
+                    first.setdefault(x["u"].split("#")[0].rstrip("/"), date)
+    n = 0
+    for s in d["sources"]:
+        for x in s["st"]:
+            if ROUND.match(x["t"]):
+                continue
+            seen = first.get((x.get("u") or "").split("#")[0].rstrip("/"))
+            x.pop("seen", None)
+            if seen:
+                x["seen"] = seen
+                n += 0 if x.get("update") else 1
+    return n
+
+
 def render(d, prefix):
     page = TEMPLATE.read_text()
     data = json.dumps(d, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
@@ -234,6 +262,7 @@ def main(argv):
         print(f"{date}: data file is valid")
         return
     folder = src.parent
+    repeats = mark_repeats(d)
     import og
     og.edition_card(date, folder / "og.png")
     if not (ROOT / "assets" / "og.png").exists():
@@ -245,7 +274,7 @@ def main(argv):
     if lst[0]["date"] == date:
         (ROOT / "index.html").write_text(render(d, ""))
     stories = sum(len(s["st"]) for s in d["sources"])
-    print(f"built {date}: {len(d['sources'])} sources, {stories} stories; {len(lst)} editions in the archive")
+    print(f"built {date}: {len(d['sources'])} sources, {stories} news items ({repeats} already ran before); {len(lst)} editions in the archive")
 
 
 if __name__ == "__main__":

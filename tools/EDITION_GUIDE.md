@@ -12,8 +12,15 @@ straight to `main`.
 
 ## Steps
 
-1. Read all 13 sources (list below). Open each article in full, not just the headline.
+1. Read all 13 sources (list below). Open each article where the site allows it.
    Use roughly the last 3 days for daily sources; slower sources can carry older items.
+   **Skip news that already ran.** Before adding an item, check whether its article URL
+   is in any earlier `editions/*/edition.json`. If it is and nothing new has been
+   reported, leave it out. If there is a real new development (a new article, a new
+   statement, new numbers), add the new article; if you must reuse the same URL, add an
+   `"update"` field of one or two plain sentences saying what changed since it last ran.
+   A source with nothing new gets a short intro saying so and no repeated items.
+   `build.py` marks any repeat it finds and prints how many there are: aim for 0.
 2. Write `editions/YYYY-MM-DD/edition.json` (format below). Date and day are India time.
 3. Run `python3 tools/build.py --check YYYY-MM-DD`, fix anything it reports, then
    `python3 tools/build.py YYYY-MM-DD`. This writes the edition page, the JSON export,
@@ -105,7 +112,7 @@ Copy `name`, `url` and `kind` from the previous edition so they stay consistent.
           "d": "22 Dec",                 // "22 Dec" or a range like "20 to 22 Dec"
           "t": "Headline as the source wrote it",
           "u": "https://… link to the original article",
-          "by": "Author name",
+          "by": "Author name (the writer of the original article; use the site name if none)",
           "sum": "One or two sentence summary.",
           "simple": "In simple words: 2 or 3 jargon-free sentences for a beginner (see below).",
           "body": ["<h4>What happened</h4><p>…</p>", "<h4>How it works</h4><p>…</p>"],
@@ -149,3 +156,11 @@ If a company, product or organisation appears that is not in `assets/whoswho.js`
 ## No emoji
 
 Do not use emoji anywhere: not in headlines, summaries, "In simple words" lines, checklist items or the email. The site uses plain text and simple line icons only.
+
+## Credit and honesty
+
+- Every news item must have `"by"` (the original writer, or the site name) and `"u"` (the
+  original article). The page shows "newsploit's summary of reporting by <writer> at
+  <source>", linked to the original. Never present the summary as the writer's own words.
+- newsploit is written with AI help and approved by DC. Do not write, anywhere, that every
+  article was read in full or that every fact was verified.
