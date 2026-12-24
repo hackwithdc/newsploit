@@ -167,8 +167,8 @@ footer{border-top:1px solid var(--line);padding-block:24px 40px;font-size:13px;l
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 @media(max-width:700px){.mast .tag .x{display:none}.tl ol{grid-template-columns:minmax(0,1fr);gap:2px}.tl li{display:block;margin-bottom:10px}.tl b{display:block}.brand i{display:none}.sitenav{gap:0 16px}}
 </style>
-<link rel="stylesheet" href="assets/hack.css?v=1d2707f1">
-<script src="assets/sources.js?v=1d2707f1"></script><script src="assets/whoswho.js?v=1d2707f1"></script><script src="assets/morning.js?v=1d2707f1" defer></script>
+<link rel="stylesheet" href="assets/hack.css?v=9d598b41">
+<script src="assets/icons.js?v=9d598b41"></script><script src="assets/sources.js?v=9d598b41"></script><script src="assets/whoswho.js?v=9d598b41"></script><script src="assets/morning.js?v=9d598b41" defer></script>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
 <body>
@@ -269,9 +269,9 @@ const kevHTML=s=>{const R=kevRows(s),n=k=>R.filter(r=>r.st===k).length,ncve=R.re
  const dd=d=>{const x=new Date(ED+d*864e5);return x.getUTCDate()+" "+["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"][x.getUTCMonth()]};
  return `<div class="band"><div class="wrap kv">
 <section class="kv-intro">
- <div class="kv-ex"><span class="kv-ic">📋</span><h4>What is this list?</h4><p>${TIP("CISA","The US Cybersecurity and Infrastructure Security Agency.")} keeps a list called ${TIP("KEV","Known Exploited Vulnerabilities: security flaws that attackers are already using in real attacks.")}. A flaw only goes on it when there's proof attackers are using it right now.</p></div>
- <div class="kv-ex"><span class="kv-ic">🚨</span><h4>Why should I care?</h4><p>Thousands of flaws are found every year, but only a small share are ever used in attacks. If you run any product below, it's a <b>patch-this-first</b> signal, whoever you are.</p></div>
- <div class="kv-ex"><span class="kv-ic">⏱</span><h4>What's the due date?</h4><p>US federal agencies must fix each flaw by its ${TIP("due date","Set by CISA under Binding Operational Directive 22-01. It only binds US federal agencies, but it's a good speed to aim for.")}, usually within 3 weeks and sometimes within days. Everyone else can use it as a deadline to beat.</p></div>
+ <div class="kv-ex"><span class="kv-ic">${npIcon("list")}</span><h4>What is this list?</h4><p>${TIP("CISA","The US Cybersecurity and Infrastructure Security Agency.")} keeps a list called ${TIP("KEV","Known Exploited Vulnerabilities: security flaws that attackers are already using in real attacks.")}. A flaw only goes on it when there's proof attackers are using it right now.</p></div>
+ <div class="kv-ex"><span class="kv-ic">${npIcon("alert")}</span><h4>Why should I care?</h4><p>Thousands of flaws are found every year, but only a small share are ever used in attacks. If you run any product below, it's a <b>patch-this-first</b> signal, whoever you are.</p></div>
+ <div class="kv-ex"><span class="kv-ic">${npIcon("clock")}</span><h4>What's the due date?</h4><p>US federal agencies must fix each flaw by its ${TIP("due date","Set by CISA under Binding Operational Directive 22-01. It only binds US federal agencies, but it's a good speed to aim for.")}, usually within 3 weeks and sometimes within days. Everyone else can use it as a deadline to beat.</p></div>
 </section>
 <div class="kv-stats">
  <button type="button" data-f="all"><strong>${ncve}</strong><span>flaws added · ${esc(s.kev_when||"this week")}</span></button>
@@ -386,7 +386,7 @@ main.innerHTML=front+S.map(page).join("")+gloss;
 const GROUPS=[["Daily news",["thn","bc","dr","krebs"]],["Digests & stories",["sans","risky","dd"]],["Government & standards",["kev","nist","enisa","certin"]],["Privacy & reports",["iapp","dbir"]]];
 const seenK="np-seen-"+D.date;let seen={};try{seen=JSON.parse(localStorage.getItem(seenK)||"{}")}catch(e){}
 const navItem=s=>{const m=META[s.id]||{},n=s.kevt?s.kevt.length:ncount(s),must=s.st.filter(x=>(pri(x)||[])[0]==="must").length;
- return `<a href="#${s.id}" data-id="${s.id}" data-name="${esc(s.name.toLowerCase())}" style="--c:${m.color||"var(--hot)"}" title="${esc(s.name)}"><span class="ni"><b>${esc(m.mono||s.name.slice(0,2))}</b>${m.domain?`<img src="https://icons.duckduckgo.com/ip3/${m.domain}.ico" alt="" loading="lazy" onload="this.classList.add('ok')" onerror="this.remove()">`:""}</span><span class="nt">${esc(m.short||s.name)}</span>${must?`<em class="nm" title="${must} must-know">${must}</em>`:""}<span class="nc">${s.kevt?n:s.dbir?"★":n}</span><span class="nv" aria-hidden="true"></span></a>`};
+ return `<a href="#${s.id}" data-id="${s.id}" data-name="${esc(s.name.toLowerCase())}" style="--c:${m.color||"var(--hot)"}" title="${esc(s.name)}"><span class="ni"><b>${esc(m.mono||s.name.slice(0,2))}</b>${m.domain?`<img src="https://icons.duckduckgo.com/ip3/${m.domain}.ico" alt="" loading="lazy" onload="this.classList.add('ok')" onerror="this.remove()">`:""}</span><span class="nt">${esc(m.short||s.name)}</span>${must?`<em class="nm" title="${must} must-know">${must}</em>`:""}<span class="nc">${s.kevt?n:s.dbir?"PDF":n}</span><span class="nv" aria-hidden="true"></span></a>`};
 const inGroups=new Set(GROUPS.flatMap(g=>g[1]));
 nav.innerHTML=`<a href="#front" data-id="front" class="nhome" title="Home"><span class="ni">⌂</span><span class="nt">Home</span><span class="nc">${real.length}</span></a>`+
  GROUPS.map(([g,ids])=>{const L=ids.map(id=>S.find(s=>s.id===id)).filter(Boolean);return L.length?`<p class="ng">${g}</p>${L.map(navItem).join("")}`:""}).join("")+
@@ -476,7 +476,7 @@ if(window.npWho)document.querySelectorAll(".nr-lead .dek,.nr-lead .simple,.nr-le
  const max=rank.length?rank[0][1].length:1;
  side.innerHTML=`<p class="label">Countries in today's news</p><div class="ranks">${rank.slice(0,12).map(([n,L])=>`<button type="button" class="rk" data-n="${esc(n)}"><span>${esc(n==="United States of America"?"United States":n)}</span><i style="--w:${Math.round(L.length/max*100)}%"></i><b>${L.length}</b></button>`).join("")}</div><div class="list"></div>`;
  side.querySelectorAll(".rk").forEach(b=>b.addEventListener("click",()=>pick(b.dataset.n)));
- fetch(ROOT+"assets/world.json?v=1d2707f1").then(r=>r.json()).then(W=>{
+ fetch(ROOT+"assets/world.json?v=9d598b41").then(r=>r.json()).then(W=>{
   const byN=Object.fromEntries(W.c.map(c=>[c.n,c]));
   box.innerHTML=`<svg viewBox="0 0 ${W.w} ${W.h}" role="img" aria-label="World map of countries named in today's news"><defs><radialGradient id="mg"><stop offset="0" style="stop-color:var(--hot);stop-opacity:.9"/><stop offset="1" style="stop-color:var(--hot);stop-opacity:0"/></radialGradient><linearGradient id="swg" x1="0" x2="1"><stop offset="0" style="stop-color:var(--hot);stop-opacity:0"/><stop offset=".85" style="stop-color:var(--hot);stop-opacity:.16"/><stop offset="1" style="stop-color:var(--hot);stop-opacity:0"/></linearGradient><pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M24 0H0V24" fill="none" style="stroke:var(--line)" stroke-width=".5"/></pattern></defs>
 <path d="${W.sphere}" class="sph"/><path d="${W.sphere}" fill="url(#grid)" opacity=".6"/>
@@ -510,5 +510,5 @@ const close=()=>{p.classList.remove("on");try{localStorage.setItem("htn-sub",Dat
 if(!seen)setTimeout(()=>p.classList.add("on"),2500);
 p.querySelector(".x").addEventListener("click",close);p.querySelector(".later").addEventListener("click",close);
 p.addEventListener("click",e=>{if(e.target===p)close()});addEventListener("keydown",e=>{if(e.key==="Escape")close()});
-document.querySelectorAll("form.sub").forEach(f=>f.addEventListener("submit",()=>{try{localStorage.setItem("htn-sub","yes")}catch(e){};setTimeout(()=>{p.classList.remove("on");f.innerHTML='<p style="margin:0;font-size:18px"><b>Almost done.</b> A Buttondown tab just opened to confirm your signup. Then check your inbox (and spam folder) for a confirmation email and click the link in it. No email within a few minutes? Try again or check the address.</p>'},300)}))}</script><script src="assets/hack.js?v=1d2707f1" defer></script></body>
+document.querySelectorAll("form.sub").forEach(f=>f.addEventListener("submit",()=>{try{localStorage.setItem("htn-sub","yes")}catch(e){};setTimeout(()=>{p.classList.remove("on");f.innerHTML='<p style="margin:0;font-size:18px"><b>Almost done.</b> A Buttondown tab just opened to confirm your signup. Then check your inbox (and spam folder) for a confirmation email and click the link in it. No email within a few minutes? Try again or check the address.</p>'},300)}))}</script><script src="assets/hack.js?v=9d598b41" defer></script></body>
 </html>

@@ -955,3 +955,14 @@ html.mb-lock{overflow:hidden}
 .co-tl p{margin:0 0 4px;font-size:15.5px;line-height:1.55}
 .co-tl a{font-size:14px;font-weight:600;color:var(--ink)}
 .co-none{color:var(--soft);font-size:15.5px;line-height:1.55;margin:0}
+
+/* ===== line icons (no emoji) ===== */
+.ico{width:1em;height:1em;display:inline-block;vertical-align:-.14em;flex:none}
+.st-ic .ico{width:26px;height:26px;color:var(--hot)}
+.st-life span .ico{width:24px;height:24px;color:var(--hot)}
+.kv-ic{font-size:inherit}.kv-ic .ico{width:26px;height:26px;color:var(--hot)}
+.bub .ico{width:22px;height:22px}
+.mb-cup .ico{width:20px;height:20px}
+.mb-stats span .ico{width:18px;height:18px;color:var(--hot)}
+.mb-btns .ico{width:18px;height:18px;margin-right:2px}
+.mb-big .ico{width:44px;height:44px;color:#16a34a}

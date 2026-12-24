@@ -144,3 +144,8 @@ Readers include beginners who do not know the companies or the jargon. Give ever
 - End with what a normal reader or user should do, if anything.
 
 If a company, product or organisation appears that is not in `assets/whoswho.js`, add it there: `["Name|Other name","Company|Product|Organisation|Group|Technology","What it is.","Who uses it / why it matters."]`.
+
+
+## No emoji
+
+Do not use emoji anywhere: not in headlines, summaries, "In simple words" lines, checklist items or the email. The site uses plain text and simple line icons only.
