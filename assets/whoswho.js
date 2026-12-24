@@ -1,0 +1,124 @@
+/* newsploit "Who's who": plain-English cards for companies, products and organisations named in the news.
+   Each entry: [name or names separated by |, kind, what it is, who uses it / why it matters] */
+window.NP_WHO = [
+ ["Microsoft 365|Office 365","Product","Microsoft's online bundle of email (Outlook), Word, Excel, Teams and file storage.","Used by most companies for work email and documents, so a break-in can expose everything."],
+ ["Microsoft Graph","Technology","The 'service entrance' apps use to read and change a company's Microsoft 365 data: emails, files, users.","Apps get a digital key to it. Steal the key and you can read the company's mail."],
+ ["Entra ID|Azure AD|Azure Active Directory","Product","Microsoft's login system: it decides who can sign in to a company's Microsoft accounts and apps.","If attackers control it, they control who gets in."],
+ ["Azure","Product","Microsoft's cloud: rented computers, storage and databases in Microsoft's data centres.","Companies run their websites and systems on it."],
+ ["Active Directory","Product","Microsoft's older system that keeps a company's list of staff, computers and who can access what.","The 'master key cabinet' inside most office networks."],
+ ["Exchange","Product","Microsoft's email server software that companies run themselves.","Holds a company's email; a common attack target."],
+ ["Ivanti","Company","A U.S. company that sells IT helpdesk and device-management software.","IT teams use it to handle staff support tickets and manage laptops; it connects deep into company systems."],
+ ["ClickDimensions","Company","Marketing software that sends email campaigns from inside Microsoft's business apps.","Needs access to a company's Microsoft account to work."],
+ ["ServiceNow","Company","Cloud software big companies use to run IT requests, HR tickets and workflows.","Sits at the centre of how a company's IT works."],
+ ["Grafana","Product","A tool that turns data into live charts and dashboards.","Tech teams use it to watch their servers and apps."],
+ ["MongoDB","Company","Makes MongoDB, a popular database, and Ops Manager, the control panel to run it.","Many apps store their data in MongoDB."],
+ ["Redis","Company","Makes Redis, very fast database software that apps use to store data in memory.","Used behind the scenes by huge numbers of websites."],
+ ["ScyllaDB|Scylla","Company","Makes ScyllaDB, a database, and runs Scylla Cloud, where it hosts databases for customers.","A breach there can expose its customers' data."],
+ ["Jenkins","Product","Free software that automatically builds, tests and releases code.","It stores passwords to many other systems, so it's a prized target."],
+ ["GitHub","Company","The website where most of the world's software code is stored and shared. Owned by Microsoft.","Developers, companies and open-source projects keep their code there."],
+ ["GitLab","Product","A rival to GitHub that companies and universities can also run themselves.","Holds code and the secrets used to release it."],
+ ["Vercel","Company","A company that hosts websites and runs skills.sh, a directory of add-ons for AI coding assistants.","Developers install add-ons from it."],
+ ["JFrog","Company","A security and software-supply company that researches malicious code packages.","Often the first to spot fake software packages."],
+ ["W3C","Organisation","The World Wide Web Consortium: the group that writes the standards for how web pages work.","Its rules are used by every browser."],
+ ["Dicker Data","Company","An Australian distributor that sets up and manages Microsoft cloud accounts for other businesses.","A 'Microsoft partner': it holds admin rights over its customers' accounts."],
+ ["Quantum","Company","Quantum Corporation makes data storage products and CatDV, software media teams use to organise video files.","Used by TV, film and video teams."],
+ ["CatDV","Product","Quantum's software for organising and searching large video and media libraries.","Used by broadcasters and video teams."],
+ ["Movable Type","Product","Software from Six Apart for running blogs and websites, popular in Japan.","Runs many company and news websites."],
+ ["WordPress","Product","Free software that runs about four in ten websites on the internet.","Its plugins (add-ons) are a frequent way in for attackers."],
+ ["Barracuda","Company","Sells security boxes and services, including email filters that block spam and malware.","Companies put it in front of their email."],
+ ["Apple","Company","Makes the iPhone, iPad and Mac.","Its updates often fix bugs attackers already use."],
+ ["WhatsApp","Product","Meta's messaging app with over two billion users.","Messages are encrypted end to end."],
+ ["Meta","Company","Owns Facebook, Instagram and WhatsApp.",""],
+ ["Anthropic","Company","An AI company that makes the Claude AI assistant.",""],
+ ["OpenAI","Company","An AI company that makes ChatGPT.",""],
+ ["Cloudflare","Company","Protects and speeds up websites. Its 'checking your browser' page is often faked by scammers.","Sits in front of millions of websites."],
+ ["Adobe Sign|Adobe Acrobat Sign","Product","Adobe's service for signing documents online.","Fake 'please sign' emails often copy its look."],
+ ["Netskope","Company","A security company that inspects web and cloud traffic for businesses and researches attacks.",""],
+ ["iVerify","Company","A company that makes tools to detect spyware on phones.",""],
+ ["Unit 42","Organisation","The threat research team of Palo Alto Networks, a security company.",""],
+ ["Obsidian Security","Company","A company that watches for attacks on cloud apps like Microsoft 365 and Salesforce.",""],
+ ["NebuSec","Company","An incident response firm that investigates breaches.",""],
+ ["ZeroBEC","Company","A security company focused on business email scams.",""],
+ ["Sompo","Company","One of Japan's biggest insurance groups.",""],
+ ["USPS|U.S. Postal Service","Organisation","The United States Postal Service.",""],
+ ["Voya","Company","A U.S. retirement savings and investment company.",""],
+ ["itch.io","Company","An online shop where independent developers sell games.",""],
+ ["Storm-3429","Group","Microsoft's codename for the attackers behind the Ivanti break-in. Microsoft names unknown groups 'Storm-' plus a number.",""],
+ ["ShinyHunters","Group","A criminal hacking group known for stealing and selling big company databases.",""],
+ ["The Cabal","Group","A criminal extortion group that claims data thefts on its own website.",""],
+ ["CISA","Organisation","The U.S. Cybersecurity and Infrastructure Security Agency. It keeps the KEV list of bugs attackers are actually using.","Its deadlines are binding on U.S. government agencies; others use them as a 'fix this first' list."],
+ ["NIST","Organisation","The U.S. National Institute of Standards and Technology. It writes widely used security standards and frameworks.",""],
+ ["ENISA","Organisation","The European Union Agency for Cybersecurity.",""],
+ ["CERT-In","Organisation","India's national computer emergency response team. It issues security warnings and incident rules for India.",""],
+ ["IAPP","Organisation","The International Association of Privacy Professionals, a group for people who work in privacy.",""],
+ ["SANS","Organisation","A training organisation for security professionals. Its NewsBites newsletter adds expert comments to the news.",""],
+ ["FBI","Organisation","The U.S. Federal Bureau of Investigation, which investigates cybercrime in the U.S.",""],
+ ["Oracle","Company","Makes business databases and software used by large companies.",""],
+ ["SAP","Company","Makes software large companies use to run finance, supply chains and HR.",""],
+ ["1Password","Company","Makes a password manager app.",""],
+ ["Kubernetes|AKS","Technology","Software that runs and manages many app 'containers' across servers. AKS is Microsoft's hosted version.",""],
+ ["Okta","Company","Provides login and single sign-on for companies.",""],
+ ["Google","Company","Makes Chrome, Android, Gmail and Google Cloud.",""],
+ ["PHP","Technology","A programming language many websites are written in, including WordPress.",""],
+ ["BIND|PowerDNS|Knot Resolver|Unbound","Product","Programs that answer DNS lookups, turning website names into internet addresses.","Run by internet providers and companies."]
+];
+
+/* Wrap the first mention of each known name inside an element with a button that opens a small card. */
+(function () {
+  var W = window.NP_WHO || [], list = [];
+  W.forEach(function (e, i) { e[0].split("|").forEach(function (n) { list.push([n, i]); }); });
+  list.sort(function (a, b) { return b[0].length - a[0].length; });
+  var esc = function (s) { return s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"); };
+  var re = list.length ? new RegExp("(^|[^\\w-])(" + list.map(function (x) { return esc(x[0]); }).join("|") + ")(?![\\w-])") : null;
+  var idx = {}; list.forEach(function (x) { idx[x[0]] = x[1]; });
+  var SKIP = /^(A|BUTTON|CODE|PRE|SCRIPT|STYLE|INPUT|TEXTAREA|H3|H4|DT|SUMMARY)$/;
+
+  window.npWho = function (root) {
+    if (!re || !root) return;
+    var seen = {}, walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, {
+      acceptNode: function (n) {
+        for (var p = n.parentNode; p && p !== root; p = p.parentNode) if (SKIP.test(p.nodeName) || (p.classList && p.classList.contains("who"))) return NodeFilter.FILTER_REJECT;
+        return NodeFilter.FILTER_ACCEPT;
+      }
+    }), nodes = [], n;
+    while ((n = walker.nextNode())) nodes.push(n);
+    nodes.forEach(function (node) {
+      var text = node.nodeValue, frag = null, last = 0, m, r = new RegExp(re.source, "g");
+      while ((m = r.exec(text))) {
+        var name = m[2], i = idx[name];
+        if (seen[i]) continue; seen[i] = 1;
+        frag = frag || document.createDocumentFragment();
+        var start = m.index + m[1].length;
+        frag.appendChild(document.createTextNode(text.slice(last, start)));
+        var b = document.createElement("button");
+        b.type = "button"; b.className = "who"; b.dataset.who = i; b.textContent = name;
+        b.setAttribute("aria-label", name + ": what is this?");
+        frag.appendChild(b); last = start + name.length;
+      }
+      if (frag) { frag.appendChild(document.createTextNode(text.slice(last))); node.parentNode.replaceChild(frag, node); }
+    });
+  };
+
+  var card = null, owner = null;
+  function close() { if (card) { card.remove(); card = null; owner = null; } }
+  function open(b) {
+    close(); var e = W[+b.dataset.who]; if (!e) return; owner = b;
+    card = document.createElement("div"); card.className = "who-card"; card.setAttribute("role", "dialog");
+    card.innerHTML = '<span class="k"></span><strong></strong><p class="w"></p>' + (e[3] ? '<p class="u"></p>' : "");
+    card.querySelector(".k").textContent = e[1]; card.querySelector("strong").textContent = e[0].split("|")[0];
+    card.querySelector(".w").textContent = e[2]; if (e[3]) card.querySelector(".u").textContent = e[3];
+    document.body.appendChild(card);
+    var r = b.getBoundingClientRect(), cw = card.offsetWidth, ch = card.offsetHeight;
+    var left = Math.min(Math.max(8, r.left + r.width / 2 - cw / 2), window.innerWidth - cw - 8);
+    var top = r.top - ch - 10; if (top < 8) top = r.bottom + 10;
+    card.style.left = left + window.scrollX + "px"; card.style.top = top + window.scrollY + "px";
+  }
+  document.addEventListener("click", function (ev) {
+    var b = ev.target.closest && ev.target.closest(".who");
+    if (b) { ev.preventDefault(); ev.stopPropagation(); if (owner === b) close(); else open(b); return; }
+    if (!(ev.target.closest && ev.target.closest(".who-card"))) close();
+  }, true);
+  document.addEventListener("mouseover", function (ev) { var b = ev.target.closest && ev.target.closest(".who"); if (b && matchMedia("(hover:hover)").matches && owner !== b) open(b); });
+  document.addEventListener("keydown", function (ev) { if (ev.key === "Escape") close(); });
+  window.addEventListener("scroll", close, { passive: true });
+})();

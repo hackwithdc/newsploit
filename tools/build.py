@@ -121,7 +121,7 @@ def export(d):
                                       ("kind", "kind"), ("span", "coverage"), ("intro", "intro")]}
         o["stories"] = [{
             "date": x["d"], "headline": x["t"], "original_url": x["u"], "author": x["by"],
-            "summary": x["sum"], "details": text(" ".join(x["body"])),
+            "summary": x["sum"], "in_simple_words": x.get("simple", ""), "details": text(" ".join(x["body"])),
             "key_terms": [{"term": a, "definition": b} for a, b in x.get("terms", [])],
             "people_or_groups": x["who"], "compliance_lesson": x["grc"],
         } for x in s["st"]]

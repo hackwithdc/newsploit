@@ -168,7 +168,7 @@ footer{border-top:1px solid var(--line);padding-block:24px 40px;font-size:13px;l
 @media(max-width:700px){.mast .tag .x{display:none}.tl ol{grid-template-columns:minmax(0,1fr);gap:2px}.tl li{display:block;margin-bottom:10px}.tl b{display:block}.brand i{display:none}.sitenav{gap:0 16px}}
 </style>
 <link rel="stylesheet" href="{{ROOT}}assets/hack.css">
-<script src="{{ROOT}}assets/sources.js"></script>
+<script src="{{ROOT}}assets/sources.js"></script><script src="{{ROOT}}assets/whoswho.js"></script>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
 <body>
@@ -176,7 +176,7 @@ footer{border-top:1px solid var(--line);padding-block:24px 40px;font-size:13px;l
  <div class="wrap">
   <div class="bar">
    <a class="brand" href="index.html" aria-label="newsploit home"><svg class="logo" width="30" height="30" viewBox="0 0 32 32" aria-hidden="true"><defs><linearGradient id="npg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" style="stop-color:var(--hot)"/><stop offset="1" style="stop-color:var(--blue)"/></linearGradient></defs><path class="lg-shield" d="M16 3.5 26 7.3v7.4c0 6.4-4.2 11.5-10 13.6-5.8-2.1-10-7.2-10-13.6V7.3z" fill="none" stroke="url(#npg)" stroke-width="2.2" stroke-linejoin="round"/><path class="lg-crack" d="M20.6 5.2l-1.5 2.9 2.1 1.3-1.3 2.4" fill="none" style="stroke:var(--blue)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path class="lg-chev" d="M10.8 12.6l3.8 3.3-3.8 3.3" fill="none" style="stroke:var(--hot)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path class="lg-cur" d="M16.4 20.2h4.8" style="stroke:var(--blue)" stroke-width="2.2" stroke-linecap="round"/></svg><b>news<span>ploit</span></b><i>DAILY BRIEF · {{DATE}}</i></a>
-   <nav class="sitenav" aria-label="Site"><a href="index.html" aria-current="page">Home</a><a href="archive.html">Archive</a><a href="method.html">How we work</a><a href="about.html">About</a><a class="cta" href="subscribe.html">Subscribe free</a></nav>
+   <nav class="sitenav" aria-label="Site"><a href="index.html" aria-current="page">Home</a><a href="start.html">Start here</a><a href="archive.html">Archive</a><a href="method.html">How we work</a><a href="about.html">About</a><a class="cta" href="subscribe.html">Subscribe free</a></nav>
   </div>
   <p class="tag">{{DAY}} · {{NSRC}} sources read<span class="x"> · Every news item explained: the attack, the terms, the people and the compliance lesson.</span></p>
  </div>
@@ -301,11 +301,15 @@ const kevInit=()=>{const root=main.querySelector(".kv");if(!root)return;const gr
 
 const front=`<section class="view" id="v-front"><div class="band"><div class="wrap">
 <div class="ticker" aria-label="Latest headlines"><div class="in"><b>LATEST</b><div class="tr"><div class="tk">${[0,1].map(k=>byDate.slice(0,10).map(x=>`<a href="#${x.sid}" data-go="${x.sid}-${x.ix}"${k?' tabindex="-1" aria-hidden="true"':""}><em>${esc(sname(x.sid))}</em>${esc(x.t)}</a>`).join("")).join("")}</div></div></div></div>
+<div class="sect" id="mapsect"><div class="hd"><h3>Read the news by country</h3><span class="mono" style="font-size:12px;color:var(--soft)">Tap a country to see what happened there, in simple words</span></div>
+<div class="mapbox panel"><div class="map" id="map"><p class="maploading">Loading map…</p></div><aside class="mapside" id="mapside"></aside></div>
+<p class="key">Built from the news text: a country lights up when a news item names it or its people. It is a map of today's reporting, not a live attack feed.</p></div>
 <div class="nr-top">
  <div class="nr-lead">
   <span class="kick">${esc(F.kicker)}</span>
   <h2>${esc(F.headline)}</h2>
   <p class="dek">${esc(F.dek)}</p>
+  ${F.simple?`<div class="simple"><b>In simple words</b><p>${esc(F.simple)}</p></div>`:""}
   <p class="on">${esc(D.day)} · ${real.length} news items from ${S.length} sources${F.read_on&&F.read_on.length?` · Read it on ${F.read_on.map(id=>S.find(z=>z.id===id)?`<a href="#${id}">${esc(sname(id))}</a>`:"").filter(Boolean).join(", ")}`:""}</p>
   ${F.timeline?`<div class="tl" aria-label="${esc(F.timeline.label||F.timeline.title)}">
    <p class="label">${esc(F.timeline.title)}</p>
@@ -331,9 +335,7 @@ const front=`<section class="view" id="v-front"><div class="band"><div class="wr
 ${KEV?`<div class="sect"><div class="hd"><h3>Exploited in the wild · CISA KEV</h3><a href="#${KEV.id}">See all ${KEV.kevt.length} entries, explained ▸</a></div>
 <p class="key" style="margin:0 0 14px">Flaws the US government has confirmed attackers are using right now. If you run one of these products, patch it first.</p>
 <div class="kv-grid kv-home">${kevRows(KEV).sort((a,b)=>(a.dt||9e15)-(b.dt||9e15)).filter(r=>r.days==null||r.days>=0).slice(0,3).map(kevCard).join("")}</div></div>`:""}
-<div class="sect" id="mapsect"><div class="hd"><h3>Where today's news hit</h3><span class="mono" style="font-size:12px;color:var(--soft)">Countries named in today's news · tap one to see the news</span></div>
-<div class="mapbox panel"><div class="map" id="map"><p class="maploading">Loading map…</p></div><aside class="mapside" id="mapside"></aside></div>
-<p class="key">Built from the news text: a country lights up when a news item names it or its people. It is a map of today's reporting, not a live attack feed.</p></div>
+
 <div class="sect"><div class="hd"><h3>Read by source</h3><span class="mono" style="font-size:12px;color:var(--soft)">Tap a source to read its news · ring = its share of today's news</span></div>
 <div class="orbs">${S.map(orb).join("")}</div>
 <p class="key"><b style="color:var(--red)">Must know</b>: exploited flaws, breaches and attacks. <b style="color:var(--ink)">Worth knowing</b>: patches, research and industry news. <b style="color:var(--blue)">Learn something</b>: standards, policy and background. <b>New</b>: last 3 days; <b>Recent</b>: last 10 days; <b>Background</b>: older but still relevant. These are editorial labels, not CVSS scores. <a href="method.html">How we make newsploit</a>.</p></div>
@@ -347,7 +349,7 @@ const rdItem=(x,i,n)=>{const p=pri(x),f=fresh(x);return `<button class="rd-it${p
 <span class="rd-n">${pad(i+1)}</span><span class="rd-tx"><span class="rd-tl">${esc(x.t)}</span><span class="rd-mt">${p?`<em class="tg ${p[0]}">${p[1]}</em>`:""}${f?`<em class="tg ${f[0]}">${f[1]}</em>`:""}<span>${esc(x.d)}</span><span>· ${Math.max(1,Math.round(words(x)/230))} min</span></span></span><span class="rd-ck" aria-hidden="true">✓</span></button>`};
 const rdPane=x=>{const tb=[["news","The news"]].concat(x.terms&&x.terms.length?[["terms","Terms ("+x.terms.length+")"]]:[]).concat(x.who?[["who","People"]]:[]).concat(x.grc?[["grc","GRC lesson"]]:[]);
 return `<div class="rd-top"><span class="rd-pos"></span><div class="rd-bar"><i></i></div></div>${tags(x)}<h3>${esc(x.t)}</h3><div class="by">${esc(x.d)}${yr(x.d)} · ${esc(x.by)}</div>
-<p class="rd-sum"><b>In short:</b> ${esc(x.sum)}</p>
+${x.simple?`<div class="simple"><b>In simple words</b><p>${esc(x.simple)}</p></div>`:""}<p class="rd-sum"><b>In short:</b> ${esc(x.sum)}</p>
 <div class="rd-tabs" role="tablist">${tb.map(([k,l],j)=>`<button type="button" role="tab" data-tab="${k}" aria-selected="${!j}">${l}</button>`).join("")}</div>
 <div class="rd-panel on" data-p="news">${x.body.join("")}</div>
 ${x.terms&&x.terms.length?`<div class="rd-panel" data-p="terms"><dl>${x.terms.map(([a,b])=>`<dt>${esc(a)}</dt><dd>${esc(b)}</dd>`).join("")}</dl></div>`:""}
@@ -412,7 +414,7 @@ main.querySelectorAll(".deck").forEach(el=>{
  const set=(n,quiet,scroll)=>{if(n<0||n>=items.length)return;if(!quiet&&n!==k&&window.npSound)npSound("swipe");
   if(narrow.matches&&n===k&&!quiet){items[k].setAttribute("aria-selected","false");items[k].classList.remove("on");pane.classList.remove("on");k=-1;place();return}
   k=n;const x=s.st[k];items.forEach((it,i)=>{it.setAttribute("aria-selected",i===k);it.classList.toggle("on",i===k)});
-  pane.innerHTML=rdPane(x);pane.querySelector(".rd-pos").textContent=`News ${pad(k+1)} of ${pad(items.length)}`;pane.querySelector(".rd-bar i").style.width=((k+1)/items.length*100)+"%";
+  pane.innerHTML=rdPane(x);if(window.npWho)npWho(pane);pane.querySelector(".rd-pos").textContent=`News ${pad(k+1)} of ${pad(items.length)}`;pane.querySelector(".rd-bar i").style.width=((k+1)/items.length*100)+"%";
   pane.querySelector(".rd-prev").disabled=k===0;const nx=pane.querySelector(".rd-next");nx.disabled=k===items.length-1;nx.textContent=k===items.length-1?"End of source ✓":"Next news →";
   place();pane.classList.remove("on");void pane.offsetWidth;pane.classList.add("on");
   if(!quiet&&!readM[items[k].id]){readM[items[k].id]=1;try{localStorage.setItem(readK,JSON.stringify(readM))}catch(e){}paintRead()}
@@ -441,12 +443,13 @@ window.newsploitDecks=decks;
  main.querySelector(".nr-filt").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;f=b.dataset.nf;main.querySelectorAll(".nr-filt button").forEach(z=>z.setAttribute("aria-pressed",z===b));apply()});
  more.addEventListener("click",()=>{all=true;apply()});apply()}}
 kevInit();
+if(window.npWho)document.querySelectorAll(".nr-lead .dek,.nr-lead .simple,.nr-lead .tl,.todo").forEach(npWho);
 
 {const key="np-todo-"+D.date,box=main.querySelector(".todo");let st={};try{st=JSON.parse(localStorage.getItem(key)||"{}")}catch(e){}
  const upd=()=>{box.querySelector(".dn").textContent=box.querySelectorAll("input:checked").length};
  box.querySelectorAll("input").forEach(i=>{i.checked=!!st[i.dataset.k];i.addEventListener("change",()=>{if(i.checked&&window.npSound)npSound("ding");st[i.dataset.k]=i.checked;try{localStorage.setItem(key,JSON.stringify(st))}catch(e){}upd()})});upd()}
 
-{const C=[["United States of America",/\b(U\.S\.|US|USA|United States|American?s?)\b/],["United Kingdom",/\b(UK|U\.K\.|United Kingdom|Britain|British|Scotland|Scottish|England|Wales|Welsh)\b/],["Poland",/\b(Poland|Polish)\b/],["Germany",/\b(Germany|German)\b/],["France",/\b(France|French)\b/],["China",/\b(China|Chinese|Beijing)\b/],["Russia",/\b(Russia|Russian|Moscow|Kremlin)\b/],["Iran",/\b(Iran|Iranian|Tehran)\b/],["North Korea",/\b(North Korea|North Korean|DPRK|Lazarus)\b/],["South Korea",/\b(South Korea|South Korean|Seoul)\b/],["India",/\b(India|Indian)\b/],["Spain",/\b(Spain|Spanish|Redsys)\b/],["Canada",/\b(Canada|Canadian)\b/],["Australia",/\b(Australia|Australian)\b/],["Japan",/\b(Japan|Japanese)\b/],["Israel",/\b(Israel|Israeli)\b/],["Ukraine",/\b(Ukraine|Ukrainian)\b/],["Netherlands",/\b(Netherlands|Dutch)\b/],["Italy",/\b(Italy|Italian)\b/],["Brazil",/\b(Brazil|Brazilian)\b/],["Lithuania",/\b(Lithuania|Lithuanian)\b/],["Czechia",/\b(Czechia|Czech)\b/],["Taiwan",/\b(Taiwan|Taiwanese)\b/],["Vietnam",/\b(Vietnam|Vietnamese)\b/],["Finland",/\b(Finland|Finnish)\b/],["Sweden",/\b(Sweden|Swedish)\b/],["Norway",/\b(Norway|Norwegian)\b/],["Denmark",/\b(Denmark|Danish)\b/],["Belgium",/\b(Belgium|Belgian)\b/],["Switzerland",/\b(Switzerland|Swiss)\b/],["Austria",/\b(Austria|Austrian)\b/],["Ireland",/\b(Ireland|Irish)\b/],["Turkey",/\b(Turkey|Turkish|Türkiye)\b/],["Saudi Arabia",/\b(Saudi)\b/],["United Arab Emirates",/\b(UAE|Emirati|Dubai)\b/],["Pakistan",/\b(Pakistan|Pakistani)\b/],["Bangladesh",/\b(Bangladesh)\b/],["Indonesia",/\b(Indonesia|Indonesian)\b/],["Philippines",/\b(Philippines|Filipino)\b/],["Mexico",/\b(Mexico|Mexican)\b/],["Argentina",/\b(Argentina)\b/],["South Africa",/\b(South Africa)\b/],["Nigeria",/\b(Nigeria|Nigerian)\b/],["Egypt",/\b(Egypt)\b/],["Belarus",/\b(Belarus)\b/],["Romania",/\b(Romania|Romanian)\b/],["Hungary",/\b(Hungary|Hungarian)\b/],["Greece",/\b(Greece|Greek)\b/],["Portugal",/\b(Portugal|Portuguese)\b/],["New Zealand",/\b(New Zealand)\b/],["Malaysia",/\b(Malaysia)\b/],["Thailand",/\b(Thailand|Thai)\b/],["Kazakhstan",/\b(Kazakhstan)\b/],["Estonia",/\b(Estonia|Estonian)\b/],["Latvia",/\b(Latvia)\b/],["Slovakia",/\b(Slovakia|Slovak)\b/],["Colombia",/\b(Colombia)\b/],["Chile",/\b(Chile)\b/],["Qatar",/\b(Qatar)\b/],["Kenya",/\b(Kenya)\b/]];
+{const C=[["United States of America",/(\bU\.S\.(?!\w)|\b(US|USA|United States|Americans?)\b)/],["United Kingdom",/(\bU\.K\.(?!\w))|\b(UK|United Kingdom|Britain|British|Scotland|Scottish|England|Wales|Welsh)\b/],["Poland",/\b(Poland|Polish)\b/],["Germany",/\b(Germany|German)\b/],["France",/\b(France|French)\b/],["China",/\b(China|Chinese|Beijing)\b/],["Russia",/\b(Russia|Russian|Moscow|Kremlin)\b/],["Iran",/\b(Iran|Iranian|Tehran)\b/],["North Korea",/\b(North Korea|North Korean|DPRK|Lazarus)\b/],["South Korea",/\b(South Korea|South Korean|Seoul)\b/],["India",/\b(India|Indian)\b/],["Spain",/\b(Spain|Spanish|Redsys)\b/],["Canada",/\b(Canada|Canadian)\b/],["Australia",/\b(Australia|Australian)\b/],["Japan",/\b(Japan|Japanese)\b/],["Israel",/\b(Israel|Israeli)\b/],["Ukraine",/\b(Ukraine|Ukrainian)\b/],["Netherlands",/\b(Netherlands|Dutch)\b/],["Italy",/\b(Italy|Italian)\b/],["Brazil",/\b(Brazil|Brazilian)\b/],["Lithuania",/\b(Lithuania|Lithuanian)\b/],["Czechia",/\b(Czechia|Czech)\b/],["Taiwan",/\b(Taiwan|Taiwanese)\b/],["Vietnam",/\b(Vietnam|Vietnamese)\b/],["Finland",/\b(Finland|Finnish)\b/],["Sweden",/\b(Sweden|Swedish)\b/],["Norway",/\b(Norway|Norwegian)\b/],["Denmark",/\b(Denmark|Danish)\b/],["Belgium",/\b(Belgium|Belgian)\b/],["Switzerland",/\b(Switzerland|Swiss)\b/],["Austria",/\b(Austria|Austrian)\b/],["Ireland",/\b(Ireland|Irish)\b/],["Turkey",/\b(Turkey|Turkish|Türkiye)\b/],["Saudi Arabia",/\b(Saudi)\b/],["United Arab Emirates",/\b(UAE|Emirati|Dubai)\b/],["Pakistan",/\b(Pakistan|Pakistani)\b/],["Bangladesh",/\b(Bangladesh)\b/],["Indonesia",/\b(Indonesia|Indonesian)\b/],["Philippines",/\b(Philippines|Filipino)\b/],["Mexico",/\b(Mexico|Mexican)\b/],["Argentina",/\b(Argentina)\b/],["South Africa",/\b(South Africa)\b/],["Nigeria",/\b(Nigeria|Nigerian)\b/],["Egypt",/\b(Egypt)\b/],["Belarus",/\b(Belarus)\b/],["Romania",/\b(Romania|Romanian)\b/],["Hungary",/\b(Hungary|Hungarian)\b/],["Greece",/\b(Greece|Greek)\b/],["Portugal",/\b(Portugal|Portuguese)\b/],["New Zealand",/\b(New Zealand)\b/],["Malaysia",/\b(Malaysia)\b/],["Thailand",/\b(Thailand|Thai)\b/],["Kazakhstan",/\b(Kazakhstan)\b/],["Estonia",/\b(Estonia|Estonian)\b/],["Latvia",/\b(Latvia)\b/],["Slovakia",/\b(Slovakia|Slovak)\b/],["Colombia",/\b(Colombia)\b/],["Chile",/\b(Chile)\b/],["Qatar",/\b(Qatar)\b/],["Kenya",/\b(Kenya)\b/]];
  const strip=h=>String(h||"").replace(/<[^>]+>/g," ");
  const hits={};S.forEach(s=>s.st.forEach((x,i)=>{if(ROUND.test(x.t))return;const txt=[x.t,x.sum,strip(x.body.join(" ")),x.who].join(" ");
   C.forEach(([n,re])=>{if(re.test(txt))(hits[n]=hits[n]||[]).push(x)})}));
@@ -454,10 +457,12 @@ kevInit();
  const box=document.getElementById("map"),side=document.getElementById("mapside");
  const pick=n=>{const L=hits[n]||[];box.querySelectorAll(".hit").forEach(e=>e.classList.toggle("sel",e.dataset.n===n));
   side.querySelectorAll(".rk").forEach(e=>e.classList.toggle("sel",e.dataset.n===n));
-  side.querySelector(".list").innerHTML=`<p class="label">${esc(n==="United States of America"?"United States":n)} · ${L.length} news</p><ul>${L.slice(0,6).map(x=>`<li><a href="#${x.sid}" data-go="${x.sid}-${x.ix}">${esc(x.t)}</a><small>${esc((META[x.sid]||{}).short||x.sid)}</small></li>`).join("")}</ul>${L.length>6?`<p class="more">+${L.length-6} more</p>`:""}`;
+  const nm=n==="United States of America"?"United States":n,srcs=[...new Set(L.map(x=>x.sid))];
+  side.querySelector(".list").innerHTML=`<p class="label">${esc(nm)} · ${L.length} news from ${srcs.length} source${srcs.length===1?"":"s"}</p><p class="msrc">${srcs.map(id=>`<a href="#${id}" style="--c:${(META[id]||{}).color||"var(--hot)"}">${esc(sname(id))}</a>`).join("")}</p><ol class="mnews">${L.map(x=>{const p=pri(x);return `<li style="--c:${(META[x.sid]||{}).color||"var(--hot)"}"><small>${esc(sname(x.sid))} · ${esc(x.d)}${p?` · <em class="tg ${p[0]}">${p[1]}</em>`:""}</small><b>${esc(x.t)}</b><p>${esc(x.simple||x.sum)}</p><a class="mgo" href="#${x.sid}" data-go="${x.sid}-${x.ix}">Read the full news →</a></li>`}).join("")}</ol>`;
+  if(window.npWho)side.querySelectorAll(".mnews p").forEach(npWho);
   window.npSound&&npSound("tick")};
  const max=rank.length?rank[0][1].length:1;
- side.innerHTML=`<p class="label">Most named today</p><div class="ranks">${rank.slice(0,7).map(([n,L])=>`<button type="button" class="rk" data-n="${esc(n)}"><span>${esc(n==="United States of America"?"United States":n)}</span><i style="--w:${Math.round(L.length/max*100)}%"></i><b>${L.length}</b></button>`).join("")}</div><div class="list"></div>`;
+ side.innerHTML=`<p class="label">Countries in today's news</p><div class="ranks">${rank.slice(0,12).map(([n,L])=>`<button type="button" class="rk" data-n="${esc(n)}"><span>${esc(n==="United States of America"?"United States":n)}</span><i style="--w:${Math.round(L.length/max*100)}%"></i><b>${L.length}</b></button>`).join("")}</div><div class="list"></div>`;
  side.querySelectorAll(".rk").forEach(b=>b.addEventListener("click",()=>pick(b.dataset.n)));
  fetch(ROOT+"assets/world.json").then(r=>r.json()).then(W=>{
   const byN=Object.fromEntries(W.c.map(c=>[c.n,c]));

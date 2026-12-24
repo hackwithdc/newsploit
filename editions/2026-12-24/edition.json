@@ -72,7 +72,8 @@
      "thn-6"
     ]
    ]
-  ]
+  ],
+  "simple": "Big companies let helper apps into their Microsoft accounts using digital keys. Attackers stole some of those keys. The lesson this week: when keys are stolen, cancelling them properly is only half the job. You also have to check the attackers didn't make spare keys, or leave behind accounts of their own."
  },
  "sources": [
   {
@@ -105,7 +106,8 @@
      ],
      "who": "Microsoft (Storm-3429); Ivanti; Obsidian Security.",
      "grc": "Incident closure needs evidence that persistence is gone, not only that the first key was rotated. Add \"new credentials created during the incident window\" to your eradication checklist.",
-     "pri": "must"
+     "pri": "must",
+     "simple": "Ivanti makes helpdesk software that companies connect to their Microsoft accounts. Attackers stole Ivanti's keys to those accounts, and before anyone changed the locks they quietly cut extra keys of their own, so changing the old ones didn't keep them out."
     },
     {
      "d": "24 Dec",
@@ -124,7 +126,8 @@
      ],
      "who": "Quantum; Six Apart; JVN; CISA.",
      "grc": "Three-day KEV deadlines leave no room for a monthly patch cycle. Your vulnerability policy needs an emergency path with a named approver.",
-     "pri": "must"
+     "pri": "must",
+     "simple": "Two programs had unlocked doors that attackers are already walking through: CatDV, which film and TV teams use to organise video files, and Movable Type, which runs blogs and websites. Both have fixes; anyone using them should update now."
     },
     {
      "d": "23 Dec",
@@ -147,7 +150,8 @@
      ],
      "who": "ScyllaDB; NebuSec.",
      "grc": "\"Rotated\" must mean the old credential fails at the issuer. Test it, and record the test as evidence.",
-     "pri": "must"
+     "pri": "must",
+     "simple": "ScyllaDB runs databases for other companies. Attackers stole its passwords, and ScyllaDB deleted them from its own computer, but never told the services those passwords belonged to that they were cancelled. It's like throwing away a stolen house key without changing the lock."
     },
     {
      "d": "23 Dec",
@@ -166,7 +170,8 @@
      ],
      "who": "Redis.",
      "grc": "If a signing key may be exposed, your package managers must stop trusting it. Track trusted keys like any other asset.",
-     "pri": "must"
+     "pri": "must",
+     "simple": "Redis makes very popular database software. Passwords stolen from its test systems are now being used to break into things. If you install Redis, stop trusting its old \"this software is genuine\" stamp."
     },
     {
      "d": "23 Dec",
@@ -185,7 +190,8 @@
      ],
      "who": "Grafana Labs; OpenAI.",
      "grc": "Read-only roles are not harmless. Review who has Viewer and whether anonymous access is on.",
-     "pri": "worth"
+     "pri": "worth",
+     "simple": "Grafana shows company data as charts on dashboards. A bug lets someone who is only allowed to look at the charts crash the server, or possibly take control of it. Update it, or switch off the feature named in the fix."
     },
     {
      "d": "23 Dec",
@@ -204,7 +210,8 @@
      ],
      "who": "MongoDB; CISA.",
      "grc": "Defaults decide your exposure. Hardening baselines should flip risky defaults like open sign-up.",
-     "pri": "must"
+     "pri": "must",
+     "simple": "MongoDB Ops Manager is the control panel companies use to run their MongoDB databases. A bug lets a complete stranger reset the main admin password and take over. No fix yet, so turn off \"anyone can sign up\"."
     },
     {
      "d": "23 Dec",
@@ -227,7 +234,8 @@
      ],
      "who": "Palo Alto Networks Unit 42; university researchers; ISC, NLnet Labs, PowerDNS, CZ.NIC.",
      "grc": "Infrastructure software like resolvers is easy to forget in patch inventories. Make sure it is listed.",
-     "pri": "worth"
+     "pri": "worth",
+     "simple": "DNS is the internet's phone book: it turns names like google.com into addresses. DNSSEC is a seal that proves an answer is genuine. A bug let attackers put a fake seal on a fake answer. Fixes have been out since July."
     },
     {
      "d": "23 Dec",
@@ -250,7 +258,8 @@
      ],
      "who": "iVerify; Scott Helme (Report URI).",
      "grc": "Outdated phones are a data-protection risk. Set a minimum OS version for devices that reach company data.",
-     "pri": "must"
+     "pri": "must",
+     "simple": "Hackers hid booby traps on nine news websites. Visiting on an older iPhone was enough to have messages, saved passwords and crypto wallets stolen. Keep your iPhone updated."
     },
     {
      "d": "22 Dec",
@@ -269,7 +278,8 @@
      ],
      "who": "W3C.",
      "grc": "Public tools that process untrusted input should run apart from internal systems like mail.",
-     "pri": "must"
+     "pri": "must",
+     "simple": "W3C is the group that writes the rules for how websites work. Attackers got in through a free tool it runs that checks web pages for mistakes, and copied scrambled passwords. Everyone's W3C password was reset."
     },
     {
      "d": "22 Dec",
@@ -288,7 +298,8 @@
      ],
      "who": "ZeroBEC.",
      "grc": "Only phishing-resistant MFA counts against AiTM kits. Prioritise it for admins and finance.",
-     "pri": "must"
+     "pri": "must",
+     "simple": "A phishing kit shows a fake \"please sign this document\" page, then a fake Microsoft login. It passes your password and your one-time code to the real Microsoft and keeps your logged-in session, so the code doesn't protect you. Passkeys or security keys do."
     },
     {
      "d": "23 Dec",
@@ -307,7 +318,8 @@
      ],
      "who": "Anthropic.",
      "grc": "AI is speeding up both bug finding and fixing. Expect more patches from your open-source dependencies, and keep your update pipeline fast.",
-     "pri": "worth"
+     "pri": "worth",
+     "simple": "Anthropic, the company that makes Claude, built an AI that hunts for bugs in free, open-source software. Volunteers who look after that software have fixed over 21,000 of the bugs it found."
     },
     {
      "d": "23 Dec",
@@ -326,7 +338,8 @@
      ],
      "who": "Meta.",
      "grc": "Post-quantum planning starts with an inventory of where you use encryption. Big platforms are moving; check your vendors' plans.",
-     "pri": "learn"
+     "pri": "learn",
+     "simple": "WhatsApp is adding an extra layer of encryption that even future super-powerful \"quantum\" computers shouldn't be able to crack. You don't need to do anything."
     },
     {
      "d": "22 to 23 Dec",
@@ -372,7 +385,8 @@
      ],
      "who": "Dicker Data; its partners.",
      "grc": "Your MSP's access is your access. Contracts and reviews should cover the partner's admin rights and how they are protected.",
-     "pri": "must"
+     "pri": "must",
+     "simple": "Dicker Data is a company that sets up and manages Microsoft accounts for other businesses. Attackers used stolen passwords plus a special one-time pass that skips the usual phone check, then used Dicker Data's admin rights to get into customers' accounts."
     },
     {
      "d": "23 Dec",
@@ -391,7 +405,8 @@
      ],
      "who": "ServiceNow; CISA.",
      "grc": "SaaS fixes reach hosted customers automatically; self-hosted and partner-hosted instances need a named owner to patch.",
-     "pri": "must"
+     "pri": "must",
+     "simple": "ServiceNow is software big companies use to handle IT requests and workflows. A bug lets an outsider break out of a safety box inside it and run their own code. Attackers have used it. The cloud version is fixed; companies running their own copy must update."
     },
     {
      "d": "22 Dec",
@@ -410,7 +425,8 @@
      ],
      "who": "Sompo Japan; Scala Communications.",
      "grc": "Free-text survey fields collect sensitive data nobody planned for. Minimise what vendors collect on your behalf.",
-     "pri": "must"
+     "pri": "must",
+     "simple": "Sompo is a big Japanese insurer. A company that ran its customer surveys was hacked, exposing details of up to 27.6 million people, some with health information from survey answers."
     },
     {
      "d": "22 Dec",
@@ -429,7 +445,8 @@
      ],
      "who": "USPS; The Cabal.",
      "grc": "Prepare public statements for \"a group claims to have our data\" before it happens.",
-     "pri": "must"
+     "pri": "must",
+     "simple": "The U.S. Postal Service says it handled a cyberattack after a criminal group claimed to have stolen customer, staff and payment data. USPS hasn't confirmed anything was taken."
     },
     {
      "d": "22 Dec",
@@ -443,7 +460,8 @@
      "terms": [],
      "who": "Vercel; JFrog.",
      "grc": "Marketplace removal does not uninstall what you already have. Keep an inventory of agent add-ons.",
-     "pri": "must"
+     "pri": "must",
+     "simple": "AI coding assistants can install add-ons called \"skills\". Criminals uploaded thousands of fake ones that steal passwords from Windows PCs. Vercel, which runs the add-on directory, deleted 9,100 of them."
     },
     {
      "d": "23 Dec",
@@ -462,7 +480,8 @@
      ],
      "who": "Voya Financial.",
      "grc": "Two months from intrusion to disclosure is common. SEC rules start the four-day clock when an incident is judged material, so document that decision.",
-     "pri": "must"
+     "pri": "must",
+     "simple": "Voya is a U.S. retirement and investment company. Hackers got into two of its websites and took names and Social Security numbers (the U.S. ID number) of over 8,400 financial advisers."
     },
     {
      "d": "23 Dec",
@@ -476,7 +495,8 @@
      "terms": [],
      "who": "itch.io.",
      "grc": "Another case of old credentials that still worked. Expire and revoke what you no longer need.",
-     "pri": "must"
+     "pri": "must",
+     "simple": "itch.io is a shop for indie video games. Attackers used login details from a database older than 2015 to look at some accounts and claim old purchases. Change your password if you reuse it."
     },
     {
      "d": "22 to 23 Dec",
@@ -518,7 +538,8 @@
      ],
      "who": "Carnegie Mellon University; Duke University.",
      "grc": "Shrinking the attack surface fast is a legitimate business decision. Pre-approve who can make it and how you will tell users.",
-     "pri": "must"
+     "pri": "must",
+     "simple": "Two U.S. universities were hit by attacks that used AI. They chose to act as if attackers were already inside: Carnegie Mellon shut off outside access to its systems, and Duke now blocks everything that isn't on an approved list."
     },
     {
      "d": "23 Dec",
@@ -541,7 +562,8 @@
      ],
      "who": "Netskope.",
      "grc": "If you take card payments on WordPress, PCI DSS 4.0 requires monitoring scripts on payment pages (requirement 6.4.3).",
-     "pri": "must"
+     "pri": "must",
+     "simple": "Criminals put fake plugins on about 1,000 WordPress websites. They trick site owners with fake security warnings, trick visitors with a fake \"I'm not a robot\" check, and copy shoppers' card details at checkout."
     },
     {
      "d": "22 Dec",
@@ -578,7 +600,8 @@
      ],
      "who": "1Password; Matt Psencik (Tanium); FBI (CITA Lab alert).",
      "grc": "Device trust is an access control. Conditional access should check that the device is managed before granting code or cloud access (ISO 27001 A 8.1, user endpoint devices).",
-     "pri": "must"
+     "pri": "must",
+     "simple": "A fake recruiter gave a developer a \"coding test\". Running it on their personal laptop let attackers hop to their work computer at 1Password, the password-manager company."
     },
     {
      "d": "21 Dec",
@@ -596,7 +619,8 @@
       ]
      ],
      "who": "ESET (Lukas Stefanko, Lukáš Kolaja).",
-     "grc": "\"Your account has a problem, install this app\" is a classic pretext. Customer-facing firms should say clearly how they will and will not contact users."
+     "grc": "\"Your account has a problem, install this app\" is a classic pretext. Customer-facing firms should say clearly how they will and will not contact users.",
+     "simple": "A fake investment scheme invented a crisis to push victims into installing a phone app that steals crypto and saved passwords."
     },
     {
      "d": "21 Dec",
@@ -618,7 +642,8 @@
       ]
      ],
      "who": "SelectQuote (Roger Weaver); Netwrix (CEO Grady Summers).",
-     "grc": "Compliance work pays off when you use its evidence for security. Measure access removal time, not only whether a review happened."
+     "grc": "Compliance work pays off when you use its evidence for security. Measure access removal time, not only whether a review happened.",
+     "simple": "An insurance broker cleaned up who can log in to what to pass an audit, and ended up with better security as a bonus."
     },
     {
      "d": "21 Dec",
@@ -636,7 +661,8 @@
       ]
      ],
      "who": "Bryson Byrd (Huntress).",
-     "grc": "Some U.S. states reduce breach liability if you follow a recognised framework (NIST CSF, CIS Controls). Documented framework adoption can have legal value, not just security value."
+     "grc": "Some U.S. states reduce breach liability if you follow a recognised framework (NIST CSF, CIS Controls). Documented framework adoption can have legal value, not just security value.",
+     "simple": "An opinion piece arguing the U.S. needs a huge national clean-up effort after recent government breaches."
     }
    ]
   },
@@ -665,7 +691,8 @@
      ],
      "who": "Barracuda; SANS editors.",
      "grc": "Patch evidence should be \"verified installed\", not \"pushed\".",
-     "pri": "must"
+     "pri": "must",
+     "simple": "Barracuda's email security box, which filters spam for companies, has a bug attackers are using to run commands on it. Older versions have no fix, so they must be upgraded."
     },
     {
      "d": "22 Dec",
@@ -684,7 +711,8 @@
      ],
      "who": "Nine PBS; SANS editors.",
      "grc": "Supplier exit plans are a requirement in DORA and good practice everywhere: how do you get your data back if the vendor disappears?",
-     "pri": "learn"
+     "pri": "learn",
+     "simple": "A TV station's cloud storage company went out of business with 50 TB of the station's videos still on its servers. It took a court order to get them back. Keep your own backup."
     },
     {
      "d": "22 Dec",
@@ -703,7 +731,8 @@
      ],
      "who": "G7 Cybersecurity Working Group; SANS editors.",
      "grc": "Small teams can start with CIS IG1 as a documented baseline.",
-     "pri": "learn"
+     "pri": "learn",
+     "simple": "The G7 group of rich countries listed how each helps small businesses with cyber security. Free starter checklists exist even for tiny teams."
     }
    ],
    "short": "SANS"
@@ -737,7 +766,8 @@
      ],
      "who": "Chris Wysopal, Jeff Moss, Elias Levy, Kevin Mitnick (archive).",
      "grc": "A vulnerability disclosure policy is a basic control (ISO 27001 A 5.5, contact with authorities; ISO 29147). If you lack one, researchers have nowhere safe to report.",
-     "pri": "learn"
+     "pri": "learn",
+     "simple": "A podcast episode on the history of hacking in the 1990s."
     },
     {
      "d": "18 Dec",
@@ -756,7 +786,8 @@
      ],
      "who": "Josh Kamdjou (Sublime Security); Patrick Gray.",
      "grc": "If an AI assistant can send mail or open links, its permissions are part of your attack surface. Review them like any other integration.",
-     "pri": "worth"
+     "pri": "worth",
+     "simple": "How criminals write emails meant to fool the AI assistants that read people's inboxes."
     },
     {
      "d": "17 Dec",
@@ -775,7 +806,8 @@
      ],
      "who": "Tom Uren; Woolworths; Australia's National Cyber Security Coordinator.",
      "grc": "Business continuity plans (ISO 22301) should include \"our main systems are offline for two weeks\". Test them.",
-     "pri": "learn"
+     "pri": "learn",
+     "simple": "An argument that AI hacking tools will mean more breaches in 2027."
     },
     {
      "d": "16 Dec",
@@ -801,7 +833,8 @@
       ]
      ],
      "who": "Patrick Gray, James Wilson, Mark El-Khoury, Jon Cave (Push Security), Tracebit, Akira ransomware (disrupted).",
-     "grc": "Policy moves to watch: AI model access controls (TRACE Act) and U.S. information-sharing law (CISA 2015), which shapes legal protection when companies share threat data with government."
+     "grc": "Policy moves to watch: AI model access controls (TRACE Act) and U.S. information-sharing law (CISA 2015), which shapes legal protection when companies share threat data with government.",
+     "simple": "The weekly news show: a bad week for Microsoft's web server software, and more."
     },
     {
      "d": "18 Dec",
@@ -823,7 +856,8 @@
       ]
      ],
      "who": "Catalin Cimpanu, Claire Aird, Google, Candiru.",
-     "grc": "Peripheral devices with firmware (keyboards, docks) belong in your hardware asset inventory."
+     "grc": "Peripheral devices with firmware (keyboards, docks) belong in your hardware asset inventory.",
+     "simple": "Short news, including a keyboard that could be used to hack a computer."
     }
    ]
   },
@@ -1042,7 +1076,8 @@
       ]
      ],
      "who": "NIST.",
-     "grc": "Accurate asset naming is what makes automated vulnerability matching work; it is a quiet foundation of every vulnerability management programme."
+     "grc": "Accurate asset naming is what makes automated vulnerability matching work; it is a quiet foundation of every vulnerability management programme.",
+     "simple": "NIST, a U.S. standards body, published notes from a workshop on how security flaws are named and scored."
     },
     {
      "d": "11 Dec",
@@ -1064,7 +1099,8 @@
       ]
      ],
      "who": "NIST.",
-     "grc": "Comment periods are a free chance to shape rules you will later be audited against."
+     "grc": "Comment periods are a free chance to shape rules you will later be audited against.",
+     "simple": "NIST published draft security checklists for review."
     },
     {
      "d": "9 Dec",
@@ -1082,7 +1118,8 @@
       ]
      ],
      "who": "NIST.",
-     "grc": "Crypto standards feed directly into FIPS validation and procurement rules; banned modes become audit findings."
+     "grc": "Crypto standards feed directly into FIPS validation and procurement rules; banned modes become audit findings.",
+     "simple": "NIST wants to restrict an old, weak way of encrypting data."
     },
     {
      "d": "8 Dec",
@@ -1100,7 +1137,8 @@
       ]
      ],
      "who": "NIST.",
-     "grc": "Useful for mapping DPDP Act or GDPR obligations onto a common structure."
+     "grc": "Useful for mapping DPDP Act or GDPR obligations onto a common structure.",
+     "simple": "NIST updated its guide to handling personal data well."
     },
     {
      "d": "2 Dec",
@@ -1118,7 +1156,8 @@
       ]
      ],
      "who": "NIST.",
-     "grc": "Profiles are how you turn a generic framework into a target state for your sector."
+     "grc": "Profiles are how you turn a generic framework into a target state for your sector.",
+     "simple": "A draft security guide for chip factories."
     },
     {
      "d": "19 Nov to 27 Oct",
@@ -1136,7 +1175,8 @@
       ]
      ],
      "who": "NIST.",
-     "grc": "If you study GRC, SP 800-221r1 (ICT risk inside enterprise risk management) and SP 800-100r1 (the handbook) are the two to read this season."
+     "grc": "If you study GRC, SP 800-221r1 (ICT risk inside enterprise risk management) and SP 800-100r1 (the handbook) are the two to read this season.",
+     "simple": "Older NIST updates from this autumn."
     }
    ]
   },
@@ -1164,7 +1204,8 @@
       ]
      ],
      "who": "ENISA, EU CSIRTs.",
-     "grc": "Food and pharma cold chains fall under NIS2 sectors; connected building and process devices belong in the asset register."
+     "grc": "Food and pharma cold chains fall under NIS2 sectors; connected building and process devices belong in the asset register.",
+     "simple": "ENISA is the EU's cyber security agency. Shop and warehouse fridges in several EU countries were hacked."
     },
     {
      "d": "22 Oct",
@@ -1182,7 +1223,8 @@
       ]
      ],
      "who": "ENISA.",
-     "grc": "SBOMs turn third-party software risk from a questionnaire into data."
+     "grc": "SBOMs turn third-party software risk from a questionnaire into data.",
+     "simple": "Guidance on keeping an \"ingredients list\" of the software inside a product."
     },
     {
      "d": "21 Oct",
@@ -1195,7 +1237,8 @@
      ],
      "terms": [],
      "who": "ENISA, EU CSIRTs network.",
-     "grc": "Regulators' joint warnings are evidence that a risk was known; ignoring them weakens a later defence."
+     "grc": "Regulators' joint warnings are evidence that a risk was known; ignoring them weakens a later defence.",
+     "simple": "EU agencies urged everyone to patch two serious bugs in PHP, the language many websites are written in."
     },
     {
      "d": "22 Sep",
@@ -1208,7 +1251,8 @@
      ],
      "terms": [],
      "who": "ENISA.",
-     "grc": "Use ETL as a source for threat-informed risk assessments in EU operations."
+     "grc": "Use ETL as a source for threat-informed risk assessments in EU operations.",
+     "simple": "ENISA's yearly report on the main cyber threats in Europe."
     },
     {
      "d": "11 Sep",
@@ -1226,7 +1270,8 @@
       ]
      ],
      "who": "ENISA, European Commission.",
-     "grc": "If your company sells software or devices into the EU, CRA reporting is now a live obligation."
+     "grc": "If your company sells software or devices into the EU, CRA reporting is now a live obligation.",
+     "simple": "The EU opened a website where product makers must report security bugs being exploited."
     }
    ]
   },
@@ -1255,7 +1300,8 @@
      ],
      "who": "IAPP contributor.",
      "grc": "If you operate in Latin America, map each country's reporting deadline; one global plan with a single clock will not fit.",
-     "pri": "learn"
+     "pri": "learn",
+     "simple": "Four Latin American countries passed cyber security laws that look alike but differ on who checks them and how fast incidents must be reported."
     },
     {
      "d": "22 Dec",
@@ -1274,7 +1320,8 @@
      ],
      "who": "Israel Ministry of Justice.",
      "grc": "Laws are converging on GDPR concepts. A GDPR-based programme travels well; check local differences.",
-     "pri": "learn"
+     "pri": "learn",
+     "simple": "Israel plans to make its privacy law work much like Europe's GDPR."
     },
     {
      "d": "22 Dec",
@@ -1293,7 +1340,8 @@
      ],
      "who": "Covington & Burling authors; UK ICO.",
      "grc": "A policy you do not enforce can be worse than none: regulators fine the gap.",
-     "pri": "learn"
+     "pri": "learn",
+     "simple": "In 2026 regulators focused on checking users' ages online. Reddit was fined for banning under-13s without actually checking."
     },
     {
      "d": "21 Dec",
@@ -1312,7 +1360,8 @@
      ],
      "who": "Brian Hengesbaugh (Baker McKenzie).",
      "grc": "These are board questions. Bring them to the risk committee with an owner and a date for each answer.",
-     "pri": "learn"
+     "pri": "learn",
+     "simple": "Six questions bosses should ask now that AI helps attackers."
     },
     {
      "d": "21 Dec",
@@ -1331,7 +1380,8 @@
      ],
      "who": "Natallia Karniyevich (McDermott Will & Schulte); Müge Fazlioglu (IAPP).",
      "grc": "Plan for outages regardless of cause. An outage at a major cloud provider is a third-party risk scenario your continuity plan should include.",
-     "pri": "learn"
+     "pri": "learn",
+     "simple": "How to plan for systems failing, using a big Microsoft outage as an example."
     },
     {
      "d": "21 Dec",
@@ -1350,7 +1400,8 @@
      ],
      "who": "CalPrivacy board (Chair Jennifer Urban, Drew Liebert, Alastair Mactaggart); Tom Kemp.",
      "grc": "Regulators keep enforcing during leadership changes. If you buy or sell personal data in California, check broker registration.",
-     "pri": "learn"
+     "pri": "learn",
+     "simple": "California's privacy agency is hiring a new boss."
     }
    ]
   },
@@ -1379,7 +1430,8 @@
      ],
      "who": "CERT-In; Apple.",
      "grc": "In India, a compromise of an organisation's devices may fall under CERT-In's six-hour reporting rule. Keep device patch status where your incident team can find it.",
-     "pri": "worth"
+     "pri": "worth",
+     "simple": "CERT-In is India's national cyber security team. It warned about bugs across Apple's phones, computers and apps."
     },
     {
      "d": "18 Dec",
@@ -1392,7 +1444,8 @@
      ],
      "terms": [],
      "who": "CERT-In, Oracle.",
-     "grc": "RBI and SEBI cyber frameworks expect timely patching of critical advisories; keep CERT-In advisory references in your patch records as evidence."
+     "grc": "RBI and SEBI cyber frameworks expect timely patching of critical advisories; keep CERT-In advisory references in your patch records as evidence.",
+     "simple": "A warning about serious bugs in Oracle's business software."
     },
     {
      "d": "17 Dec",
@@ -1410,7 +1463,8 @@
       ]
      ],
      "who": "CERT-In, SAP.",
-     "grc": "ERP systems hold financial records, so SAP flaws are SOX/financial-reporting control risks too."
+     "grc": "ERP systems hold financial records, so SAP flaws are SOX/financial-reporting control risks too.",
+     "simple": "A warning about serious bugs in SAP, software big companies use to run finance and operations."
     },
     {
      "d": "9 Dec",
@@ -1423,7 +1477,8 @@
      ],
      "terms": [],
      "who": "CERT-In, Microsoft.",
-     "grc": "Map advisory dates to your patch timelines to show regulators response speed."
+     "grc": "Map advisory dates to your patch timelines to show regulators response speed.",
+     "simple": "A warning about Microsoft's monthly batch of fixes."
     },
     {
      "d": "4 Dec",
@@ -1449,7 +1504,8 @@
       ]
      ],
      "who": "CERT-In, CISA and NSA (joint guidance cited), SISA.",
-     "grc": "Pair this with Dark Reading's CISO story: same deadlines (the 15 March 2027 browser change), same first step (inventory)."
+     "grc": "Pair this with Dark Reading's CISO story: same deadlines (the 15 March 2027 browser change), same first step (inventory).",
+     "simple": "India's guide to switching to encryption that future quantum computers can't break."
     },
     {
      "d": "20 Nov",
@@ -1471,7 +1527,8 @@
       ]
      ],
      "who": "CERT-In.",
-     "grc": "This is an internal financial control issue as much as a cyber one: maker-checker on vendor master data changes is the fix."
+     "grc": "This is an internal financial control issue as much as a cyber one: maker-checker on vendor master data changes is the fix.",
+     "simple": "A warning about criminals changing supplier bank details so companies pay them instead."
     }
    ]
   },
@@ -1504,7 +1561,8 @@
      ],
      "who": "Adel El Mainy; Raphael Lenoir; Pepijn van der Stap; Austin Larsen; U.S. DOJ; Dutch prosecutors.",
      "grc": "Many of this group's breaches used stolen SaaS integration tokens, the same pattern as this week's Ivanti and Click incidents. Review OAuth app grants in Salesforce, Microsoft 365 and Google Workspace.",
-     "pri": "worth"
+     "pri": "worth",
+     "simple": "Two French men were charged as founders of a criminal hacking forum, with shocking extra details."
     },
     {
      "d": "15 Dec",
@@ -1530,7 +1588,8 @@
       ]
      ],
      "who": "Brian Krebs, FBI IC3, Infrawatch, Censys, Huntress, Hunt Intelligence (Chris Ueland), NorForge (Snorre Fagerland), Patrick Gray, Chris Krebs.",
-     "grc": "The single most useful GRC action this week: a complete external attack surface inventory, including acquired companies, with an owner for every exposed system."
+     "grc": "The single most useful GRC action this week: a complete external attack surface inventory, including acquired companies, with an owner for every exposed system.",
+     "simple": "An AI hacking tool released online keeps spreading, and it punishes companies that put off fixing old systems."
     },
     {
      "d": "11 Dec",
@@ -1556,7 +1615,8 @@
       ]
      ],
      "who": "Cryptomus / Heleket / Enigmoss, FINTRAC (Canada), UK sanctions authorities, TRM Labs, Richard Sanders, Tavrion Ltd.",
-     "grc": "Developer packages can carry sanctions risk: an npm or PyPI dependency that routes payments to a sanctioned entity is a compliance breach. Screen payment SDKs in vendor reviews."
+     "grc": "Developer packages can carry sanctions risk: an npm or PyPI dependency that routes payments to a sanctioned entity is a compliance breach. Screen payment SDKs in vendor reviews.",
+     "simple": "A crypto payment service punished by the UK keeps changing its name."
     },
     {
      "d": "8 Dec",
@@ -1574,7 +1634,8 @@
       ]
      ],
      "who": "Microsoft.",
-     "grc": "Patch volume this large breaks manual processes; risk-based prioritisation (KEV, exposure) is no longer optional."
+     "grc": "Patch volume this large breaks manual processes; risk-based prioritisation (KEV, exposure) is no longer optional.",
+     "simple": "Microsoft fixed over 1,300 bugs in one month, including one in its email server already being attacked."
     },
     {
      "d": "2 Dec",
@@ -1592,7 +1653,8 @@
       ]
      ],
      "who": "U.S. Congress, IDScan.net.",
-     "grc": "Retention limits for identity documents should be contractual with KYC vendors."
+     "grc": "Retention limits for identity documents should be contractual with KYC vendors.",
+     "simple": "U.S. lawmakers are asking ID-checking companies how they protect scans of people's driving licences."
     }
    ],
    "short": "Krebs"
@@ -1621,7 +1683,8 @@
       ]
      ],
      "who": "Jack Rhysider.",
-     "grc": "Before any holiday: confirm on-call rotas, who can authorise shutting systems down, and that logging and alerting reach a human."
+     "grc": "Before any holiday: confirm on-call rotas, who can authorise shutting systems down, and that logging and alerting reach a human.",
+     "simple": "A short, spooky holiday episode of the hacking story podcast."
     }
    ]
   },

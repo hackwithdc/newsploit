@@ -1,0 +1,115 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><script>try{var t=localStorage.getItem("np-theme");document.documentElement.dataset.theme=["paper","briefing","broadsheet","desk"].indexOf(t)<0?"paper":t}catch(e){document.documentElement.dataset.theme="paper"}</script><link rel="icon" href="assets/favicon.svg" type="image/svg+xml"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Start here: security news basics · newsploit</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet"><meta name="theme-color" content="#07060f"><link rel="stylesheet" href="assets/site.css"><link rel="stylesheet" href="assets/hack.css"></head><body>
+<header class="mast band"><div class="wrap"><div class="bar"><a class="brand" href="index.html" aria-label="newsploit home"><svg class="logo" width="30" height="30" viewBox="0 0 32 32" aria-hidden="true"><defs><linearGradient id="npg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" style="stop-color:var(--hot)"/><stop offset="1" style="stop-color:var(--blue)"/></linearGradient></defs><path class="lg-shield" d="M16 3.5 26 7.3v7.4c0 6.4-4.2 11.5-10 13.6-5.8-2.1-10-7.2-10-13.6V7.3z" fill="none" stroke="url(#npg)" stroke-width="2.2" stroke-linejoin="round"/><path class="lg-crack" d="M20.6 5.2l-1.5 2.9 2.1 1.3-1.3 2.4" fill="none" style="stroke:var(--blue)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path class="lg-chev" d="M10.8 12.6l3.8 3.3-3.8 3.3" fill="none" style="stroke:var(--hot)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path class="lg-cur" d="M16.4 20.2h4.8" style="stroke:var(--blue)" stroke-width="2.2" stroke-linecap="round"/></svg><b>news<span>ploit</span></b><i>DAILY BRIEF</i></a><nav class="sitenav" aria-label="Site"><a href="index.html">Home</a><a href="start.html" aria-current="page">Start here</a><a href="archive.html">Archive</a><a href="method.html">How we work</a><a href="about.html">About</a><a class="cta" href="subscribe.html">Subscribe free</a></nav></div></div></header><main class="w wide st-page"><p class="kicker">Start here</p><h1>New to security news? Start here.</h1>
+<p class="lede">Security news is full of company names and jargon. This page explains the basics in everyday words, so the daily news makes sense even if you're just starting out.</p>
+
+<section class="st-how">
+<h2>Three ways newsploit helps you read</h2>
+<div class="st-tips">
+<div><span class="st-ic">💬</span><h3>"In simple words"</h3><p>Every news item opens with a short, jargon-free explanation and an everyday comparison.</p></div>
+<div><span class="st-ic">👆</span><h3>Dotted names</h3><p>Hover over or tap a name with a <button type="button" class="who" data-who="6">dotted underline</button> to see what that company or product is and who uses it.</p></div>
+<div><span class="st-ic">📖</span><h3>Terms tab</h3><p>Each news item has a <b>Terms</b> tab that explains the technical words used in it.</p></div>
+</div>
+</section>
+
+<h2>Picture it: how apps get into a company's accounts</h2>
+<p>Most of this week's big news follows this pattern. A company lets helper apps into its Microsoft account with digital keys. If an attacker steals a key, they get the same access as the app.</p>
+<figure class="st-fig"><svg viewBox="0 0 760 300" role="img" aria-label="Diagram: staff and helper apps reach the company's Microsoft 365 account through Microsoft Graph using keys; an attacker steals a helper app's key and makes spare keys.">
+<defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker></defs>
+<g font-family="Inter,system-ui,sans-serif" font-size="14" fill="currentColor">
+<rect x="270" y="90" width="220" height="120" rx="14" class="f1"/><text x="380" y="135" text-anchor="middle" font-weight="700" font-size="16">Company's Microsoft 365</text><text x="380" y="158" text-anchor="middle">email · files · staff list</text><text x="380" y="190" text-anchor="middle" class="mut">entered through "Microsoft Graph"</text>
+<rect x="20" y="30" width="180" height="64" rx="12" class="f2"/><text x="110" y="58" text-anchor="middle" font-weight="700">Staff</text><text x="110" y="78" text-anchor="middle" class="mut">password + MFA code</text>
+<rect x="20" y="200" width="180" height="70" rx="12" class="f2"/><text x="110" y="228" text-anchor="middle" font-weight="700">Helper app</text><text x="110" y="248" text-anchor="middle" class="mut">e.g. Ivanti helpdesk</text>
+<path d="M200 62 L268 120" stroke="currentColor" stroke-width="2" fill="none" marker-end="url(#ar)"/>
+<path d="M200 232 L268 180" stroke="currentColor" stroke-width="2" fill="none" marker-end="url(#ar)"/><text x="196" y="196" class="mut">🔑 app key</text>
+<rect x="560" y="200" width="180" height="70" rx="12" class="f3"/><text x="650" y="228" text-anchor="middle" font-weight="700">Attacker</text><text x="650" y="248" text-anchor="middle" class="mut">stole the app's key 🔑</text>
+<path d="M560 232 L492 180" stroke="var(--hot)" stroke-width="2.5" stroke-dasharray="6 5" fill="none" marker-end="url(#ar)"/>
+<rect x="560" y="30" width="180" height="64" rx="12" class="f3"/><text x="650" y="58" text-anchor="middle" font-weight="700">Spare keys 🔑🔑</text><text x="650" y="78" text-anchor="middle" class="mut">made by the attacker</text>
+<path d="M560 62 L492 120" stroke="var(--hot)" stroke-width="2.5" stroke-dasharray="6 5" fill="none" marker-end="url(#ar)"/>
+</g></svg>
+<figcaption>Changing the stolen key isn't enough if the attacker already made spare keys. That's why the advice is to <b>revoke</b> the old keys and <b>hunt</b> for new ones.</figcaption></figure>
+
+<h2>Picture it: the life of a security bug</h2>
+<ol class="st-life">
+<li><span>🐞</span><b>Bug found</b><p>Someone finds a flaw in a product: a way to do something the maker never intended.</p></li>
+<li><span>🔢</span><b>Gets a CVE number</b><p>Like a case number, e.g. CVE-2026-138442, so everyone talks about the same bug.</p></li>
+<li><span>🌡️</span><b>Scored with CVSS</b><p>A severity score from 0 to 10. 9 or above is "critical".</p></li>
+<li><span>🩹</span><b>Fix released</b><p>The maker ships a patch: an update that closes the hole.</p></li>
+<li><span>⚔️</span><b>Attackers use it</b><p>If attackers use it before a fix exists, it's called a <i>zero-day</i>.</p></li>
+<li><span>📋</span><b>CISA KEV list</b><p>Once real attacks are confirmed, the U.S. agency CISA adds it to its "fix this first" list with a deadline.</p></li>
+</ol>
+
+<h2>The basics, in everyday words</h2>
+<label class="st-q"><span aria-hidden="true">⌕</span><input type="search" id="stq" placeholder="Search the basics, e.g. MFA" aria-label="Search the basics"></label>
+<div class="st-grid" id="stgrid"></div>
+
+<h2>Who's who: companies and organisations in the news</h2>
+<p>Every name below is also explained when you hover over or tap it inside the news.</p>
+<label class="st-q"><span aria-hidden="true">⌕</span><input type="search" id="swq" placeholder="Search names, e.g. Ivanti" aria-label="Search companies and organisations"></label>
+<div class="st-who" id="stwho"></div>
+</main>
+<script>
+document.addEventListener("DOMContentLoaded",function(){
+var B=[
+["Internet & cloud","☁️","The cloud","Renting someone else's computers over the internet instead of owning your own.","Like renting a flat instead of building a house: Microsoft, Amazon or Google own the building."],
+["Internet & cloud","🏢","Tenant","A company's own private space inside a shared cloud service such as Microsoft 365.","Like one flat in a big apartment block: same building, separate front door."],
+["Internet & cloud","📦","SaaS","Software as a service: software you use in the browser and pay for monthly, such as Gmail or ServiceNow.","Like Netflix instead of buying DVDs."],
+["Internet & cloud","🔌","API","A way for one program to ask another for data or actions, without a person clicking anything.","Like a restaurant's order window: apps pass requests through it and get answers back."],
+["Internet & cloud","📒","DNS","The internet's phone book. It turns names like google.com into the number addresses computers use.","If someone fakes the phone book, you dial the wrong number without knowing."],
+["Internet & cloud","🖥️","Server","A computer that runs all the time to provide a service, such as a website or email.","The kitchen behind a restaurant: you never see it, but everything comes from it."],
+["Logging in","🔒","Password hash","A password scrambled one way so the real password isn't stored. Weak passwords can still be guessed from it.","Like a fingerprint of the password: you can't read it, but you can test guesses against it."],
+["Logging in","📱","MFA","Multi-factor authentication: a second check after your password, like a code on your phone.","A door with a key and a PIN pad. Steal the key alone and you're still stuck."],
+["Logging in","🪪","Passkey","A login that uses your device and fingerprint or face instead of a password. Phishing sites can't steal it.","Like a key that only fits the real door, never a fake one."],
+["Logging in","🍪","Session cookie","A small file your browser keeps after you log in so you stay logged in.","Like the wristband at a festival: whoever wears it gets in, no ticket check."],
+["Logging in","🔑","App secret / token","A password that an app (not a person) uses to log in to another service.","A spare key given to a cleaner. If it's copied, the copy works too."],
+["Logging in","👑","Admin","An account that can change settings and other people's access.","The building manager with keys to every flat."],
+["Bugs & fixes","🐞","Vulnerability","A flaw in software that lets someone do something they shouldn't.","An unlocked window in an otherwise locked house."],
+["Bugs & fixes","🔢","CVE","A unique ID number for a publicly known vulnerability, e.g. CVE-2026-138442.","A case number, so everyone means the same bug."],
+["Bugs & fixes","🌡️","CVSS","A 0 to 10 severity score for a vulnerability. 9+ is critical.","A weather warning level for bugs."],
+["Bugs & fixes","⚡","Zero-day","A bug attackers use before the maker has a fix.","Burglars using the unlocked window before the owner even knows about it."],
+["Bugs & fixes","🩹","Patch","An update that fixes a vulnerability.","Fixing the lock on the window."],
+["Bugs & fixes","🧨","Exploit","The code or trick that takes advantage of a vulnerability.","The ladder the burglar uses to reach the window."],
+["Bugs & fixes","📋","KEV","CISA's Known Exploited Vulnerabilities list: bugs attackers are really using, with fix deadlines.","The \"fix these today\" list."],
+["Attacks","🎣","Phishing","Fake emails, messages or websites that trick you into giving away logins or running something.","A fake bank letter asking you to \"confirm your PIN\"."],
+["Attacks","🦠","Malware","Any harmful software: viruses, spyware, password stealers.",""],
+["Attacks","💰","Ransomware","Malware that locks a company's files and demands payment, often after stealing them too.","Someone changes your locks and sells you the new key."],
+["Attacks","🚪","Breach","When attackers get into a system they shouldn't. A data breach means data was taken or seen.",""],
+["Attacks","🔗","Supply chain attack","Attacking a company through a supplier or tool it trusts, like Ivanti for its customers.","Getting into a building by posing as the regular cleaning company."],
+["Attacks","🧑‍💻","Threat actor","Security-speak for the attacker: a person, gang or government team.",""],
+["Rules","⚖️","GRC","Governance, risk and compliance: the rules, risk checks and audits a company follows to stay safe and legal.","The building code and safety inspections, not the locks themselves."],
+["Rules","🇪🇺","GDPR","Europe's privacy law. It controls how companies collect and protect personal data, with big fines.",""],
+["Rules","🧾","Incident reporting","Legal duties to tell a regulator about a breach within a set time, e.g. 6 hours to CERT-In in India.",""]
+];
+var g=document.getElementById("stgrid"),e=function(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})};
+var groups=[];B.forEach(function(b){if(groups.indexOf(b[0])<0)groups.push(b[0])});
+g.innerHTML=groups.map(function(gr){return '<div class="st-grp"><h3>'+e(gr)+'</h3><div class="st-cards">'+B.filter(function(b){return b[0]===gr}).map(function(b){return '<article class="st-card" data-q="'+e((b[2]+" "+b[3]+" "+b[4]).toLowerCase())+'"><span class="st-ic">'+b[1]+'</span><h4>'+e(b[2])+'</h4><p>'+e(b[3])+'</p>'+(b[4]?'<p class="st-like"><b>Think of it like:</b> '+e(b[4])+'</p>':"")+'</article>'}).join("")+'</div></div>'}).join("");
+document.getElementById("stq").addEventListener("input",function(){var q=this.value.trim().toLowerCase();g.querySelectorAll(".st-card").forEach(function(c){c.hidden=q&&c.dataset.q.indexOf(q)<0});g.querySelectorAll(".st-grp").forEach(function(x){x.hidden=!x.querySelector(".st-card:not([hidden])")})});
+var W=(window.NP_WHO||[]).map(function(x,i){return [x[0].split("|")[0],x,i]}).sort(function(a,b){return a[0].localeCompare(b[0])});
+var w=document.getElementById("stwho");
+w.innerHTML=W.map(function(x){var r=x[1];return '<article class="st-wc" data-q="'+e((r[0]+" "+r[2]).toLowerCase())+'"><span class="k">'+e(r[1])+'</span><h4>'+e(x[0])+'</h4><p>'+e(r[2])+'</p>'+(r[3]?'<p class="st-like">'+e(r[3])+'</p>':"")+'</article>'}).join("");
+document.getElementById("swq").addEventListener("input",function(){var q=this.value.trim().toLowerCase();w.querySelectorAll(".st-wc").forEach(function(c){c.hidden=q&&c.dataset.q.indexOf(q)<0})});
+});
+</script>
+
+
+
+<section class="subband" id="subscribe"><div class="in"><div><h2>Get the brief every morning</h2><p>The exploited flaws, breaches and policy changes from 13 sources, each one explained. Free, one email a day.</p></div><form class="sub" action="https://buttondown.com/api/emails/embed-subscribe/hackwithdc" method="post" target="_blank">
+<label for="bn">Your name</label><input id="bn" name="metadata__name" type="text" autocomplete="name" placeholder="Your name">
+<label for="be">Email</label><input id="be" name="email" type="email" required autocomplete="email" placeholder="you@example.com">
+<input type="hidden" name="embed" value="1"><button type="submit">Subscribe free</button></form></div></section><footer class="site"><div class="in"><div class="top">
+<div class="about"><a class="brand" href="index.html" aria-label="newsploit home"><svg class="logo" width="30" height="30" viewBox="0 0 32 32" aria-hidden="true"><defs><linearGradient id="npg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" style="stop-color:var(--hot)"/><stop offset="1" style="stop-color:var(--blue)"/></linearGradient></defs><path class="lg-shield" d="M16 3.5 26 7.3v7.4c0 6.4-4.2 11.5-10 13.6-5.8-2.1-10-7.2-10-13.6V7.3z" fill="none" stroke="url(#npg)" stroke-width="2.2" stroke-linejoin="round"/><path class="lg-crack" d="M20.6 5.2l-1.5 2.9 2.1 1.3-1.3 2.4" fill="none" style="stroke:var(--blue)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path class="lg-chev" d="M10.8 12.6l3.8 3.3-3.8 3.3" fill="none" style="stroke:var(--hot)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path class="lg-cur" d="M16.4 20.2h4.8" style="stroke:var(--blue)" stroke-width="2.2" stroke-linecap="round"/></svg><b>news<span>ploit</span></b></a><p>Daily cyber security intelligence from 13 trusted sources. Every news item explained: the attack, the terms, the people and the compliance lesson.</p><span class="status"><i></i>New edition every morning, India time</span></div>
+<div><h5>Read</h5><ul><li><a href="index.html">Home</a></li><li><a href="archive.html">Archive</a></li><li><a href="index.html#glossary">Glossary</a></li><li><a href="subscribe.html">Subscribe</a></li></ul></div>
+<div><h5>Project</h5><ul><li><a href="method.html">How we work</a></li><li><a href="about.html">About</a></li><li><a href="https://github.com/hackwithdc/newsploit">Source code</a></li><li><a href="https://github.com/hackwithdc/newsploit/issues">Report a mistake</a></li></ul></div>
+<div><h5>Sources</h5><ul><li><a href="index.html#thn">The Hacker News</a></li><li><a href="index.html#bc">BleepingComputer</a></li><li><a href="index.html#kev">CISA KEV catalog</a></li><li><a href="index.html#nist">NIST CSRC</a></li><li><a href="index.html#krebs">Krebs on Security</a></li><li><a href="about.html">All 13 sources →</a></li></ul></div>
+</div>
+<div class="legal"><p>Facts are as reported by each source, and every news item links to its original. GRC lessons are educational, not legal advice.</p><p class="fine">© <span class="yr">2026</span> newsploit · <a href="https://github.com/hackwithdc/newsploit/blob/main/LICENSE">MIT License</a></p></div>
+</div></footer><div id="pop" role="dialog" aria-modal="true" aria-labelledby="popt"><div class="box"><button class="x" type="button" aria-label="Close">×</button><h2 id="popt">news<span>ploit</span>, every morning</h2><p>One email a day with the news that matters and what to do about them. Free.</p><form class="sub" action="https://buttondown.com/api/emails/embed-subscribe/hackwithdc" method="post" target="_blank">
+<label for="pn">Your name</label><input id="pn" name="metadata__name" type="text" autocomplete="name" placeholder="Your name">
+<label for="pe">Email</label><input id="pe" name="email" type="email" required autocomplete="email" placeholder="you@example.com">
+<input type="hidden" name="embed" value="1"><button type="submit">Subscribe free</button></form><button class="later" type="button">Maybe later</button></div></div>
+<script>{const p=document.getElementById("pop");let seen=null;try{seen=localStorage.getItem("htn-sub")}catch(e){}
+const close=()=>{p.classList.remove("on");try{localStorage.setItem("htn-sub",Date.now())}catch(e){}};
+if(!seen)setTimeout(()=>p.classList.add("on"),2500);
+p.querySelector(".x").addEventListener("click",close);p.querySelector(".later").addEventListener("click",close);
+p.addEventListener("click",e=>{if(e.target===p)close()});addEventListener("keydown",e=>{if(e.key==="Escape")close()});
+document.querySelectorAll("form.sub").forEach(f=>f.addEventListener("submit",()=>{try{localStorage.setItem("htn-sub","yes")}catch(e){};setTimeout(()=>{p.classList.remove("on");f.innerHTML='<p style="margin:0;font-size:18px"><b>Almost done.</b> A Buttondown tab just opened to confirm your signup. Then check your inbox (and spam folder) for a confirmation email and click the link in it. No email within a few minutes? Try again or check the address.</p>'},300)}))}</script><script src="assets/whoswho.js"></script><script src="assets/hack.js" defer></script></body></html>
