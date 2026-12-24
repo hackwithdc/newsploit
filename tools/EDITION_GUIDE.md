@@ -164,3 +164,18 @@ Do not use emoji anywhere: not in headlines, summaries, "In simple words" lines,
   <source>", linked to the original. Never present the summary as the writer's own words.
 - newsploit is written with AI help and approved by DC. Do not write, anywhere, that every
   article was read in full or that every fact was verified.
+
+## Must know, top 5, India, interview and first-hand sources
+
+- **"Must know" is for action, not for every attack.** Set `"pri": "must"` on at most 5 to 6
+  items: actively exploited flaws, zero-days, and breaches of services many readers use.
+  Everything else is `"worth"` or `"learn"`. The page's "Today's top 5" is built from these.
+- **`"interview"`** on each must-know item: 2 to 3 sentences a student could say in an
+  interview: what happened, and which control or safety step would have helped.
+- **`"india"`** only where something true and specific can be said (a CERT-In rule, an Indian
+  company or users affected, a DPDP or RBI angle). Leave it out otherwise. Never guess.
+- **`"primary"`**: `["Company's own notice", "https://…"]` when the affected company, CISA or a
+  government body published its own statement or advisory, and its link came from a listing
+  or article you read. Leave it out otherwise.
+- Every news item gets its own page at `editions/<date>/n/<source>-<n>/` with share buttons,
+  and goes into `topics.html` and `feed.xml`. `build.py` makes these; nothing to write.

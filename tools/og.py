@@ -110,3 +110,4 @@ if __name__ == "__main__":
         edition_card(sys.argv[1], ROOT / "editions" / sys.argv[1] / "og.png")
     else:
         site_card(ROOT / "assets" / "og.png")
+

@@ -22,7 +22,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 TEMPLATE = ROOT / "tools" / "template.html"
-SITE_PAGES = ["index.html", "start.html", "archive.html", "about.html", "method.html", "subscribe.html"]
+SITE_PAGES = ["index.html", "start.html", "archive.html", "about.html", "method.html", "subscribe.html", "topics.html"]
 ASSET_RE = re.compile(r'(assets/[\w.-]+\.(?:css|js|json))(?:\?v=[0-9a-f]+)?"')
 PRI = {"must", "worth", "learn"}
 ROUND = re.compile(r"^(Also|Other|Earlier|Internet Storm Center)")
@@ -271,10 +271,13 @@ def main(argv):
     (folder / "daily-edition.json").write_text(json.dumps(export(d), ensure_ascii=False, indent=2) + "\n")
     lst = update_lists(d)
     bust_site_pages()
+    import items
+    n_items = items.build_items(d)
+    n_all = items.build_topics_and_feed()
     if lst[0]["date"] == date:
         (ROOT / "index.html").write_text(render(d, ""))
     stories = sum(len(s["st"]) for s in d["sources"])
-    print(f"built {date}: {len(d['sources'])} sources, {stories} news items ({repeats} already ran before); {len(lst)} editions in the archive")
+    print(f"built {date}: {len(d['sources'])} sources, {stories} news items ({repeats} already ran before); {n_items} item pages; {n_all} items in topics and RSS; {len(lst)} editions in the archive")
 
 
 if __name__ == "__main__":
