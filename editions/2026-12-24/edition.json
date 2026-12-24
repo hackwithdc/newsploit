@@ -290,7 +290,11 @@
      "who": "iVerify; Scott Helme (Report URI).",
      "grc": "Outdated phones are a data-protection risk. Set a minimum OS version for devices that reach company data.",
      "pri": "worth",
-     "simple": "Hackers hid booby traps on nine news websites. Visiting on an older iPhone was enough to have messages, saved passwords and crypto wallets stolen. Keep your iPhone updated."
+     "simple": "Hackers hid booby traps on nine news websites. Visiting on an older iPhone was enough to have messages, saved passwords and crypto wallets stolen. Keep your iPhone updated.",
+     "apps": [
+      "iphone"
+     ],
+     "app_do": "Update your iPhone. Phones on iOS 26 or later were not attacked here."
     },
     {
      "d": "22 Dec",
@@ -330,7 +334,11 @@
      "who": "ZeroBEC.",
      "grc": "Only phishing-resistant MFA counts against AiTM kits. Prioritise it for admins and finance.",
      "pri": "worth",
-     "simple": "A phishing kit shows a fake \"please sign this document\" page, then a fake Microsoft login. It passes your password and your one-time code to the real Microsoft and keeps your logged-in session, so the code doesn't protect you. Passkeys or security keys do."
+     "simple": "A phishing kit shows a fake \"please sign this document\" page, then a fake Microsoft login. It passes your password and your one-time code to the real Microsoft and keeps your logged-in session, so the code doesn't protect you. Passkeys or security keys do.",
+     "apps": [
+      "microsoft"
+     ],
+     "app_do": "Don't sign in from a link in a \"please sign this document\" email. Open Microsoft 365 yourself, and use a passkey if your account offers one."
     },
     {
      "d": "23 Dec",
@@ -370,7 +378,11 @@
      "who": "Meta.",
      "grc": "Post-quantum planning starts with an inventory of where you use encryption. Big platforms are moving; check your vendors' plans.",
      "pri": "learn",
-     "simple": "WhatsApp is adding an extra layer of encryption that even future super-powerful \"quantum\" computers shouldn't be able to crack. You don't need to do anything."
+     "simple": "WhatsApp is adding an extra layer of encryption that even future super-powerful \"quantum\" computers shouldn't be able to crack. You don't need to do anything.",
+     "apps": [
+      "whatsapp"
+     ],
+     "app_do": "Nothing to do. The change arrives by itself."
     },
     {
      "d": "22 to 23 Dec",
@@ -538,7 +550,11 @@
      "who": "itch.io.",
      "grc": "Another case of old credentials that still worked. Expire and revoke what you no longer need.",
      "pri": "worth",
-     "simple": "itch.io is a shop for indie video games. Attackers used login details from a database older than 2015 to look at some accounts and claim old purchases. Change your password if you reuse it."
+     "simple": "itch.io is a shop for indie video games. Attackers used login details from a database older than 2015 to look at some accounts and claim old purchases. Change your password if you reuse it.",
+     "apps": [
+      "games"
+     ],
+     "app_do": "If you have an old itch.io account, change that password anywhere else you used it, and turn on two-factor login."
     },
     {
      "d": "22 to 23 Dec",
@@ -1393,7 +1409,11 @@
      "who": "Covington & Burling authors; UK ICO.",
      "grc": "A policy you do not enforce can be worse than none: regulators fine the gap.",
      "pri": "learn",
-     "simple": "In 2026 regulators focused on checking users' ages online. Reddit was fined for banning under-13s without actually checking."
+     "simple": "In 2026 regulators focused on checking users' ages online. Reddit was fined for banning under-13s without actually checking.",
+     "apps": [
+      "reddit"
+     ],
+     "app_do": "Nothing to do. This one is about how apps check the age of the people who use them."
     },
     {
      "d": "21 Dec",

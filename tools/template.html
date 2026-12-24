@@ -174,7 +174,7 @@ footer{border-top:1px solid var(--line);padding-block:24px 40px;font-size:13px;l
 @media(max-width:700px){.mast .tag .x{display:none}.tl ol{grid-template-columns:minmax(0,1fr);gap:2px}.tl li{display:block;margin-bottom:10px}.tl b{display:block}.brand i{display:none}.sitenav{gap:0 16px}}
 </style>
 <link rel="stylesheet" href="{{ROOT}}assets/hack.css">
-<script src="{{ROOT}}assets/icons.js"></script><script src="{{ROOT}}assets/art.js"></script><script src="{{ROOT}}assets/sources.js"></script><script src="{{ROOT}}assets/whoswho.js"></script><script src="{{ROOT}}assets/morning.js" defer></script>
+<script src="{{ROOT}}assets/icons.js"></script><script src="{{ROOT}}assets/art.js"></script><script src="{{ROOT}}assets/sources.js"></script><script src="{{ROOT}}assets/whoswho.js"></script><script src="{{ROOT}}assets/morning.js" defer></script><script src="{{ROOT}}assets/apps.js" defer></script>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
 <body>
@@ -335,6 +335,7 @@ const front=`<section class="view" id="v-front"><div class="band"><div class="wr
  </div>
 </div>
 ${(()=>{const T=top5;return T.length?`<div class="sect top5" id="top5"><div class="hd"><h3>Today's top 5</h3><span class="mono" style="font-size:12px;color:var(--soft)">Start here if you only have 10 minutes</span></div><ol class="t5">${T.map((x,i)=>`<li><a href="#${x.sid}" data-go="${x.sid}-${x.ix}" data-rid="${x.sid}-${x.ix}"><b class="t5n">${i+1}</b><span class="t5b"><em>${esc(sname(x.sid))}</em><strong>${esc(x.t)}</strong><span>${esc(x.simple||x.sum)}</span></span></a></li>`).join("")}</ol><p class="ailine">Written with AI help from the original reporting. Approved by DC, who then reads the originals. <a href="method.html">How we work</a></p></div>`:""})()}
+<section class="sect ya" id="your-apps" aria-label="News about your apps"></section>
 <div class="sect latest" id="more-news"><div class="hd"><h3>More news today</h3><span class="mono" style="font-size:12px;color:var(--soft)">${rest.length} more, newest first</span></div>
 <div class="nl">${rest.map((x,i)=>`<a class="nl-it" href="#${x.sid}" data-go="${x.sid}-${x.ix}" data-rid="${x.sid}-${x.ix}"${i>=10?" hidden data-more":""}><span class="nl-cv">${window.npCover?npCover(x.t,x.sum):""}</span><span class="nl-tx"><em>${esc(sname(x.sid))} · ${esc(x.d)}</em><strong>${esc(x.t)}</strong><span>${esc(x.simple||x.sum)}</span></span></a>`).join("")}</div>
 ${rest.length>10?`<button class="btn nr-more nl-more" type="button">Show all ${rest.length}</button>`:""}</div>
@@ -448,7 +449,7 @@ addEventListener("keydown",e=>{if(e.target.closest("input,textarea")||e.metaKey|
 window.newsploitDecks=decks;
 {const m=main.querySelector(".nl-more");if(m)m.addEventListener("click",()=>{main.querySelectorAll(".nl-it[data-more]").forEach(e=>e.hidden=false);m.remove()})}
 kevInit();
-window.npEdition={D,S,real,isRep,top5,rest,pickTop,sname,META,pri,words,G};
+window.npEdition={ROOT,D,S,real,isRep,top5,rest,pickTop,sname,META,pri,words,G};
 function paintRid(){document.querySelectorAll("[data-rid]").forEach(e=>{const r=npRead.has(e.dataset.rid);e.classList.toggle("read",r);if(e.classList.contains("ckt")){e.setAttribute("aria-pressed",r);e.title=r?"Read · tap to undo":"Mark as read"}})}
 addEventListener("np-read",paintRid);paintRid();
 document.addEventListener("click",e=>{const b=e.target.closest(".ckt");if(!b)return;e.preventDefault();e.stopPropagation();npRead.toggle(b.dataset.rid);window.npSound&&npSound(npRead.has(b.dataset.rid)?"ding":"click")},true);
