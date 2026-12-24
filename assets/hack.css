@@ -1078,3 +1078,48 @@ html{scroll-padding-top:calc(var(--mh,64px) + 12px)}
 .rd-upd p{margin:0;font-size:15px;line-height:1.55}
 .rd-upd.rep{border-left-color:var(--soft)}
 .rd-upd.rep b{color:var(--soft)}
+
+/* today's top 5 */
+.top5 .t5{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.top5 .t5 a{display:grid;grid-template-columns:48px 1fr;gap:14px;align-items:start;padding:14px 16px;border:1px solid var(--line);border-radius:12px;background:var(--panel);color:inherit;text-decoration:none;transition:border-color .15s,transform .15s}
+.top5 .t5 a:hover{border-color:var(--hot);transform:translateY(-1px)}
+.top5 .t5n{font-family:var(--serif,Georgia,serif);font-size:34px;line-height:1;color:var(--hot)}
+.top5 .t5b{display:grid;gap:4px}
+.top5 .t5b em{font-style:normal;font-size:12px;letter-spacing:.05em;text-transform:uppercase;color:var(--soft)}
+.top5 .t5b strong{font-size:17px;line-height:1.35;color:var(--ink)}
+.top5 .t5b span{font-size:14.5px;line-height:1.5;color:var(--soft)}
+.top5 a.read{opacity:.6}
+.ailine{font-size:13px;color:var(--soft);margin:12px 2px 0}
+.ailine a{color:var(--hot)}
+/* India and interview notes in the reader */
+.rd-in,.rd-iv{border:1px solid var(--line);border-radius:10px;padding:12px 16px;background:var(--panel)}
+.rd-in h5,.rd-iv h5{color:var(--blue)}
+.rd-in p,.rd-iv p{margin:0;font-size:15.5px;line-height:1.6}
+/* share */
+.share{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:14px;padding-top:14px;border-top:1px solid var(--line)}
+.share>span{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--soft);margin-right:4px}
+.share a,.share button{font:inherit;font-size:13.5px;font-weight:600;padding:7px 12px;border-radius:999px;border:1px solid var(--line);background:var(--panel);color:var(--ink);text-decoration:none;cursor:pointer}
+.share a:hover,.share button:hover{border-color:var(--hot);color:var(--hot)}
+
+/* topics page and single news pages */
+.tp-chips{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 26px}
+.tp-chips a{padding:7px 13px;border:1px solid var(--line);border-radius:999px;color:var(--ink);text-decoration:none;font-size:14px;font-weight:600;background:var(--panel)}
+.tp-chips a b{color:var(--hot);margin-left:4px}
+.tp-chips a:hover{border-color:var(--hot)}
+.tp{scroll-margin-top:90px;margin:0 0 30px}
+.tp h2{font-size:22px;margin:0 0 12px;padding-bottom:8px;border-bottom:2px solid var(--ink)}
+.tp-l{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.tp-l a{display:grid;gap:3px;padding:12px 14px;border:1px solid var(--line);border-radius:10px;background:var(--panel);color:inherit;text-decoration:none}
+.tp-l a:hover{border-color:var(--hot)}
+.tp-l em{font-style:normal;font-size:12px;letter-spacing:.05em;text-transform:uppercase;color:var(--soft)}
+.tp-l strong{font-size:16.5px;line-height:1.35}
+.tp-l span{font-size:14px;color:var(--soft);line-height:1.5}
+.item-page{max-width:760px}
+.item-page h1{font-size:clamp(28px,4vw,40px);line-height:1.15;margin:6px 0 10px}
+.item-page .kicker a{color:inherit}
+.item-page .credit{font-size:14.5px;color:var(--soft);margin:0 0 20px}
+.item-page .credit b{color:var(--ink)}
+.item-page .credit a{color:var(--hot);font-weight:600}
+.item-page .rd-s{margin:0 0 18px}
+.item-page .rd-s h5{font-size:12px;letter-spacing:.07em;text-transform:uppercase;color:var(--soft);margin:0 0 6px}
+.item-page .acts{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0 4px}
