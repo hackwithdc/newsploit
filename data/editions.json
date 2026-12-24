@@ -1,5 +1,23 @@
 [
   {
+    "date": "2026-12-24",
+    "day": "Thursday, 24 December 2026",
+    "headline": "Rotating stolen keys was not enough: attackers came back with secrets they made or never lost",
+    "dek": "At Ivanti's customers, attackers added their own secrets to other apps before anyone rotated the stolen ones. At ScyllaDB, they returned with credentials that had been deleted but never revoked. Redis says its stolen credentials are still being tried, and Dicker Data warns of rogue admin accounts left behind.",
+    "url": "editions/2026-12-24/",
+    "news": 61,
+    "must": 22,
+    "sources": 13,
+    "kev": 25,
+    "top": [
+      "Hackers behind Ivanti breach signed in to Microsoft tenants using app secrets they created",
+      "Hackers exploit two Quantum CatDV zero-days to create admin accounts and write files",
+      "Scylla attacker got back in using stolen credentials ScyllaDB had already deleted from Jenkins",
+      "Redis confirms stolen credentials were used to gain unauthorized access after breach",
+      "Critical MongoDB Ops Manager flaw lets unauthenticated attackers reset admin passwords"
+    ]
+  },
+  {
     "date": "2026-12-22",
     "day": "Tuesday, 22 December 2026",
     "headline": "Stolen app secrets, not passwords, opened Microsoft 365 tenants through Ivanti and Click",
