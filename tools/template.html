@@ -472,16 +472,32 @@ if(window.npWho)document.querySelectorAll(".lead2 .dek,.lead2 .simple,.lead2 .tl
  side.innerHTML=`<p class="label">Countries in today's news</p><div class="ranks">${rank.slice(0,12).map(([n,L])=>`<button type="button" class="rk" data-n="${esc(n)}"><span>${esc(n==="United States of America"?"United States":n)}</span><i style="--w:${Math.round(L.length/max*100)}%"></i><b>${L.length}</b></button>`).join("")}</div><div class="list"></div>`;
  side.querySelectorAll(".rk").forEach(b=>b.addEventListener("click",()=>pick(b.dataset.n)));
  fetch(ROOT+"assets/world.json").then(r=>r.json()).then(W=>{
-  const byN=Object.fromEntries(W.c.map(c=>[c.n,c]));
-  box.innerHTML=`<svg viewBox="0 0 ${W.w} ${W.h}" role="img" aria-label="World map of countries named in today's news"><defs><radialGradient id="mg"><stop offset="0" style="stop-color:var(--hot);stop-opacity:.9"/><stop offset="1" style="stop-color:var(--hot);stop-opacity:0"/></radialGradient><linearGradient id="swg" x1="0" x2="1"><stop offset="0" style="stop-color:var(--hot);stop-opacity:0"/><stop offset=".85" style="stop-color:var(--hot);stop-opacity:.16"/><stop offset="1" style="stop-color:var(--hot);stop-opacity:0"/></linearGradient><pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M24 0H0V24" fill="none" style="stroke:var(--line)" stroke-width=".5"/></pattern></defs>
-<path d="${W.sphere}" class="sph"/><path d="${W.sphere}" fill="url(#grid)" opacity=".6"/>
-${W.c.map(c=>`<path d="${c.d}" class="${hits[c.n]?"hit":"land"}" data-n="${esc(c.n)}" style="${hits[c.n]?`--a:${(.25+.75*hits[c.n].length/max).toFixed(2)}`:""}"><title>${esc(c.n)}${hits[c.n]?` · ${hits[c.n].length} news`:""}</title></path>`).join("")}
-${rank.map(([n,L],i)=>{const c=byN[n];return c?`<g class="ping" data-n="${esc(n)}" style="--d:${(i*.35).toFixed(2)}s"><circle cx="${c.x}" cy="${c.y}" r="${(4+10*L.length/max).toFixed(1)}" class="halo"/><circle cx="${c.x}" cy="${c.y}" r="3" class="dot"/></g>`:""}).join("")}
-<rect class="sweep" fill="url(#swg)" x="0" y="0" width="80" height="${W.h}"/></svg><div class="tip" hidden></div>`;
-  const tip=box.querySelector(".tip");
-  box.querySelectorAll(".hit,.ping").forEach(e=>{e.addEventListener("click",()=>pick(e.dataset.n));
-   e.addEventListener("mousemove",ev=>{const r=box.getBoundingClientRect(),n=e.dataset.n;tip.hidden=false;tip.textContent=`${n==="United States of America"?"United States":n} · ${hits[n].length} news`;tip.style.left=(ev.clientX-r.left)+"px";tip.style.top=(ev.clientY-r.top)+"px"});
-   e.addEventListener("mouseleave",()=>tip.hidden=true)});
+  const byN=Object.fromEntries(W.c.map(c=>[c.n,c])),still=matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const nm=n=>n==="United States of America"?"United States":n;
+  const order=Object.fromEntries(rank.map(([n],i)=>[n,i]));
+  /* lines only where the edition says who targeted whom: D.links=[{from,to,rid,label}] */
+  const LK=(D.links||[]).filter(l=>byN[l.from]&&byN[l.to]);
+  const arc=(a,b)=>{const mx=(a.x+b.x)/2,my=(a.y+b.y)/2-Math.hypot(b.x-a.x,b.y-a.y)*.25;return `M${a.x} ${a.y}Q${mx} ${my} ${b.x} ${b.y}`};
+  box.innerHTML=`<svg viewBox="0 0 ${W.w} ${W.h}" role="img" aria-label="World map of countries named in today's news"><defs><radialGradient id="mg"><stop offset="0" style="stop-color:var(--map-ping);stop-opacity:.85"/><stop offset="1" style="stop-color:var(--map-ping);stop-opacity:0"/></radialGradient></defs>
+<g class="mapg"><path d="${W.sphere}" class="sph"/>
+${W.c.map(c=>`<path d="${c.d}" class="${hits[c.n]?"hit":"land"}" data-n="${esc(c.n)}" style="${hits[c.n]?`--a:${(.2+.8*hits[c.n].length/max).toFixed(2)};--i:${order[c.n]??0}`:""}"><title>${esc(nm(c.n))}${hits[c.n]?` · ${hits[c.n].length} news`:""}</title></path>`).join("")}
+${LK.map((l,i)=>`<path class="atk" d="${arc(byN[l.from],byN[l.to])}" style="--i:${i}"><title>${esc(l.label||nm(l.from)+" → "+nm(l.to))}</title></path>`).join("")}
+${rank.map(([n,L],i)=>{const c=byN[n];return c?`<g class="ping" data-n="${esc(n)}" style="--d:${(i*.3).toFixed(2)}s;--t:${(3.2-1.6*L.length/max).toFixed(2)}s;--i:${i}"><circle cx="${c.x}" cy="${c.y}" r="${(5+12*L.length/max).toFixed(1)}" class="halo"/><circle cx="${c.x}" cy="${c.y}" r="${(2.4+1.6*L.length/max).toFixed(1)}" class="dot"/></g>`:""}).join("")}</g></svg><div class="tip" hidden></div><button type="button" class="mapback" hidden>Back to the world</button><p class="maplegend"><span><i class="lo"></i>Fewer news</span><span><i class="hi"></i>More news</span>${LK.length?`<span><i class="ln"></i>Attack reported between countries</span>`:""}</p>`;
+  const svg=box.querySelector("svg"),tip=box.querySelector(".tip"),back=box.querySelector(".mapback");
+  const VB0=[0,0,W.w,W.h];let vb=VB0.slice(),anim=0;
+  const setVB=v=>{vb=v;svg.setAttribute("viewBox",v.map(n=>n.toFixed(1)).join(" "))};
+  const zoomTo=v=>{cancelAnimationFrame(anim);if(still){setVB(v);return}const s=vb.slice(),t0=performance.now(),D=700;
+   const step=now=>{const k=Math.min(1,(now-t0)/D),e=1-Math.pow(1-k,3);setVB(s.map((x,i)=>x+(v[i]-x)*e));if(k<1)anim=requestAnimationFrame(step)};anim=requestAnimationFrame(step)};
+  const focus=n=>{const el=box.querySelector(`.hit[data-n="${CSS.escape(n)}"]`);if(!el)return;const bb=el.getBBox(),c=byN[n];
+   let w=Math.max(bb.width*2.2,W.w/4.5),h=w*W.h/W.w;if(bb.height*2.2>h){h=bb.height*2.2;w=h*W.w/W.h}w=Math.min(w,W.w);h=Math.min(h,W.h);
+   const cx=c?c.x:bb.x+bb.width/2,cy=c?c.y:bb.y+bb.height/2;zoomTo([Math.max(0,Math.min(W.w-w,cx-w/2)),Math.max(0,Math.min(W.h-h,cy-h/2)),w,h]);back.hidden=false;box.classList.add("zoomed")};
+  back.addEventListener("click",()=>{zoomTo(VB0);back.hidden=true;box.classList.remove("zoomed")});
+  const pick0=pick;
+  box.querySelectorAll(".hit,.ping").forEach(e=>{e.addEventListener("click",()=>{pick0(e.dataset.n);focus(e.dataset.n)});
+   e.addEventListener("mousemove",ev=>{const r=box.getBoundingClientRect(),n=e.dataset.n;tip.hidden=false;tip.textContent=`${nm(n)} · ${hits[n].length} news`;tip.style.left=(ev.clientX-r.left)+"px";tip.style.top=(ev.clientY-r.top)+"px";box.querySelectorAll(".hit").forEach(h=>h.classList.toggle("hov",h.dataset.n===n))});
+   e.addEventListener("mouseleave",()=>{tip.hidden=true;box.querySelectorAll(".hov").forEach(h=>h.classList.remove("hov"))})});
+  side.querySelectorAll(".rk").forEach(b=>b.addEventListener("click",()=>focus(b.dataset.n)));
+  if("IntersectionObserver" in window&&!still){const io=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){box.classList.add("go");io.disconnect()}},{threshold:.25});io.observe(box)}else box.classList.add("go");
   if(rank.length)pick(rank[0][0]);
  }).catch(()=>{box.innerHTML='<p class="maploading">The map could not load. The list on the right still works.</p>';if(rank.length)pick(rank[0][0])});
 }
