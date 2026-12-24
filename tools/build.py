@@ -22,7 +22,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 TEMPLATE = ROOT / "tools" / "template.html"
-SITE_PAGES = ["index.html", "start.html", "archive.html", "about.html", "method.html", "subscribe.html", "topics.html"]
+SITE_PAGES = ["index.html", "start.html", "archive.html", "about.html", "method.html", "subscribe.html", "topics.html", "interview.html"]
 ASSET_RE = re.compile(r'(assets/[\w.-]+\.(?:css|js|json))(?:\?v=[0-9a-f]+)?"')
 PRI = {"must", "worth", "learn"}
 ROUND = re.compile(r"^(Also|Other|Earlier|Internet Storm Center)")

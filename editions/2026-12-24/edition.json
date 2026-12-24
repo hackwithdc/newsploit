@@ -184,6 +184,7 @@
      "grc": "If a signing key may be exposed, your package managers must stop trusting it. Track trusted keys like any other asset.",
      "pri": "worth",
      "simple": "Redis makes very popular database software. Passwords stolen from its test systems are now being used to break into things. If you install Redis, stop trusting its old \"this software is genuine\" stamp.",
+     "interview": "Credentials stolen from Redis's development systems were later used to get in without permission, and Redis asked users to remove its old package signing key. The lesson is to track the signing keys your servers trust like any other asset, and to remove one as soon as it may have been exposed.",
      "quiz": {
       "q": "You install Redis from its package site. Redis says to remove its old signing key. Why does that matter?",
       "o": [
