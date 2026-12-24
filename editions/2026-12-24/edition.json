@@ -318,7 +318,11 @@
        "Just visit the site"
       ],
       "a": 2
-     }
+     },
+     "apps": [
+      "iphone"
+     ],
+     "app_do": "Update your iPhone. Phones on iOS 26 or later were not attacked here."
     },
     {
      "d": "22 Dec",
@@ -375,7 +379,11 @@
        "No, not from this trick"
       ],
       "a": 1
-     }
+     },
+     "apps": [
+      "microsoft"
+     ],
+     "app_do": "Don't sign in from a link in a \"please sign this document\" email. Open Microsoft 365 yourself, and use a passkey if your account offers one."
     },
     {
      "d": "23 Dec",
@@ -433,7 +441,11 @@
        "Pay for it"
       ],
       "a": 1
-     }
+     },
+     "apps": [
+      "whatsapp"
+     ],
+     "app_do": "Nothing to do. The change arrives by itself."
     },
     {
      "d": "22 to 23 Dec",
@@ -636,7 +648,11 @@
        "More than ten years"
       ],
       "a": 2
-     }
+     },
+     "apps": [
+      "games"
+     ],
+     "app_do": "If you have an old itch.io account, change that password anywhere else you used it, and turn on two-factor login."
     },
     {
      "d": "22 to 23 Dec",
@@ -1517,7 +1533,11 @@
        "The rule was too strict"
       ],
       "a": 1
-     }
+     },
+     "apps": [
+      "reddit"
+     ],
+     "app_do": "Nothing to do. This one is about how apps check the age of the people who use them."
     },
     {
      "d": "21 Dec",

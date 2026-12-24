@@ -238,3 +238,27 @@ two-choice question. Add a `quiz` field to each of the five items Home picks as 
 - `why`: one or two sentences, based only on facts in the news item. Never invent facts.
 - No emoji, no trick questions, no blame. The reader should learn something either way.
 - Items without a `quiz` still show in the briefing, just without the question.
+
+## News about the reader's own apps
+
+Home has a "News about your apps" section. Readers pick the apps they use and see the news
+tagged with them, from this edition and earlier ones. The tags are written by hand, because
+matching words gets it wrong: "Google finds a Linux flaw" is not news about anyone's Google app.
+
+On every item that affects people who use an app in `data/apps.json`, add both fields:
+
+```json
+"apps": ["facebook", "instagram"],
+"app_do": "Don't log in to Facebook inside an app you don't know. If you used one of these apps, delete it."
+```
+
+- `apps`: ids from `data/apps.json`. Tag an app only when its users are affected or the news is
+  about the app itself. Leave out news where only the company is named, or that concerns only
+  companies' servers. `games` covers game companies and shops; `iphone` and `android` cover
+  the phones and Apple's and Google's own apps.
+- `app_do`: one or two sentences on what a person who uses it should do, based on the article.
+  If there is nothing to do, say "Nothing to do" and why.
+- The item needs `simple` too. `build.py --check` reports a missing one.
+- When choosing what to explain in full from the 13 sources, do not leave news about these apps
+  in an "Also on the page" list if its article opens. Readers care most about these.
+- Never stretch a tag to fill the section. An app with no news says so on the page.

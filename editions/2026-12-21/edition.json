@@ -150,7 +150,13 @@
             ]
           ],
           "who": "Hussein Saleh (researcher), Meta, Apple App Store review, a likely Vietnam-based phishing operation (unconfirmed).",
-          "grc": "Opt-in versus opt-out matters: under GDPR and India's DPDP Act, sharing chat-derived interests for advertising needs a clear lawful basis and consent that is informed. On the security side, social media and ad accounts are business assets; put them in your asset inventory, use business manager roles, and include \"revoke all sessions\" in your account-takeover runbook."
+          "grc": "Opt-in versus opt-out matters: under GDPR and India's DPDP Act, sharing chat-derived interests for advertising needs a clear lawful basis and consent that is informed. On the security side, social media and ad accounts are business assets; put them in your asset inventory, use business manager roles, and include \"revoke all sessions\" in your account-takeover runbook.",
+          "simple": "Five iPhone apps pretended to be an AI helper from Meta, the company behind Facebook. They opened the real Facebook login page, then copied the logged-in session, which works like a wristband that proves you already showed your ticket. That is why the extra login code didn't protect people.",
+          "apps": [
+            "facebook",
+            "instagram"
+          ],
+          "app_do": "Don't log in to Facebook inside an app you don't know. If you used one of these apps, delete it and log out of all other devices in Facebook's settings, because a new password alone may not be enough."
         },
         {
           "d": "19 Dec",
@@ -1029,7 +1035,12 @@
             ]
           ],
           "who": "BSI (Germany), Kaspersky.",
-          "grc": "Procurement policy: buy devices only from vendors with update commitments; the EU Cyber Resilience Act will make this a legal duty for sellers."
+          "grc": "Procurement policy: buy devices only from vendors with update commitments; the EU Cyber Resilience Act will make this a legal duty for sellers.",
+          "simple": "Some cheap Android tablets were sold with malware already inside. Germany's cyber security agency, the BSI, took over the criminals' control server and now uses it to show owners a warning to stop using the device.",
+          "apps": [
+            "android"
+          ],
+          "app_do": "If your tablet shows this warning, check it on the BSI's own website instead of trusting the pop-up. An infected tablet should be replaced, because the warning does not remove the malware."
         },
         {
           "d": "18 Dec",
@@ -1843,7 +1854,12 @@
             ]
           ],
           "who": "Microsoft.",
-          "grc": "Patch volume this large breaks manual processes; risk-based prioritisation (KEV, exposure) is no longer optional."
+          "grc": "Patch volume this large breaks manual processes; risk-based prioritisation (KEV, exposure) is no longer optional.",
+          "simple": "Once a month Microsoft releases fixes for its products, such as Windows. December's batch fixed more than 1,300 problems, its second-largest ever. One problem in the web version of Outlook that companies run themselves was already being attacked and had no fix yet.",
+          "apps": [
+            "microsoft"
+          ],
+          "app_do": "Install the December updates on your Windows computer and restart it."
         },
         {
           "d": "2 Dec",

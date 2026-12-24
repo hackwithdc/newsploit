@@ -26,6 +26,8 @@ SITE_PAGES = ["index.html", "start.html", "archive.html", "about.html", "method.
 ASSET_RE = re.compile(r'(assets/[\w.-]+\.(?:css|js|json))(?:\?v=[0-9a-f]+)?"')
 PRI = {"must", "worth", "learn"}
 ROUND = re.compile(r"^(Also|Other|Earlier|Internet Storm Center)")
+APPS = json.loads((ROOT / "data" / "apps.json").read_text())
+APP_IDS = {a["id"] for a in APPS}
 LEARN = {"nist", "enisa", "iapp", "dd", "dbir"}
 MUST = re.compile(r"exploit|under attack|breach|hacker|\bhack\b|zero-day|ransomware|hijack|cyberattack|stole|theft|compromis|\battacks?\b|malware|backdoor|infostealer|fined", re.I)
 
@@ -95,6 +97,12 @@ def validate(d):
                 fail(f"{where}: body must be a list of HTML strings")
             if x.get("pri") and x["pri"] not in PRI:
                 fail(f"{where}: pri must be one of {sorted(PRI)}")
+            if x.get("apps"):
+                if not isinstance(x["apps"], list) or not set(x["apps"]) <= APP_IDS:
+                    fail(f"{where}: apps must be a list of ids from data/apps.json")
+                for k in ["app_do", "simple"]:
+                    if not x.get(k):
+                        fail(f"{where} has apps but no '{k}'")
             g = x.get("guess")
             if g is not None and not (isinstance(g, dict) and g.get("q") and isinstance(g.get("o"), list) and len(g["o"]) in (2, 3)
                                       and g.get("a") in range(len(g["o"])) and x.get("simple")):
@@ -194,9 +202,34 @@ def mark_repeats(d):
     return n
 
 
+def app_news(d):
+    """News tagged with an app, from this edition and earlier ones, newest edition first.
+
+    Each article appears once, unless a later edition carries an "update" to it.
+    """
+    out, seen, first = [], set(), None
+    for f in sorted((ROOT / "editions").glob("*/edition.json")):
+        date = f.parent.name
+        if date > d["date"]:
+            continue
+        first = first or date
+        day = []
+        for s in json.loads(f.read_text())["sources"]:
+            for i, x in enumerate(s["st"]):
+                key = (x.get("u") or "").split("#")[0].rstrip("/")
+                if not x.get("apps") or (key in seen and not x.get("update")):
+                    continue
+                seen.add(key)
+                day.append({"date": date, "sid": s["id"], "ix": i, "d": x["d"], "t": x["t"],
+                            "src": s.get("short") or s["name"], "simple": x["simple"],
+                            "apps": x["apps"], "do": x["app_do"]})
+        out = day + out
+    return {"list": APPS, "since": first, "news": out}
+
+
 def render(d, prefix):
     page = TEMPLATE.read_text()
-    data = json.dumps(d, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
+    data = json.dumps({**d, "appnews": app_news(d)}, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
     page = page.replace("/*__DATA__*/null", data, 1)
     day = dt.date.fromisoformat(d["date"])
     page = (page.replace("{{DAY}}", html.escape(d["day"]))
