@@ -1168,3 +1168,19 @@ html{scroll-padding-top:calc(var(--mh,64px) + 12px)}
  .top5 .t5b span{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
  .orbs{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:14px 8px!important}
  .orbs .orb .ring,.orbs .orb>span:first-child{transform:scale(.8)}}
+
+/* morning card, calmer (24 Dec) */
+.mb .mb-in{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:32px;align-items:center;padding:24px 28px;border:1px solid var(--line);border-top:3px solid var(--hot);border-radius:12px;background:var(--panel)!important;box-shadow:none!important}
+.mb .mb-in::before,.mb .mb-in::after{display:none!important}
+.mb .mb-hi{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--soft);font-weight:600;margin:0 0 8px}
+.mb h2{font-family:var(--serif,Georgia,serif);font-size:clamp(22px,2.4vw,28px);line-height:1.2;margin:0 0 8px}
+.mb .mb-sub{font-size:15px;line-height:1.55;color:var(--soft);margin:0 0 16px;max-width:52ch}
+.mb .mb-btns{display:flex;flex-wrap:wrap;gap:10px}
+.mb-kpi{margin:0;display:grid;gap:14px;padding-left:28px;border-left:1px solid var(--line)}
+.mb-kpi>div{display:grid;grid-template-columns:1fr auto;align-items:baseline;gap:4px 12px}
+.mb-kpi dt{font-size:13px;color:var(--soft)}
+.mb-kpi dd{margin:0;font-size:14px;color:var(--soft);text-align:right}
+.mb-kpi dd b{font-size:20px;color:var(--ink);font-weight:700}
+.mb-bar{grid-column:1/-1;display:block;height:4px;border-radius:4px;background:var(--line);overflow:hidden}
+.mb-bar>i{display:block;height:100%;background:var(--hot);border-radius:4px;transition:width .4s}
+@media(max-width:760px){.mb .mb-in{grid-template-columns:1fr;gap:20px;padding:20px}.mb-kpi{padding-left:0;border-left:0;padding-top:16px;border-top:1px solid var(--line)}}
