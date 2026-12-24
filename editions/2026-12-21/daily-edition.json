@@ -105,7 +105,7 @@
           "original_url": "https://thehackernews.com/2026/12/new-rust-based-suomirat-backdoor-with.html",
           "author": "Ravie Lakshmanan",
           "summary": "Elastic Security Labs documented SUOMIRAT, a Rust backdoor delivered through ClickFix lures on hacked WordPress sites and loaded by a legitimately signed program. It can spread across a network over SMB if the operator tells it to.",
-          "in_simple_words": "",
+          "in_simple_words": "SUOMIRAT is a new hidden back door. It comes from hacked WordPress sites that trick visitors into running it, and it can spread across an office network if the attacker tells it to.",
           "details": "The infection chain, step by step 1. Attackers tamper with JavaScript from a trusted WordPress widget provider (a supply chain compromise). 2. If a WordPress admin visits, the code installs a hidden plugin called \"wmedia-optimizer\" that copies itself into the must-use plugins folder and hides from the site owner. 3. The KongTuke traffic distribution system fingerprints each visitor and decides who sees the lure. 4. The ClickFix lure tells the visitor to paste and run a command (for example to \"verify you are human\"). 5. That command fetches a batch script, which uses curl to download a harmless signed Embarcadero program and the SUOMIRAT loader. 6. The signed program loads the malicious DLL, which decrypts the Rust agent and maps it into memory without writing it to disk as a normal file. What the backdoor does It runs shell and PowerShell commands, moves files, takes screenshots, runs Beacon Object Files (small plug-ins borrowed from the Cobalt Strike ecosystem), and sets persistence through the Startup folder, scheduled tasks or Group Policy. It reads its C2 address from environment variables and falls back to a domain generation algorithm (DGA). Child processes spoof their parent to look normal. The worm module scans for SMB shares and Active Directory, stages the payload on writable shares and edits scripts (.bat, .ps1, .js and others) to launch it. Elastic saw no worm use yet. Elastic sinkholed three DGA domains on 1 December and saw beacons from 170 IPs in 10 countries. The malware checks for NodeSnake and Interlock RAT, both tied to the extortion group Hive0163 (tracked by IBM X-Force). Elastic believes one operator runs both KongTuke and SUOMIRAT.",
           "key_terms": [
             {
@@ -406,7 +406,7 @@
           "original_url": "https://www.bleepingcomputer.com/news/security/us-justice-department-confirms-cyberattack-amid-ai-hacking-wave/",
           "author": "BleepingComputer",
           "summary": "The DOJ confirmed hackers breached a legacy emergency communications system used to alert staff, via NemesIIS and AI-powered tooling. It is one of roughly 80 U.S. government victims.",
-          "in_simple_words": "",
+          "in_simple_words": "Hackers got into an old U.S. Justice Department system that sends emergency alerts to staff. They used an AI tool, and about 80 U.S. government bodies were hit.",
           "details": "What happened A DOJ spokesperson told Reuters the affected system was a legacy system already being decommissioned; it was taken offline. Attacker logs reportedly show access to databases of employee phone numbers and text messages, and a Forbes source said data on federal law enforcement personnel was stolen. Gambit Security found the breach because the attackers accidentally exposed the logs of ARTEX, their AI penetration testing framework, and notified DOJ. The bigger wave NemesIIS (CVE-2026-142748) is a critical remote code execution flaw in classic ASP.NET on Microsoft IIS: one HTTP request, no login. Microsoft patched it 8 December. Since then: SOCRadar counted successful exploitation at 96 organisations with 150 web shells; Huntress counted at least 3,395 servers across 3,066 organisations by 12 December; Infrawatch saw 81 U.S. government servers hit in under 13 hours. Reuters lists NASA, the Department of Energy, the National Park Service and the USPTO among victims. Maryland's governor Wes Moore declared a state of emergency after an AI-driven campaign hit unemployment systems in at least 17 states.",
           "key_terms": [
             {
@@ -519,7 +519,7 @@
           "original_url": "https://www.bleepingcomputer.com/news/security/ai-powered-attack-hijacked-deutz-serdia-updates-to-push-infostealer/",
           "author": "Bill Toulas",
           "summary": "Attackers using an ARTEX-like agentic framework breached the update host for DEUTZ's engine diagnostic software and pushed an infostealer to over 1,000 devices at hundreds of companies.",
-          "in_simple_words": "",
+          "in_simple_words": "DEUTZ makes engines. Attackers broke into the server that sends out updates for its engine software and slipped in a password stealer. It reached over 1,000 devices.",
           "details": "SerDia is DEUTZ AG's Windows tool for engine technicians, including ECU software updates. Microsoft Threat Intelligence says the attacker compromised the hosting service behind the update channel. The stealer persists through Windows Startup, uses VBScript, PowerShell and DLLs, and takes browser passwords and cookies, SSH keys, cloud and npm credentials, VPN configs, email data and SerDia licence files, sending them to deutz-diagnose[.]de. Field Effect documented it on 4 December. Microsoft's case for AI involvement: seven versions of the collection script in 1 hour 43 minutes, numbered task IDs, descriptive filenames and artefacts seen in past ARTEX attacks. Response: isolate devices, disable the updater until a verified release, check Startup and Group Policy, rotate every exposed secret, revoke sessions and rebuild confirmed systems.",
           "key_terms": [
             {
@@ -571,7 +571,7 @@
           "original_url": "https://www.darkreading.com/cyberattacks-data-breaches/hackers-hit-2-polish-energy-companies-disruption",
           "author": "Nate Nelson",
           "summary": "Ransomware hit Orlen, Poland's largest oil and gas company, disrupting fuel supply and card payments in Poland, Lithuania and Czechia. Separately, utility Tauron lost customer data.",
-          "in_simple_words": "",
+          "in_simple_words": "Ransomware hit Orlen, Poland's biggest oil and gas company. Card payments failed at fuel stations, so customers paid cash. In a separate attack, the power company Tauron lost customer data.",
           "details": "At Orlen, card payments at fuel stations failed and customers paid cash; gas trading on the Polish Power Exchange paused. Orlen cut its Płock refinery off from IT systems, which the article calls islanding or an air gap. Fuel depots were restored by 18 December. Tauron reported unauthorised access to a significant number of customers' data and paused web and app payments. Deputy Prime Minister Krzysztof Gawkowski said Tauron's operations were not threatened and expects attacks to intensify with AI tools. Government spokesperson Adam Szłapka said there is no evidence linking the two. An Orlen spokesperson told Reuters the attack was \"likely from the East\". This came days after Poland's Foreign Ministry said a December 2025 destructive attack on wind and solar sites was \"very likely\" Russia's FSB 16th Center. Andrew Ginter of Waterfall Security recommends unidirectional gateways (data diodes) over ad hoc air gaps.",
           "key_terms": [
             {
@@ -671,7 +671,7 @@
           "original_url": "https://www.darkreading.com/application-security/what-we-missed-chinese-code-air-force-platform-one",
           "author": "Rob Wright and Alexander Culafi",
           "summary": "Access to the U.S. Air Force's software factory, Platform One, was suspended after a contractor found code from Alibaba, Tencent, Huawei and Baidu in 22 hardened container images.",
-          "in_simple_words": "",
+          "in_simple_words": "Code from Chinese companies such as Alibaba and Huawei was found in 22 ready-made software packages used by the U.S. Air Force. The worry is that a bad update could slip in unseen.",
           "details": "American Intelligence Corp. found the code in November; 16 of the images also had KEV-listed vulnerabilities. Its argument: a malicious update from any of those companies could reach defence builds through a routine dependency update, and scanners would miss it because new malicious code has no CVE. The Pentagon says the shutdown was for planned upgrades. Platform One is hosted on Cloud One, which had a breach earlier this year. The video also covered a HashiCorp breach that took HCP Terraform offline, and a Microsoft post by Brad Smith on AI safety.",
           "key_terms": [
             {
@@ -696,7 +696,7 @@
           "original_url": "https://www.darkreading.com/cyberattacks-data-breaches/lg-probe-south-korea-industrial-cyber-defenses",
           "author": "Robert Lemos",
           "summary": "Attacks on LG Energy Solution, LG CNS and LG Electronics led to a precautionary three-day halt of 15 battery plants and a joint government investigation.",
-          "in_simple_words": "",
+          "in_simple_words": "After attacks on three LG companies, LG Energy Solution stopped 15 battery plants for three days to check that everything was still safe.",
           "details": "LG Energy Solution and LG CNS were compromised on 6 December and LG Electronics on 8 December; virtual desktop infrastructure managed by LG CNS was reportedly hit. LG Energy Solution, the world's third-largest EV battery supplier, stopped 15 plants to verify integrity, then resumed. On 10 December South Korea's Cyber Incident Investigation Review Committee called for a joint probe, and the Ministry of Science and ICT formed a public-private team. No group has claimed it. Intel 471 sees it as opportunistic. Harry Thomas (Frenos) says manufacturers often believe segmentation is in place when it is not.",
           "key_terms": [
             {
@@ -744,7 +744,7 @@
           "original_url": "https://www.sans.org/newsletters/newsbites/xxviii-93",
           "author": "SANS editors",
           "summary": "Exploitation of NemesIIS (CVE-2026-142748) continued after the 8 December patch, now including a self-spreading worm. Microsoft also flagged a second exploited IIS flaw, CVE-2026-105519.",
-          "in_simple_words": "",
+          "in_simple_words": "A bug in IIS, Microsoft's web server software, was fixed on 8 December, but attackers are still using it. There is now a worm for it too, which spreads from one server to the next by itself.",
           "details": "Advice: patch both, reboot, verify, hunt for compromise and replace MachineKeys. Johannes Ullrich says ISC honeypots are compromised a couple of times a day, and Windows Defender stops many attempts. Lee Neely: systems must stay patched until truly decommissioned. Anton Chuvakin: hunt for persistence and do not let \"scheduled for sunset\" leave IIS exposed. Curtis Dukes: asset inventory (CIS Controls 1 and 2) is basic hygiene.",
           "key_terms": [
             {
@@ -940,7 +940,7 @@
           "original_url": "https://risky.biz/RB864/",
           "author": "Patrick Gray and James Wilson, with Mark El-Khoury",
           "summary": "The week's main show covers NemesIIS and ransomware, the ARTEX campaign against 81 U.S. government servers, AI hacking models, and a long list of breaches and edge-device bugs.",
-          "in_simple_words": "",
+          "in_simple_words": "A podcast about the week's big news: a bug in IIS, Microsoft's web server software, that several ransomware gangs are using.",
           "details": "Main threads IIS: NemesIIS exploited within hours, several ransomware gangs using it, plus an emergency patch for a second IIS zero-day. AI offence: Tracebit's experiment using retro video game lures to distract AI hacking agents (a deception idea: give the bot something shiny to waste time on); UK tests finding a Chinese open-weight model matches Anthropic's Mythos at hacking; OpenAI research on \"dynamic weird machine programming\". Policy: a Trump national security memorandum on AI and cybersecurity; the TRACE Act proposing identity checks for some foreign AI model downloads; pushes to add the Stop CSAM Act to the defence bill; efforts to extend CISA 2015 and renew FISA Section 702; Australia's PM urging human control of AI. Breaches: Principal locking millions out of retirement accounts, a reported U.S. Cyber Command breach, GitHub saying 4,300 internal repos were breached in May, PostHog chaining several bugs, a Ryanair payment provider breach (500,000 passengers), AI-linked attacks on state unemployment systems, Yotpo, state health insurance marketplaces offline, MetLife, passport data of world leaders exposed through border system flaws, and a Deloitte U.S. payroll breach. Bugs: SAP, Ivanti ITSM, Fortinet FortiManager, an exposed ransomware server listing 238 hacked FortiGates, Palo Alto PAN-OS, F5 BIG-IP. Wins: Operation Dystopia disrupted about 300 Akira ransomware servers and domains; a Kazu ransomware arrest in Morocco; DOJ charges tied to Burma scam compounds. Sponsor Push Security (Jon Cave) discussed which phishing kits get past defences most.",
           "key_terms": [
             {
@@ -1256,7 +1256,7 @@
           "original_url": "https://www.enisa.europa.eu/news/joint-statement-on-cyber-incidents-in-refrigeration-systems-across-the-eu",
           "author": "ENISA and partners",
           "summary": "Commercial refrigeration systems in several member states have been hit by cyber incidents since 11 October 2026.",
-          "in_simple_words": "",
+          "in_simple_words": "Shops use big fridge systems that are often connected to the internet. Since October, these systems have been hit by cyber incidents in several EU countries.",
           "details": "Refrigeration controllers in supermarkets, food logistics and pharma cold chains are often internet-connected OT devices with default passwords. Spoilage and safety risks make them a real target.",
           "key_terms": [
             {
@@ -1505,7 +1505,7 @@
           "original_url": "https://www.cert-in.org.in/s2cMainServlet?pageid=PUBVLNOTES02&VLCODE=CIAD-2026-0062",
           "author": "CERT-In",
           "summary": "Attackers change vendor or beneficiary records and let legitimate payment processes pay them, while agentic AI frameworks automate the intrusion.",
-          "in_simple_words": "",
+          "in_simple_words": "Attackers change the bank details a company keeps for the people it pays. Then the company's normal payments send them the money.",
           "details": "Targets include providers handling government-linked payments and payout platforms. Agentic frameworks automate reconnaissance, build exploits from software updates, run parallel tasks and adapt when blocked. Recommendations: limit provider privilege over payment records; verify beneficiary changes independently (call back on a known number); separate client environments; monitor record changes alongside privileged activity. Report incidents to CERT-In within six hours; report fraud at cybercrime.gov.in or helpline 1930.",
           "key_terms": [
             {
@@ -1548,7 +1548,7 @@
           "original_url": "https://krebsonsecurity.com/2026/12/ai-attack-tools-are-making-margin-calls-on-tech-debt/",
           "author": "Brian Krebs",
           "summary": "ARTEX, an AI autonomous pentest tool released on GitHub in July and pulled in October, now lives on in dozens of copies. It wins by chaining known weaknesses, not zero-days, and it is behind much of this month's breach wave.",
-          "in_simple_words": "",
+          "in_simple_words": "ARTEX is an AI tool that helps people with little skill break into systems. It was taken off GitHub in October, but dozens of copies are still around. It works by joining known weak spots together.",
           "details": "How ARTEX works An unskilled operator connects it to accounts with large language model providers (China-based models with weaker guardrails are favoured), types a goal in plain language, and the tool launches several AI agents that probe the target and its suppliers: exploiting unpatched systems, password spraying, scanning employees' public code commits for leaked API keys, then chaining small misconfigurations into admin control. The FBI (IC3 PSA261205) says it is especially good at finding forgotten systems: partner portals, mobile backends, legacy services and other business units' apps. Copies include CyberStrikeAI and Cairn. Evidence Infrawatch: 81 U.S. government servers web-shelled in under 13 hours, 24 hours after Microsoft's NemesIIS patch. Censys: nearly 1.5 million exposed Microsoft servers, with only a low single-digit percentage patched the day after. Huntress: one agent ran 270+ commands in under an hour. Hunt Intelligence (Chris Ueland) estimates 5 to 10% of targets are breached and tracked about 12,000 ARTEX IPs in 30 days. Snorre Fagerland (NorForge) found open Cairn panels where agents shared findings on a \"blackboard\". Voices Patrick Gray (Risky Business): many assumed attacks at this scale would need an army of humans. Chris Krebs (former CISA director): criminal and state actors now share the same tooling. The White House NSPM-19 (11 Dec) calls for removing internet exposure that is not operationally necessary.",
           "key_terms": [
             {
@@ -1573,7 +1573,7 @@
           "original_url": "https://krebsonsecurity.com/2026/12/sanctioned-exchange-cryptomus-rebrands-embraces-botnet-model/",
           "author": "Brian Krebs",
           "summary": "The UK-sanctioned crypto payment processor Cryptomus (later Heleket) is becoming \"Enigmoss\", with infrastructure built to switch brands and domains automatically when seized.",
-          "in_simple_words": "",
+          "in_simple_words": "A crypto payment company punished by the UK keeps changing its name. It is now building a system that switches to a new name and website automatically when one is seized.",
           "details": "History: Xeltox Enterprises, Certa Payments, Cryptomus, Heleket (2025), now Enigmoss. Canada fined Xeltox/Cryptomus a record CAD 176 million in October 2025 for anti-money-laundering failures, including Iran-linked payments and unreported suspicious transactions tied to ransomware and darknet markets. TRM Labs counted over USD 7 billion processed since 2022. The UK sanctioned it on 8 October 2026 for payments benefiting the Russian state. The botnet-style trick: dozens of payment domains registered in bursts, new \"Enigmoss Project API v4\" SDKs on GitHub, npm, PyPI and Packagist, and a fallback domain (tavrion.org) so that if a payment domain is seized, merchant servers automatically fetch a new one and change the checkout brand. Investigator Richard Sanders, who mapped it with small test payments, got an OFAC subpoena and was denied a licence to keep testing.",
           "key_terms": [
             {
@@ -1632,7 +1632,7 @@
           "original_url": "https://krebsonsecurity.com/2026/11/cto-of-ransomwarehelp-indicted-for-wire-fraud/",
           "author": "Brian Krebs",
           "summary": "A Florida firm that claimed to recover ransomware-locked data allegedly just paid the attackers for keys and marked up the price. Its co-founder was charged after an FBI sting.",
-          "in_simple_words": "",
+          "in_simple_words": "This company said it could unlock files that ransomware had locked. Prosecutors say it secretly paid the attackers for the key, then charged the victim more. Its co-founder was charged after an FBI sting.",
           "details": "A reminder that some \"data recovery\" firms are secret ransom negotiators.",
           "key_terms": [],
           "people_or_groups": "FBI, RansomwareHelp.",
@@ -1654,7 +1654,7 @@
           "original_url": "https://darknetdiaries.com/episode/184/",
           "author": "Jack Rhysider",
           "summary": "A 35-minute holiday special: the office is empty, but someone is still inside the company's servers, and a sysadmin stays late to find them.",
-          "in_simple_words": "",
+          "in_simple_words": "A 35-minute holiday podcast: the office is empty, but someone is still inside the company's servers, and one worker stays late to find them.",
           "details": "Tagged incident response. The episode page gives only the description and Jack's festive intro noting that the internet does not take holidays. It fits the week: the SANS Internet Storm Center ran a diary on holiday incident response authority, and attackers deliberately time intrusions for when staff are away. Sponsors: Incogni and Maze.",
           "key_terms": [
             {

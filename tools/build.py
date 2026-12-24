@@ -22,7 +22,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 TEMPLATE = ROOT / "tools" / "template.html"
-SITE_PAGES = ["index.html", "start.html", "archive.html", "about.html", "method.html", "subscribe.html", "topics.html"]
+SITE_PAGES = ["index.html", "start.html", "archive.html", "about.html", "method.html", "subscribe.html", "topics.html", "interview.html"]
 ASSET_RE = re.compile(r'(assets/[\w.-]+\.(?:css|js|json))(?:\?v=[0-9a-f]+)?"')
 PRI = {"must", "worth", "learn"}
 ROUND = re.compile(r"^(Also|Other|Earlier|Internet Storm Center)")
@@ -95,6 +95,10 @@ def validate(d):
                 fail(f"{where}: body must be a list of HTML strings")
             if x.get("pri") and x["pri"] not in PRI:
                 fail(f"{where}: pri must be one of {sorted(PRI)}")
+            g = x.get("guess")
+            if g is not None and not (isinstance(g, dict) and g.get("q") and isinstance(g.get("o"), list) and len(g["o"]) in (2, 3)
+                                      and g.get("a") in range(len(g["o"])) and x.get("simple")):
+                fail(f"{where}: guess must be {{q, o: [2 or 3 answers], a: index}} and the item needs 'simple'")
             for t in x.get("terms", []):
                 if not (isinstance(t, list) and len(t) == 2):
                     fail(f"{where}: terms must be [term, definition]")
