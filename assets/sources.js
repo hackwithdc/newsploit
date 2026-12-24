@@ -10,7 +10,7 @@ window.NP_SOURCES = [
   { id: "sans", name: "SANS NewsBites", short: "SANS", mono: "SA", domain: "sans.org", url: "https://www.sans.org/newsletters/newsbites", color: "#ff7a45", kind: "Weekly digest",
     blurb: "Twice-weekly digest where practitioners add short editor notes on what to actually do." },
   { id: "risky", name: "Risky Business", short: "Risky Biz", mono: "RB", domain: "risky.biz", url: "https://risky.biz/", color: "#ff4d8d", kind: "Weekly digest",
-    blurb: "A long-running security podcast and bulletin that explains the week's big stories." },
+    blurb: "A long-running security podcast and bulletin that explains the week's big news." },
   { id: "kev", name: "CISA Known Exploited Vulnerabilities", short: "CISA KEV", mono: "KEV", domain: "cisa.gov", url: "https://www.cisa.gov/known-exploited-vulnerabilities-catalog", color: "#ff4d5e", kind: "Government catalog",
     blurb: "The US government's list of flaws confirmed exploited in the wild, with patch deadlines." },
   { id: "nist", name: "NIST CSRC", short: "NIST", mono: "NI", domain: "nist.gov", url: "https://csrc.nist.gov/news", color: "#2ee6c5", kind: "Standards body",
@@ -23,8 +23,8 @@ window.NP_SOURCES = [
     blurb: "India's national computer emergency response team and its security advisories." },
   { id: "krebs", name: "Krebs on Security", short: "Krebs", mono: "KO", domain: "krebsonsecurity.com", url: "https://krebsonsecurity.com/", color: "#ffd23d", kind: "Investigations",
     blurb: "Brian Krebs's deep investigations into cyber crime and the people behind it." },
-  { id: "dd", name: "Darknet Diaries", short: "Darknet Diaries", mono: "DD", domain: "darknetdiaries.com", url: "https://darknetdiaries.com/", color: "#c86bff", kind: "True stories",
-    blurb: "A podcast of true stories from the dark side of the internet." },
+  { id: "dd", name: "Darknet Diaries", short: "Darknet Diaries", mono: "DD", domain: "darknetdiaries.com", url: "https://darknetdiaries.com/", color: "#c86bff", kind: "Podcast",
+    blurb: "A podcast of true accounts from the dark side of the internet." },
   { id: "dbir", name: "Verizon DBIR", short: "DBIR", mono: "VZ", domain: "verizon.com", url: "https://www.verizon.com/business/resources/reports/dbir/", color: "#ff3b3b", kind: "Annual report",
     blurb: "Verizon's yearly Data Breach Investigations Report: how breaches really happen, in numbers." }
 ];

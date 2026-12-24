@@ -17,10 +17,7 @@
     try { localStorage.setItem("np-theme", id); } catch (e) {}
     if (meta) meta.content = getComputedStyle(root).getPropertyValue("--bg").trim();
     document.querySelectorAll(".thm").forEach(w => {
-      const t = THEMES.find(x => x[0] === id);
-      w.querySelector(".nm").textContent = t[1];
-      w.querySelector(".sw").innerHTML = `<i style="background:${t[3]}"></i><i style="background:${t[4]}"></i>`;
-      w.querySelectorAll("li button").forEach(b => b.setAttribute("aria-checked", b.dataset.t === id));
+            w.querySelectorAll("li button[data-t]").forEach(b => b.setAttribute("aria-checked", b.dataset.t === id));
     });
     window.dispatchEvent(new Event("np-theme"));
   };
@@ -28,13 +25,13 @@
   if (nav) {
     const w = document.createElement("div");
     w.className = "thm";
-    w.innerHTML = `<button type="button" aria-haspopup="true" aria-expanded="false" aria-label="Colour theme"><span class="sw"></span><span class="nm"></span></button>
-<ul role="menu" aria-label="Colour theme">${THEMES.map(t => `<li><button type="button" role="menuitemradio" data-t="${t[0]}"><span class="sw"><i style="background:${t[3]}"></i><i style="background:${t[4]}"></i></span><span>${t[1]}<small>${t[2]}</small></span></button></li>`).join("")}</ul>`;
+    w.innerHTML = `<button type="button" aria-haspopup="true" aria-expanded="false" aria-label="Settings: theme and sounds" title="Theme and sounds"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg><span class="nm">Settings</span></button>
+<ul role="menu" aria-label="Settings"><li class="thm-h">Theme</li>${THEMES.map(t => `<li><button type="button" role="menuitemradio" data-t="${t[0]}"><span class="sw"><i style="background:${t[3]}"></i><i style="background:${t[4]}"></i></span><span>${t[1]}<small>${t[2]}</small></span></button></li>`).join("")}</ul>`;
     nav.insertBefore(w, nav.querySelector(".cta"));
     const tg = w.querySelector(":scope>button");
     const set = o => { w.classList.toggle("open", o); tg.setAttribute("aria-expanded", o); };
     tg.addEventListener("click", e => { e.stopPropagation(); set(!w.classList.contains("open")); });
-    w.querySelectorAll("li button").forEach(b => b.addEventListener("click", () => { applyTheme(b.dataset.t); set(false); tg.focus(); }));
+    w.querySelectorAll("li button[data-t]").forEach(b => b.addEventListener("click", () => { applyTheme(b.dataset.t); set(false); tg.focus(); }));
     document.addEventListener("click", e => { if (!w.contains(e.target)) set(false); });
     document.addEventListener("keydown", e => { if (e.key === "Escape") set(false); });
   }
@@ -72,11 +69,13 @@
     : '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="m22 9-6 6M16 9l6 6"/></svg>';
   if (nav) {
     const sb = document.createElement("button");
-    sb.type = "button"; sb.className = "tool snd";
-    const paint = () => { sb.innerHTML = SPK(soundOn); sb.setAttribute("aria-pressed", soundOn); sb.setAttribute("aria-label", soundOn ? "Turn sounds off" : "Turn sounds on"); sb.title = soundOn ? "Sounds on" : "Sounds off"; };
+    sb.type = "button"; sb.className = "snd";
+    const paint = () => { sb.innerHTML = SPK(soundOn) + `<span>${soundOn ? "Sounds on" : "Sounds off"}<small>${soundOn ? "Tap to turn off" : "Small clicks as you read"}</small></span>`; sb.setAttribute("aria-pressed", soundOn); sb.setAttribute("aria-label", soundOn ? "Turn sounds off" : "Turn sounds on"); sb.title = soundOn ? "Sounds on" : "Sounds off"; };
     paint();
     sb.addEventListener("click", () => { soundOn = !soundOn; try { localStorage.setItem("np-sound", soundOn ? "on" : "off"); } catch (e) {} paint(); window.npSound("ding"); });
-    nav.insertBefore(sb, nav.querySelector(".thm") || nav.querySelector(".cta"));
+    const ul = nav.querySelector(".thm ul");
+    if (ul) { const h = document.createElement("li"); h.className = "thm-h"; h.textContent = "Sounds"; const li = document.createElement("li"); li.appendChild(sb); ul.append(h, li); }
+    else nav.insertBefore(sb, nav.querySelector(".cta"));
   }
   document.addEventListener("click", e => {
     const el = e.target.closest("a,button,summary,input[type=checkbox]");

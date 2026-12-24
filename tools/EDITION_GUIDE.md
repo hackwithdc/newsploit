@@ -179,3 +179,25 @@ Do not use emoji anywhere: not in headlines, summaries, "In simple words" lines,
   or article you read. Leave it out otherwise.
 - Every news item gets its own page at `editions/<date>/n/<source>-<n>/` with share buttons,
   and goes into `topics.html` and `feed.xml`. `build.py` makes these; nothing to write.
+
+## "What would you do?" question (required on each of the top 5)
+
+The morning briefing shows today's top 5 as swipeable cards, and each card ends with a
+two-choice question. Add a `quiz` field to each of the five items Home picks as the top 5
+(the five most important new items, not the lead):
+
+```json
+"quiz": {
+  "q": "Your company runs its own copy of ServiceNow, not the cloud version. ServiceNow says the flaw is fixed. What do you do?",
+  "o": ["Nothing. ServiceNow already fixed it.", "Find who looks after our copy and get the update installed."],
+  "a": 1,
+  "why": "The fix reached the cloud version automatically. Copies that companies run themselves only get it when someone installs the update, and attackers are already using this flaw."
+}
+```
+
+- `q`: a short, realistic situation for a student or new security or GRC person, in simple words.
+- `o`: exactly two options. One is a common mistake, one is the better choice. Mix up which comes first.
+- `a`: the index (0 or 1) of the better choice.
+- `why`: one or two sentences, based only on facts in the news item. Never invent facts.
+- No emoji, no trick questions, no blame. The reader should learn something either way.
+- Items without a `quiz` still show in the briefing, just without the question.

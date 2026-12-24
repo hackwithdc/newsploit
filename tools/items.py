@@ -169,10 +169,10 @@ def build_topics_and_feed():
             f'<p class="lede">{AUDIENCE} Every news item from every edition, sorted by what kind of attack or change it is. '
             'Follow along in a news reader app with the <a href="feed.xml">RSS feed</a>.</p>'
             f'<nav class="tp-chips" aria-label="Topics">{chips}</nav>' + "".join(secs))
-    (ROOT / "topics.html").write_text(shell("", "Browse the news by topic · newsploit",
+    page = shell("", "Browse the news by topic · newsploit",
                                             "Every newsploit news item, sorted by topic: ransomware, data breaches, flaws, phishing and more.",
-                                            SITE + "topics.html", SITE + "assets/og.png", body))
-
+                                            SITE + "topics.html", SITE + "assets/og.png", body)
+    (ROOT / "topics.html").write_text(page.replace('<a href="topics.html">Topics</a>', '<a href="topics.html" aria-current="page">Topics</a>', 1))
     now = format_datetime(dt.datetime.now(dt.timezone.utc))
     entries = []
     for d, s, i, x in items[:60]:
