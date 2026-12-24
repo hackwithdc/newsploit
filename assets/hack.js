@@ -112,7 +112,7 @@
   };
   const openN = pre => {
     pending = pre || null;
-    if (pre) { form.t.value = pre.title || ""; ref.textContent = pre.src ? "Linked to " + pre.src : ""; } else ref.textContent = "";
+    if (pre) { form.t.value = pre.title || ""; if (pre.body) form.b.value = pre.body; ref.textContent = pre.src ? "Linked to " + pre.src : ""; } else ref.textContent = "";
     dr.classList.add("on"); back.classList.add("on"); dr.inert = false; dr.setAttribute("aria-hidden", "false");
     window.npSound("open"); setTimeout(() => (pre ? form.b : form.t).focus(), 250);
   };
@@ -148,7 +148,7 @@
   window.npNotes = { open: openN };
 
   // reveal blocks as they scroll into view
-  const sel = ".stats>div,.lead>*,.sect,.card,.orb,.ecard,.part,.node,.lbl,.acc,.maker,.story .ch,.subband .in>*,main.w>*,footer.site .top>*,.ph,.big div";
+  const sel = ".stats>div,.lead>*,.sect,.card,.orb,.ecard,.part,.node,.lbl,.acc,.maker,.story .ch,.subband .in>*,main.w:not(.tpx)>*,footer.site .top>*,.ph,.big div";
   const io = still ? null : new IntersectionObserver(es => es.forEach(e => {
     if (!e.isIntersecting) return;
     e.target.classList.add("in"); io.unobserve(e.target);
@@ -182,7 +182,24 @@
     setTimeout(go, 250);
   });
 
-  const run = root => { arm(root); count(root); type(root); };
+  // lists and covers ease in once as they come on screen. Nothing is hidden first, so the page still reads without this
+  const EASE = "cubic-bezier(.2,.8,.2,1)";
+  const rows = ".t5>li,.nl-it,.tpx-tile,.tpx-row,.ivx,.mnews>li,.st-card,.st-wc";
+  const rise = (el, i) => {
+    el.animate([{ opacity: 0, transform: "translateY(14px)" }, { opacity: 1, transform: "none" }], { duration: 460, delay: Math.min(i, 6) * 45, easing: EASE, fill: "backwards" });
+    const big = el.querySelector(".cov-b"), cov = el.querySelector(".cov");
+    if (big) big.animate([{ opacity: 0, transform: "translateY(60%)" }, { opacity: 1, transform: "none" }], { duration: 520, delay: 140 + Math.min(i, 6) * 45, easing: EASE, fill: "backwards" });
+    if (cov) cov.animate([{ transform: "scale(.4)" }, { transform: "none" }], { duration: 800, delay: 100 + Math.min(i, 6) * 45, easing: EASE, fill: "backwards", pseudoElement: "::after" });
+  };
+  const known = new WeakSet();
+  const mio = still || !Element.prototype.animate ? null : new IntersectionObserver(es => {
+    let i = 0;
+    es.forEach(e => { if (!e.isIntersecting) return; mio.unobserve(e.target); rise(e.target, i++); });
+  });
+  const motion = root => { if (mio) root.querySelectorAll(rows + ",.nr-hero").forEach(el => { if (!known.has(el)) { known.add(el); mio.observe(el); } }); };
+  window.npMotion = motion;
+
+  const run = root => { arm(root); count(root); type(root); motion(root); };
   window.newsploitFX = run;
   if (document.readyState !== "loading") run(document); else addEventListener("DOMContentLoaded", () => run(document));
 })();
@@ -195,10 +212,30 @@
   let stuck = null;
   const size = () => root.style.setProperty("--mh", m.offsetHeight + "px");
   const check = () => {
-    const s = scrollY > 24;
+    // the menu gets shorter when it sticks, which moves the page up a little. The wide gap between the two
+    // points stops it switching back and forth, which used to trap a slow scroll at the top of the page
+    const s = stuck ? scrollY > 8 : scrollY > 160;
     if (s !== stuck) { stuck = s; m.classList.toggle("stuck", s); requestAnimationFrame(size); }
   };
   addEventListener("scroll", check, { passive: true });
   addEventListener("resize", size);
   check(); size();
+})();
+
+/* a thin line under the menu fills as you read a long page */
+(function () {
+  const page = document.querySelector("main.item-page,main.w:not(.tpx)"), m = document.querySelector("header.mast");
+  if (!page || !m) return;
+  const bar = document.createElement("i");
+  bar.className = "npbar"; bar.setAttribute("aria-hidden", "true"); m.append(bar);
+  let due = false;
+  const paint = () => {
+    due = false;
+    const end = page.offsetTop + page.offsetHeight - innerHeight;
+    bar.style.transform = `scaleX(${end > 80 ? Math.min(1, Math.max(0, scrollY / end)) : 0})`;
+  };
+  const ask = () => { if (!due) { due = true; requestAnimationFrame(paint); } };
+  addEventListener("scroll", ask, { passive: true });
+  addEventListener("resize", ask);
+  paint();
 })();

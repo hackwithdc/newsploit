@@ -210,7 +210,8 @@
             ]
           ],
           "who": "Elastic Security Labs (Daniel Stepanic, Jia Yu Chan; tracked as REF1732), Palo Alto Networks Unit 42 (first documented the predecessor), KKAA Solutions, Hive0163 (IBM X-Force).",
-          "grc": "Security awareness training must now cover \"never paste commands a web page gives you\". Technically, restrict PowerShell and the Run dialog for ordinary users, and treat third-party scripts on your website as supply chain risk (subresource integrity, vendor reviews)."
+          "grc": "Security awareness training must now cover \"never paste commands a web page gives you\". Technically, restrict PowerShell and the Run dialog for ordinary users, and treat third-party scripts on your website as supply chain risk (subresource integrity, vendor reviews).",
+          "simple": "SUOMIRAT is a new hidden back door. It comes from hacked WordPress sites that trick visitors into running it, and it can spread across an office network if the attacker tells it to."
         },
         {
           "d": "18 Dec",
@@ -514,7 +515,17 @@
             ]
           ],
           "who": "U.S. Department of Justice, Gambit Security, SOCRadar, Huntress, Infrawatch, Reuters, Forbes, Maryland Governor Wes Moore.",
-          "grc": "\"Being decommissioned\" is not a control. Asset inventory (CIS Controls 1 and 2) must keep legacy systems in scope for patching and monitoring until the day they are switched off."
+          "grc": "\"Being decommissioned\" is not a control. Asset inventory (CIS Controls 1 and 2) must keep legacy systems in scope for patching and monitoring until the day they are switched off.",
+          "simple": "Hackers got into an old U.S. Justice Department system that sends emergency alerts to staff. They used an AI tool, and about 80 U.S. government bodies were hit.",
+          "guess": {
+            "q": "Hackers got into a U.S. Justice Department system. How were they found out?",
+            "o": [
+              "They left their own logs open",
+              "An alarm went off",
+              "They told everyone"
+            ],
+            "a": 0
+          }
         },
         {
           "d": "15 Dec",
@@ -632,7 +643,17 @@
             ]
           ],
           "who": "DEUTZ AG, Microsoft Threat Intelligence, Field Effect.",
-          "grc": "OT and engineering tools are part of third-party risk. Ask vendors how update integrity is protected (code signing, signature checks on the client), and record that in vendor assessments."
+          "grc": "OT and engineering tools are part of third-party risk. Ask vendors how update integrity is protected (code signing, signature checks on the client), and record that in vendor assessments.",
+          "simple": "DEUTZ makes engines. Attackers broke into the server that sends out updates for its engine software and slipped in a password stealer. It reached over 1,000 devices.",
+          "guess": {
+            "q": "A password stealer reached over 1,000 devices at once. How did it get there?",
+            "o": [
+              "Through a software update",
+              "On a USB stick",
+              "In a fake prize email"
+            ],
+            "a": 0
+          }
         },
         {
           "d": "21 Dec",
@@ -686,7 +707,17 @@
             ]
           ],
           "who": "Orlen, Tauron, Krzysztof Gawkowski, Adam Szłapka, Andrew Ginter (Waterfall), Russia's FSB 16th Center (prior attack).",
-          "grc": "Both are \"essential entities\" under the EU's NIS2 Directive, with 24-hour early warning and 72-hour notification duties and management accountability. Business continuity plans should state which operations can run when IT is cut off, and test it."
+          "grc": "Both are \"essential entities\" under the EU's NIS2 Directive, with 24-hour early warning and 72-hour notification duties and management accountability. Business continuity plans should state which operations can run when IT is cut off, and test it.",
+          "simple": "Ransomware hit Orlen, Poland's biggest oil and gas company. Card payments failed at fuel stations, so customers paid cash. In a separate attack, the power company Tauron lost customer data.",
+          "guess": {
+            "q": "Ransomware hits a giant fuel company. What did drivers notice at the station?",
+            "o": [
+              "Card payments stopped working",
+              "The fuel was free",
+              "The pumps spoke another language"
+            ],
+            "a": 0
+          }
         },
         {
           "d": "18 Dec",
@@ -790,7 +821,8 @@
             ]
           ],
           "who": "U.S. Air Force, American Intelligence Corp., Alibaba, Tencent, Huawei, Baidu, Rob Wright, Alexander Culafi.",
-          "grc": "Software provenance (where each component comes from and who controls it) is now a supply chain requirement: SBOMs, approved-source lists and, in the U.S., Section 889-style restrictions on certain vendors."
+          "grc": "Software provenance (where each component comes from and who controls it) is now a supply chain requirement: SBOMs, approved-source lists and, in the U.S., Section 889-style restrictions on certain vendors.",
+          "simple": "Code from Chinese companies such as Alibaba and Huawei was found in 22 ready-made software packages used by the U.S. Air Force. The worry is that a bad update could slip in unseen."
         },
         {
           "d": "16 Dec",
@@ -812,7 +844,16 @@
             ]
           ],
           "who": "LG Energy Solution, LG CNS, LG Electronics, South Korea MSIT, Intel 471, Harry Thomas (Frenos).",
-          "grc": "A managed service provider inside your own group is still a third party for risk purposes. Test that segmentation actually works, not just that it is documented."
+          "grc": "A managed service provider inside your own group is still a third party for risk purposes. Test that segmentation actually works, not just that it is documented.",
+          "simple": "After attacks on three LG companies, LG Energy Solution stopped 15 battery plants for three days to check that everything was still safe.",
+          "guess": {
+            "q": "LG stopped 15 battery plants for three days. Why?",
+            "o": [
+              "The attackers broke them",
+              "To check they were still safe"
+            ],
+            "a": 1
+          }
         },
         {
           "d": "16 to 18 Dec",
@@ -858,7 +899,17 @@
             ]
           ],
           "who": "Microsoft, DOJ, Trend Micro, Gambit Security, SANS editors.",
-          "grc": "Patch verification is a control step, not an assumption; evidence it in your patch reports."
+          "grc": "Patch verification is a control step, not an assumption; evidence it in your patch reports.",
+          "simple": "A bug in IIS, Microsoft's web server software, was fixed on 8 December, but attackers are still using it. There is now a worm for it too, which spreads from one server to the next by itself.",
+          "guess": {
+            "q": "Attackers now have a worm for this Microsoft bug. What makes a worm special?",
+            "o": [
+              "It spreads by itself",
+              "It only attacks phones",
+              "It can never be removed"
+            ],
+            "a": 0
+          }
         },
         {
           "d": "18 Dec",
@@ -1073,7 +1124,8 @@
             ]
           ],
           "who": "Patrick Gray, James Wilson, Mark El-Khoury, Jon Cave (Push Security), Tracebit, Akira ransomware (disrupted).",
-          "grc": "Policy moves to watch: AI model access controls (TRACE Act) and U.S. information-sharing law (CISA 2015), which shapes legal protection when companies share threat data with government."
+          "grc": "Policy moves to watch: AI model access controls (TRACE Act) and U.S. information-sharing law (CISA 2015), which shapes legal protection when companies share threat data with government.",
+          "simple": "A podcast about the week's big news: a bug in IIS, Microsoft's web server software, that several ransomware gangs are using."
         },
         {
           "d": "18 Dec",
@@ -1394,7 +1446,17 @@
             ]
           ],
           "who": "ENISA, EU CSIRTs.",
-          "grc": "Food and pharma cold chains fall under NIS2 sectors; connected building and process devices belong in the asset register."
+          "grc": "Food and pharma cold chains fall under NIS2 sectors; connected building and process devices belong in the asset register.",
+          "simple": "Shops use big fridge systems that are often connected to the internet. Since October, these systems have been hit by cyber incidents in several EU countries.",
+          "guess": {
+            "q": "Since October, something in shops has been hit by cyber incidents in several EU countries. What?",
+            "o": [
+              "The fridges",
+              "The trolleys",
+              "The music"
+            ],
+            "a": 0
+          }
         },
         {
           "d": "22 Oct",
@@ -1660,7 +1722,16 @@
             ]
           ],
           "who": "CERT-In.",
-          "grc": "This is an internal financial control issue as much as a cyber one: maker-checker on vendor master data changes is the fix."
+          "grc": "This is an internal financial control issue as much as a cyber one: maker-checker on vendor master data changes is the fix.",
+          "simple": "Attackers change the bank details a company keeps for the people it pays. Then the company's normal payments send them the money.",
+          "guess": {
+            "q": "A supplier sends you new bank details. What is the safest next step?",
+            "o": [
+              "Reply to the message to check",
+              "Call them on a number you already have"
+            ],
+            "a": 1
+          }
         },
         {
           "d": "4 to 13 Nov",
@@ -1709,7 +1780,16 @@
             ]
           ],
           "who": "Brian Krebs, FBI IC3, Infrawatch, Censys, Huntress, Hunt Intelligence (Chris Ueland), NorForge (Snorre Fagerland), Patrick Gray, Chris Krebs.",
-          "grc": "The single most useful GRC action this week: a complete external attack surface inventory, including acquired companies, with an owner for every exposed system."
+          "grc": "The single most useful GRC action this week: a complete external attack surface inventory, including acquired companies, with an owner for every exposed system.",
+          "simple": "ARTEX is an AI tool that helps people with little skill break into systems. It was taken off GitHub in October, but dozens of copies are still around. It works by joining known weak spots together.",
+          "guess": {
+            "q": "An AI hacking tool is behind many of this month's break-ins. What does it use?",
+            "o": [
+              "Secret new bugs",
+              "Known weak spots, joined together"
+            ],
+            "a": 1
+          }
         },
         {
           "d": "11 Dec",
@@ -1735,7 +1815,17 @@
             ]
           ],
           "who": "Cryptomus / Heleket / Enigmoss, FINTRAC (Canada), UK sanctions authorities, TRM Labs, Richard Sanders, Tavrion Ltd.",
-          "grc": "Developer packages can carry sanctions risk: an npm or PyPI dependency that routes payments to a sanctioned entity is a compliance breach. Screen payment SDKs in vendor reviews."
+          "grc": "Developer packages can carry sanctions risk: an npm or PyPI dependency that routes payments to a sanctioned entity is a compliance breach. Screen payment SDKs in vendor reviews.",
+          "simple": "A crypto payment company punished by the UK keeps changing its name. It is now building a system that switches to a new name and website automatically when one is seized.",
+          "guess": {
+            "q": "The UK punished a crypto payment company. What did it do next?",
+            "o": [
+              "Closed down",
+              "Got a new name",
+              "Said sorry"
+            ],
+            "a": 1
+          }
         },
         {
           "d": "8 Dec",
@@ -1784,7 +1874,17 @@
           ],
           "terms": [],
           "who": "FBI, RansomwareHelp.",
-          "grc": "Pre-vet incident response and recovery vendors; paying ransoms can breach sanctions rules."
+          "grc": "Pre-vet incident response and recovery vendors; paying ransoms can breach sanctions rules.",
+          "simple": "This company said it could unlock files that ransomware had locked. Prosecutors say it secretly paid the attackers for the key, then charged the victim more. Its co-founder was charged after an FBI sting.",
+          "guess": {
+            "q": "A firm promises to get back files locked by ransomware. How did it really do it, according to prosecutors?",
+            "o": [
+              "With special recovery software",
+              "By quietly paying the attackers",
+              "By guessing the password"
+            ],
+            "a": 1
+          }
         }
       ],
       "short": "Krebs"
@@ -1813,7 +1913,8 @@
             ]
           ],
           "who": "Jack Rhysider.",
-          "grc": "Before any holiday: confirm on-call rotas, who can authorise shutting systems down, and that logging and alerting reach a human."
+          "grc": "Before any holiday: confirm on-call rotas, who can authorise shutting systems down, and that logging and alerting reach a human.",
+          "simple": "A 35-minute holiday podcast: the office is empty, but someone is still inside the company's servers, and one worker stays late to find them."
         }
       ]
     },
