@@ -5,6 +5,7 @@
   if (!E || !box || !window.npRead) return;
   var D = E.D, F = D.front, real = E.real;
   var esc = function (s) { return String(s == null ? "" : s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); };
+  var I = function (n) { return window.npIcon ? window.npIcon(n) : ""; };
   var snd = function (k) { if (window.npSound) window.npSound(k); };
   var rid = function (x) { return x.sid + "-" + x.ix; };
   var LS = {
@@ -45,7 +46,7 @@
   }
 
   // ---- the card on Home
-  function hello() { var h = new Date().getHours(); return h < 12 ? ["☕", "Good morning"] : h < 17 ? ["🥪", "Good afternoon"] : ["🍵", "Good evening"]; }
+  function hello() { var h = new Date().getHours(); return h < 12 ? ["cup", "Good morning"] : h < 17 ? ["sun", "Good afternoon"] : ["moon", "Good evening"]; }
   function paint() {
     var g = hello(), total = real.length, done = real.filter(function (x) { return npRead.has(rid(x)); }).length;
     var must = real.filter(function (x) { return (E.pri(x) || [])[0] === "must"; }), mdone = must.filter(function (x) { return npRead.has(rid(x)); }).length;
@@ -53,18 +54,18 @@
     var pct = total ? Math.round(done / total * 100) : 0;
     box.innerHTML =
       '<div class="mb-in"><div class="mb-l">' +
-      '<p class="mb-hi"><span class="mb-cup" aria-hidden="true">' + g[0] + '</span>' + g[1] + '</p>' +
+      '<p class="mb-hi"><span class="mb-cup">' + I(g[0]) + '</span>' + g[1] + '</p>' +
       '<h2>Your cyber news for ' + esc(D.day.replace(/ \d{4}$/, "")) + '</h2>' +
       '<p class="mb-sub">Grab a coffee. Today there are <b>' + total + ' news items</b> from ' + E.S.length + ' sources, and <b>' + must.length + ' are must-know</b>. ' +
       'Your briefing covers the ' + top.length + ' that matter most, in simple words, in about <b>' + mins + ' minutes</b>.</p>' +
-      '<div class="mb-btns"><button type="button" class="btn pri mb-start">' + (bdone && bdone < top.length ? "▶ Continue my briefing (" + bdone + "/" + top.length + ")" : bdone >= top.length ? "↺ Go through the briefing again" : "☕ Start my morning briefing") + '</button>' +
-      '<button type="button" class="btn mb-quiz">🧠 ' + (q ? "Quiz: " + q.score + "/" + q.of + " · try again" : "1-minute quiz") + '</button></div></div>' +
+      '<div class="mb-btns"><button type="button" class="btn pri mb-start">' + (bdone && bdone < top.length ? "Continue my briefing (" + bdone + "/" + top.length + ")" : bdone >= top.length ? "Go through the briefing again" : "Start my morning briefing") + '</button>' +
+      '<button type="button" class="btn mb-quiz">' + I("quiz") + ' ' + (q ? "Quiz: " + q.score + "/" + q.of + " · try again" : "1-minute quiz") + '</button></div></div>' +
       '<div class="mb-r">' +
       '<div class="mb-ring" style="--p:' + pct + '"><svg viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="15.9" class="bg"/><circle cx="18" cy="18" r="15.9" class="fg" style="stroke-dasharray:' + pct + ' 100"/></svg><div><b>' + done + '</b><small>of ' + total + ' read</small></div></div>' +
       '<ul class="mb-stats">' +
-      '<li><span>🔥</span><b>' + st + '-day</b> reading streak</li>' +
-      '<li><span>🚨</span><b>' + mdone + '/' + must.length + '</b> must-know read</li>' +
-      '<li><span>☕</span><b>' + bdone + '/' + top.length + '</b> briefing done</li>' +
+      '<li><span>' + I("flame") + '</span><b>' + st + '-day</b> reading streak</li>' +
+      '<li><span>' + I("alert") + '</span><b>' + mdone + '/' + must.length + '</b> must-know read</li>' +
+      '<li><span>' + I("cup") + '</span><b>' + bdone + '/' + top.length + '</b> briefing done</li>' +
       '</ul></div></div>';
   }
   paint();
@@ -98,10 +99,10 @@
       var html;
       if (k >= cards.length) {
         var bd = top.filter(function (x) { return npRead.has(rid(x)); }).length;
-        html = '<div class="mb-card end"><div class="mb-big" aria-hidden="true">☕✨</div><h3>That\'s your briefing</h3>' +
-          '<p>You covered <b>' + bd + ' of ' + top.length + '</b> of today\'s most important news. Streak: <b>🔥 ' + streak() + ' day' + (streak() === 1 ? "" : "s") + '</b>.</p>' +
+        html = '<div class="mb-card end"><div class="mb-big">' + I("check") + '</div><h3>That\'s your briefing</h3>' +
+          '<p>You covered <b>' + bd + ' of ' + top.length + '</b> of today\'s most important news. Reading streak: <b>' + streak() + ' day' + (streak() === 1 ? "" : "s") + '</b>.</p>' +
           '<p class="mb-note">Still have your coffee? Test yourself, or explore the rest of today\'s news by country.</p>' +
-          '<div class="mb-acts"><button type="button" class="btn pri mb-toquiz">🧠 Take the 1-minute quiz</button><button type="button" class="btn mb-tomap">🌍 Read by country</button><button type="button" class="btn mb-again">↺ Start over</button></div></div>';
+          '<div class="mb-acts"><button type="button" class="btn pri mb-toquiz">Take the 1-minute quiz</button><button type="button" class="btn mb-tomap">Read by country</button><button type="button" class="btn mb-again">Start over</button></div></div>';
       } else if (cards[k].lead) {
         html = '<div class="mb-card mb-lead"><p class="mb-k">' + esc(F.kicker || "Lead news") + '</p><h3>' + esc(F.headline) + '</h3>' +
           '<div class="simple"><b>In simple words</b><p>' + esc(F.simple || F.dek) + '</p></div>' +
@@ -115,7 +116,7 @@
           (x.grc ? '<div class="mb-why"><b>The lesson for security teams</b><p>' + esc(x.grc) + '</p></div>' : "") +
           '<div class="mb-acts"><button type="button" class="btn pri mb-got">' + (r ? "✓ Read · next →" : "✓ Got it · next →") + '</button><button type="button" class="btn mb-more">Read the full news</button><button type="button" class="btn ghost mb-skip">Skip</button></div></div>';
       }
-      body.innerHTML = '<div class="mb-top"><span>' + (k < cards.length ? "☕ Morning briefing · " + (k + 1) + " of " + cards.length : "☕ Done") + '</span>' + dots() + '</div>' +
+      body.innerHTML = '<div class="mb-top"><span>' + (k < cards.length ? "Morning briefing · " + (k + 1) + " of " + cards.length : "Briefing complete") + '</span>' + dots() + '</div>' +
         '<div class="mb-stage ' + (dir < 0 ? "back" : "fwd") + '">' + html + '</div>' +
         '<div class="mb-nav"><button type="button" class="mb-prev" ' + (k === 0 ? "disabled" : "") + '>← Back</button><span class="mb-keys">Keys: → next · ← back · Esc close</span></div>';
       if (window.npWho) body.querySelectorAll(".simple p,.mb-why p").forEach(window.npWho);
@@ -145,13 +146,13 @@
     function show() {
       if (k >= Q.length) {
         LS.set("np-quiz-" + D.date, { score: score, of: Q.length });
-        var msg = score === Q.length ? "Perfect score! 🏆" : score >= Q.length - 1 ? "Great job! 🎉" : score >= 2 ? "Nice, you're learning fast. 💪" : "Good start. Every term you learn today makes tomorrow's news easier. 🌱";
-        body.innerHTML = '<div class="mb-card end"><div class="mb-big" aria-hidden="true">🧠</div><h3>You scored ' + score + ' / ' + Q.length + '</h3><p>' + msg + '</p>' +
-          '<div class="mb-acts"><button type="button" class="btn pri mb-again">↺ Try again</button><button type="button" class="btn mb-close">Back to the news</button></div></div>';
+        var msg = score === Q.length ? "Perfect score." : score >= Q.length - 1 ? "Great job." : score >= 2 ? "Nice, you're learning fast." : "Good start. Every term you learn today makes tomorrow's news easier.";
+        body.innerHTML = '<div class="mb-card end"><div class="mb-big">' + I("quiz") + '</div><h3>You scored ' + score + ' / ' + Q.length + '</h3><p>' + msg + '</p>' +
+          '<div class="mb-acts"><button type="button" class="btn pri mb-again">Try again</button><button type="button" class="btn mb-close">Back to the news</button></div></div>';
         snd(score >= Q.length - 1 ? "ding" : "click"); paint(); return;
       }
       var q = Q[k];
-      body.innerHTML = '<div class="mb-top"><span>🧠 Quick quiz · ' + (k + 1) + ' of ' + Q.length + '</span><span class="mb-score">Score ' + score + '</span></div>' +
+      body.innerHTML = '<div class="mb-top"><span>Quick quiz · ' + (k + 1) + ' of ' + Q.length + '</span><span class="mb-score">Score ' + score + '</span></div>' +
         '<div class="mb-stage fwd"><div class="mb-card"><p class="mb-k">What does this mean?</p><h3>“' + esc(q.term) + '”</h3>' +
         '<div class="mb-opts">' + q.opts.map(function (o, i) { return '<button type="button" class="mb-opt" data-i="' + i + '"><span>' + "ABCD"[i] + '</span>' + esc(o) + '</button>'; }).join("") + '</div>' +
         '<div class="mb-fb" hidden></div></div></div>';
