@@ -1,0 +1,120 @@
+/* newsploit news map. Each theme has its own map: colours, line work, pins and the way countries light up. */
+
+/* Newsroom: a clean printed map, red ink on white */
+:root,[data-theme="paper"]{--nm-out:#dfe8f0;--nm-sea:#e9f0f6;--nm-grat:#d5e0ea;--nm-land:#fff;--nm-edge:#c3cdd8;--nm-hedge:#fff;--nm-1:#f3b4bb;--nm-2:#e57883;--nm-3:#d43a4d;--nm-4:#b00d28;--nm-sel:#14335c;--nm-seledge:#fff;--nm-pin:#fff;--nm-pinrim:#8f0a20;--nm-num:#8f0a20;--nm-ring:200 16 46;--nm-text:#111418;--nm-dim:#4e5966;--nm-chip:#ffffffeb;--nm-chipline:#cfd8e2;--nm-arc:#14335c}
+/* Briefing: the world at night, news as city lights */
+[data-theme="briefing"]{--nm-out:#0b1016;--nm-sea:#101822;--nm-grat:#1b2733;--nm-land:#222d39;--nm-edge:#33414f;--nm-hedge:#0f1720;--nm-1:#27506f;--nm-2:#2f74a5;--nm-3:#439bd8;--nm-4:#7cc6ff;--nm-sel:#ffc857;--nm-seledge:#fff1cf;--nm-pin:#fff6dd;--nm-pinrim:#ffc857;--nm-num:#3b2a00;--nm-ring:255 208 112;--nm-text:#eef1f4;--nm-dim:#a5b0bc;--nm-chip:#171d24eb;--nm-chipline:#33414f;--nm-arc:#ff8f8f}
+/* Broadsheet: an engraved atlas plate, inked coastlines and hatching */
+[data-theme="broadsheet"]{--nm-out:#e9dfca;--nm-sea:#f1e9d8;--nm-grat:#dccfb4;--nm-land:#fbf7ec;--nm-edge:#8b7f69;--nm-hedge:#2d4a48;--nm-1:#cfe0d8;--nm-2:#a5cabf;--nm-3:#4b9790;--nm-4:#0f6664;--nm-sel:#8c1c13;--nm-seledge:#3d0a06;--nm-pin:#fbf7ec;--nm-pinrim:#1a1a1a;--nm-num:#1a1a1a;--nm-ring:26 26 26;--nm-text:#1a1a1a;--nm-dim:#5b5548;--nm-chip:#fbf7ecf0;--nm-chipline:#b9ab8d;--nm-arc:#8c1c13}
+/* Threat Desk: an operations screen, outlines and a heat scale */
+[data-theme="desk"]{--nm-out:#070a0f;--nm-sea:#0a0f16;--nm-grat:#13202e;--nm-land:#0e1722;--nm-edge:#2b4a6b;--nm-hedge:#0a0f16;--nm-1:#6b2f16;--nm-2:#b04a1c;--nm-3:#ff7a45;--nm-4:#ffc36b;--nm-sel:#1f6fc4;--nm-seledge:#a9d4ff;--nm-pin:#ff7a45;--nm-pinrim:#0a0f16;--nm-num:#1a0c05;--nm-ring:255 122 69;--nm-text:#eef2f6;--nm-dim:#9aa5b1;--nm-chip:#141a22eb;--nm-chipline:#2b4a6b;--nm-arc:#ff6b6b}
+
+#mapsect .map{align-self:stretch;min-height:0}
+@media(min-width:901px){#mapsect .mapbox{grid-template-columns:minmax(0,1.65fr) minmax(320px,1fr)}#mapsect .map{min-height:500px}#mapsect .mapside{max-height:none;height:0;min-height:100%;box-sizing:border-box}}
+.nm{display:flex;flex-direction:column;background:var(--nm-out);color:var(--nm-text);position:relative;font-family:var(--sans)}
+.nm-stage{position:relative;flex:1;min-height:340px;overflow:hidden;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.nm-stage>svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.nm-sea{fill:var(--nm-sea);stroke:var(--nm-grat);vector-effect:non-scaling-stroke}
+.nm-grat{fill:none;stroke:var(--nm-grat);stroke-width:1;vector-effect:non-scaling-stroke}
+.nm-coast{display:none;fill:none;stroke-linejoin:round}
+.nm-c{fill:var(--nm-land);stroke:var(--nm-edge);stroke-width:.7;stroke-linejoin:round;vector-effect:non-scaling-stroke}
+.nm-c.hit{cursor:pointer;transition:fill .45s ease,stroke .3s}
+.nm-c.on{stroke:var(--nm-hedge)}
+.nm-c.on.s1{fill:var(--nm-1)}.nm-c.on.s2{fill:var(--nm-2)}.nm-c.on.s3{fill:var(--nm-3)}.nm-c.on.s4{fill:var(--nm-4)}
+.nm-c.hit.hov{stroke:var(--nm-text);stroke-width:1.8;transition-duration:.12s}
+.nm-c.hit.on.sel{fill:var(--nm-sel);stroke:var(--nm-seledge);stroke-width:1.5}
+/* the flash as a country appears */
+.nm:not(.still) .nm-c.in:not(.sel){animation:nm-in .9s ease-out}
+@keyframes nm-in{0%{fill:var(--nm-land)}35%{fill:var(--nm-flash,var(--nm-4))}}
+[data-theme="briefing"] .nm{--nm-flash:#ffd98a}
+[data-theme="desk"] .nm{--nm-flash:#fff}
+
+/* pins: plain page elements above the map, so their pulse costs the phone almost nothing */
+.nm-pins{position:absolute;inset:0;pointer-events:none}
+.nm-pin{position:absolute;left:0;top:0;width:0;height:0;padding:0;border:0;background:none;pointer-events:auto;cursor:pointer;font:700 10px/1 var(--sans);--r:4px}
+.nm-pin.s2{--r:7px}.nm-pin.s3{--r:9px}.nm-pin.s4{--r:12px;font-size:11.5px}
+.nm-pin::before{content:"";position:absolute;inset:-13px}
+.nm-pin b{position:absolute;width:calc(var(--r)*2);height:calc(var(--r)*2);left:calc(var(--r)*-1);top:calc(var(--r)*-1);border-radius:50%;background:var(--nm-pin);box-shadow:0 0 0 1.5px var(--nm-pinrim);color:var(--nm-num);display:grid;place-items:center;transform:scale(0);transition:transform .45s cubic-bezier(.3,1.7,.5,1)}
+.nm-pin.on b{transform:none}
+.nm-pin.hov b,.nm-pin:focus-visible b{transform:scale(1.25)}
+.nm-pin:focus-visible{outline:none}.nm-pin:focus-visible b{outline:2px solid var(--nm-text);outline-offset:3px}
+.nm-pin i{position:absolute;--h:calc(var(--r) + 9px);width:calc(var(--h)*2);height:calc(var(--h)*2);left:calc(var(--h)*-1);top:calc(var(--h)*-1);border-radius:50%;border:1.5px solid rgb(var(--nm-ring) / .75);opacity:0}
+.nm-pin.s3 i{--h:calc(var(--r) + 14px)}.nm-pin.s4 i{--h:calc(var(--r) + 22px);border-width:2px}
+.nm-pin.on i{animation:nm-pulse 3.4s var(--off) cubic-bezier(.2,.6,.4,1) infinite}
+.nm-pin.s4 i{animation-duration:2.6s!important}
+.nm-pin.on i+i{animation-delay:calc(var(--off) - 1.3s)}
+@keyframes nm-pulse{0%{transform:scale(.3);opacity:0}15%{opacity:.9}75%,100%{transform:scale(1);opacity:0}}
+.nm-pin span{position:absolute;left:calc(var(--r) + 6px);top:-.65em;font:600 12.5px/1.3 var(--sans);color:var(--nm-text);white-space:nowrap;opacity:0;transition:opacity .25s;pointer-events:none;text-shadow:0 0 3px var(--nm-sea),0 0 3px var(--nm-sea),0 0 5px var(--nm-sea)}
+.nm-pin.on.lab span{opacity:1}
+.nm-pin.sel b{box-shadow:0 0 0 1.5px var(--nm-seledge),0 0 0 4px var(--nm-sel)}
+.nm-aim{position:absolute;left:0;top:0;opacity:0}
+
+/* lines between countries: drawn only where the news says who targeted whom */
+.nm-fx{pointer-events:none}
+.nm-arc path{fill:none;stroke:var(--nm-arc);stroke-linecap:round;opacity:0;transition:opacity .6s}
+.nm.ready .nm-arc .base{opacity:.45;stroke-width:1.5}
+.nm.ready .nm-arc .run{opacity:1;stroke-width:3;stroke-dasharray:9 111;animation:nm-run 2.8s linear infinite}
+.nm-arc.sus .base{stroke-dasharray:2 6}
+@keyframes nm-run{from{stroke-dashoffset:9}to{stroke-dashoffset:-111}}
+
+.nm-head{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 14px 4px;min-height:52px;box-sizing:border-box}
+.nm-head p{margin:0;font-size:14px;color:var(--nm-dim);display:flex;align-items:baseline;gap:7px;white-space:nowrap;min-width:0;overflow:hidden}
+.nm-head p b{font:700 21px/1.1 var(--serif);color:var(--nm-text);font-variant-numeric:tabular-nums}
+.nm-head>div{display:flex;gap:6px;flex:none}
+.nm-head button{font:600 12.5px/1 var(--sans);height:34px;color:var(--nm-text);background:var(--nm-chip);border:1px solid var(--nm-chipline);border-radius:8px;padding:0 12px;cursor:pointer}
+.nm-head button[hidden]{display:none}
+.nm-head button:hover{border-color:var(--nm-text)}
+.nm-head .nm-still{width:34px;padding:0;display:grid;place-items:center}.nm-still svg{width:14px;height:14px;fill:currentColor}
+.nm-foot{padding:6px 14px 12px}
+.nm-key{display:flex;flex-wrap:wrap;gap:4px 13px;margin:0;font-size:12px;color:var(--nm-dim)}
+.nm-key span{display:inline-flex;align-items:center;gap:5px}
+.nm-key i{width:18px;height:10px;border-radius:2px;border:1px solid var(--nm-edge)}
+.nm-key .s1{background:var(--nm-1)}.nm-key .s2{background:var(--nm-2)}.nm-key .s3{background:var(--nm-3)}.nm-key .s4{background:var(--nm-4)}
+.nm-links{list-style:none;margin:0 0 9px;padding:0;display:grid;gap:3px}
+.nm-links button{font:500 13px/1.4 var(--sans);text-align:left;color:var(--nm-text);background:none;border:0;padding:4px 0 4px 26px;cursor:pointer;position:relative}
+.nm-links button::before{content:"";position:absolute;left:0;top:13px;width:17px;border-top:2px solid var(--nm-arc)}
+.nm-links .sus::before{border-top-style:dotted}
+.nm-links em{font-style:normal;font-weight:700}.nm-links button:hover{text-decoration:underline}
+.nm-tip{position:absolute;pointer-events:none;transform:translate(-50%,calc(-100% - 14px));background:var(--nm-text);color:var(--nm-sea);font:600 12.5px/1 var(--sans);padding:7px 10px;border-radius:6px;white-space:nowrap;z-index:3}
+.nm-tip.none{opacity:.85}
+
+/* Briefing: pins glow like lights */
+[data-theme="briefing"] .nm-pin i{border:0;background:radial-gradient(circle,rgb(var(--nm-ring) / .75),rgb(var(--nm-ring) / 0) 68%)}
+[data-theme="briefing"] .nm-pin b{box-shadow:0 0 0 1px var(--nm-pinrim),0 0 12px 3px rgb(var(--nm-ring) / .55)}
+[data-theme="briefing"] .nm-pin.on i{animation-name:nm-glow}
+@keyframes nm-glow{0%,100%{transform:scale(.55);opacity:.45}50%{transform:scale(1.1);opacity:.95}}
+
+/* Broadsheet: waterlines round the coast, hatched countries, serif names */
+[data-theme="broadsheet"] .nm-coast{display:inline;stroke:#c9b991}
+[data-theme="broadsheet"] .nm-coast.c2{stroke-width:7.5;opacity:.38}
+[data-theme="broadsheet"] .nm-coast.c1{stroke-width:2.6;opacity:.75}
+#nm-h1 rect{fill:var(--nm-1)}#nm-h1 path{stroke:var(--nm-4);stroke-width:.8}
+#nm-h2 rect{fill:var(--nm-2)}#nm-h2 path{stroke:var(--nm-4);stroke-width:1.1}
+[data-theme="broadsheet"] .nm-c.on.s1:not(.sel){fill:url(#nm-h1)}[data-theme="broadsheet"] .nm-c.on.s2:not(.sel){fill:url(#nm-h2)}
+[data-theme="broadsheet"] .nm-key .s1{background:repeating-linear-gradient(45deg,var(--nm-4) 0 .8px,var(--nm-1) .8px 4px)}
+[data-theme="broadsheet"] .nm-key .s2{background:repeating-linear-gradient(45deg,var(--nm-4) 0 1px,var(--nm-2) 1px 2.8px)}
+[data-theme="broadsheet"] .nm:not(.still) .nm-c.in:not(.sel){animation:nm-ink 1s ease-out}
+@keyframes nm-ink{0%{stroke-width:.5;fill-opacity:0}45%{stroke:var(--nm-sel);stroke-width:2.4;fill-opacity:.2}}
+[data-theme="broadsheet"] .nm{box-shadow:inset 0 0 0 5px var(--nm-out),inset 0 0 0 6px var(--nm-edge),inset 0 0 0 8px var(--nm-out),inset 0 0 0 9px var(--nm-edge)}
+[data-theme="broadsheet"] .nm-stage{margin:0 9px}[data-theme="broadsheet"] .nm-head{padding:18px 20px 6px}[data-theme="broadsheet"] .nm-foot{padding:8px 20px 18px}
+[data-theme="broadsheet"] .nm-pin span{font:italic 600 14px/1.2 var(--serif)}
+[data-theme="broadsheet"] .nm-pin i{border-width:1px}
+
+/* Threat Desk: square pins and a target frame that locks on */
+[data-theme="desk"] .nm-pin b,[data-theme="desk"] .nm-pin i{border-radius:2px}
+[data-theme="desk"] .nm-c{stroke-width:.9}
+[data-theme="desk"] .nm.ready .nm-aim.on{opacity:1}
+[data-theme="desk"] .nm.ready:not(.still) .nm-aim.on{animation:nm-lock .7s cubic-bezier(.2,.8,.3,1)}
+@keyframes nm-lock{0%{opacity:0;scale:1.7}60%{opacity:1}}
+.nm-aim i{position:absolute;width:13px;height:13px;border:2px solid #58a6ff}
+.nm-aim i:nth-child(1){left:0;top:0;border-width:2px 0 0 2px}.nm-aim i:nth-child(2){right:0;top:0;border-width:2px 2px 0 0}
+.nm-aim i:nth-child(3){left:0;bottom:0;border-width:0 0 2px 2px}.nm-aim i:nth-child(4){right:0;bottom:0;border-width:0 2px 2px 0}
+
+/* off screen, or stopped by the reader */
+.nm.away i{animation-play-state:paused!important}.nm.away .run{animation-play-state:paused!important}
+.nm.still i,.nm.still .run,.nm.still .nm-aim{animation:none!important}
+.nm.still .nm-pin.s4 i,.nm.still .nm-pin.s3 i{opacity:.5;transform:scale(.75)}
+.nm.still .nm-arc .run{opacity:0!important}
+.nm.still .nm-c,.nm.still .nm-pin b{transition:none}
+@media(max-width:900px){.nm-stage{min-height:0;height:clamp(250px,68vw,420px);flex:none}}
+@media(max-width:560px){.nm-pin.s2{--r:6px}.nm-pin.s4{--r:11px}.nm-head p b{font-size:19px}.nm-head .nm-back{padding:0 9px}}

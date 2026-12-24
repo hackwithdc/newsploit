@@ -173,8 +173,8 @@ footer{border-top:1px solid var(--line);padding-block:24px 40px;font-size:13px;l
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 @media(max-width:700px){.mast .tag .x{display:none}.tl ol{grid-template-columns:minmax(0,1fr);gap:2px}.tl li{display:block;margin-bottom:10px}.tl b{display:block}.brand i{display:none}.sitenav{gap:0 16px}}
 </style>
-<link rel="stylesheet" href="../../assets/hack.css?v=4db0e843">
-<script src="../../assets/icons.js?v=4db0e843"></script><script src="../../assets/art.js?v=4db0e843"></script><script src="../../assets/sources.js?v=4db0e843"></script><script src="../../assets/whoswho.js?v=4db0e843"></script><script src="../../assets/morning.js?v=4db0e843" defer></script>
+<link rel="stylesheet" href="../../assets/hack.css?v=5af39601"><link rel="stylesheet" href="../../assets/newsmap.css?v=5af39601">
+<script src="../../assets/newsmap.js?v=5af39601"></script><script src="../../assets/icons.js?v=5af39601"></script><script src="../../assets/art.js?v=5af39601"></script><script src="../../assets/sources.js?v=5af39601"></script><script src="../../assets/whoswho.js?v=5af39601"></script><script src="../../assets/morning.js?v=5af39601" defer></script>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
 <body>
@@ -462,7 +462,8 @@ if(window.npWho)document.querySelectorAll(".lead2 .dek,.lead2 .simple,.lead2 .tl
   C.forEach(([n,re])=>{if(re.test(txt))(hits[n]=hits[n]||[]).push(x)})}));
  const rank=Object.entries(hits).sort((a,b)=>b[1].length-a[1].length);
  const box=document.getElementById("map"),side=document.getElementById("mapside");
- const pick=n=>{const L=hits[n]||[];box.querySelectorAll(".hit").forEach(e=>e.classList.toggle("sel",e.dataset.n===n));
+ let map=null;
+ const pick=(n,zoom)=>{const L=hits[n]||[];if(map)map.select(n,zoom);
   side.querySelectorAll(".rk").forEach(e=>e.classList.toggle("sel",e.dataset.n===n));
   const nm=n==="United States of America"?"United States":n,srcs=[...new Set(L.map(x=>x.sid))];
   side.querySelector(".list").innerHTML=`<p class="label">${esc(nm)} · ${L.length} news from ${srcs.length} source${srcs.length===1?"":"s"}</p><p class="msrc">${srcs.map(id=>`<a href="#${id}" style="--c:${(META[id]||{}).color||"var(--hot)"}">${esc(sname(id))}</a>`).join("")}</p><ol class="mnews">${L.map(x=>{const p=pri(x);return `<li data-rid="${x.sid}-${x.ix}" style="--c:${(META[x.sid]||{}).color||"var(--hot)"}"><button type="button" class="ckt" data-rid="${x.sid}-${x.ix}" aria-label="Mark as read" title="Mark as read">✓</button><small>${esc(sname(x.sid))} · ${esc(x.d)}${p?` · <em class="tg ${p[0]}">${p[1]}</em>`:""}</small><b>${esc(x.t)}</b><p>${esc(x.simple||x.sum)}</p><a class="mgo" href="#${x.sid}" data-go="${x.sid}-${x.ix}">Read the full news →</a></li>`}).join("")}</ol>`;
@@ -470,18 +471,9 @@ if(window.npWho)document.querySelectorAll(".lead2 .dek,.lead2 .simple,.lead2 .tl
   window.npSound&&npSound("tick")};
  const max=rank.length?rank[0][1].length:1;
  side.innerHTML=`<p class="label">Countries in today's news</p><div class="ranks">${rank.slice(0,12).map(([n,L])=>`<button type="button" class="rk" data-n="${esc(n)}"><span>${esc(n==="United States of America"?"United States":n)}</span><i style="--w:${Math.round(L.length/max*100)}%"></i><b>${L.length}</b></button>`).join("")}</div><div class="list"></div>`;
- side.querySelectorAll(".rk").forEach(b=>b.addEventListener("click",()=>pick(b.dataset.n)));
- fetch(ROOT+"assets/world.json?v=4db0e843").then(r=>r.json()).then(W=>{
-  const byN=Object.fromEntries(W.c.map(c=>[c.n,c]));
-  box.innerHTML=`<svg viewBox="0 0 ${W.w} ${W.h}" role="img" aria-label="World map of countries named in today's news"><defs><radialGradient id="mg"><stop offset="0" style="stop-color:var(--hot);stop-opacity:.9"/><stop offset="1" style="stop-color:var(--hot);stop-opacity:0"/></radialGradient><linearGradient id="swg" x1="0" x2="1"><stop offset="0" style="stop-color:var(--hot);stop-opacity:0"/><stop offset=".85" style="stop-color:var(--hot);stop-opacity:.16"/><stop offset="1" style="stop-color:var(--hot);stop-opacity:0"/></linearGradient><pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M24 0H0V24" fill="none" style="stroke:var(--line)" stroke-width=".5"/></pattern></defs>
-<path d="${W.sphere}" class="sph"/><path d="${W.sphere}" fill="url(#grid)" opacity=".6"/>
-${W.c.map(c=>`<path d="${c.d}" class="${hits[c.n]?"hit":"land"}" data-n="${esc(c.n)}" style="${hits[c.n]?`--a:${(.25+.75*hits[c.n].length/max).toFixed(2)}`:""}"><title>${esc(c.n)}${hits[c.n]?` · ${hits[c.n].length} news`:""}</title></path>`).join("")}
-${rank.map(([n,L],i)=>{const c=byN[n];return c?`<g class="ping" data-n="${esc(n)}" style="--d:${(i*.35).toFixed(2)}s"><circle cx="${c.x}" cy="${c.y}" r="${(4+10*L.length/max).toFixed(1)}" class="halo"/><circle cx="${c.x}" cy="${c.y}" r="3" class="dot"/></g>`:""}).join("")}
-<rect class="sweep" fill="url(#swg)" x="0" y="0" width="80" height="${W.h}"/></svg><div class="tip" hidden></div>`;
-  const tip=box.querySelector(".tip");
-  box.querySelectorAll(".hit,.ping").forEach(e=>{e.addEventListener("click",()=>pick(e.dataset.n));
-   e.addEventListener("mousemove",ev=>{const r=box.getBoundingClientRect(),n=e.dataset.n;tip.hidden=false;tip.textContent=`${n==="United States of America"?"United States":n} · ${hits[n].length} news`;tip.style.left=(ev.clientX-r.left)+"px";tip.style.top=(ev.clientY-r.top)+"px"});
-   e.addEventListener("mouseleave",()=>tip.hidden=true)});
+ side.querySelectorAll(".rk").forEach(b=>b.addEventListener("click",()=>pick(b.dataset.n,true)));
+ fetch(ROOT+"assets/world.json?v=5af39601").then(r=>r.json()).then(W=>{
+  map=npMap(box,{W,hits,rank,links:D.links||[],pick:n=>pick(n,true),news:r=>S.flatMap(s=>s.st).find(x=>x.sid+"-"+x.ix===r)});
   if(rank.length)pick(rank[0][0]);
  }).catch(()=>{box.innerHTML='<p class="maploading">The map could not load. The list on the right still works.</p>';if(rank.length)pick(rank[0][0])});
 }
@@ -505,5 +497,5 @@ const close=()=>{p.classList.remove("on");try{localStorage.setItem("htn-sub",Dat
 if(!seen)setTimeout(()=>p.classList.add("on"),2500);
 p.querySelector(".x").addEventListener("click",close);p.querySelector(".later").addEventListener("click",close);
 p.addEventListener("click",e=>{if(e.target===p)close()});addEventListener("keydown",e=>{if(e.key==="Escape")close()});
-document.querySelectorAll("form.sub").forEach(f=>f.addEventListener("submit",()=>{try{localStorage.setItem("htn-sub","yes")}catch(e){};setTimeout(()=>{p.classList.remove("on");f.innerHTML='<p style="margin:0;font-size:18px"><b>Almost done.</b> A Buttondown tab just opened to confirm your signup. Then check your inbox (and spam folder) for a confirmation email and click the link in it. No email within a few minutes? Try again or check the address.</p>'},300)}))}</script><script src="../../assets/hack.js?v=4db0e843" defer></script></body>
+document.querySelectorAll("form.sub").forEach(f=>f.addEventListener("submit",()=>{try{localStorage.setItem("htn-sub","yes")}catch(e){};setTimeout(()=>{p.classList.remove("on");f.innerHTML='<p style="margin:0;font-size:18px"><b>Almost done.</b> A Buttondown tab just opened to confirm your signup. Then check your inbox (and spam folder) for a confirmation email and click the link in it. No email within a few minutes? Try again or check the address.</p>'},300)}))}</script><script src="../../assets/hack.js?v=5af39601" defer></script></body>
 </html>

@@ -98,6 +98,14 @@ def validate(d):
             for t in x.get("terms", []):
                 if not (isinstance(t, list) and len(t) == 2):
                     fail(f"{where}: terms must be [term, definition]")
+    world = {c["n"] for c in json.loads((ROOT / "assets" / "world.json").read_text())["c"]}
+    news_ids = {f"{s['id']}-{i}" for s in d["sources"] for i in range(len(s["st"]))}
+    for l in d.get("links", []):
+        for k in ["from", "to"]:
+            if l.get(k) not in world:
+                fail(f"links: '{l.get(k)}' is not a country name in assets/world.json")
+        if l.get("rid") not in news_ids:
+            fail(f"links: rid '{l.get('rid')}' does not match a news item")
     if not all(isinstance(g, list) and len(g) == 2 for g in d["glossary"]):
         fail("glossary items must be [term, definition]")
     if any(s.get("dbir") for s in d["sources"]) and not d.get("dbir_html"):
