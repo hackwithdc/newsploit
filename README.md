@@ -5,10 +5,10 @@
 <p align="center">
   <a href="https://hackwithdc.github.io/newsploit/"><img alt="Read today's edition" src="https://img.shields.io/badge/read-today's%20edition-d7261e?style=for-the-badge"></a>
   <a href="https://hackwithdc.github.io/newsploit/subscribe.html"><img alt="Subscribe free" src="https://img.shields.io/badge/subscribe-free-111111?style=for-the-badge"></a>
-  <a href="https://hackwithdc.github.io/newsploit/archive.html"><img alt="Archive" src="https://img.shields.io/badge/editions-2-555555?style=for-the-badge"></a>
+  <a href="https://hackwithdc.github.io/newsploit/archive.html"><img alt="Archive" src="https://img.shields.io/badge/editions-3-555555?style=for-the-badge"></a>
 </p>
 
-<p align="center"><b>Latest edition:</b> <a href="https://hackwithdc.github.io/newsploit/editions/2026-12-22/">Tuesday, 22 December 2026</a></p>
+<p align="center"><b>Latest edition:</b> <a href="https://hackwithdc.github.io/newsploit/editions/2026-12-24/">Thursday, 24 December 2026</a></p>
 
 ---
 
