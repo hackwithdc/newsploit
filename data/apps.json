@@ -1,0 +1,18 @@
+[
+  {"id": "whatsapp", "name": "WhatsApp"},
+  {"id": "instagram", "name": "Instagram"},
+  {"id": "youtube", "name": "YouTube"},
+  {"id": "snapchat", "name": "Snapchat"},
+  {"id": "facebook", "name": "Facebook"},
+  {"id": "telegram", "name": "Telegram"},
+  {"id": "discord", "name": "Discord"},
+  {"id": "x", "name": "X"},
+  {"id": "reddit", "name": "Reddit"},
+  {"id": "linkedin", "name": "LinkedIn"},
+  {"id": "spotify", "name": "Spotify"},
+  {"id": "chatgpt", "name": "ChatGPT"},
+  {"id": "iphone", "name": "iPhone and Apple"},
+  {"id": "android", "name": "Android and Google"},
+  {"id": "microsoft", "name": "Microsoft"},
+  {"id": "games", "name": "Games"}
+]

@@ -68,7 +68,7 @@
           "original_url": "https://thehackernews.com/2026/12/apple-patches-iphone-zero-day.html",
           "author": "Ravie Lakshmanan",
           "summary": "Update iPhones and Macs: Apple fixed CVE-2026-145459, a MobileBackup bug that may have been used in an \"extremely sophisticated\" attack on specific people, plus a Private Relay IP leak and a BoringSSL certificate flaw.",
-          "in_simple_words": "",
+          "in_simple_words": "Apple fixed a hole in iPhones and Macs that may already have been used to spy on a few chosen people. Most people were probably never targeted, but the fix is free and closes the hole for everyone. Update your iPhone and Mac.",
           "details": "What happened Apple shipped iOS and iPadOS 27.3.1 and updates for older branches and other platforms. The headline fix is CVE-2026-145459 (CVSS 7.0) in MobileBackup: a crafted SQLite database could run code. Apple says it knows of a report that the bug may have been exploited against targeted individuals on iOS before 27.3. It was reported by Maddie Stone (OpenAI) and Bill Marczak (Citizen Lab); Citizen Lab's involvement often points to mercenary spyware, but Apple gave no details. Also fixed CVE-2026-145443 (CVSS 6.5) in WebKit let a website learn your IP address even with iCloud Private Relay on. It was fixed in August and came back in iOS 27.3. CVE-2026-114015 (CVSS 8.1) in BoringSSL could let someone on your network intercept traffic because of weak certificate checks. Fixed versions iOS and iPadOS 27.3.1, iPadOS 26.7.5, iOS and iPadOS 18.7.13, iPadOS 17.7.12; macOS Golden Gate 27.3.1, Tahoe 26.7.5, Sequoia 15.8.5, Sonoma 14.8.10; watchOS, tvOS, visionOS and Safari 27.3.1.",
           "key_terms": [
             {
@@ -135,7 +135,7 @@
           "original_url": "https://thehackernews.com/2026/12/researcher-chains-rcs-attachment-flaw.html",
           "author": "Swati Khandelwal",
           "summary": "Gabriele Digregorio showed that a booby-trapped RCS attachment name could plant files in Google Messages and, after one more text, run code with no tap. The entry bug is fixed through Play Store updates; no attacks are known.",
-          "in_simple_words": "",
+          "in_simple_words": "Google Messages is the texting app on many Android phones. A researcher showed that a booby-trapped attachment and one more text could take over the app without the owner tapping anything. The way in is now closed, and no real attacks are known.",
           "details": "How it works Google Messages saved incoming RCS attachments using the sender's filename as-is, so a name starting with ../ could write outside the attachment folder. Attachments download in the background, so no tap is needed. The attacker plants forged settings files that tell the app which on-device spam filter to load. After the app restarts, one text from an unknown number triggers the spam check, which loads the attacker's code through the app's built-in TinyScheme interpreter and a memory-corruption bug. Status Reported on 2 September, it earned a $5,000 bonus. Filenames are now cut to their last part, and TinyScheme has been removed. Some deeper bugs in the chain remain but can no longer be reached through this entry point. No CVE has been assigned. Fixes come through Play Store app updates, so phones with auto-update should already have them.",
           "key_terms": [
             {
@@ -231,7 +231,7 @@
           "original_url": "https://thehackernews.com/2026/12/investment-scam-spreads-android-rooting.html",
           "author": "Ravie Lakshmanan",
           "summary": "ESET found that the AuroraEx \"pig butchering\" scam moved victims to apps that root Android phones with public kernel exploits and, on iPhone, try to pull keychain data from over 150 wallet apps.",
-          "in_simple_words": "",
+          "in_simple_words": "A fake trading site called AuroraEx told people their money was frozen after a hack, and that an app would get it back. The app was the real trap: it took control of Android phones, and on iPhones it went after saved passwords and crypto wallets.",
           "details": "What happened AuroraEx posed as a trading platform. In October it claimed a hack had frozen withdrawals and told users to install an app to recover their accounts. On Android, GhostBroker carries 133 exploit profiles and uses two Linux kernel bugs (GhostLock, CVE-2026-43499, and Dirty Frag, CVE-2026-43284) for root until reboot, then mirrors and controls the screen. On iOS, a fake VPN app called AuraTunnel uses a DarkSword kernel exploit to collect keychain data, Notes and data from wallets such as MetaMask, Trust Wallet and Coinbase. How many people were hit is unknown. ESET says the operators reused public exploits rather than writing their own.",
           "key_terms": [
             {
@@ -320,7 +320,7 @@
           "original_url": "https://www.bleepingcomputer.com/news/security/konami-breach-impacts-up-to-224-million-accounts-dating-back-to-2003/",
           "author": "Bill Toulas",
           "summary": "Hackers reached Konami Style, the game publisher's Japanese web store: up to 2.24 million account records going back to 2003 and 6 million shipping records. No passwords or card data, Konami says.",
-          "in_simple_words": "",
+          "in_simple_words": "Konami is a Japanese games company. Hackers got into its online shop in Japan and reached up to 2.24 million customer accounts, some from 2003. The records hold names, addresses, phone numbers and what people bought.",
           "details": "What happened Account records hold name, date of birth, phone, address, email, purchase history and login ID. Shipping records hold names, phones and addresses. The attacker may also have taken already-sold game codes. Konami blocked the access, suspended the store, reported to Japan's Personal Information Protection Commission and will email affected customers. How the attackers got in and who they are is not known. It is the third Japanese games breach in three months, after Capcom (11.7 million accounts) and SEGA (2.2 million emails).",
           "key_terms": [
             {
