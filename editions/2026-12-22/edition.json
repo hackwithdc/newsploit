@@ -133,7 +133,8 @@
      ],
      "who": "Click (ClickDimensions); Huntress, which found and revoked the abused secrets.",
      "grc": "Third-party risk is not only the vendor's own breach: it is every secret you handed them. Keep a register of which vendors hold credentials into your tenant, and what each one can reach.",
-     "pri": "must"
+     "pri": "must",
+     "simple": "ClickDimensions is a marketing tool that connects to its customers' Microsoft accounts. An attacker misused the app keys of 18 customers, so the company took its service offline."
     },
     {
      "d": "22 Dec",
@@ -186,7 +187,8 @@
      ],
      "who": "Ivanti; Nomios UK; Previdian (decoy-server data).",
      "grc": "Your service desk is a crown jewel because it holds other systems' keys. Classify it that way in your risk register, and make sure your incident plan covers \"a vendor holding our secrets is breached\", including who rotates what, in which order.",
-     "pri": "must"
+     "pri": "must",
+     "simple": "Ivanti's online helpdesk stored customers' keys to Microsoft 365. Attackers reached that store and used some of the keys, so Ivanti switched the service off."
     },
     {
      "d": "21 Dec",
@@ -264,7 +266,16 @@
      ],
      "who": "JFrog; skills.sh (Vercel) and surge.sh, which had not replied.",
      "grc": "AI agents act with the developer's rights. Put agent add-ons under the same approval process as software installs, and keep an allow-list.",
-     "pri": "must"
+     "pri": "must",
+     "simple": "Nearly 5,000 fake add-ons for AI coding assistants flooded a popular list. On Windows, they stole browser passwords and crypto wallets.",
+     "guess": {
+      "q": "An add-on for your AI assistant ranks high on a popular list. Does that make it safe?",
+      "o": [
+       "Yes, lots of people use it",
+       "No, fakes can reach the top too"
+      ],
+      "a": 1
+     }
     },
     {
      "d": "21 Dec",
@@ -292,7 +303,16 @@
      ],
      "who": "SafeDep and StepSecurity (reconstruction); OX Security (payloads); the nodejs.org team.",
      "grc": "A build pipeline is production infrastructure. Treat code from strangers as untrusted until reviewed, and keep secrets out of jobs that run it.",
-     "pri": "must"
+     "pri": "must",
+     "simple": "Many software projects automatically test every change people suggest. Attackers suggested changes that were never accepted, but the tests ran their code anyway. That gave away a secret key from Gemini CLI.",
+     "guess": {
+      "q": "Attackers suggest a code change and nobody accepts it. Can it still do harm?",
+      "o": [
+       "No, it never went in",
+       "Yes, the automatic test ran it"
+      ],
+      "a": 1
+     }
     },
     {
      "d": "21 Dec",
@@ -315,7 +335,16 @@
      ],
      "who": "FBI (alert PSA261217); Security Alliance; Binance; Bloomberg.",
      "grc": "Hiring tests are now an attack channel. Tell engineers never to run interview code on a work device, and give them a sandbox if they must.",
-     "pri": "must"
+     "pri": "must",
+     "simple": "The FBI says North Korean hackers ran a fake company called CITA Lab. In its job interviews, engineers were asked to run a \"code test\" that was really malware.",
+     "guess": {
+      "q": "CITA Lab finds you on LinkedIn, offers an interview and asks you to run its code test. Real or scam?",
+      "o": [
+       "Real",
+       "Scam"
+      ],
+      "a": 1
+     }
     },
     {
      "d": "21 Dec",
@@ -363,7 +392,8 @@
       ]
      ],
      "who": "Kaspersky; Palo Alto Networks Unit 42.",
-     "grc": "Messaging apps are now a primary phishing channel. Awareness training that only covers email is out of date."
+     "grc": "Messaging apps are now a primary phishing channel. Awareness training that only covers email is out of date.",
+     "simple": "A message on Telegram brings a file that looks like a purchase order. Opening it installs ValleyRAT, which lets attackers run commands and take screenshots. Kaspersky thinks a Chinese group called Silver Fox is behind it."
     },
     {
      "d": "21 Dec",
@@ -409,7 +439,17 @@
      ],
      "who": "Artem Revenskii; Sector16; the 22C hacking group; U.S. DOJ.",
      "grc": "Operational technology needs its own risk assessment. Remote access to SCADA should be inventoried, monitored and switched off when not in use.",
-     "pri": "must"
+     "pri": "must",
+     "simple": "A Russian man got 100 months in a U.S. prison. He paid for and helped sell attacks by a group that tampered with oil and gas control systems.",
+     "guess": {
+      "q": "A man got over eight years in prison for paying for cyberattacks. What did the group attack?",
+      "o": [
+       "Video games",
+       "Oil and gas control systems",
+       "Online shops"
+      ],
+      "a": 1
+     }
     },
     {
      "d": "19 Dec",
@@ -446,7 +486,17 @@
       ]
      ],
      "who": "FreshBooks.",
-     "grc": "Taking systems down is a legitimate response, but customers need early, honest updates. Calling a security incident \"maintenance\" damages trust; pre-agree incident wording in your communications plan."
+     "grc": "Taking systems down is a legitimate response, but customers need early, honest updates. Calling a security incident \"maintenance\" damages trust; pre-agree incident wording in your communications plan.",
+     "simple": "FreshBooks, an online accounting service, cut off its own systems after spotting a security threat. Customers couldn't reach invoices or payroll for over a day. It says it has seen no sign that their data was affected.",
+     "guess": {
+      "q": "FreshBooks went offline for over a day after a security threat. Who switched it off?",
+      "o": [
+       "The attackers",
+       "FreshBooks itself",
+       "The government"
+      ],
+      "a": 1
+     }
     },
     {
      "d": "19 to 21 Dec",
@@ -516,7 +566,17 @@
       ]
      ],
      "who": "ESET (Lukas Stefanko, Lukáš Kolaja).",
-     "grc": "\"Your account has a problem, install this app\" is a classic pretext. Customer-facing firms should say clearly how they will and will not contact users."
+     "grc": "\"Your account has a problem, install this app\" is a classic pretext. Customer-facing firms should say clearly how they will and will not contact users.",
+     "simple": "The AuroraEx investment scam froze people's money and made up a story about being hacked. Then it told them to install an app to get their accounts back. The app was malware.",
+     "guess": {
+      "q": "An investment site freezes your money and blames hackers. What does it ask for next?",
+      "o": [
+       "Your patience",
+       "That you install an app",
+       "Your home address"
+      ],
+      "a": 1
+     }
     },
     {
      "d": "21 Dec",
@@ -538,7 +598,17 @@
       ]
      ],
      "who": "SelectQuote (Roger Weaver); Netwrix (CEO Grady Summers).",
-     "grc": "Compliance work pays off when you use its evidence for security. Measure access removal time, not only whether a review happened."
+     "grc": "Compliance work pays off when you use its evidence for security. Measure access removal time, not only whether a review happened.",
+     "simple": "SelectQuote started tidying up who can open which files just to pass its audits. It ended up checking access every three months, and it now knows better where its private data is kept.",
+     "guess": {
+      "q": "SelectQuote cleaned up who can open which files. What pushed it to start?",
+      "o": [
+       "A break-in",
+       "An audit",
+       "A lawsuit"
+      ],
+      "a": 1
+     }
     },
     {
      "d": "21 Dec",
@@ -893,7 +963,17 @@
      ],
      "who": "Josh Kamdjou (Sublime Security); Patrick Gray.",
      "grc": "If an AI assistant can send mail or open links, its permissions are part of your attack surface. Review them like any other integration.",
-     "pri": "worth"
+     "pri": "worth",
+     "simple": "If an AI assistant reads your inbox, an email can carry instructions meant for the AI, not for you. The head of an email security company says these attacks are growing.",
+     "guess": {
+      "q": "Some scam emails aren't written to fool you. Who are they written for?",
+      "o": [
+       "Your boss",
+       "Your AI assistant",
+       "Your bank"
+      ],
+      "a": 1
+     }
     },
     {
      "d": "17 Dec",
@@ -1369,7 +1449,17 @@
      ],
      "who": "Natallia Karniyevich (McDermott Will & Schulte); Müge Fazlioglu (IAPP).",
      "grc": "Plan for outages regardless of cause. An outage at a major cloud provider is a third-party risk scenario your continuity plan should include.",
-     "pri": "learn"
+     "pri": "learn",
+     "simple": "On 12 November, Outlook and Teams stopped working in more than 70 countries. It wasn't an attack. It was a software flaw. The authors say companies should plan for both.",
+     "guess": {
+      "q": "Outlook and Teams went down in more than 70 countries. What caused it?",
+      "o": [
+       "Hackers",
+       "A software flaw",
+       "A cut cable"
+      ],
+      "a": 1
+     }
     },
     {
      "d": "21 Dec",
@@ -1388,7 +1478,17 @@
      ],
      "who": "CalPrivacy board (Chair Jennifer Urban, Drew Liebert, Alastair Mactaggart); Tom Kemp.",
      "grc": "Regulators keep enforcing during leadership changes. If you buy or sell personal data in California, check broker registration.",
-     "pri": "learn"
+     "pri": "learn",
+     "simple": "California's privacy agency is looking for a new boss. It also recently ruled against two data brokers, companies that trade in people's information, for not registering.",
+     "guess": {
+      "q": "California ruled against two \"data brokers\". What do those companies do?",
+      "o": [
+       "Trade in people's information",
+       "Hack for money",
+       "Repair phones"
+      ],
+      "a": 0
+     }
     },
     {
      "d": "18 Dec",
