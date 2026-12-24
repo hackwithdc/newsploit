@@ -161,7 +161,12 @@
      ],
      "who": "Apple; Maddie Stone (OpenAI); Bill Marczak (Citizen Lab); Talal Haj Bakry and Tommy Mysk.",
      "grc": "Mobile devices belong in patch SLAs. Set an MDM rule that blocks access to company data for phones more than one minor version behind, and track the exception list.",
-     "pri": "must"
+     "pri": "must",
+     "simple": "Apple fixed a hole in iPhones and Macs that may already have been used to spy on a few chosen people. Most people were probably never targeted, but the fix is free and closes the hole for everyone. Update your iPhone and Mac.",
+     "apps": [
+      "iphone"
+     ],
+     "app_do": "Open Settings, then General, then Software Update, and install the newest version."
     },
     {
      "d": "21 Dec",
@@ -236,7 +241,12 @@
      ],
      "who": "Gabriele Digregorio; Google's Mobile Vulnerability Reward Program.",
      "grc": "Many fixes now ship as app updates, not OS updates. Your mobile patch metric should measure app versions for messaging and browser apps, not only the Android security patch level.",
-     "pri": "worth"
+     "pri": "worth",
+     "simple": "Google Messages is the texting app on many Android phones. A researcher showed that a booby-trapped attachment and one more text could take over the app without the owner tapping anything. The way in is now closed, and no real attacks are known.",
+     "apps": [
+      "android"
+     ],
+     "app_do": "Open the Play Store and update Google Messages. If automatic updates are on, you probably have the fix already."
     },
     {
      "d": "21 Dec",
@@ -341,7 +351,13 @@
       ]
      ],
      "who": "ESET researchers Lukáš Štefanko and Lukáš Kolaja.",
-     "grc": "Public exploits for phone kernels are now in criminal hands within months. Keep mobile OS versions current and block sideloaded apps on managed devices."
+     "grc": "Public exploits for phone kernels are now in criminal hands within months. Keep mobile OS versions current and block sideloaded apps on managed devices.",
+     "simple": "A fake trading site called AuroraEx told people their money was frozen after a hack, and that an app would get it back. The app was the real trap: it took control of Android phones, and on iPhones it went after saved passwords and crypto wallets.",
+     "apps": [
+      "android",
+      "iphone"
+     ],
+     "app_do": "Don't install an app because a trading site or someone you met online tells you to."
     },
     {
      "d": "21 Dec",
@@ -363,7 +379,12 @@
       ]
      ],
      "who": "Kaspersky; Palo Alto Networks Unit 42.",
-     "grc": "Messaging apps are now a primary phishing channel. Awareness training that only covers email is out of date."
+     "grc": "Messaging apps are now a primary phishing channel. Awareness training that only covers email is out of date.",
+     "simple": "Attackers sent people in Belarus a Telegram message with a file that looked like a purchase order. Opening it on a Windows computer secretly installed a tool that lets the attackers control the computer from far away.",
+     "apps": [
+      "telegram"
+     ],
+     "app_do": "Don't open a ZIP file sent on Telegram unless you were expecting it, even if it looks like an order or a bill."
     },
     {
      "d": "21 Dec",
@@ -428,7 +449,12 @@
      ],
      "who": "Konami; Japan's Personal Information Protection Commission.",
      "grc": "Records from 2003 were still online. Data minimisation (GDPR Article 5, India's DPDP Act) means deleting what you no longer need, which also shrinks every future breach.",
-     "pri": "must"
+     "pri": "must",
+     "simple": "Konami is a Japanese games company. Hackers got into its online shop in Japan and reached up to 2.24 million customer accounts, some from 2003. The records hold names, addresses, phone numbers and what people bought.",
+     "apps": [
+      "games"
+     ],
+     "app_do": "If you ever bought from Konami Style, be careful with emails or calls about your orders. Konami says passwords and card details were not taken."
     },
     {
      "d": "18 Dec",
