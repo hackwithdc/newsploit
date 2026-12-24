@@ -187,3 +187,19 @@
   window.newsploitFX = run;
   if (document.readyState !== "loading") run(document); else addEventListener("DOMContentLoaded", () => run(document));
 })();
+
+/* keep the top menu on screen while scrolling */
+(function () {
+  const m = document.querySelector("header.mast");
+  if (!m) return;
+  const root = document.documentElement;
+  let stuck = null;
+  const size = () => root.style.setProperty("--mh", m.offsetHeight + "px");
+  const check = () => {
+    const s = scrollY > 24;
+    if (s !== stuck) { stuck = s; m.classList.toggle("stuck", s); requestAnimationFrame(size); }
+  };
+  addEventListener("scroll", check, { passive: true });
+  addEventListener("resize", size);
+  check(); size();
+})();
