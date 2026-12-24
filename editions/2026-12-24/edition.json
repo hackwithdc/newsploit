@@ -130,7 +130,16 @@
      "grc": "Three-day KEV deadlines leave no room for a monthly patch cycle. Your vulnerability policy needs an emergency path with a named approver.",
      "pri": "must",
      "simple": "Two programs had unlocked doors that attackers are already walking through: CatDV, which film and TV teams use to organise video files, and Movable Type, which runs blogs and websites. Both have fixes; anyone using them should update now.",
-     "interview": "Two zero-days in Quantum CatDV were used to create admin accounts, and CISA gave agencies three days to patch. It shows why a vulnerability policy needs an emergency path for exploited flaws, separate from the normal monthly patch cycle."
+     "interview": "Two zero-days in Quantum CatDV were used to create admin accounts, and CISA gave agencies three days to patch. It shows why a vulnerability policy needs an emergency path for exploited flaws, separate from the normal monthly patch cycle.",
+     "quiz": {
+      "q": "CISA gave agencies three days to fix the CatDV zero-days. Your team patches once a month. What do you do?",
+      "o": [
+       "Wait for the monthly patch day.",
+       "Use an emergency patch process now."
+      ],
+      "a": 1,
+      "why": "Attackers are already using these flaws to create admin accounts. A month is far too long when a flaw is being exploited, so exploited flaws need their own faster path."
+     }
     },
     {
      "d": "23 Dec",
@@ -174,7 +183,16 @@
      "who": "Redis.",
      "grc": "If a signing key may be exposed, your package managers must stop trusting it. Track trusted keys like any other asset.",
      "pri": "worth",
-     "simple": "Redis makes very popular database software. Passwords stolen from its test systems are now being used to break into things. If you install Redis, stop trusting its old \"this software is genuine\" stamp."
+     "simple": "Redis makes very popular database software. Passwords stolen from its test systems are now being used to break into things. If you install Redis, stop trusting its old \"this software is genuine\" stamp.",
+     "quiz": {
+      "q": "You install Redis from its package site. Redis says to remove its old signing key. Why does that matter?",
+      "o": [
+       "It doesn't. The packages still work.",
+       "A stolen key could let attackers make fake packages that look genuine."
+      ],
+      "a": 1,
+      "why": "Credentials stolen from Redis's test systems are being used, and Redis asked users to stop trusting the old key. Removing it means your servers will only accept packages signed with the new one."
+     }
     },
     {
      "d": "23 Dec",
@@ -215,7 +233,16 @@
      "grc": "Defaults decide your exposure. Hardening baselines should flip risky defaults like open sign-up.",
      "pri": "must",
      "simple": "MongoDB Ops Manager is the control panel companies use to run their MongoDB databases. A bug lets a complete stranger reset the main admin password and take over. No fix yet, so turn off \"anyone can sign up\".",
-     "interview": "A critical MongoDB Ops Manager flaw let attackers reset admin passwords without logging in, partly because open self-registration was switched on. It is a good example of why hardening baselines should turn off risky default settings."
+     "interview": "A critical MongoDB Ops Manager flaw let attackers reset admin passwords without logging in, partly because open self-registration was switched on. It is a good example of why hardening baselines should turn off risky default settings.",
+     "quiz": {
+      "q": "There is no fix yet for the MongoDB Ops Manager flaw. What is the quickest safe step today?",
+      "o": [
+       "Turn off open self-registration and keep the console off the internet.",
+       "Change the admin password."
+      ],
+      "a": 0,
+      "why": "The flaw lets a stranger who signs up reset the admin password, so changing it would not help. Turning off sign-up closes that door until a fix ships."
+     }
     },
     {
      "d": "23 Dec",
@@ -412,7 +439,16 @@
      "pri": "must",
      "simple": "ServiceNow is software big companies use to handle IT requests and workflows. A bug lets an outsider break out of a safety box inside it and run their own code. Attackers have used it. The cloud version is fixed; companies running their own copy must update.",
      "interview": "ServiceNow fixed a zero-day in its AI Platform that attackers were already using. Hosted customers got the fix automatically, but self-hosted instances needed someone to apply it. The lesson is to give every system a named owner who is responsible for patching it.",
-     "india": "An exploited flaw in a business platform is the kind of incident Indian organisations must report to CERT-In within 6 hours of noticing it, under CERT-In's April 2022 directions."
+     "india": "An exploited flaw in a business platform is the kind of incident Indian organisations must report to CERT-In within 6 hours of noticing it, under CERT-In's April 2022 directions.",
+     "quiz": {
+      "q": "Your company runs its own copy of ServiceNow, not the cloud version. ServiceNow says the flaw is fixed. What do you do?",
+      "o": [
+       "Nothing. ServiceNow already fixed it.",
+       "Find who looks after our copy and get the update installed."
+      ],
+      "a": 1,
+      "why": "The fix reached the cloud version automatically. Copies that companies run themselves only get it when someone installs the update, and attackers are already using this flaw."
+     }
     },
     {
      "d": "22 Dec",
@@ -699,7 +735,16 @@
      "grc": "Patch evidence should be \"verified installed\", not \"pushed\".",
      "pri": "must",
      "simple": "Barracuda's email security box, which filters spam for companies, has a bug attackers are using to run commands on it. Older versions have no fix, so they must be upgraded.",
-     "interview": "Attackers exploited a flaw in Barracuda's Email Security Gateway. The point I would make is that a patch only counts when you have checked it is actually installed, not just pushed out."
+     "interview": "Attackers exploited a flaw in Barracuda's Email Security Gateway. The point I would make is that a patch only counts when you have checked it is actually installed, not just pushed out.",
+     "quiz": {
+      "q": "Your Barracuda email gateway runs old firmware 9.1, which has no patch. What do you do?",
+      "o": [
+       "Wait for a patch for 9.1.",
+       "Upgrade to 9.4.0.033, then check it really installed."
+      ],
+      "a": 1,
+      "why": "Version 9.1 and older will not get a fix, and attackers are already using the flaw. Upgrading is the only safe move, and you need proof that every gateway was actually upgraded."
+     }
     },
     {
      "d": "22 Dec",

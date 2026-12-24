@@ -1,4 +1,4 @@
-/* newsploit morning briefing: greeting, today's progress and streak, a guided one-at-a-time briefing, and a daily quiz. */
+/* newsploit daily briefing: the card on Home, the swipeable briefing of today's top 5, and a daily quiz. */
 (function () {
   "use strict";
   var E = window.npEdition, box = document.getElementById("morning");
@@ -13,21 +13,10 @@
     set: function (k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
   };
 
-  // ---- the briefing list: lead first, then today's must-know news, one per source where possible
-  var top = E.pickTop(8);
-  if (top.length < 6) real.forEach(function (x) { if (top.length < 8 && top.indexOf(x) < 0 && (E.pri(x) || [])[0] === "must") top.push(x); });
-  var leadRefs = (F.todo || []).reduce(function (a, t) { return a.concat(t[2] || []); }, []);
-  var mins = Math.max(5, Math.round(top.reduce(function (n, x) { return n + ((x.simple || x.sum).split(/\s+/).length + (x.grc || "").split(/\s+/).length); }, 120) / 200) + 2);
-
-  // ---- streak: consecutive days with at least one news marked read
-  function streak() {
-    var days = LS.get("np-days", []), set = {}, n = 0, d = new Date();
-    days.forEach(function (x) { set[x] = 1; });
-    var key = function (dt) { return dt.toLocaleDateString("en-CA"); };
-    if (!set[key(d)]) d.setDate(d.getDate() - 1);
-    while (set[key(d)]) { n++; d.setDate(d.getDate() - 1); }
-    return n;
-  }
+  // ---- the briefing is exactly Home's "Today's top 5", in the same order
+  var top = (E.top5 || []).slice(), more = (E.rest || []).length;
+  var mins = Math.max(3, Math.round(top.reduce(function (n, x) { return n + (x.simple || x.sum).split(/\s+/).length + (x.quiz ? 60 : 0); }, 0) / 180) + 1);
+  try { localStorage.removeItem("np-days"); } catch (e) {}
 
   // ---- quiz questions from today's terms
   function seeded(seed) { var s = 0; for (var i = 0; i < seed.length; i++) s = (s * 31 + seed.charCodeAt(i)) >>> 0; return function () { s = (s * 1664525 + 1013904223) >>> 0; return s / 4294967296; }; }
@@ -47,23 +36,17 @@
 
   // ---- the card on Home
   function paint() {
-    var fresh = real.filter(function (x) { return !(E.isRep && E.isRep(x)); });
-    var total = fresh.length, done = fresh.filter(function (x) { return npRead.has(rid(x)); }).length;
-    var must = fresh.filter(function (x) { return (E.pri(x) || [])[0] === "must"; }), mdone = must.filter(function (x) { return npRead.has(rid(x)); }).length;
-    var bdone = top.filter(function (x) { return npRead.has(rid(x)); }).length, st = streak(), q = LS.get("np-quiz-" + D.date, null);
-    var bar = function (n, of) { return '<i class="mb-bar"><i style="width:' + (of ? Math.round(n / of * 100) : 0) + '%"></i></i>'; };
+    var done = top.filter(function (x) { return npRead.has(rid(x)); }).length, q = LS.get("np-quiz-" + D.date, null);
     box.innerHTML =
       '<div class="mb-in"><div class="mb-l">' +
-      '<p class="mb-hi">Daily briefing · ' + esc(D.day.replace(/ \d{4}$/, "")) + '</p>' +
-      '<h2>' + total + ' new news items today. ' + must.length + ' need action.</h2>' +
-      '<p class="mb-sub">The briefing walks you through the ' + top.length + ' that matter most, one at a time and in simple words. About ' + mins + ' minutes.</p>' +
-      '<div class="mb-btns"><button type="button" class="btn pri mb-start">' + (bdone && bdone < top.length ? "Continue the briefing (" + bdone + " of " + top.length + ")" : bdone >= top.length ? "Go through the briefing again" : "Start the briefing") + '</button>' +
+      '<p class="mb-hi">Today\'s briefing · ' + esc(D.day.replace(/ \d{4}$/, "")) + '</p>' +
+      '<h2>The ' + top.length + ' news items that matter most today, in about ' + mins + ' minutes.</h2>' +
+      '<p class="mb-sub">Read it with your coffee: one news item per card, in simple words, with a quick "what would you do?" on each.</p>' +
+      '<div class="mb-btns"><button type="button" class="btn pri mb-start">' + (done && done < top.length ? "Continue the briefing" : done >= top.length ? "Go through it again" : "Start the briefing") + '</button>' +
       '<button type="button" class="btn mb-quiz">' + (q ? "Quiz: " + q.score + " of " + q.of + " · try again" : "Take the 1-minute quiz") + '</button></div></div>' +
-      '<dl class="mb-kpi">' +
-      '<div><dt>Read today</dt><dd><b>' + done + '</b> of ' + total + '</dd>' + bar(done, total) + '</div>' +
-      '<div><dt>Need action</dt><dd><b>' + mdone + '</b> of ' + must.length + '</dd>' + bar(mdone, must.length) + '</div>' +
-      '<div><dt>Reading streak</dt><dd><b>' + st + '</b> ' + (st === 1 ? "day" : "days") + '</dd>' + bar(Math.min(st, 7), 7) + '</div>' +
-      '</dl></div>';
+      '<div class="mb-kpi"><div class="mb-prog"><span><b>' + done + '</b> of ' + top.length + ' read</span><i class="mb-bar"><i style="width:' + (top.length ? Math.round(done / top.length * 100) : 0) + '%"></i></i></div>' +
+      '<ol class="mb-list">' + top.map(function (x, i) { return '<li class="' + (npRead.has(rid(x)) ? "rd" : "") + '"><b>' + (i + 1) + '</b><span>' + esc(x.t) + '</span></li>'; }).join("") + '</ol>' +
+      (more ? '<a class="mb-more-l" href="#more-news">' + more + ' more news items today if you want them</a>' : "") + '</div></div>';
   }
   paint();
   addEventListener("np-read", paint);
@@ -85,55 +68,107 @@
     setTimeout(function () { var d = window.newsploitDecks && window.newsploitDecks[x.sid]; if (d) d.set(x.ix); }, 60);
   }
 
-  // ---- guided briefing
+  // ---- the briefing: full-screen cards, one news item each, tap or swipe through
   function briefing() {
-    var body = openOv("brief"), cards = [{ lead: 1 }].concat(top), k = 0;
+    var body = openOv("brief story"), k = 0, picked = {};
     var start = top.findIndex(function (x) { return !npRead.has(rid(x)); });
-    if (start > 0) k = start + 1;
-    function dots() { return '<div class="mb-dots">' + cards.map(function (c, i) { var r = !c.lead && npRead.has(rid(c)); return '<i class="' + (i === k ? "on " : "") + (r ? "rd" : "") + '"></i>'; }).join("") + '<i class="' + (k === cards.length ? "on" : "") + '"></i></div>'; }
+    if (start > 0) k = start;
+    var n = top.length + 1; // the news cards, then the end card
+    function bars() {
+      return '<div class="bs-bars">' + Array.apply(null, Array(n)).map(function (_, i) { return '<i class="' + (i < k ? "done" : i === k ? "on" : "") + '"></i>'; }).join("") + '</div>';
+    }
+    function card(x, i) {
+      var q = x.quiz, p = picked[rid(x)];
+      var quizHTML = q ? '<div class="bs-q"><p class="bs-qk">What would you do?</p><p class="bs-qq">' + esc(q.q) + '</p>' +
+        '<div class="bs-opts">' + q.o.map(function (o, j) {
+          var cls = p == null ? "" : (j === q.a ? "ok" : j === p ? "no" : "dim");
+          return '<button type="button" class="bs-opt ' + cls + '" data-j="' + j + '"' + (p != null ? " disabled" : "") + '>' + esc(o) + '</button>';
+        }).join("") + '</div>' +
+        (p != null ? '<p class="bs-why"><b>' + (p === q.a ? "Good call." : "The better choice is the other one.") + '</b> ' + esc(q.why) + '</p>' : "") + '</div>' : "";
+      return '<article class="bs-card">' +
+        '<div class="bs-cover">' + (window.npCover ? window.npCover(x.t, x.sum, { lead: true }) : "") + '</div>' +
+        '<p class="bs-src">' + (i + 1) + ' of ' + top.length + ' · ' + esc(E.sname(x.sid)) + ' · ' + esc(x.d) + '</p>' +
+        '<h3>' + esc(x.t) + '</h3>' +
+        '<p class="bs-simple">' + esc(x.simple || x.sum) + '</p>' + quizHTML +
+        '<div class="bs-acts"><button type="button" class="btn pri bs-next">' + (i === top.length - 1 ? "Finish" : "Next") + '</button><button type="button" class="btn bs-full">Read the full news</button></div>' +
+        '</article>';
+    }
+    function endCard() {
+      var bd = top.filter(function (x) { return npRead.has(rid(x)); }).length;
+      return '<article class="bs-card bs-end"><p class="bs-src">Briefing done</p><h3>You read today\'s ' + bd + ' most important news items.</h3>' +
+        '<p class="bs-simple">Share it to your Story, so your friends see what happened in cyber security today. The picture lists the news, not your answers.</p>' +
+        '<div class="bs-shot"><canvas width="1080" height="1920" aria-label="Picture to share"></canvas></div>' +
+        '<div class="bs-acts"><button type="button" class="btn pri bs-share">Share picture</button><button type="button" class="btn bs-toquiz">Take the 1-minute quiz</button><button type="button" class="btn bs-done">Back to the news</button></div></article>';
+    }
     function show(dir) {
-      snd("swipe");
-      var html;
-      if (k >= cards.length) {
-        var bd = top.filter(function (x) { return npRead.has(rid(x)); }).length;
-        html = '<div class="mb-card end"><div class="mb-big">' + I("check") + '</div><h3>That\'s your briefing</h3>' +
-          '<p>You covered <b>' + bd + ' of ' + top.length + '</b> of today\'s most important news. Reading streak: <b>' + streak() + ' day' + (streak() === 1 ? "" : "s") + '</b>.</p>' +
-          '<p class="mb-note">Still have your coffee? Test yourself, or explore the rest of today\'s news by country.</p>' +
-          '<div class="mb-acts"><button type="button" class="btn pri mb-toquiz">Take the 1-minute quiz</button><button type="button" class="btn mb-tomap">Read by country</button><button type="button" class="btn mb-again">Start over</button></div></div>';
-      } else if (cards[k].lead) {
-        html = '<div class="mb-card mb-lead"><p class="mb-k">' + esc(F.kicker || "Lead news") + '</p><h3>' + esc(F.headline) + '</h3>' +
-          '<div class="simple"><b>In simple words</b><p>' + esc(F.simple || F.dek) + '</p></div>' +
-          ((F.todo || []).length ? '<div class="mb-why"><b>What people are doing about it today</b><ul>' + F.todo.map(function (t) { return '<li>' + esc(t[0]) + '</li>'; }).join("") + '</ul></div>' : "") +
-          '<div class="mb-acts"><button type="button" class="btn pri mb-next">Got it · next →</button></div></div>';
-      } else {
-        var x = cards[k], p = E.pri(x), r = npRead.has(rid(x)), m = E.META[x.sid] || {};
-        html = '<div class="mb-card" style="--c:' + (m.color || "var(--hot)") + '"><p class="mb-k"><span class="mb-src">' + esc(E.sname(x.sid)) + '</span> · ' + esc(x.d) + (p ? ' · <em class="tg ' + p[0] + '">' + p[1] + '</em>' : "") + '</p>' +
-          '<h3>' + esc(x.t) + '</h3>' +
-          '<div class="simple"><b>In simple words</b><p>' + esc(x.simple || x.sum) + '</p></div>' +
-          (x.grc ? '<div class="mb-why"><b>The lesson for security teams</b><p>' + esc(x.grc) + '</p></div>' : "") +
-          '<div class="mb-acts"><button type="button" class="btn pri mb-got">' + (r ? "✓ Read · next →" : "✓ Got it · next →") + '</button><button type="button" class="btn mb-more">Read the full news</button><button type="button" class="btn ghost mb-skip">Skip</button></div></div>';
-      }
-      body.innerHTML = '<div class="mb-top"><span>' + (k < cards.length ? "Morning briefing · " + (k + 1) + " of " + cards.length : "Briefing complete") + '</span>' + dots() + '</div>' +
-        '<div class="mb-stage ' + (dir < 0 ? "back" : "fwd") + '">' + html + '</div>' +
-        '<div class="mb-nav"><button type="button" class="mb-prev" ' + (k === 0 ? "disabled" : "") + '>← Back</button><span class="mb-keys">Keys: → next · ← back · Esc close</span></div>';
-      if (window.npWho) body.querySelectorAll(".simple p,.mb-why p").forEach(window.npWho);
+      if (dir) snd("swipe");
+      body.innerHTML = '<div class="bs-top">' + bars() + '<span class="bs-hint">Tap the sides or swipe · Esc closes</span></div>' +
+        '<div class="bs-stage ' + (dir < 0 ? "back" : dir > 0 ? "fwd" : "") + '">' + (k < top.length ? card(top[k], k) : endCard()) + '</div>';
+      if (k >= top.length) drawShare(body.querySelector("canvas"));
+      if (window.npWho) body.querySelectorAll(".bs-simple").forEach(window.npWho);
       var sh = body.closest(".mb-sheet"); if (sh) sh.scrollTop = 0;
     }
-    function next() { k = Math.min(cards.length, k + 1); show(1); }
+    function markAndNext() { if (k < top.length && !npRead.has(rid(top[k]))) { npRead.set(rid(top[k]), 1); snd("ding"); } next(); }
+    function next() { if (k < top.length) { k++; show(1); } }
     function prev() { if (k > 0) { k--; show(-1); } }
     body.addEventListener("click", function (e) {
-      var b = e.target.closest("button"); if (!b) return;
-      if (b.classList.contains("mb-got")) { if (!npRead.has(rid(cards[k]))) { npRead.set(rid(cards[k]), 1); snd("ding"); } next(); }
-      else if (b.classList.contains("mb-next") || b.classList.contains("mb-skip")) next();
-      else if (b.classList.contains("mb-prev")) prev();
-      else if (b.classList.contains("mb-more")) goRead(cards[k]);
-      else if (b.classList.contains("mb-again")) { k = 0; show(-1); }
-      else if (b.classList.contains("mb-toquiz")) quiz();
-      else if (b.classList.contains("mb-tomap")) { closeOv(); var s = document.getElementById("mapsect"); if (s) s.scrollIntoView({ behavior: "smooth" }); }
+      var b = e.target.closest("button");
+      if (!b) { if (e.target.closest("a,.bs-q,canvas,.mb-x")) return; var r = body.getBoundingClientRect(), fx = (e.clientX - r.left) / r.width; if (fx > 0.7) markAndNext(); else if (fx < 0.3) prev(); return; }
+      if (b.classList.contains("bs-opt")) { var x = top[k]; picked[rid(x)] = +b.dataset.j; snd(+b.dataset.j === x.quiz.a ? "ding" : "click"); show(0); var w = body.querySelector(".bs-why"); if (w) w.scrollIntoView({ block: "nearest", behavior: "smooth" }); }
+      else if (b.classList.contains("bs-next") ) markAndNext();
+      else if (b.classList.contains("bs-full")) { npRead.set(rid(top[k]), 1); goRead(top[k]); }
+      else if (b.classList.contains("bs-share")) shareShot(body.querySelector("canvas"), b);
+      else if (b.classList.contains("bs-toquiz")) quiz();
+      else if (b.classList.contains("bs-done")) closeOv();
     });
-    keyH = function (e) { if (e.key === "Escape") closeOv(); else if (e.key === "ArrowRight") { var g = body.querySelector(".mb-got,.mb-next"); if (g) g.click(); else next(); } else if (e.key === "ArrowLeft") prev(); };
+    var sx = null;
+    body.addEventListener("touchstart", function (e) { sx = e.touches[0].clientX; }, { passive: true });
+    body.addEventListener("touchend", function (e) { if (sx == null) return; var dx = e.changedTouches[0].clientX - sx; sx = null; if (Math.abs(dx) > 60) { if (dx < 0) markAndNext(); else prev(); } }, { passive: true });
+    keyH = function (e) { if (e.key === "Escape") closeOv(); else if (e.key === "ArrowRight") markAndNext(); else if (e.key === "ArrowLeft") prev(); };
     addEventListener("keydown", keyH);
     show(1);
+  }
+
+  // ---- the picture to share: plain, in the reader's theme colours
+  function drawShare(cv) {
+    if (!cv || !cv.getContext) return;
+    var c = cv.getContext("2d"), cs = getComputedStyle(document.documentElement);
+    var col = function (v, d) { return (cs.getPropertyValue(v) || d).trim() || d; };
+    var bg = col("--bg", "#ffffff"), ink = col("--ink", "#111111"), soft = col("--soft", "#555555"), hot = col("--hot", "#c8102e"), line = col("--line", "#dddddd");
+    var serif = "Georgia, 'Source Serif 4', serif", sans = "Inter, system-ui, sans-serif";
+    c.fillStyle = bg; c.fillRect(0, 0, 1080, 1920);
+    c.fillStyle = hot; c.fillRect(0, 0, 1080, 18);
+    c.font = "800 64px " + sans; c.fillStyle = ink; c.fillText("news", 90, 190); var w = c.measureText("news").width; c.fillStyle = hot; c.fillText("ploit", 90 + w, 190);
+    c.font = "600 34px " + sans; c.fillStyle = soft; c.fillText(D.day.toUpperCase(), 90, 270);
+    c.font = "700 76px " + serif; c.fillStyle = ink;
+    var y = wrapText(c, "Today in cyber security, in 5 news items", 90, 400, 900, 92, 3);
+    y += 40; c.strokeStyle = line; c.lineWidth = 3; c.beginPath(); c.moveTo(90, y); c.lineTo(990, y); c.stroke(); y += 90;
+    top.forEach(function (x, i) {
+      c.font = "700 64px " + serif; c.fillStyle = hot; c.fillText(String(i + 1), 90, y + 6);
+      c.font = "600 40px " + sans; c.fillStyle = ink; y = wrapText(c, x.t, 170, y, 820, 52, 3) + 56;
+    });
+    c.font = "600 34px " + sans; c.fillStyle = soft; c.fillText("Explained in simple words, free, every morning", 90, 1760);
+    c.fillStyle = hot; c.fillText("hackwithdc.github.io/newsploit", 90, 1820);
+  }
+  function wrapText(c, text, x, y, maxW, lh, maxLines) {
+    var words = String(text).split(/\s+/), line = "", lines = [];
+    words.forEach(function (wd) { var t = line ? line + " " + wd : wd; if (c.measureText(t).width > maxW && line) { lines.push(line); line = wd; } else line = t; });
+    if (line) lines.push(line);
+    if (lines.length > maxLines) { lines = lines.slice(0, maxLines); lines[maxLines - 1] = lines[maxLines - 1].replace(/\s+\S*$/, "") + "…"; }
+    lines.forEach(function (l, i) { c.fillText(l, x, y + i * lh); });
+    return y + (lines.length - 1) * lh;
+  }
+  function shareShot(cv, btn) {
+    if (!cv || !cv.toBlob) return;
+    cv.toBlob(function (blob) {
+      var file = new File([blob], "newsploit-" + D.date + ".png", { type: "image/png" });
+      if (navigator.canShare && navigator.canShare({ files: [file] })) {
+        navigator.share({ files: [file], title: "newsploit, " + D.day, text: "Today's cyber news, explained: https://hackwithdc.github.io/newsploit/" }).catch(function () {});
+      } else {
+        var a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = file.name; document.body.appendChild(a); a.click(); a.remove();
+        btn.textContent = "Picture saved";
+      }
+    }, "image/png");
   }
 
   // ---- quiz
