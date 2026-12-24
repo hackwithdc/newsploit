@@ -49,7 +49,7 @@
   function hello() { var h = new Date().getHours(); return h < 12 ? ["cup", "Good morning"] : h < 17 ? ["sun", "Good afternoon"] : ["moon", "Good evening"]; }
   function paint() {
     var g = hello(), total = real.length, done = real.filter(function (x) { return npRead.has(rid(x)); }).length;
-    var must = real.filter(function (x) { return (E.pri(x) || [])[0] === "must"; }), mdone = must.filter(function (x) { return npRead.has(rid(x)); }).length;
+    var must = real.filter(function (x) { return (E.pri(x) || [])[0] === "must" && !(E.isRep && E.isRep(x)); }), mdone = must.filter(function (x) { return npRead.has(rid(x)); }).length;
     var bdone = top.filter(function (x) { return npRead.has(rid(x)); }).length, st = streak(), q = LS.get("np-quiz-" + D.date, null);
     var pct = total ? Math.round(done / total * 100) : 0;
     box.innerHTML =
