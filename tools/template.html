@@ -241,7 +241,7 @@ const pickTop=n=>{const real2=real.filter(x=>!isRep(x)),hot=real2.filter(x=>(pri
 const byDate=[...real].filter(x=>!isRep(x)).sort((a,b)=>(ageOf(a)??99)-(ageOf(b)??99)||((pri(a)||[])[0]==='must'?-1:0)-((pri(b)||[])[0]==='must'?-1:0));
 window.npRead=(()=>{const K="np-read-"+D.date;let M={};try{M=JSON.parse(localStorage.getItem(K)||"{}")}catch(e){}
  const save=()=>{try{localStorage.setItem(K,JSON.stringify(M))}catch(e){}
-  try{const L=JSON.parse(localStorage.getItem("np-days")||"[]"),td=new Date().toLocaleDateString("en-CA");if(Object.keys(M).length&&!L.includes(td)){L.push(td);localStorage.setItem("np-days",JSON.stringify(L.slice(-400)))}}catch(e){}};
+  };
  const api={has:id=>!!M[id],set:(id,v)=>{if(v)M[id]=1;else delete M[id];save();dispatchEvent(new CustomEvent("np-read",{detail:{id,v}}))},toggle:id=>api.set(id,!M[id]),count:()=>Object.keys(M).length,all:()=>({...M})};return api})();
 const sname=id=>{const s=S.find(z=>z.id===id);return s?(s.short||s.name):id};
 const META=Object.fromEntries((window.NP_SOURCES||[]).map(m=>[m.id,m]));
@@ -336,7 +336,7 @@ const front=`<section class="view" id="v-front"><div class="band"><div class="wr
  </div>
 </div>
 ${(()=>{const T=top5;return T.length?`<div class="sect top5" id="top5"><div class="hd"><h3>Today's top 5</h3><span class="mono" style="font-size:12px;color:var(--soft)">Start here if you only have 10 minutes</span></div><ol class="t5">${T.map((x,i)=>`<li><a href="#${x.sid}" data-go="${x.sid}-${x.ix}" data-rid="${x.sid}-${x.ix}"><b class="t5n">${i+1}</b><span class="t5b"><em>${esc(sname(x.sid))}</em><strong>${esc(x.t)}</strong><span>${esc(x.simple||x.sum)}</span></span></a></li>`).join("")}</ol><p class="ailine">Written with AI help from the original reporting. Approved by DC, who then reads the originals. <a href="method.html">How we work</a></p></div>`:""})()}
-<div class="sect latest"><div class="hd"><h3>More news today</h3><span class="mono" style="font-size:12px;color:var(--soft)">${rest.length} more, newest first</span></div>
+<div class="sect latest" id="more-news"><div class="hd"><h3>More news today</h3><span class="mono" style="font-size:12px;color:var(--soft)">${rest.length} more, newest first</span></div>
 <div class="nl">${rest.map((x,i)=>`<a class="nl-it" href="#${x.sid}" data-go="${x.sid}-${x.ix}" data-rid="${x.sid}-${x.ix}"${i>=10?" hidden data-more":""}><span class="nl-cv">${window.npCover?npCover(x.t,x.sum):""}</span><span class="nl-tx"><em>${esc(sname(x.sid))} · ${esc(x.d)}</em><strong>${esc(x.t)}</strong><span>${esc(x.simple||x.sum)}</span></span></a>`).join("")}</div>
 ${rest.length>10?`<button class="btn nr-more nl-more" type="button">Show all ${rest.length}</button>`:""}</div>
 ${KEV?`<div class="sect"><div class="hd"><h3>Exploited in the wild · CISA KEV</h3><a href="#${KEV.id}">See all ${KEV.kevt.length} entries, explained ▸</a></div>
@@ -453,7 +453,7 @@ addEventListener("keydown",e=>{if(e.target.closest("input,textarea")||e.metaKey|
 window.newsploitDecks=decks;
 {const m=main.querySelector(".nl-more");if(m)m.addEventListener("click",()=>{main.querySelectorAll(".nl-it[data-more]").forEach(e=>e.hidden=false);m.remove()})}
 kevInit();
-window.npEdition={D,S,real,isRep,pickTop,sname,META,pri,words,G};
+window.npEdition={D,S,real,isRep,top5,rest,pickTop,sname,META,pri,words,G};
 function paintRid(){document.querySelectorAll("[data-rid]").forEach(e=>{const r=npRead.has(e.dataset.rid);e.classList.toggle("read",r);if(e.classList.contains("ckt")){e.setAttribute("aria-pressed",r);e.title=r?"Read · tap to undo":"Mark as read"}})}
 addEventListener("np-read",paintRid);paintRid();
 document.addEventListener("click",e=>{const b=e.target.closest(".ckt");if(!b)return;e.preventDefault();e.stopPropagation();npRead.toggle(b.dataset.rid);window.npSound&&npSound(npRead.has(b.dataset.rid)?"ding":"click")},true);
