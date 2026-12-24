@@ -165,6 +165,15 @@ def render(d, prefix):
                 .replace("{{DATE}}", d["date"])
                 .replace("{{READ_ON}}", html.escape(d["read_on"]))
                 .replace("{{ROOT}}", prefix))
+    site = "https://hackwithdc.github.io/newsploit/"
+    f = d["front"]
+    desc = (f.get("simple") or f["dek"]).strip()
+    if len(desc) > 200:
+        desc = desc[:197].rsplit(" ", 1)[0] + "…"
+    page = (page.replace("{{OG_TITLE}}", html.escape(f"{f['headline']} · newsploit, {day.strftime('%-d %B %Y')}"))
+                .replace("{{OG_DESC}}", html.escape(desc))
+                .replace("{{OG_URL}}", site if not prefix else f"{site}editions/{d['date']}/")
+                .replace("{{OG_IMAGE}}", f"{site}editions/{d['date']}/og.png"))
     if prefix:
         for p in SITE_PAGES:
             page = page.replace(f'href="{p}"', f'href="{prefix}{p}"')
@@ -225,6 +234,10 @@ def main(argv):
         print(f"{date}: data file is valid")
         return
     folder = src.parent
+    import og
+    og.edition_card(date, folder / "og.png")
+    if not (ROOT / "assets" / "og.png").exists():
+        og.site_card(ROOT / "assets" / "og.png")
     (folder / "index.html").write_text(render(d, "../../"))
     (folder / "daily-edition.json").write_text(json.dumps(export(d), ensure_ascii=False, indent=2) + "\n")
     lst = update_lists(d)
