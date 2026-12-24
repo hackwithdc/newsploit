@@ -141,3 +141,70 @@
   window.npArtType = t => LABEL[typeOf(t)];
   window.npArtKind = typeOf;
 })();
+
+/* "Big fact" covers: a bold block that names who is affected and the key fact. */
+(function () {
+  const STOP = /^(Hackers?|New|The|How|Why|What|A|An|Critical|Alleged|Also|Four|Two|Six|Thought|Planning|Game|Financial|Insurance|Joint|Earlier|Soap|Srsly|Risky|Lawmakers|Sanctioned|America's|Advancing|Abuse|Multiple|Pig|Rotating|Stolen|Big|Ep|EP|Hacker|Thought|Your|Box|Business|Bulletin|Cyber|Security|Part|Got)$/;
+  const UNITS = "records|users|flaws|accounts|people|customers|zero-days|vulnerabilities|websites|news sites|skills|tenancies|tenants|organizations|organisations|devices|servers|sites|apps|packages|repositories|emails|files|victims|members";
+  const NUM = new RegExp("(\\d[\\d,.]*\\+?)\\s*(million|billion|m\\b|k\\b)?\\s*(" + UNITS + ")?", "i");
+  const WORDS = { two: 2, three: 3, four: 4, five: 5, six: 6, seven: 7, eight: 8, nine: 9, ten: 10 };
+  const TAGS = [[/zero-?days?/i, "Zero-day"], [/actively exploited|exploited in attacks|exploit/i, "Exploited"], [/critical/i, "Critical flaw"], [/patch/i, "Patch out"], [/breach/i, "Breach"], [/ransom/i, "Ransomware"], [/phish|scam/i, "Scam"], [/charged|indicted|arrest|sentenc/i, "Charged"], [/\blaws?\b|\bact\b|regulat|framework|standard|guidance/i, "New rules"], [/fine/i, "Fined"]];
+  const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+
+  const VENDORS = /\b(Microsoft|Apple|Google|Oracle|Cisco|SAP|Adobe|Samsung|Amazon|Meta|Fortinet|Citrix|VMware|Ivanti|Atlassian|GitHub|Okta|Cloudflare|OpenAI|Anthropic|Mozilla|Linux|Android|Chrome|Windows|WhatsApp|Telegram|NIST|ENISA|CISA|FBI|Europol)\b/;
+  function who(t) {
+    const ci = t.indexOf(": ");
+    if (ci > 0 && ci < 45) t = t.slice(ci + 2);
+    t = t.replace(/^(How|Why|What)\b.*?:/, "");
+    const names = [];
+    (window.NP_WHO || []).forEach(e => e[0].split("|").forEach(n => names.push(n)));
+    names.sort((a, b) => b.length - a.length);
+    let best = null;
+    const v0 = t.match(VENDORS);
+    if (v0) best = [v0.index, v0[1]];
+    for (const n of names) {
+      const m = t.match(new RegExp("\\b" + n.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + "\\b"));
+      if (m && (!best || m.index < best[0] || (m.index === best[0] && n.length > best[1].length))) best = [m.index, n];
+    }
+    if (best) return best[1];
+    const words = t.replace(/[:,'’"()]/g, " ").split(/\s+/);
+    for (let i = 0; i < words.length; i++) {
+      const w = words[i];
+      if (/^[A-Z][A-Za-z0-9.\-]{1,}$/.test(w) && !STOP.test(w) && !(i === 0 && /^[A-Z][a-z]+$/.test(w) && !/^[A-Z][a-z]+[A-Z]/.test(w) && !words[1]?.match(/^[A-Z]/))) {
+        const nx = words[i + 1];
+        return nx && /^[A-Z][A-Za-z0-9]+$/.test(nx) && !STOP.test(nx) ? w + " " + nx : w;
+      }
+    }
+    return "";
+  }
+  function fact(t) {
+    const m = t.match(NUM);
+    if (m && (m[2] || m[3]) && !/^(19|20)\d\d$/.test(m[1])) {
+      const mult = m[2] ? (/^b/i.test(m[2]) ? "B" : /^m/i.test(m[2]) ? "M" : "K") : "";
+      return [m[1] + mult, (m[3] || "").toLowerCase()];
+    }
+    const w = t.match(new RegExp("\\b(two|three|four|five|six|seven|eight|nine|ten)\\s+(?:[A-Z][\\w.-]*\\s+){0,3}(" + UNITS + ")", "i"));
+    if (w) return [String(WORDS[w[1].toLowerCase()]), w[2].toLowerCase()];
+    const c = t.match(/CVE-\d{4}-\d+/i);
+    if (c) return [c[0].toUpperCase(), ""];
+    return null;
+  }
+  window.npCover = function (title, sum, opts) {
+    opts = opts || {};
+    const t = String(title || ""), all = t + "\n" + (sum || "");
+    const kind = window.npArtKind ? window.npArtKind(all) : "net";
+    const label = window.npArtType ? window.npArtType(all) : "Security";
+    const s0 = String(sum || "").split(/(?<=[.!?])\s/)[0];
+    const w = who(t) || who(s0);
+    const f = fact(t) || (opts.lead ? fact(s0) : null);
+    let tag = "";
+    for (const [re, l] of TAGS) if (re.test(t)) { tag = l; break; }
+    const big = f ? f[0] : (w || tag || label);
+    let small = f ? (f[1] || tag || "") : (w ? (tag || "") : "");
+    if (small && small.toLowerCase() === label.toLowerCase()) small = "";
+    const top = f && w ? w : "";
+    return `<div class="cov cov-${kind}${opts.lead ? " lead" : ""}" role="img" aria-label="${esc((top ? top + ": " : "") + big + " " + small)}">
+${big === label ? "" : `<span class="cov-k">${esc(label)}</span>`}${top ? `<span class="cov-w">${esc(top)}</span>` : ""}
+<b class="cov-b${big.length > 14 ? " long" : ""}${big.length > 22 ? " xl" : ""}">${esc(big)}</b>${small ? `<span class="cov-s">${esc(small)}</span>` : ""}</div>`;
+  };
+})();
