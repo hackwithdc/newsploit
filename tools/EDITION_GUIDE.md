@@ -107,6 +107,7 @@ Copy `name`, `url` and `kind` from the previous edition so they stay consistent.
           "u": "https://… link to the original article",
           "by": "Author name",
           "sum": "One or two sentence summary.",
+          "simple": "In simple words: 2 or 3 jargon-free sentences for a beginner (see below).",
           "body": ["<h4>What happened</h4><p>…</p>", "<h4>How it works</h4><p>…</p>"],
           "terms": [["Term", "Plain-language definition"]],
           "who": "People, companies and groups involved.",
@@ -131,3 +132,15 @@ Copy `name`, `url` and `kind` from the previous edition so they stay consistent.
 ```
 
 `body`, `kevx` and `dbir_html` are HTML. Everything else is plain text (the page escapes it).
+
+
+## "In simple words" (required for every news item)
+
+Readers include beginners who do not know the companies or the jargon. Give every news item (not "Also on the page" round-ups) a `simple` field, and give `front` a `simple` field for the lead news:
+
+- 2 or 3 short sentences, no jargon, no CVE numbers or scores.
+- Say what the company or product is in a few words the first time ("Grafana shows company data as charts").
+- Use an everyday comparison where it helps (keys, locks, phone book, wristband).
+- End with what a normal reader or user should do, if anything.
+
+If a company, product or organisation appears that is not in `assets/whoswho.js`, add it there: `["Name|Other name","Company|Product|Organisation|Group|Technology","What it is.","Who uses it / why it matters."]`.
