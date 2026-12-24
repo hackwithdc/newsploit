@@ -22,6 +22,7 @@
           "original_url": "https://thehackernews.com/2026/12/google-finds-new-way-to-trigger.html",
           "author": "Swati Khandelwal",
           "summary": "A critical Linux kernel bug (CVE-2026-98432, CVSS 9.8) that people thought needed Multipath TCP can be triggered over one ordinary TCP connection. Patch and reboot; turning off MPTCP does not make you safe.",
+          "in_simple_words": "",
           "details": "What happened Jann Horn of Google Project Zero published a lab test showing that CVE-2026-98432, a race condition in how the kernel sets up new IPv4 TCP connections, can be hit without Multipath TCP (MPTCP). The bug has existed since kernel 4.4. In October, Anthropic said one of its models built an exploit for it that got root on a server with an MPTCP listener, which is why many admins believed disabling MPTCP was enough. How it works When a connection request carries IP options, the kernel hands those options to the new socket without copying them. If a retransmission arrives at the wrong moment, one CPU core can read the options after another core has already freed them. That is a use-after-free: the program keeps using memory it gave back, and an attacker who controls what gets written there next may control the program. Horn's trick was about getting two CPU cores to work on the same connection at once. Network cards use receive-side scaling (RSS) to spread traffic across cores by hashing addresses and ports, which normally keeps one connection on one core. IP fragments carry no port numbers, so on the Broadcom card he tested they were sorted by address only and could land on a different core. He opened an SSH connection, then sent a duplicate connection request split into fragments. KASAN, the kernel's memory-error detector, caught the kernel reading freed memory. His setup was tuned to make the race easy (kernel 7.2.9, KASAN on, a 200 ms delay added). He did not try to turn it into code execution, and no attacks are reported. Fix Fixed stable kernels: 5.10.272, 5.15.223, 6.1.190, 6.6.159, 6.12.113, 6.18.56, 7.2.10; mainline 7.3. Ubuntu, Debian and Red Hat (RHSB-2026-016) have packages. Red Hat offers an nftables rule that drops IPv4 TCP packets with IP options as partial mitigation, but it can break legitimate traffic.",
           "key_terms": [
             {
@@ -54,6 +55,7 @@
           "original_url": "https://thehackernews.com/2026/12/five-fake-meta-muse-apps-on-apples-app.html",
           "author": "Ravie Lakshmanan",
           "summary": "Five iPhone apps posing as Meta's Muse AI agent passed App Store review, then switched on a real-looking Facebook login inside the app and stole the logged-in session, which skips two-factor checks.",
+          "in_simple_words": "",
           "details": "What happened Researcher Hussein Saleh found five apps (including \"Muse Agent - Advertisers\" and \"Muse: AI Agent - AI Assistant\") that shared one backend. They looked like harmless AI tools during Apple's review. Afterwards, a remote switch made them load a Facebook login page from an outside server (support-url.fly.dev) inside an in-app browser. Victims typed real credentials into the real Facebook page; the app then captured the resulting session and sent it to the operator. Why 2FA did not help Two-factor authentication protects the login step. Once you are logged in, the site gives your browser a session token. Whoever holds that token is you, until it expires or is revoked. Stealing the session after a genuine 2FA login is called session hijacking, and it is why changing your password alone may not lock the attacker out: you must also sign out of other sessions. With the session, attackers reach Pages, ad accounts and budgets, and linked Instagram and WhatsApp accounts. Saleh says the operation runs like a phishing service with a dashboard; the admin panel is in Vietnamese, which hints at, but does not prove, a Vietnam base. All five apps are now removed. The privacy side The same article notes Meta is adding an \"Interests\" feature to Muse that summarises your chats and shares interests with Facebook and Instagram for ads and recommendations. It is on by default for new users; Meta says it will not be used for personalised ads before 31 March 2027.",
           "key_terms": [
             {
@@ -78,6 +80,7 @@
           "original_url": "https://thehackernews.com/2026/12/hackers-exploit-two-acronis-backup.html",
           "author": "Ravie Lakshmanan",
           "summary": "Two more flaws in the Acronis Backup plugin for cPanel and WHM (CVE-2026-152070 and CVE-2026-152079, both CVSS 8.8) are being exploited to gain root on shared hosting servers. CISA added them to KEV on 18 December.",
+          "in_simple_words": "",
           "details": "What happened The Acronis Backup plugin for cPanel and WHM, used by web hosts to back up customer sites, had an improper authorization bug in its log collection and an OS command injection bug. Both let a local user, such as a hosting customer with a shell, escalate to higher privileges. The Canadian Centre for Cyber Security says both are exploited in the wild. Two older plugin flaws (CVE-2026-87886 and CVE-2026-87887) have been on KEV since September. Three further bugs (CVE-2026-155513, CVE-2026-152080, CVE-2026-155514, a TOCTOU race) are fixed in 1.9.3 HF6 (build 1.9.3.1040). Acronis says update Acronis Cyber Cloud and the protection agent to C26.11 first. Federal agencies must patch by 1 January 2027. Why it matters On a shared hosting server, one customer becoming root means every other customer's site, database and email on that server is exposed. Backup tools run with high privilege by design, which makes them attractive targets.",
           "key_terms": [
             {
@@ -102,6 +105,7 @@
           "original_url": "https://thehackernews.com/2026/12/new-rust-based-suomirat-backdoor-with.html",
           "author": "Ravie Lakshmanan",
           "summary": "Elastic Security Labs documented SUOMIRAT, a Rust backdoor delivered through ClickFix lures on hacked WordPress sites and loaded by a legitimately signed program. It can spread across a network over SMB if the operator tells it to.",
+          "in_simple_words": "",
           "details": "The infection chain, step by step 1. Attackers tamper with JavaScript from a trusted WordPress widget provider (a supply chain compromise). 2. If a WordPress admin visits, the code installs a hidden plugin called \"wmedia-optimizer\" that copies itself into the must-use plugins folder and hides from the site owner. 3. The KongTuke traffic distribution system fingerprints each visitor and decides who sees the lure. 4. The ClickFix lure tells the visitor to paste and run a command (for example to \"verify you are human\"). 5. That command fetches a batch script, which uses curl to download a harmless signed Embarcadero program and the SUOMIRAT loader. 6. The signed program loads the malicious DLL, which decrypts the Rust agent and maps it into memory without writing it to disk as a normal file. What the backdoor does It runs shell and PowerShell commands, moves files, takes screenshots, runs Beacon Object Files (small plug-ins borrowed from the Cobalt Strike ecosystem), and sets persistence through the Startup folder, scheduled tasks or Group Policy. It reads its C2 address from environment variables and falls back to a domain generation algorithm (DGA). Child processes spoof their parent to look normal. The worm module scans for SMB shares and Active Directory, stages the payload on writable shares and edits scripts (.bat, .ps1, .js and others) to launch it. Elastic saw no worm use yet. Elastic sinkholed three DGA domains on 1 December and saw beacons from 170 IPs in 10 countries. The malware checks for NodeSnake and Interlock RAT, both tied to the extortion group Hive0163 (tracked by IBM X-Force). Elastic believes one operator runs both KongTuke and SUOMIRAT.",
           "key_terms": [
             {
@@ -134,6 +138,7 @@
           "original_url": "https://thehackernews.com/2026/12/hackers-exploit-eight-mitel-micollab.html",
           "author": "Ravie Lakshmanan",
           "summary": "Mitel confirmed attackers are exploiting eight bugs in its MiCollab collaboration suite and MiVoice Business virtual instance. CISA's federal deadline to fix them is today, 21 December.",
+          "in_simple_words": "",
           "details": "What happened The eight exploited CVEs are mostly in the Audio, Web and Video Conferencing (AWV) component: unauthenticated command injection (CVE-2026-146888, CVSS 9.0, needs a valid conference ID), hard-coded service account credentials (CVE-2026-146879), an authenticated file upload scoring 9.9 (CVE-2026-146868), and several command and SQL injection bugs. Seven more bugs, including two scored 10.0 in the NuPoint voicemail component, are patched but not known to be exploited. How the attackers are doing it Deception security firm Lupovis, whose CEO is Xavier Bellekens, saw an attacker hide a command inside an uploaded file's name during conference scheduling, then use path traversal to request web shells written into the /slides/ folder. The goal was harvesting domain credentials. Lupovis maps this to CVE-2026-155111 and CVE-2026-146888, which is its reading, not Mitel's. What to do Upgrade MiCollab to 10.3 HF1 (10.3.0.105) and MiVB SVI to R2.1.0.9-6, run Mitel's updated hardening script, and look in /home/e-smith/awc/slides/ for unexpected .php, .sh, .log or .out files. If you find them, assume domain credentials are stolen and reset them.",
           "key_terms": [
             {
@@ -158,6 +163,7 @@
           "original_url": "https://thehackernews.com/2026/12/critical-litellm-proxy-flaws-enable.html",
           "author": "Swati Khandelwal",
           "summary": "Five advisories for LiteLLM, the open-source gateway that sits between apps and AI providers, show that any valid key could steal the stored OpenAI or Anthropic keys, become admin, or run commands. Upgrade to 1.114.1 or your branch's fixed release.",
+          "in_simple_words": "",
           "details": "What LiteLLM is Companies put LiteLLM in front of AI providers. It holds the real provider API keys and hands out its own \"virtual keys\" to internal apps, with budgets and model limits. That makes it a vault of very valuable secrets. The five flaws Credential exposure (CVSS 9.9): the proxy reads each request body twice. With a form Content-Type written in mixed case, the authentication check sees an empty body and checks nothing, while the handler sees the real one. A caller with any key could point a provider request at their own server and receive the real provider key, and read environment variables including the master key. Credited to jakored1; Vero Security published a proof of concept. Escalation chain (8.8): request fields written to spend logs without type checks allowed SQL injection, letting a caller create a proxy_admin user, then add a custom_code guardrail that escaped its sandbox and ran commands. Credited to \"Paul with Claude, Anthropic\". Spend forgery (8.2): rejected requests could record fake spend, pushing the proxy over its budget so it refuses every key, including the master key. A denial of service. MCP OAuth discovery (7.5): the proxy trusted token endpoints from an MCP server's discovery document, enabling server-side request forgery to internal services or cloud metadata. Fixed in 1.108.33, 1.112.9, 1.113.7 and 1.114.1. Note 1.114.0 was wrongly listed as fixed earlier.",
           "key_terms": [
             {
@@ -190,6 +196,7 @@
           "original_url": "https://thehackernews.com/2026/12/suspected-iranian-hackers-use-fake.html",
           "author": "Ravie Lakshmanan",
           "summary": "A suspected Iranian espionage campaign used lookalike Atlantic Council and CBS News sites with fake meeting invites to plant backdoors on the Macs and Windows PCs of think-tank fellows and former officials.",
+          "in_simple_words": "",
           "details": "What happened Researcher Cristian Molina's work, reported by Iru, describes a campaign since July 2026 using meet.atlanticcouncil[.]co and cbsnews[.]date. Targets got requests that looked like routine meeting or guest bookings. On macOS, a fake Cloudflare check told the victim to paste a Terminal command (ClickFix again), which installed \"RandApp\" and the DotNetAgent backdoor, persisting as a LaunchAgent that checks in every five minutes. On Windows, a pasted command ran a PowerShell stager that dropped a C++ backdoor (umpdc.dll), kept alive by a COM hijack and a scheduled task called \"Check System Updates\" that runs a legitimate Windows binary beside the DLL. Attribution reasoning The macOS tool is built with .NET Native AOT, which links it to the Iranian cluster Check Point calls Cavern Manticore. The infrastructure was registered on 17 February 2026, days before U.S.-Israel strikes on Iran began, and the activity \"tracks the war calendar\". Attribution is suspected, not confirmed, and it is unclear if any targets were compromised.",
           "key_terms": [
             {
@@ -218,6 +225,7 @@
           "original_url": "https://thehackernews.com/2026/12/1password-hack-began-with-fake-job.html",
           "author": "Swati Khandelwal",
           "summary": "A fake recruiter's coding test infected a 1Password developer's personal computer. The attacker pivoted to a work machine, stole a GitHub token, shipped unreviewed code to production and downloaded customer account records. 1Password says encrypted vaults were not taken.",
+          "in_simple_words": "",
           "details": "Timeline 14 Nov: a developer, approached on LinkedIn about a fintech job, ran a coding exercise on a personal laptop. It was malicious. The attacker used an open SSH connection to reach the developer's corporate Linux machine, which lacked part of the required security tooling, and took a GitHub token. 17 Nov: the token is used to copy private repositories. 19 Nov: the attacker tags an unreviewed commit as a release; the pipeline builds and deploys it. Five pushes give three live deployments in 21 minutes. Export files are written one second after the first malicious version goes live. Responders roll back 24 minutes later. The attacker then rewrote CI workflows on unprotected branches so runs logged secrets, and tried GitHub App private keys. 26 Nov: last activity. 1Password disclosed on 25 Nov; a class action was filed 2 Dec. What was taken Only the U.S. region. Two tables, users and file_references: names, emails, account IDs, permissions, public keys, SRP parameters, the non-secret format and ID of the Secret Key, and email verification tokens. No vault contents. An SRP verifier alone cannot log in or decrypt a vault. CrowdStrike is validating the findings. The attacker is unidentified; fast, well-written commits and user agents tied to the AI coding tool OpenCode suggest, but do not prove, AI help. The real lesson: the release gap Merges needed a second reviewer, but tagging a release did not. The pipeline assumed any release tag pointed at reviewed code. 1Password now lets only approved automation create tags and issues per-job publishing credentials tied to reviewed commits. Separate issue: 1Leak Security firm Terra found that a web page could pull saved names, emails and partial card digits from the browser extension's autofill menu. Partly fixed; turn off showing emails and usernames in autofill suggestions.",
           "key_terms": [
             {
@@ -246,6 +254,7 @@
           "original_url": "https://thehackernews.com/2026/12/apache-traffic-server-patches-39.html",
           "author": "Swati Khandelwal",
           "summary": "Apache fixed 39 bugs in its Traffic Server caching proxy, including a request smuggling flaw and an access-rule bypass, both 10.0 under CVSS 3.1. Upgrade to 9.2.17 or 10.2.2. No exploitation seen.",
+          "in_simple_words": "",
           "details": "The two worst flaws CVE-2026-150577 (request smuggling): a request with two \"Transfer-Encoding: chunked\" header lines is treated as having no body, so the proxy reads that body as extra requests on the same connection. Reported by Masaori Koshiba. Security firm Corgea says it is a regression from an April hardening change. CVE-2026-150543 (ACL bypass): with proxy.config.acl.subjects set to PLUGIN and no plugin supplying a verified client address, IP-based remap rules are skipped. Reported by Omkhar Arasaratnam and Abraxas Labs. Also notable: CVE-2026-150536 (9.3), smuggling through header-name hash collisions, because the proxy compared a hash of the name instead of the name itself. How request smuggling works A front-end (WAF or load balancer) and a back-end disagree about where one HTTP request ends. The front-end sees one request and inspects it; the back-end sees two, and the hidden second request reaches internal systems uninspected. That can bypass access controls, poison caches or steal other users' responses.",
           "key_terms": [
             {
@@ -274,6 +283,7 @@
           "original_url": "https://thehackernews.com/2026/12/critical-servicenow-ai-platform-bug.html",
           "author": "Ravie Lakshmanan",
           "summary": "ServiceNow fixed a sandbox escape (CVE-2026-138442, CVSS 9.3) that let anyone run code on an instance without logging in. It saw limited exploitation before fixing it. Hosted instances are patched; self-hosted customers must act.",
+          "in_simple_words": "",
           "details": "The flaw let an unauthenticated user bypass the restrictions on ServiceNow's script sandbox and run arbitrary code. Two more bugs were fixed at the same time: an access control flaw letting unauthenticated users create, change or delete data (CVE-2026-133518, 6.9) and a cross-site scripting bug (CVE-2026-129922, 8.7). Fixed patch levels are listed for the Zurich, Australia and Brazil release families in KB3241765. ServiceNow notified affected customers directly; how many were hit is not disclosed. ServiceNow often holds HR, IT and security incident data, plus credentials for integrations, so code execution on it is a path into the rest of the company.",
           "key_terms": [
             {
@@ -294,6 +304,7 @@
           "original_url": "https://thehackernews.com/2026/12/sonicwall-warns-of-suspected.html",
           "author": "Ravie Lakshmanan",
           "summary": "An authentication bypass in the SMA 1000 remote access appliance's management API (CVE-2026-152654, CVSS 9.8) is seeing suspected exploitation attempts. Upgrade to 12.4.3-04052 or later.",
+          "in_simple_words": "",
           "details": "A remote, unauthenticated attacker who can reach the management interface can read the appliance configuration and change security settings, and where SSH is reachable may take over the operating system. Affected: models 6210, 7210 and 8200v on firmware 12.4.3-03670 and older. The SMA 100 series is not affected. The bug is credited to Vlad Stolyarov of Anthropic. Indicators to check: management API calls from outside admin networks, unexpected configuration exports, SSH setting changes, unknown authorized_keys entries, root SSH logins from unfamiliar addresses, and new accounts or startup scripts.",
           "key_terms": [
             {
@@ -314,6 +325,7 @@
           "original_url": "https://thehackernews.com/2026/12/four-critical-vmware-flaws-could-enable.html",
           "author": "Ravie Lakshmanan",
           "summary": "Broadcom fixed 13 VMware bugs, three of them Critical (9.3), that let an admin inside a virtual machine run code on the host: a VM escape. Advisory VMSA-2026-0012.",
+          "in_simple_words": "",
           "details": "CVE-2026-149556 is a heap out-of-bounds bug in the SVGA virtual graphics adapter (ESX, Workstation, Fusion), reachable when 3D acceleration is on. CVE-2026-149557 is a heap overflow in the 9PFS shared folders feature (off by default). CVE-2026-149558 is an out-of-bounds write in the VMXNET3 virtual network adapter. Others: CVE-2026-149568 (8.8, triggered by a crafted link), CVE-2026-149559 (8.1, HGFS reparse point abuse on Windows Workstation) and CVE-2026-149565 (8.8, command injection in vCenter's SMB backup workflow). Fixed builds include ESXi80U3m, vCenter 8.0 U3n and Workstation/Fusion 26H2. Why VM escape matters: the whole point of virtualisation is isolation. If code in one VM can reach the host, every other VM on that host, possibly belonging to other tenants, is exposed.",
           "key_terms": [
             {
@@ -338,6 +350,7 @@
           "original_url": "https://thehackernews.com/2026/12/critical-nodejs-26-jsonparse-flaw-could.html",
           "author": "Swati Khandelwal",
           "summary": "A use-after-free in V8's JSON.parse error path (CVE-2026-143945, CVSS 9.8) lets a deeply nested, malformed JSON body corrupt memory in Node.js 26. A private exploit reached code execution. Upgrade to 26.15.1 and restart.",
+          "in_simple_words": "",
           "details": "When JSON.parse throws its normal SyntaxError on certain deeply nested bad input, it leaves internal state uncleaned, freeing memory that is still in use. Catching the error does not undo the damage. Framework body parsers do not block it. Node.js 22 and 24 are not affected; 26.x before 26.15.1 and 27 alphas up to 27.0.0-alpha.0.3.0 are. The Node.js team reproduced a private exploit that achieved code execution, but it needed an official 26.15.0 binary, an endpoint that echoes data, and no reverse proxy; nginx in front blocked it. Without those conditions an attacker can still crash the process. Credited to Tyler Nighswander working with Claude and Anthropic Research. A public issue from 6 November had already described the crash.",
           "key_terms": [
             {
@@ -362,6 +375,7 @@
           "original_url": "https://thehackernews.com/",
           "author": "The Hacker News",
           "summary": "Two shorter items: CISA flags flaws in PingAM, Barracuda ESG and Drupal (see the CISA KEV page) and a piece arguing teams must test AI guardrails against real prompt injection.",
+          "in_simple_words": "",
           "details": "CISA flags flaws under active attack: CISA added Ping Identity PingAM, Barracuda Email Security Gateway and Drupal Core flaws to KEV and removed two PingIDM entries. Details are on this edition's CISA page. How to prove your AI guardrails stop real attacks (sponsored-style): guardrails are filters around an AI model meant to block harmful input and output. The piece argues you should run real prompt injection and jailbreak attempts against them, like a penetration test, instead of assuming they work.",
           "key_terms": [
             {
@@ -392,6 +406,7 @@
           "original_url": "https://www.bleepingcomputer.com/news/security/us-justice-department-confirms-cyberattack-amid-ai-hacking-wave/",
           "author": "BleepingComputer",
           "summary": "The DOJ confirmed hackers breached a legacy emergency communications system used to alert staff, via NemesIIS and AI-powered tooling. It is one of roughly 80 U.S. government victims.",
+          "in_simple_words": "",
           "details": "What happened A DOJ spokesperson told Reuters the affected system was a legacy system already being decommissioned; it was taken offline. Attacker logs reportedly show access to databases of employee phone numbers and text messages, and a Forbes source said data on federal law enforcement personnel was stolen. Gambit Security found the breach because the attackers accidentally exposed the logs of ARTEX, their AI penetration testing framework, and notified DOJ. The bigger wave NemesIIS (CVE-2026-142748) is a critical remote code execution flaw in classic ASP.NET on Microsoft IIS: one HTTP request, no login. Microsoft patched it 8 December. Since then: SOCRadar counted successful exploitation at 96 organisations with 150 web shells; Huntress counted at least 3,395 servers across 3,066 organisations by 12 December; Infrawatch saw 81 U.S. government servers hit in under 13 hours. Reuters lists NASA, the Department of Energy, the National Park Service and the USPTO among victims. Maryland's governor Wes Moore declared a state of emergency after an AI-driven campaign hit unemployment systems in at least 17 states.",
           "key_terms": [
             {
@@ -416,6 +431,7 @@
           "original_url": "https://www.bleepingcomputer.com/news/security/trend-micro-discloses-data-breach-after-nemesiis-attacks/",
           "author": "BleepingComputer",
           "summary": "Even a security vendor was hit: attackers used NemesIIS to breach a Trend Micro IIS server in Japan and took partner portal names, emails, usernames and passwords.",
+          "in_simple_words": "",
           "details": "Trend Micro found the compromised resource server while patching. Its products and services were not affected. It reset all affected passwords and has not said how many partners were hit or how passwords were stored. More on NemesIIS: Adam Kues of Searchlight Cyber found it with help from OpenAI's Daybreak models. Because it sits in the platform, products built on IIS (Exchange Outlook Web App, Remote Desktop Web Access, WSUS) are exposed too. Attackers deployed web shells, cryptominers, credential stealers and Mallox ransomware, and stole ASP.NET machine keys, which let them forge authentication cookies and keep access even after patching. ESET reported a self-spreading variant, \"NemesIIS Autohunt\", in 74 countries. CISA's federal deadline was 12 December. What to do: install the 8 December .NET updates and the 10 December emergency IIS updates, reboot, hunt for compromise on any server that was exposed, and rotate machine keys.",
           "key_terms": [
             {
@@ -436,6 +452,7 @@
           "original_url": "https://www.bleepingcomputer.com/news/security/hackers-exploit-critical-fortiweb-flaw-to-create-rogue-admin-accounts/",
           "author": "BleepingComputer",
           "summary": "A path confusion bug in the FortiWeb web application firewall (CVE-2026-142383, CVSS 9.8) lets attackers become admin without logging in. Rogue admin accounts survive patching.",
+          "in_simple_words": "",
           "details": "Fortinet researcher Gwendal Guegniaud found the flaw internally using the Claude Mythos model; it was patched 9 December. A public proof of concept appeared about 13 December and Lava Security saw attacks from 15 December, the first within two hours of its honeypot going online. On 16 December an attacker logged in over SSH with a rogue account, stole a full configuration backup (admin hashes, service credentials, TLS private keys), changed the WAF configuration to expose internal apps, and logged into one. Fixed: 8.0.6, 7.6.10, 7.4.14, 7.2.13. After patching, check for unknown admin accounts, rotate stored credentials and reissue certificates whose keys were on the device.",
           "key_terms": [
             {
@@ -460,6 +477,7 @@
           "original_url": "https://www.bleepingcomputer.com/news/security/24-year-old-oracle24shell-database-flaw-lets-remote-hackers-run-commands/",
           "author": "Bill Toulas",
           "summary": "A pre-auth bug in Oracle XML DB (CVE-2026-127507, CVSS 9.8), present since 2002 and reachable in default setups, lets attackers run OS commands as the oracle account.",
+          "in_simple_words": "",
           "details": "Xint researcher Taisic Yun reported it through the Zero Day Initiative on 28 October. A malformed HTTP Authorization header causes an integer underflow while parsing, which becomes an out-of-bounds write. The XML DB listener is reachable by default on TCP 8080 or 1521, and the XDB service name is predictable in Oracle Database Free. No public working exploit yet. Fix: 19.33, 23.26.4 or the December update for 21.x; otherwise restrict port 1521 to trusted clients and disable unused XDB HTTP access. The bug is part of Oracle's huge December Critical Patch Update (see the SANS and CERT-In pages).",
           "key_terms": [
             {
@@ -480,6 +498,7 @@
           "original_url": "https://www.bleepingcomputer.com/news/security/hackers-breach-redsys-payment-gateway-500-000-credit-cards-exposed/",
           "author": "Bill Toulas",
           "summary": "Spain's card processor Redsys says attackers breached part of its e-commerce gateway, exposing card numbers, expiry dates and CVVs for about 500,000 cards typed in manually online.",
+          "in_simple_words": "",
           "details": "Redsys detected the incident on 30 November and says it is neutralised. Only buyers who typed card details manually were affected: not shops, card terminals, Bizum transfers or saved cards. Early reports said 3 million cards; Redsys says about 500,000, roughly 0.34% of what it handles, with no fraud seen. It delayed telling individuals, citing GDPR Article 34(3)(b), which lets a controller skip notifying people when later measures make high risk unlikely. It informed Spain's financial, data protection and cyber authorities.",
           "key_terms": [
             {
@@ -500,6 +519,7 @@
           "original_url": "https://www.bleepingcomputer.com/news/security/ai-powered-attack-hijacked-deutz-serdia-updates-to-push-infostealer/",
           "author": "Bill Toulas",
           "summary": "Attackers using an ARTEX-like agentic framework breached the update host for DEUTZ's engine diagnostic software and pushed an infostealer to over 1,000 devices at hundreds of companies.",
+          "in_simple_words": "",
           "details": "SerDia is DEUTZ AG's Windows tool for engine technicians, including ECU software updates. Microsoft Threat Intelligence says the attacker compromised the hosting service behind the update channel. The stealer persists through Windows Startup, uses VBScript, PowerShell and DLLs, and takes browser passwords and cookies, SSH keys, cloud and npm credentials, VPN configs, email data and SerDia licence files, sending them to deutz-diagnose[.]de. Field Effect documented it on 4 December. Microsoft's case for AI involvement: seven versions of the collection script in 1 hour 43 minutes, numbered task IDs, descriptive filenames and artefacts seen in past ARTEX attacks. Response: isolate devices, disable the updater until a verified release, check Startup and Group Policy, rotate every exposed secret, revoke sessions and rebuild confirmed systems.",
           "key_terms": [
             {
@@ -524,6 +544,7 @@
           "original_url": "https://www.bleepingcomputer.com/",
           "author": "BleepingComputer",
           "summary": "Headlines shown on the home page without dates. Several are explained on other pages of this edition.",
+          "in_simple_words": "",
           "details": "OMEGA: the Swiss watchmaker says hackers reached customer data through a flaw in a third-party component. Hostelworld: attackers exploited an IT system flaw to access guest booking information. Resy: the restaurant booking service was offline for more than seven hours while it investigated suspicious activity. Cisco ASA/FTD: a maximum-severity RCE is exploited (see SANS). RandReaper: a Rust-based UEFI wiper hit an Israeli company, disguised as a Windows CHKDSK run. CISA: attackers exploit VMware vCenter and ONLYOFFICE Workspace flaws for unauthenticated command execution. Windows Hello: Microsoft fixed sign-in problems caused by the December updates. Allstate blamed disruptions since mid-November on AI-driven attacks. VMware Tools: ransomware groups exploit an authentication bypass, says CISA. MetLife took systems offline after a breach of its U.S. group benefits portals.",
           "key_terms": [
             {
@@ -550,6 +571,7 @@
           "original_url": "https://www.darkreading.com/cyberattacks-data-breaches/hackers-hit-2-polish-energy-companies-disruption",
           "author": "Nate Nelson",
           "summary": "Ransomware hit Orlen, Poland's largest oil and gas company, disrupting fuel supply and card payments in Poland, Lithuania and Czechia. Separately, utility Tauron lost customer data.",
+          "in_simple_words": "",
           "details": "At Orlen, card payments at fuel stations failed and customers paid cash; gas trading on the Polish Power Exchange paused. Orlen cut its Płock refinery off from IT systems, which the article calls islanding or an air gap. Fuel depots were restored by 18 December. Tauron reported unauthorised access to a significant number of customers' data and paused web and app payments. Deputy Prime Minister Krzysztof Gawkowski said Tauron's operations were not threatened and expects attacks to intensify with AI tools. Government spokesperson Adam Szłapka said there is no evidence linking the two. An Orlen spokesperson told Reuters the attack was \"likely from the East\". This came days after Poland's Foreign Ministry said a December 2025 destructive attack on wind and solar sites was \"very likely\" Russia's FSB 16th Center. Andrew Ginter of Waterfall Security recommends unidirectional gateways (data diodes) over ad hoc air gaps.",
           "key_terms": [
             {
@@ -574,6 +596,7 @@
           "original_url": "https://www.darkreading.com/cybersecurity-operations/how-ciso-compressing-post-quantum-migration-plans",
           "author": "Jeffrey Schwartz",
           "summary": "After an NSA advisory and reports that AI labs found weaknesses in current cryptography, CISOs are pulling post-quantum work forward, especially certificates and identity.",
+          "in_simple_words": "",
           "details": "Triggers: an NSA advisory on 2 December urging PQC priority; Anthropic's 30 November lattice papers (a theoretical attack reviewers called far too costly); a New York Times report on 7 December that AI labs found a way to target elliptic-curve cryptography possibly without a quantum computer; and a Cloud Security Alliance statement signed by about 400 people urging action without panic. Chrome and Edge will stop trusting CA keys using ECDSA P-256 on 15 March 2027. Cloudflare moved its full PQC target from 2029 to 2027; IBM pulled trust and identity work forward. Advice: Jason Elrod (CISO, MultiCare) suggests listing critical assets protected mainly by encryption, upgrading what can be upgraded, and segmenting what cannot. Fredrick \"Flee\" Lee (CISO, Vanta) says revisit 2027 budgets and show boards progress. Michael Osborne (IBM) says start with key business applications rather than a perfect inventory. Keegan Ryan (Trail of Bits) cautions against rushed key rotation on NIST lattice algorithms. Bruce Schneier stresses crypto agility.",
           "key_terms": [
             {
@@ -602,6 +625,7 @@
           "original_url": "https://www.darkreading.com/perimeter/max-severity-cisco-barracuda-edge-device-flaws-under-attack",
           "author": "Alexander Culafi",
           "summary": "Cisco ASA/FTD VPN web server (CVE-2026-131524, CVSS 10) and Barracuda Email Security Gateway (CVE-2026-151754, 9.2) flaws give attackers root without logging in. Both are on KEV.",
+          "in_simple_words": "",
           "details": "Cisco says it learned of exploitation in November; fixes shipped in firmware updates and there are no workarounds. For Barracuda, a web interface component does not enforce authentication and processes log data unsafely, so an attacker can plant crafted log content that runs commands. Attackers gained root, installed persistent files and deleted logs. Patch BNSF-40690 covers 9.2 to 9.4; 9.1 and older are end of life and must move to 9.4.0.033. Barracuda recommends replacing compromised appliances, not cleaning them. Jack Bicer of Action1 says plans should assume some devices are already compromised when exploitation starts before a patch.",
           "key_terms": [
             {
@@ -622,6 +646,7 @@
           "original_url": "https://www.darkreading.com/cyberattacks-data-breaches/abbott-14m-data-breach-class-1-device-recall",
           "author": "Nate Nelson",
           "summary": "State filings suggest about 14.5 million patients were hit when ShinyHunters vishing hit Abbott's newly acquired cancer-diagnostics unit. Separately, the FDA issued its most serious recall for a glucose monitor app security flaw.",
+          "in_simple_words": "",
           "details": "The breach In June, the ShinyHunters extortion group phoned employees of the former Exact Sciences business (acquired by Abbott on 23 March) and talked their way into internal systems. Abbott says the attack began around 19 June and was discovered 8 July; data leaked around 7 August. Abbott said only \"a limited number of internal systems\" were hit, but Dark Reading tallied state attorney general filings at about 14.5 million people (a Texas record says 14,458,982). Data: names, SSNs, dates of birth, tax IDs, financial and insurance data, diagnoses and treatments, and government ID numbers. The recall On 25 November the FDA issued a Class 1 recall (reasonable probability of serious harm or death) for the FreeStyle Libre 3 monitor, covering signal loss and a Bluetooth reconnection authentication flaw that could let an attacker impersonate a sensor and freeze or forge glucose readings. Abbott says over 99% of users have updated. Almost certainly unrelated to the breach. Agnidipta Sarkar (ColorTokens) says acquisitions create \"integration windows\" attackers exploit.",
           "key_terms": [
             {
@@ -646,6 +671,7 @@
           "original_url": "https://www.darkreading.com/application-security/what-we-missed-chinese-code-air-force-platform-one",
           "author": "Rob Wright and Alexander Culafi",
           "summary": "Access to the U.S. Air Force's software factory, Platform One, was suspended after a contractor found code from Alibaba, Tencent, Huawei and Baidu in 22 hardened container images.",
+          "in_simple_words": "",
           "details": "American Intelligence Corp. found the code in November; 16 of the images also had KEV-listed vulnerabilities. Its argument: a malicious update from any of those companies could reach defence builds through a routine dependency update, and scanners would miss it because new malicious code has no CVE. The Pentagon says the shutdown was for planned upgrades. Platform One is hosted on Cloud One, which had a breach earlier this year. The video also covered a HashiCorp breach that took HCP Terraform offline, and a Microsoft post by Brad Smith on AI safety.",
           "key_terms": [
             {
@@ -670,6 +696,7 @@
           "original_url": "https://www.darkreading.com/cyberattacks-data-breaches/lg-probe-south-korea-industrial-cyber-defenses",
           "author": "Robert Lemos",
           "summary": "Attacks on LG Energy Solution, LG CNS and LG Electronics led to a precautionary three-day halt of 15 battery plants and a joint government investigation.",
+          "in_simple_words": "",
           "details": "LG Energy Solution and LG CNS were compromised on 6 December and LG Electronics on 8 December; virtual desktop infrastructure managed by LG CNS was reportedly hit. LG Energy Solution, the world's third-largest EV battery supplier, stopped 15 plants to verify integrity, then resumed. On 10 December South Korea's Cyber Incident Investigation Review Committee called for a joint probe, and the Ministry of Science and ICT formed a public-private team. No group has claimed it. Intel 471 sees it as opportunistic. Harry Thomas (Frenos) says manufacturers often believe segmentation is in place when it is not.",
           "key_terms": [
             {
@@ -690,6 +717,7 @@
           "original_url": "https://www.darkreading.com/",
           "author": "Dark Reading",
           "summary": "Briefs on stories whose full text we did not read.",
+          "in_simple_words": "",
           "details": "Amid increasing attacks, small businesses need more government support (18 Dec): the G7 Working Group on Cybersecurity says attacks on small and midsize firms threaten supply chains and the wider economy. UAE, Saudi institutions targeted by hackers for hire (17 Dec): a group working for unknown clients is collecting data on Gulf policies and investment strategies. Insurance sector's cybersecurity challenges spiral amid spate of attacks (16 Dec, Jai Vijayan): see SANS story 8 for the incidents. RandReaper UEFI wiper targets Israeli security ecosystem (16 Dec, Alexander Culafi). 'Operation Fake Badge' targets Israelis for remote system takeover (16 Dec, Elizabeth Montalbano).",
           "key_terms": [
             {
@@ -716,6 +744,7 @@
           "original_url": "https://www.sans.org/newsletters/newsbites/xxviii-93",
           "author": "SANS editors",
           "summary": "Exploitation of NemesIIS (CVE-2026-142748) continued after the 8 December patch, now including a self-spreading worm. Microsoft also flagged a second exploited IIS flaw, CVE-2026-105519.",
+          "in_simple_words": "",
           "details": "Advice: patch both, reboot, verify, hunt for compromise and replace MachineKeys. Johannes Ullrich says ISC honeypots are compromised a couple of times a day, and Windows Defender stops many attempts. Lee Neely: systems must stay patched until truly decommissioned. Anton Chuvakin: hunt for persistence and do not let \"scheduled for sunset\" leave IIS exposed. Curtis Dukes: asset inventory (CIS Controls 1 and 2) is basic hygiene.",
           "key_terms": [
             {
@@ -732,6 +761,7 @@
           "original_url": "https://www.sans.org/newsletters/newsbites/xxviii-93",
           "author": "SANS editors",
           "summary": "CVE-2026-131524 (CVSS 10.0), a heap buffer overflow in the VPN web server, gives root or a crash from crafted HTTP requests. No workarounds; KEV deadline was 19 December.",
+          "in_simple_words": "",
           "details": "Use Cisco's configuration checker and update fast. Ullrich: security appliances are a common ransomware entry point. Neely: this belongs in your \"ring zero\" emergency patch group, and a high-availability pair lets you patch VPNs without an outage. Adrian Sanabria: products that keep appearing in KEV should be retired. William Hugh Murray: bundling VPN into a firewall adds complexity, and complexity is the enemy of security.",
           "key_terms": [
             {
@@ -752,6 +782,7 @@
           "original_url": "https://www.sans.org/newsletters/newsbites/xxviii-93",
           "author": "SANS editors",
           "summary": "An authentication bypass in vCenter's directory service (CVE-2026-123903, 9.8) was used to plant a rogue admin in 69 seconds and steal the SAML token-signing key. CVE-2023-20867 (VMware Tools) is now marked as used by ransomware.",
+          "in_simple_words": "",
           "details": "Broadcom patched it 24 November; after a public PoC an unpatched appliance in Japan was hit (HivePro). Patch, look for rogue accounts, rotate SSO signing keys and keep vCenter off untrusted networks. Ed Skoudis: stolen signing keys are serious even though forged tokens were not confirmed. Chuvakin: take vCenter off the internet and rotate STS signing keys. Sanabria: protect vCenter admin interfaces even internally.",
           "key_terms": [
             {
@@ -768,6 +799,7 @@
           "original_url": "https://www.sans.org/newsletters/newsbites/xxviii-93",
           "author": "SANS editors",
           "summary": "CVE-2026-145705 (7.5), an out-of-bounds read in Windows HTTP.sys, can leak secrets such as web.config. Exploited; KEV deadline 19 December.",
+          "in_simple_words": "",
           "details": "Neely: patch, reboot, check for IoCs, limit exposure. Curtis Dukes: automated patch pipelines are now essential because attackers use AI to turn patch diffs into exploits. Murray criticised publishing proof-of-concept exploits.",
           "key_terms": [
             {
@@ -788,6 +820,7 @@
           "original_url": "https://www.sans.org/newsletters/newsbites/xxviii-93",
           "author": "SANS editors",
           "summary": "PHP 8.2.37, 8.3.38, 8.4.29, 8.5.14 and 8.6.1 fix 15 flaws, five critical, including a use-after-free in mod_php from 2005 and memory corruption from 2003. Critical ones need non-default configs.",
+          "in_simple_words": "",
           "details": "Other criticals: SQL injection in the MySQL driver (CVE-2026-151070, 9.3), OPcache JIT (CVE-2026-150691) and OS command injection (CVE-2026-128988). Ullrich: avoid escape functions and use safe APIs (execve, prepared statements). John Pescatore and Curtis Dukes: AI-assisted code review belongs in QA and CI/CD.",
           "key_terms": [
             {
@@ -804,6 +837,7 @@
           "original_url": "https://www.sans.org/newsletters/newsbites/xxviii-93",
           "author": "SANS editors",
           "summary": "Oracle's December update covers 797 unique CVEs; the headline is Oracle24Shell (CVE-2026-127507, see BleepingComputer).",
+          "in_simple_words": "",
           "details": "Apply it, limit the database OS account's privileges, restrict port 1521, audit OS commands and check default credentials. Ed Skoudis: find reachable listeners and test mature software independently. Murray: Oracle appears to be using AI for bug discovery, which explains the volume.",
           "key_terms": [
             {
@@ -820,6 +854,7 @@
           "original_url": "https://www.sans.org/newsletters/newsbites/xxviii-93",
           "author": "SANS editors",
           "summary": "Germany's BSI took over the command server of Keenadu, malware pre-installed on cheap Android tablets, and since 16 December uses it to show users a 15-second warning to stop using the device.",
+          "in_simple_words": "",
           "details": "Kaspersky detected Keenadu on over 220,000 devices this year. Skoudis praised it but notes the warning does not remove the infection. Ullrich and Murray warn attackers may copy such pop-ups for phishing. Pescatore suggests a forced recall. Advice: replace affected devices, verify any instruction on BSI's own website.",
           "key_terms": [
             {
@@ -840,6 +875,7 @@
           "original_url": "https://www.sans.org/newsletters/newsbites/xxviii-93",
           "author": "SANS editors",
           "summary": "MetLife, Principal, Athene, Allstate and Liberty Mutual disclosed incidents, several through SEC 8-K filings on the same day.",
+          "in_simple_words": "",
           "details": "MetLife: an 18 November event on group benefits portals, systems down under a day. Principal: attack detected 2 December, customer access restored 15 December after nearly two weeks. Athene: unauthorised activity on 9 December, personal data likely accessed. Allstate: suspicious activity 18 November. Liberty Mutual: investigating a possible third-party breach after customers got emails from attackers. Sanabria says three 8-Ks in one day is unusual and expects more, given ARTEX.",
           "key_terms": [
             {
@@ -856,6 +892,7 @@
           "original_url": "https://www.sans.org/newsletters/newsbites/xxviii-93",
           "author": "SANS editors",
           "summary": "The UK ICO fined NHS Dumfries and Galloway £102,900 for a 2024 attack that took 4.7 TB on 474,741 people via valid credentials, no MFA and weak passwords.",
+          "in_simple_words": "",
           "details": "The ICO found weak password security (a five-character minimum, per The Register), no MFA, excessive privileges and poor monitoring, breaching UK GDPR Article 5(1)(f) (integrity and confidentiality) and Article 32(1)(b) (security of processing). Neely: implement fixes fully. Pescatore: the fine is small next to recovery costs. Dukes: it reflects a \"reasonable cybersecurity\" standard.",
           "key_terms": [
             {
@@ -876,6 +913,7 @@
           "original_url": "https://isc.sans.edu/",
           "author": "Johannes Ullrich",
           "summary": "Scans for exposed MCP servers and SSH logins using AI-tool usernames like \"claude\" and \"openclaw\"; Barracuda ESG patch details; iOS 27.3 leaking real IPs through iCloud Private Relay.",
+          "in_simple_words": "",
           "details": "Advice: do not expose MCP servers to the internet, use key-based SSH, avoid default usernames. Also covered: a diary on holiday incident response authority (who can make decisions when leaders are away), Oracle Communications Unified Assurance CVE-2026-78662 (10.0), and ESET's report on the NemesIIS Autohunt worm.",
           "key_terms": [
             {
@@ -902,6 +940,7 @@
           "original_url": "https://risky.biz/RB864/",
           "author": "Patrick Gray and James Wilson, with Mark El-Khoury",
           "summary": "The week's main show covers NemesIIS and ransomware, the ARTEX campaign against 81 U.S. government servers, AI hacking models, and a long list of breaches and edge-device bugs.",
+          "in_simple_words": "",
           "details": "Main threads IIS: NemesIIS exploited within hours, several ransomware gangs using it, plus an emergency patch for a second IIS zero-day. AI offence: Tracebit's experiment using retro video game lures to distract AI hacking agents (a deception idea: give the bot something shiny to waste time on); UK tests finding a Chinese open-weight model matches Anthropic's Mythos at hacking; OpenAI research on \"dynamic weird machine programming\". Policy: a Trump national security memorandum on AI and cybersecurity; the TRACE Act proposing identity checks for some foreign AI model downloads; pushes to add the Stop CSAM Act to the defence bill; efforts to extend CISA 2015 and renew FISA Section 702; Australia's PM urging human control of AI. Breaches: Principal locking millions out of retirement accounts, a reported U.S. Cyber Command breach, GitHub saying 4,300 internal repos were breached in May, PostHog chaining several bugs, a Ryanair payment provider breach (500,000 passengers), AI-linked attacks on state unemployment systems, Yotpo, state health insurance marketplaces offline, MetLife, passport data of world leaders exposed through border system flaws, and a Deloitte U.S. payroll breach. Bugs: SAP, Ivanti ITSM, Fortinet FortiManager, an exposed ransomware server listing 238 hacked FortiGates, Palo Alto PAN-OS, F5 BIG-IP. Wins: Operation Dystopia disrupted about 300 Akira ransomware servers and domains; a Kazu ransomware arrest in Morocco; DOJ charges tied to Burma scam compounds. Sponsor Push Security (Jon Cave) discussed which phishing kits get past defences most.",
           "key_terms": [
             {
@@ -926,6 +965,7 @@
           "original_url": "https://risky.biz/RBNEWS648/",
           "author": "Catalin Cimpanu and Claire Aird",
           "summary": "Four items: a keyboard security issue that could lead to compromise, a Dutch STI testing service offline after a hack, Google's Gemini Titanium cyber model, and Candiru using AI-assisted coding to build a WeChat exploit.",
+          "in_simple_words": "",
           "details": "The episode page gives only these headlines. Context: Candiru is an Israeli spyware vendor sanctioned by the U.S. in 2021, so AI speeding up its exploit work matters for civil society targets. A sexual health testing service is a high-sensitivity breach (special category health data under GDPR). Earlier this week, Risky Bulletin 647 covered fresh EU and UK cyber sanctions.",
           "key_terms": [
             {
@@ -1100,6 +1140,7 @@
           "original_url": "https://csrc.nist.gov/News/2026/nist-publishes-ir-8624",
           "author": "NIST",
           "summary": "A report on a June 2026 workshop about hardware CPE and CVSS updates.",
+          "in_simple_words": "",
           "details": "CPE (Common Platform Enumeration) is the naming scheme that ties a vulnerability to the exact products it affects. Hardware is poorly covered today, which is why firmware and chip bugs are hard to match to your inventory. The workshop discussed improving hardware naming and CVSS scoring for hardware flaws.",
           "key_terms": [
             {
@@ -1116,6 +1157,7 @@
           "original_url": "https://csrc.nist.gov/News/2026/nist-ir-8605-ipd-series-released-for-comments",
           "author": "NIST",
           "summary": "First two volumes of IR 8605, control overlays for SI systems, open for comment until 12 February 2027.",
+          "in_simple_words": "",
           "details": "An overlay is a tailored set of security controls (usually from SP 800-53) for a particular kind of system. NIST's related IR 8621 (2 November) covers managing super intelligence incidents, so SI here refers to highly capable AI systems. This is NIST beginning to define what \"secure operation\" of frontier AI looks like in control language auditors understand.",
           "key_terms": [
             {
@@ -1136,6 +1178,7 @@
           "original_url": "https://csrc.nist.gov/News/2026/nist-releases-sp-800-38ar1-ipd-for-comments",
           "author": "NIST",
           "summary": "The revision limits approved use of ECB mode to cases other NIST standards allow, and folds in the CBC ciphertext stealing addendum.",
+          "in_simple_words": "",
           "details": "ECB (Electronic Codebook) encrypts each block independently, so identical plaintext blocks give identical ciphertext and patterns leak (the famous \"ECB penguin\"). NIST is formally fencing it off. CBC ciphertext stealing is a way to handle data that is not a whole number of blocks.",
           "key_terms": [
             {
@@ -1152,6 +1195,7 @@
           "original_url": "https://csrc.nist.gov/News/2026/NIST-Privacy-Framework-1-1",
           "author": "NIST",
           "summary": "Version 1.1 of the Privacy Framework published as white paper CSWP 40.",
+          "in_simple_words": "",
           "details": "The Privacy Framework is the privacy twin of the CSF: functions (Identify-P, Govern-P, Control-P, Communicate-P, Protect-P) and outcomes that help an organisation manage privacy risk. Version 1.1 aligns it with CSF 2.0, so the two can be used together.",
           "key_terms": [
             {
@@ -1168,6 +1212,7 @@
           "original_url": "https://csrc.nist.gov/News/2026/csf-2-0-semiconductor-manufacturing-profile",
           "author": "NIST",
           "summary": "Second public draft open for comment until 4 March 2027.",
+          "in_simple_words": "",
           "details": "A CSF community profile tailors the framework's outcomes to one sector's priorities, here chip fabs, where downtime and intellectual property theft dominate.",
           "key_terms": [
             {
@@ -1184,6 +1229,7 @@
           "original_url": "https://csrc.nist.gov/news",
           "author": "NIST",
           "summary": "TLS guidelines to be revised, an adversarial machine learning taxonomy draft, and IR 8547 on moving to post-quantum standards.",
+          "in_simple_words": "",
           "details": "19 Nov: NIST will revise SP 800-52 Rev. 2, its TLS configuration guide. 16 Nov: IR 8616 on a machine-readable spec for ANSI/NIST-ITL 1-2025 (biometric data exchange). 9 Nov: draft Adversarial Machine Learning taxonomy 2026 (comments closed 18 Dec). 4 Nov: SP 800-108r1 key derivation revision planned. 2 Nov: CSWP 50 small business guide for one-person firms, replacing IR 7621; IR 8621 on super intelligence incidents. 27 Oct: IR 8547, the plan for transitioning to post-quantum cryptography standards. 22 Oct: SP 800-221r1 draft on ICT risk in enterprise risk portfolios. 21 Oct: SP 800-100r1 draft security handbook aligned to CSF 2.0.",
           "key_terms": [
             {
@@ -1210,6 +1256,7 @@
           "original_url": "https://www.enisa.europa.eu/news/joint-statement-on-cyber-incidents-in-refrigeration-systems-across-the-eu",
           "author": "ENISA and partners",
           "summary": "Commercial refrigeration systems in several member states have been hit by cyber incidents since 11 October 2026.",
+          "in_simple_words": "",
           "details": "Refrigeration controllers in supermarkets, food logistics and pharma cold chains are often internet-connected OT devices with default passwords. Spoilage and safety risks make them a real target.",
           "key_terms": [
             {
@@ -1226,6 +1273,7 @@
           "original_url": "https://www.enisa.europa.eu/publications/enisa-technical-advisory-for-software-bill-of-materials",
           "author": "ENISA",
           "summary": "Practical guidance on adopting SBOMs, mainly for small and medium firms.",
+          "in_simple_words": "",
           "details": "An SBOM is an ingredients list for software. The CRA will require manufacturers to identify components and handle their vulnerabilities, which in practice means producing SBOMs. This advisory is the how-to.",
           "key_terms": [
             {
@@ -1242,6 +1290,7 @@
           "original_url": "https://www.enisa.europa.eu/news/joint-statement-on-critical-php-vulnerabilities",
           "author": "ENISA and EU bodies",
           "summary": "EU bodies urged immediate action on two critical PHP flaws (CERT-In called them PHP2Shell). PHP had another big security release this week.",
+          "in_simple_words": "",
           "details": "Joint statements are rare and signal coordinated EU concern. See SANS story 5 for this month's PHP fixes.",
           "key_terms": [],
           "people_or_groups": "ENISA, EU CSIRTs network.",
@@ -1253,6 +1302,7 @@
           "original_url": "https://www.enisa.europa.eu/publications/enisa-threat-landscape-2026",
           "author": "ENISA",
           "summary": "Annual threat report covering incidents from 1 January to 31 December 2025, finding that dependencies widen the attack surface.",
+          "in_simple_words": "",
           "details": "The theme, dependencies, matches this week's news exactly: SerDia updates, WordPress widget providers, acquired subsidiaries and shared MSPs.",
           "key_terms": [],
           "people_or_groups": "ENISA.",
@@ -1264,6 +1314,7 @@
           "original_url": "https://www.enisa.europa.eu/news/the-cra-single-reporting-platform-is-launched",
           "author": "ENISA",
           "summary": "Initial operating capability of the platform manufacturers will use to report exploited vulnerabilities and severe incidents under the Cyber Resilience Act.",
+          "in_simple_words": "",
           "details": "Under the CRA, manufacturers of products with digital elements must report actively exploited vulnerabilities and severe incidents (from September 2026: early warning within 24 hours). ENISA also held \"Product Cybersecurity: Making CRA a Reality\" on 11 December.",
           "key_terms": [
             {
@@ -1290,6 +1341,7 @@
           "original_url": "https://iapp.org/news/a/notes-from-the-iapp-canada-new-lawful-access-act-sparks-concerns-over-rejected-safeguards",
           "author": "Kris Klein (opinion)",
           "summary": "Canada's Bill C-22, the Lawful Access Act 2026, became law on 16 December after the Senate dropped its proposed safeguards.",
+          "in_simple_words": "",
           "details": "Police get a new court order for subscriber information at a lower evidence standard; police and CSIS can, without a warrant, make a provider confirm whether someone is a customer. A companion law lets the Public Safety Minister, with the Intelligence Commissioner's approval, order \"electronic service providers\" (broader than telecoms) to build interception capability, and require up to six months of metadata retention, which could include cell tower data. Rejected: annual reporting, an encryption clarification, and per-obligation proportionality findings. Klein expects a Charter challenge in 2027 and notes VPN provider Windscribe left Canada rather than keep logs.",
           "key_terms": [
             {
@@ -1314,6 +1366,7 @@
           "original_url": "https://iapp.org/news/a/us-house-democrats-unveil-ai-bill-of-rights-for-120th-congress",
           "author": "Alex LaCasse",
           "summary": "A 10-point framework (not law) covering frontier model review, deepfakes, surveillance pricing, automated decision notices and children's AI use.",
+          "in_simple_words": "",
           "details": "Drafted by Reps. Ted Lieu, Josh Gottheimer and Valerie Foushee and announced by Speaker-designate Hakeem Jeffries, who says the House will vote on a resolution early in the session. It calls for a mandatory, time-bound review of frontier models before deployment, independent testing and audits, disclosure of serious security incidents, AI systems that can be switched off, and notice when automated decisions affect jobs, housing, credit, education or healthcare. Rep. Frank Pallone plans a hearing with frontier AI CEOs. OpenAI's Chris Lehane supports the direction; a trade lobbyist called it a political platform.",
           "key_terms": [
             {
@@ -1334,6 +1387,7 @@
           "original_url": "https://iapp.org/news/a/notes-from-the-asia-pacific-region-key-developments-of-2026-looking-toward-2027",
           "author": "Charmian Aw (opinion)",
           "summary": "A year-end tour of Asia-Pacific privacy and AI law, including India's DPDP Rules with full obligations around May 2027.",
+          "in_simple_words": "",
           "details": "India: the Digital Personal Data Protection Rules were notified in November 2025, with full obligations expected around May 2027. South Korea: the AI Basic Act took effect in January 2026, with duties for high-impact and generative AI; fines up to about USD 96 million. Hong Kong: a critical infrastructure security ordinance from January 2026; privacy law reform expected 2027. Vietnam: a Personal Data Protection Law from January 2026 with revenue-based fines. Indonesia: PDP Law fully effective since October 2024, regulator not yet in place. Thailand: fines started; draft AI law. Singapore: an agentic AI framework. Outlook: agentic AI liability, children's privacy, cross-border transfers and \"demonstrable compliance\".",
           "key_terms": [
             {
@@ -1354,6 +1408,7 @@
           "original_url": "https://iapp.org/news/a/notes-from-the-iapp-canada-did-the-security-standard-just-change",
           "author": "David Fewer (opinion)",
           "summary": "After AI-driven cryptography findings, does \"reasonable security\" under privacy law now require a post-quantum plan? The author says: not panic, but a documented plan.",
+          "in_simple_words": "",
           "details": "Nine tech companies including Anthropic, Google, Microsoft and OpenAI called for a faster PQC move. U.S. agencies said there is no \"immediate and widespread threat\", and the UK NCSC kept its advice. Canada targets high-priority federal systems by 2031. Legal points: PIPEDA requires safeguards matched to sensitivity and guidance says keep pace with technology; Bill C-36 would raise penalties to CAD 10 million or 3% of global revenue; unlike GDPR Article 32, its s.56 does not explicitly require considering \"state of the art\" or regular testing; certification may shield from penalties but can lag new threats. Tucci v. Peoples Trust (2020 BCCA 246) confirms negligence claims can run alongside PIPEDA.",
           "key_terms": [
             {
@@ -1384,6 +1439,7 @@
           "original_url": "https://www.cert-in.org.in/s2cMainServlet?pageid=PUBVLNOTES02&VLCODE=CIAD-2026-0066",
           "author": "CERT-In",
           "summary": "Critical. Oracle's December Critical Patch Update affects Database Server, E-Business Suite, Fusion Middleware, PeopleSoft, JD Edwards, Siebel, Solaris, VirtualBox and more.",
+          "in_simple_words": "",
           "details": "Some flaws can be exploited remotely without authentication, leading to code execution, data theft or modification, or denial of service. Fix: apply Oracle's updates and move off unsupported versions. The headline flaw is Oracle24Shell (see BleepingComputer). Indian banks and government departments run large Oracle estates, which is why CERT-In rates this Critical.",
           "key_terms": [],
           "people_or_groups": "CERT-In, Oracle.",
@@ -1395,6 +1451,7 @@
           "original_url": "https://www.cert-in.org.in/s2cMainServlet?pageid=PUBVLNOTES02&VLCODE=CIAD-2026-0065",
           "author": "CERT-In",
           "summary": "Critical. About 70 CVEs across about 40 SAP products, including NetWeaver ABAP, HANA, Commerce Cloud, BTP Kyma API Gateway and BusinessObjects.",
+          "in_simple_words": "",
           "details": "Flaw types: missing authorization, improper certificate validation, memory corruption, server-side template injection, code injection, SSRF, XSS, open redirect, DLL hijacking and information disclosure. One SAP NetWeaver authentication bypass (CVE-2026-120017) is already on CISA KEV. Fix: apply SAP's December security notes.",
           "key_terms": [
             {
@@ -1411,6 +1468,7 @@
           "original_url": "https://www.cert-in.org.in/s2cMainServlet?pageid=PUBADVLIST02&year=2026",
           "author": "CERT-In",
           "summary": "December Patch Tuesday, which Krebs says fixed over 1,300 flaws and which included NemesIIS.",
+          "in_simple_words": "",
           "details": "See the Krebs and BleepingComputer pages for detail.",
           "key_terms": [],
           "people_or_groups": "CERT-In, Microsoft.",
@@ -1422,6 +1480,7 @@
           "original_url": "https://www.cert-in.org.in/s2cMainServlet?pageid=PUBVLNOTES02&VLCODE=CIAD-2026-0063",
           "author": "CERT-In",
           "summary": "Critical. India's national PQC playbook: inventory cryptography, prioritise public-facing systems, move to TLS 1.3 with hybrid post-quantum key exchange, and follow a four-phase plan.",
+          "in_simple_words": "",
           "details": "For everyone: inventory algorithms, certificates, keys and protocols; find RSA, Diffie-Hellman and ECC use; assess exposure to long-term interception; set time-bound plans; build crypto agility; work with vendors; test hybrid set-ups first. For website operators, hosts and CAs: move certificate chains off ECDSA P-256 to P-384 or higher, upgrade to TLS 1.3 with the hybrid group X25519MLKEM768, automate certificates with ACME, and watch Merkle Tree Certificates. Four phases: immediate (portals, public APIs, VPNs, regulated or long-retention data), near term (internal PKI, code and firmware signing, HSM and KMS roots, e-signing), mid term (service mTLS, databases, SSO tokens, B2B links), long term (legacy, OT and IoT). Algorithms: ML-KEM-1024, ML-DSA-87, LMS or XMSS for firmware signing, AES-256, SHA-384 or SHA-512, run alongside classical algorithms during transition.",
           "key_terms": [
             {
@@ -1446,6 +1505,7 @@
           "original_url": "https://www.cert-in.org.in/s2cMainServlet?pageid=PUBVLNOTES02&VLCODE=CIAD-2026-0062",
           "author": "CERT-In",
           "summary": "Attackers change vendor or beneficiary records and let legitimate payment processes pay them, while agentic AI frameworks automate the intrusion.",
+          "in_simple_words": "",
           "details": "Targets include providers handling government-linked payments and payout platforms. Agentic frameworks automate reconnaissance, build exploits from software updates, run parallel tasks and adapt when blocked. Recommendations: limit provider privilege over payment records; verify beneficiary changes independently (call back on a known number); separate client environments; monitor record changes alongside privileged activity. Report incidents to CERT-In within six hours; report fraud at cybercrime.gov.in or helpline 1930.",
           "key_terms": [
             {
@@ -1466,6 +1526,7 @@
           "original_url": "https://www.cert-in.org.in/s2cMainServlet?pageid=PUBADVLIST02&year=2026",
           "author": "CERT-In",
           "summary": "CIAD-2026-0061 Oracle Java SE and GraalVM RCE (18 Nov); CIAD-2026-0060 The Gentlemen ransomware (13 Nov); CIAD-2026-0059 Microsoft (12 Nov); CIAD-2026-0058 AI-driven attacks on banking and financial entities by \"CRAFTY FALCON\" (4 Nov).",
+          "in_simple_words": "",
           "details": "Also notable from October: CIAD-2026-0053 on the compromise of LiteLLM PyPI packages and Docker images (23 Oct), the supply chain incident that preceded this week's LiteLLM flaws on The Hacker News page.",
           "key_terms": [],
           "people_or_groups": "CERT-In.",
@@ -1487,6 +1548,7 @@
           "original_url": "https://krebsonsecurity.com/2026/12/ai-attack-tools-are-making-margin-calls-on-tech-debt/",
           "author": "Brian Krebs",
           "summary": "ARTEX, an AI autonomous pentest tool released on GitHub in July and pulled in October, now lives on in dozens of copies. It wins by chaining known weaknesses, not zero-days, and it is behind much of this month's breach wave.",
+          "in_simple_words": "",
           "details": "How ARTEX works An unskilled operator connects it to accounts with large language model providers (China-based models with weaker guardrails are favoured), types a goal in plain language, and the tool launches several AI agents that probe the target and its suppliers: exploiting unpatched systems, password spraying, scanning employees' public code commits for leaked API keys, then chaining small misconfigurations into admin control. The FBI (IC3 PSA261205) says it is especially good at finding forgotten systems: partner portals, mobile backends, legacy services and other business units' apps. Copies include CyberStrikeAI and Cairn. Evidence Infrawatch: 81 U.S. government servers web-shelled in under 13 hours, 24 hours after Microsoft's NemesIIS patch. Censys: nearly 1.5 million exposed Microsoft servers, with only a low single-digit percentage patched the day after. Huntress: one agent ran 270+ commands in under an hour. Hunt Intelligence (Chris Ueland) estimates 5 to 10% of targets are breached and tracked about 12,000 ARTEX IPs in 30 days. Snorre Fagerland (NorForge) found open Cairn panels where agents shared findings on a \"blackboard\". Voices Patrick Gray (Risky Business): many assumed attacks at this scale would need an army of humans. Chris Krebs (former CISA director): criminal and state actors now share the same tooling. The White House NSPM-19 (11 Dec) calls for removing internet exposure that is not operationally necessary.",
           "key_terms": [
             {
@@ -1511,6 +1573,7 @@
           "original_url": "https://krebsonsecurity.com/2026/12/sanctioned-exchange-cryptomus-rebrands-embraces-botnet-model/",
           "author": "Brian Krebs",
           "summary": "The UK-sanctioned crypto payment processor Cryptomus (later Heleket) is becoming \"Enigmoss\", with infrastructure built to switch brands and domains automatically when seized.",
+          "in_simple_words": "",
           "details": "History: Xeltox Enterprises, Certa Payments, Cryptomus, Heleket (2025), now Enigmoss. Canada fined Xeltox/Cryptomus a record CAD 176 million in October 2025 for anti-money-laundering failures, including Iran-linked payments and unreported suspicious transactions tied to ransomware and darknet markets. TRM Labs counted over USD 7 billion processed since 2022. The UK sanctioned it on 8 October 2026 for payments benefiting the Russian state. The botnet-style trick: dozens of payment domains registered in bursts, new \"Enigmoss Project API v4\" SDKs on GitHub, npm, PyPI and Packagist, and a fallback domain (tavrion.org) so that if a payment domain is seized, merchant servers automatically fetch a new one and change the checkout brand. Investigator Richard Sanders, who mapped it with small test payments, got an OFAC subpoena and was denied a licence to keep testing.",
           "key_terms": [
             {
@@ -1535,6 +1598,7 @@
           "original_url": "https://krebsonsecurity.com/2026/12/microsoft-patches-1300-flaws-warns-of-exchange-zero-day/",
           "author": "Brian Krebs",
           "summary": "December Patch Tuesday fixed over 1,300 vulnerabilities, Microsoft's second-largest ever, and warned of an unpatched Outlook Web Access bug under attack.",
+          "in_simple_words": "",
           "details": "This is the release that contained the NemesIIS fix. The volume reflects AI-assisted bug discovery on the defenders' side, which also means more patch diffs for attackers to reverse.",
           "key_terms": [
             {
@@ -1551,6 +1615,7 @@
           "original_url": "https://krebsonsecurity.com/2026/12/lawmakers-probe-data-security-at-id-verification-firms/",
           "author": "Brian Krebs",
           "summary": "After the IDScan.net breach exposed scans of over 153 million driver's licences, members of Congress are questioning ID verification vendors.",
+          "in_simple_words": "",
           "details": "A study found many vendors do not disclose how they handle and retain ID images. Age verification laws are pushing more ID scans into more hands.",
           "key_terms": [
             {
@@ -1567,6 +1632,7 @@
           "original_url": "https://krebsonsecurity.com/2026/11/cto-of-ransomwarehelp-indicted-for-wire-fraud/",
           "author": "Brian Krebs",
           "summary": "A Florida firm that claimed to recover ransomware-locked data allegedly just paid the attackers for keys and marked up the price. Its co-founder was charged after an FBI sting.",
+          "in_simple_words": "",
           "details": "A reminder that some \"data recovery\" firms are secret ransom negotiators.",
           "key_terms": [],
           "people_or_groups": "FBI, RansomwareHelp.",
@@ -1588,6 +1654,7 @@
           "original_url": "https://darknetdiaries.com/episode/184/",
           "author": "Jack Rhysider",
           "summary": "A 35-minute holiday special: the office is empty, but someone is still inside the company's servers, and a sysadmin stays late to find them.",
+          "in_simple_words": "",
           "details": "Tagged incident response. The episode page gives only the description and Jack's festive intro noting that the internet does not take holidays. It fits the week: the SANS Internet Storm Center ran a diary on holiday incident response authority, and attackers deliberately time intrusions for when staff are away. Sponsors: Incogni and Maze.",
           "key_terms": [
             {

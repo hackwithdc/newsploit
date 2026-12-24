@@ -1,12 +1,12 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8"><script>try{document.documentElement.dataset.theme=localStorage.getItem("np-theme")||"neon"}catch(e){document.documentElement.dataset.theme="neon"}</script>
+<meta charset="utf-8"><script>try{var t=localStorage.getItem("np-theme");document.documentElement.dataset.theme=["paper","briefing","broadsheet","desk"].indexOf(t)<0?"paper":t}catch(e){document.documentElement.dataset.theme="paper"}</script>
 <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>newsploit daily edition</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
 <meta name="theme-color" content="#07060f">
 <meta name="description" content="newsploit: the day's cyber security news from 13 trusted sources, explained. Exploited vulnerabilities, breaches, and the GRC lesson behind each news item.">
 <style>
@@ -167,8 +167,8 @@ footer{border-top:1px solid var(--line);padding-block:24px 40px;font-size:13px;l
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 @media(max-width:700px){.mast .tag .x{display:none}.tl ol{grid-template-columns:minmax(0,1fr);gap:2px}.tl li{display:block;margin-bottom:10px}.tl b{display:block}.brand i{display:none}.sitenav{gap:0 16px}}
 </style>
-<link rel="stylesheet" href="../../assets/hack.css">
-<script src="../../assets/sources.js"></script>
+<link rel="stylesheet" href="../../assets/hack.css?v=7c473531">
+<script src="../../assets/sources.js?v=7c473531"></script><script src="../../assets/whoswho.js?v=7c473531"></script>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
 <body>
@@ -176,13 +176,13 @@ footer{border-top:1px solid var(--line);padding-block:24px 40px;font-size:13px;l
  <div class="wrap">
   <div class="bar">
    <a class="brand" href="../../index.html" aria-label="newsploit home"><svg class="logo" width="30" height="30" viewBox="0 0 32 32" aria-hidden="true"><defs><linearGradient id="npg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" style="stop-color:var(--hot)"/><stop offset="1" style="stop-color:var(--blue)"/></linearGradient></defs><path class="lg-shield" d="M16 3.5 26 7.3v7.4c0 6.4-4.2 11.5-10 13.6-5.8-2.1-10-7.2-10-13.6V7.3z" fill="none" stroke="url(#npg)" stroke-width="2.2" stroke-linejoin="round"/><path class="lg-crack" d="M20.6 5.2l-1.5 2.9 2.1 1.3-1.3 2.4" fill="none" style="stroke:var(--blue)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path class="lg-chev" d="M10.8 12.6l3.8 3.3-3.8 3.3" fill="none" style="stroke:var(--hot)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path class="lg-cur" d="M16.4 20.2h4.8" style="stroke:var(--blue)" stroke-width="2.2" stroke-linecap="round"/></svg><b>news<span>ploit</span></b><i>DAILY BRIEF · 2026-12-21</i></a>
-   <nav class="sitenav" aria-label="Site"><a href="../../index.html" aria-current="page">Home</a><a href="../../archive.html">Archive</a><a href="../../method.html">How we work</a><a href="../../about.html">About</a><a class="cta" href="../../subscribe.html">Subscribe free</a></nav>
+   <nav class="sitenav" aria-label="Site"><a href="../../index.html" aria-current="page">Home</a><a href="../../start.html">Start here</a><a href="../../archive.html">Archive</a><a href="../../method.html">How we work</a><a href="../../about.html">About</a><a class="cta" href="../../subscribe.html">Subscribe free</a></nav>
   </div>
   <p class="tag">Monday, 21 December 2026 · 13 sources read<span class="x"> · Every news item explained: the attack, the terms, the people and the compliance lesson.</span></p>
  </div>
 </header>
 <div class="shell"><aside class="snav" id="snav" aria-label="Sections"><div class="snav-in">
-<div class="snav-hd"><span class="mono">// sections</span><button class="snav-col" type="button" aria-label="Collapse sidebar" title="Collapse sidebar">«</button><button class="snav-x" type="button" aria-label="Close sections">×</button></div>
+<div class="snav-hd"><span class="mono">Sections</span><button class="snav-col" type="button" aria-label="Collapse sidebar" title="Collapse sidebar">«</button><button class="snav-x" type="button" aria-label="Close sections">×</button></div>
 <label class="snav-q"><span aria-hidden="true">⌕</span><input type="search" placeholder="Filter sources…" aria-label="Filter sources"></label>
 <nav id="nav"></nav>
 <div class="snav-ft"><div class="snav-prog"><i></i></div><span class="snav-pt"></span></div>
@@ -230,6 +230,7 @@ const mins=s=>Math.max(1,Math.round((s.st.reduce((a,x)=>a+words(x),0)+wc(s.intro
 const real=S.flatMap(s=>s.st).filter(x=>!ROUND.test(x.t)),cnt=k=>real.filter(x=>(pri(x)||[])[0]===k).length;
 const nNew=real.filter(x=>(fresh(x)||[])[0]==="new").length,KEV=S.find(s=>s.kevt&&s.kevt.length);
 const pickTop=n=>{const hot=real.filter(x=>(pri(x)||[])[0]==="must"&&(fresh(x)||[])[0]==="new"),pool=hot.length>=3?hot:real.filter(x=>(pri(x)||[])[0]==="must"),by={};pool.forEach(x=>(by[x.sid]=by[x.sid]||[]).push(x));const out=[];while(out.length<n&&Object.values(by).some(a=>a.length))for(const k in by)if(by[k].length&&out.length<n)out.push(by[k].shift());return out};
+const byDate=[...real].sort((a,b)=>(ageOf(a)??99)-(ageOf(b)??99)||((pri(a)||[])[0]==='must'?-1:0)-((pri(b)||[])[0]==='must'?-1:0));
 const sname=id=>{const s=S.find(z=>z.id===id);return s?(s.short||s.name):id};
 const META=Object.fromEntries((window.NP_SOURCES||[]).map(m=>[m.id,m]));
 const ROOT="../../";
@@ -299,39 +300,42 @@ const kevInit=()=>{const root=main.querySelector(".kv");if(!root)return;const gr
  root.querySelector("select").dispatchEvent(new Event("change"));apply()};
 
 const front=`<section class="view" id="v-front"><div class="band"><div class="wrap">
-<div class="stats">
- <div><strong>${cnt("must")}</strong><span>must-know news</span></div>
- <div><strong>${nNew}</strong><span>new in the last 3 days</span></div>
- <div><strong>${KEV?KEV.kevt.length:0}</strong><span>exploited CVEs listed by CISA</span></div>
- <div><strong>${S.length}</strong><span>sources read · ${real.length} news items</span></div>
-</div>
-<div class="lead">
- <div>
-  <p class="chips"><span class="chip hot">Top news</span><span class="chip">${esc(F.kicker.replace(/^Lead story,?\s*/i,""))}</span></p>
-  <h2 data-type>${esc(F.headline)}</h2>
+<div class="ticker" aria-label="Latest headlines"><div class="in"><b>LATEST</b><div class="tr"><div class="tk">${[0,1].map(k=>byDate.slice(0,10).map(x=>`<a href="#${x.sid}" data-go="${x.sid}-${x.ix}"${k?' tabindex="-1" aria-hidden="true"':""}><em>${esc(sname(x.sid))}</em>${esc(x.t)}</a>`).join("")).join("")}</div></div></div></div>
+<div class="sect" id="mapsect"><div class="hd"><h3>Read the news by country</h3><span class="mono" style="font-size:12px;color:var(--soft)">Tap a country to see what happened there, in simple words</span></div>
+<div class="mapbox panel"><div class="map" id="map"><p class="maploading">Loading map…</p></div><aside class="mapside" id="mapside"></aside></div>
+<p class="key">Built from the news text: a country lights up when a news item names it or its people. It is a map of today's reporting, not a live attack feed.</p></div>
+<div class="nr-top">
+ <div class="nr-lead">
+  <span class="kick">${esc(F.kicker)}</span>
+  <h2>${esc(F.headline)}</h2>
   <p class="dek">${esc(F.dek)}</p>
-  ${F.read_on&&F.read_on.length?`<p class="on">Read it on ${F.read_on.map(id=>S.find(z=>z.id===id)?`<a href="#${id}">${esc(sname(id))}</a>`:"").filter(Boolean).join(", ")}</p>`:""}
-  ${F.timeline?`<div class="tl panel" aria-label="${esc(F.timeline.label||F.timeline.title)}">
+  ${F.simple?`<div class="simple"><b>In simple words</b><p>${esc(F.simple)}</p></div>`:""}
+  <p class="on">${esc(D.day)} · ${real.length} news items from ${S.length} sources${F.read_on&&F.read_on.length?` · Read it on ${F.read_on.map(id=>S.find(z=>z.id===id)?`<a href="#${id}">${esc(sname(id))}</a>`:"").filter(Boolean).join(", ")}`:""}</p>
+  ${F.timeline?`<div class="tl" aria-label="${esc(F.timeline.label||F.timeline.title)}">
    <p class="label">${esc(F.timeline.title)}</p>
    <ol>${F.timeline.items.map(([a,b])=>`<li><b>${esc(a)}</b><span>${esc(b)}</span></li>`).join("")}</ol>
    ${F.timeline.sources?`<p class="src">Sources: ${esc(F.timeline.sources)}</p>`:""}
   </div>`:""}
+  <div class="todo" aria-labelledby="todo-h">
+   <h3 id="todo-h" style="border:0;padding:0;margin-bottom:6px">Do this today</h3>
+   <p class="help">Steps for anyone who runs or defends systems. Ticks stay in this browser.</p>
+   <ol>${F.todo.map(([a,b,refs],i)=>`<li><label><input type="checkbox" data-k="${i}"><div><b>${esc(a)}</b><span>${esc(b)}</span></div></label>${todoLinks(refs)}</li>`).join("")}</ol>
+   <p class="done"><span class="dn">0</span> of ${F.todo.length} done</p>
+  </div>
  </div>
- <aside class="todo panel" aria-labelledby="todo-h">
-  <p class="label hot" id="todo-h">Action checklist</p>
-  <p class="help">Practical steps for anyone who runs or defends systems, taken from today's news. Tap a link under a step to read the news behind it. Tick each one off as you go. Your ticks stay in this browser only.</p>
-  <ol>${F.todo.map(([a,b,refs],i)=>`<li><label><input type="checkbox" data-k="${i}"><div><b>${esc(a)}</b><span>${esc(b)}</span></div></label>${todoLinks(refs)}</li>`).join("")}</ol>
-  <p class="done"><span class="dn">0</span> of ${F.todo.length} done</p>
+ <aside class="nr-rail">
+  <h3>Must know</h3>
+  <ol>${pickTop(5).map(x=>`<li><a href="#${x.sid}" data-go="${x.sid}-${x.ix}"><span><b>${esc(x.t)}</b><small>${esc(sname(x.sid))} · ${esc(x.d)}</small></span></a></li>`).join("")}</ol>
+  ${KEV?`<div class="nr-kev"><h3>Patch first · CISA KEV</h3>${(()=>{const R=kevRows(KEV).sort((a,b)=>(a.dt||9e15)-(b.dt||9e15));const up=R.filter(r=>r.days!=null&&r.days>=0),late=R.filter(r=>r.days!=null&&r.days<0);return [...up.slice(0,3),...late.slice(-2)].map(r=>`<a href="#${KEV.id}"><span>${esc(r.prod)}</span><em class="${r.days<0?"late":""}">${r.days<0?"Past due":r.days===0?"Due today":"Due in "+r.days+"d"}</em></a>`).join("")})()}<p>Flaws the U.S. government confirms are being exploited. <a href="#${KEV.id}">See all ${KEV.kevt.length}</a></p></div>`:""}
  </aside>
 </div>
-<div class="sect" id="mapsect"><div class="hd"><h3>Where today's news hit</h3><span class="mono" style="font-size:12px;color:var(--soft)">Countries named in today's news · tap one to see the news</span></div>
-<div class="mapbox panel"><div class="map" id="map"><p class="maploading">Loading map…</p></div><aside class="mapside" id="mapside"></aside></div>
-<p class="key">Built from the news text: a country lights up when a news item names it or its people. It is a map of today's reporting, not a live attack feed.</p></div>
-<div class="sect"><div class="hd"><h3>Must know</h3><span class="mono" style="font-size:12px;color:var(--soft)">Exploited, breached or under attack</span></div>
-<div class="cards">${pickTop(6).map(x=>`<a class="card panel" href="#${x.sid}" data-go="${x.sid}-${x.ix}">${tags(x)}<h4>${esc(x.t)}</h4><p>${esc(x.sum)}</p><span class="src">${esc(sname(x.sid))} · ${esc(x.d)}</span></a>`).join("")}</div></div>
+<div class="nr-sh"><h3>Latest news</h3><div class="nr-filt" role="group" aria-label="Show"><button type="button" data-nf="all" aria-pressed="true">All</button><button type="button" data-nf="must" aria-pressed="false">Must know</button><button type="button" data-nf="new" aria-pressed="false">New</button></div></div>
+<div class="nr-grid">${byDate.map((x,i)=>{const p=pri(x),f=fresh(x),m=META[x.sid]||{};return `<a class="nr-card" href="#${x.sid}" data-go="${x.sid}-${x.ix}" data-p="${p?p[0]:""}" data-f="${f?f[0]:""}" style="--c:${m.color||"var(--hot)"}"${i>=12?" hidden data-more":""}><span class="src">${esc(sname(x.sid))}</span><h4>${esc(x.t)}</h4><p>${esc(x.sum)}</p><span class="m">${p&&p[0]==="must"?`<span class="tg must">Must know</span>`:""}<span>${esc(x.d)}</span><span>· ${Math.max(1,Math.round(words(x)/230))} min read</span></span></a>`}).join("")}</div>
+<button class="btn nr-more" type="button">Show all ${real.length} news items</button>
 ${KEV?`<div class="sect"><div class="hd"><h3>Exploited in the wild · CISA KEV</h3><a href="#${KEV.id}">See all ${KEV.kevt.length} entries, explained ▸</a></div>
 <p class="key" style="margin:0 0 14px">Flaws the US government has confirmed attackers are using right now. If you run one of these products, patch it first.</p>
 <div class="kv-grid kv-home">${kevRows(KEV).sort((a,b)=>(a.dt||9e15)-(b.dt||9e15)).filter(r=>r.days==null||r.days>=0).slice(0,3).map(kevCard).join("")}</div></div>`:""}
+
 <div class="sect"><div class="hd"><h3>Read by source</h3><span class="mono" style="font-size:12px;color:var(--soft)">Tap a source to read its news · ring = its share of today's news</span></div>
 <div class="orbs">${S.map(orb).join("")}</div>
 <p class="key"><b style="color:var(--red)">Must know</b>: exploited flaws, breaches and attacks. <b style="color:var(--ink)">Worth knowing</b>: patches, research and industry news. <b style="color:var(--blue)">Learn something</b>: standards, policy and background. <b>New</b>: last 3 days; <b>Recent</b>: last 10 days; <b>Background</b>: older but still relevant. These are editorial labels, not CVSS scores. <a href="../../method.html">How we make newsploit</a>.</p></div>
@@ -345,7 +349,7 @@ const rdItem=(x,i,n)=>{const p=pri(x),f=fresh(x);return `<button class="rd-it${p
 <span class="rd-n">${pad(i+1)}</span><span class="rd-tx"><span class="rd-tl">${esc(x.t)}</span><span class="rd-mt">${p?`<em class="tg ${p[0]}">${p[1]}</em>`:""}${f?`<em class="tg ${f[0]}">${f[1]}</em>`:""}<span>${esc(x.d)}</span><span>· ${Math.max(1,Math.round(words(x)/230))} min</span></span></span><span class="rd-ck" aria-hidden="true">✓</span></button>`};
 const rdPane=x=>{const tb=[["news","The news"]].concat(x.terms&&x.terms.length?[["terms","Terms ("+x.terms.length+")"]]:[]).concat(x.who?[["who","People"]]:[]).concat(x.grc?[["grc","GRC lesson"]]:[]);
 return `<div class="rd-top"><span class="rd-pos"></span><div class="rd-bar"><i></i></div></div>${tags(x)}<h3>${esc(x.t)}</h3><div class="by">${esc(x.d)}${yr(x.d)} · ${esc(x.by)}</div>
-<p class="rd-sum"><b>In short:</b> ${esc(x.sum)}</p>
+${x.simple?`<div class="simple"><b>In simple words</b><p>${esc(x.simple)}</p></div>`:""}<p class="rd-sum"><b>In short:</b> ${esc(x.sum)}</p>
 <div class="rd-tabs" role="tablist">${tb.map(([k,l],j)=>`<button type="button" role="tab" data-tab="${k}" aria-selected="${!j}">${l}</button>`).join("")}</div>
 <div class="rd-panel on" data-p="news">${x.body.join("")}</div>
 ${x.terms&&x.terms.length?`<div class="rd-panel" data-p="terms"><dl>${x.terms.map(([a,b])=>`<dt>${esc(a)}</dt><dd>${esc(b)}</dd>`).join("")}</dl></div>`:""}
@@ -410,7 +414,7 @@ main.querySelectorAll(".deck").forEach(el=>{
  const set=(n,quiet,scroll)=>{if(n<0||n>=items.length)return;if(!quiet&&n!==k&&window.npSound)npSound("swipe");
   if(narrow.matches&&n===k&&!quiet){items[k].setAttribute("aria-selected","false");items[k].classList.remove("on");pane.classList.remove("on");k=-1;place();return}
   k=n;const x=s.st[k];items.forEach((it,i)=>{it.setAttribute("aria-selected",i===k);it.classList.toggle("on",i===k)});
-  pane.innerHTML=rdPane(x);pane.querySelector(".rd-pos").textContent=`News ${pad(k+1)} of ${pad(items.length)}`;pane.querySelector(".rd-bar i").style.width=((k+1)/items.length*100)+"%";
+  pane.innerHTML=rdPane(x);if(window.npWho)npWho(pane);pane.querySelector(".rd-pos").textContent=`News ${pad(k+1)} of ${pad(items.length)}`;pane.querySelector(".rd-bar i").style.width=((k+1)/items.length*100)+"%";
   pane.querySelector(".rd-prev").disabled=k===0;const nx=pane.querySelector(".rd-next");nx.disabled=k===items.length-1;nx.textContent=k===items.length-1?"End of source ✓":"Next news →";
   place();pane.classList.remove("on");void pane.offsetWidth;pane.classList.add("on");
   if(!quiet&&!readM[items[k].id]){readM[items[k].id]=1;try{localStorage.setItem(readK,JSON.stringify(readM))}catch(e){}paintRead()}
@@ -434,13 +438,18 @@ addEventListener("keydown",e=>{if(e.target.closest("input,textarea")||e.metaKey|
  const dir=e.key==="ArrowDown"||e.key==="j"||e.key==="J"?1:e.key==="ArrowUp"||e.key==="k"||e.key==="K"?-1:0;if(!dir)return;
  const its=[...v.querySelectorAll(".rd-it:not([hidden])")];const at=its.findIndex(it=>+it.dataset.i===d.k);const nx=its[at<0?0:Math.min(its.length-1,Math.max(0,at+dir))];if(nx){d.set(+nx.dataset.i);e.preventDefault()}});
 window.newsploitDecks=decks;
+{const g=main.querySelector(".nr-grid"),more=main.querySelector(".nr-more");if(g){let all=false,f="all";
+ const apply=()=>{let n=0;g.querySelectorAll(".nr-card").forEach(c=>{const ok=f==="all"||(f==="must"&&c.dataset.p==="must")||(f==="new"&&c.dataset.f==="new");const show=ok&&(all||f!=="all"||n<12);c.hidden=!show;if(ok)n++});more.hidden=all||f!=="all"};
+ main.querySelector(".nr-filt").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;f=b.dataset.nf;main.querySelectorAll(".nr-filt button").forEach(z=>z.setAttribute("aria-pressed",z===b));apply()});
+ more.addEventListener("click",()=>{all=true;apply()});apply()}}
 kevInit();
+if(window.npWho)document.querySelectorAll(".nr-lead .dek,.nr-lead .simple,.nr-lead .tl,.todo").forEach(npWho);
 
 {const key="np-todo-"+D.date,box=main.querySelector(".todo");let st={};try{st=JSON.parse(localStorage.getItem(key)||"{}")}catch(e){}
  const upd=()=>{box.querySelector(".dn").textContent=box.querySelectorAll("input:checked").length};
  box.querySelectorAll("input").forEach(i=>{i.checked=!!st[i.dataset.k];i.addEventListener("change",()=>{if(i.checked&&window.npSound)npSound("ding");st[i.dataset.k]=i.checked;try{localStorage.setItem(key,JSON.stringify(st))}catch(e){}upd()})});upd()}
 
-{const C=[["United States of America",/\b(U\.S\.|US|USA|United States|American?s?)\b/],["United Kingdom",/\b(UK|U\.K\.|United Kingdom|Britain|British|Scotland|Scottish|England|Wales|Welsh)\b/],["Poland",/\b(Poland|Polish)\b/],["Germany",/\b(Germany|German)\b/],["France",/\b(France|French)\b/],["China",/\b(China|Chinese|Beijing)\b/],["Russia",/\b(Russia|Russian|Moscow|Kremlin)\b/],["Iran",/\b(Iran|Iranian|Tehran)\b/],["North Korea",/\b(North Korea|North Korean|DPRK|Lazarus)\b/],["South Korea",/\b(South Korea|South Korean|Seoul)\b/],["India",/\b(India|Indian)\b/],["Spain",/\b(Spain|Spanish|Redsys)\b/],["Canada",/\b(Canada|Canadian)\b/],["Australia",/\b(Australia|Australian)\b/],["Japan",/\b(Japan|Japanese)\b/],["Israel",/\b(Israel|Israeli)\b/],["Ukraine",/\b(Ukraine|Ukrainian)\b/],["Netherlands",/\b(Netherlands|Dutch)\b/],["Italy",/\b(Italy|Italian)\b/],["Brazil",/\b(Brazil|Brazilian)\b/],["Lithuania",/\b(Lithuania|Lithuanian)\b/],["Czechia",/\b(Czechia|Czech)\b/],["Taiwan",/\b(Taiwan|Taiwanese)\b/],["Vietnam",/\b(Vietnam|Vietnamese)\b/],["Finland",/\b(Finland|Finnish)\b/],["Sweden",/\b(Sweden|Swedish)\b/],["Norway",/\b(Norway|Norwegian)\b/],["Denmark",/\b(Denmark|Danish)\b/],["Belgium",/\b(Belgium|Belgian)\b/],["Switzerland",/\b(Switzerland|Swiss)\b/],["Austria",/\b(Austria|Austrian)\b/],["Ireland",/\b(Ireland|Irish)\b/],["Turkey",/\b(Turkey|Turkish|Türkiye)\b/],["Saudi Arabia",/\b(Saudi)\b/],["United Arab Emirates",/\b(UAE|Emirati|Dubai)\b/],["Pakistan",/\b(Pakistan|Pakistani)\b/],["Bangladesh",/\b(Bangladesh)\b/],["Indonesia",/\b(Indonesia|Indonesian)\b/],["Philippines",/\b(Philippines|Filipino)\b/],["Mexico",/\b(Mexico|Mexican)\b/],["Argentina",/\b(Argentina)\b/],["South Africa",/\b(South Africa)\b/],["Nigeria",/\b(Nigeria|Nigerian)\b/],["Egypt",/\b(Egypt)\b/],["Belarus",/\b(Belarus)\b/],["Romania",/\b(Romania|Romanian)\b/],["Hungary",/\b(Hungary|Hungarian)\b/],["Greece",/\b(Greece|Greek)\b/],["Portugal",/\b(Portugal|Portuguese)\b/],["New Zealand",/\b(New Zealand)\b/],["Malaysia",/\b(Malaysia)\b/],["Thailand",/\b(Thailand|Thai)\b/],["Kazakhstan",/\b(Kazakhstan)\b/],["Estonia",/\b(Estonia|Estonian)\b/],["Latvia",/\b(Latvia)\b/],["Slovakia",/\b(Slovakia|Slovak)\b/],["Colombia",/\b(Colombia)\b/],["Chile",/\b(Chile)\b/],["Qatar",/\b(Qatar)\b/],["Kenya",/\b(Kenya)\b/]];
+{const C=[["United States of America",/(\bU\.S\.(?!\w)|\b(US|USA|United States|Americans?)\b)/],["United Kingdom",/(\bU\.K\.(?!\w))|\b(UK|United Kingdom|Britain|British|Scotland|Scottish|England|Wales|Welsh)\b/],["Poland",/\b(Poland|Polish)\b/],["Germany",/\b(Germany|German)\b/],["France",/\b(France|French)\b/],["China",/\b(China|Chinese|Beijing)\b/],["Russia",/\b(Russia|Russian|Moscow|Kremlin)\b/],["Iran",/\b(Iran|Iranian|Tehran)\b/],["North Korea",/\b(North Korea|North Korean|DPRK|Lazarus)\b/],["South Korea",/\b(South Korea|South Korean|Seoul)\b/],["India",/\b(India|Indian)\b/],["Spain",/\b(Spain|Spanish|Redsys)\b/],["Canada",/\b(Canada|Canadian)\b/],["Australia",/\b(Australia|Australian)\b/],["Japan",/\b(Japan|Japanese)\b/],["Israel",/\b(Israel|Israeli)\b/],["Ukraine",/\b(Ukraine|Ukrainian)\b/],["Netherlands",/\b(Netherlands|Dutch)\b/],["Italy",/\b(Italy|Italian)\b/],["Brazil",/\b(Brazil|Brazilian)\b/],["Lithuania",/\b(Lithuania|Lithuanian)\b/],["Czechia",/\b(Czechia|Czech)\b/],["Taiwan",/\b(Taiwan|Taiwanese)\b/],["Vietnam",/\b(Vietnam|Vietnamese)\b/],["Finland",/\b(Finland|Finnish)\b/],["Sweden",/\b(Sweden|Swedish)\b/],["Norway",/\b(Norway|Norwegian)\b/],["Denmark",/\b(Denmark|Danish)\b/],["Belgium",/\b(Belgium|Belgian)\b/],["Switzerland",/\b(Switzerland|Swiss)\b/],["Austria",/\b(Austria|Austrian)\b/],["Ireland",/\b(Ireland|Irish)\b/],["Turkey",/\b(Turkey|Turkish|Türkiye)\b/],["Saudi Arabia",/\b(Saudi)\b/],["United Arab Emirates",/\b(UAE|Emirati|Dubai)\b/],["Pakistan",/\b(Pakistan|Pakistani)\b/],["Bangladesh",/\b(Bangladesh)\b/],["Indonesia",/\b(Indonesia|Indonesian)\b/],["Philippines",/\b(Philippines|Filipino)\b/],["Mexico",/\b(Mexico|Mexican)\b/],["Argentina",/\b(Argentina)\b/],["South Africa",/\b(South Africa)\b/],["Nigeria",/\b(Nigeria|Nigerian)\b/],["Egypt",/\b(Egypt)\b/],["Belarus",/\b(Belarus)\b/],["Romania",/\b(Romania|Romanian)\b/],["Hungary",/\b(Hungary|Hungarian)\b/],["Greece",/\b(Greece|Greek)\b/],["Portugal",/\b(Portugal|Portuguese)\b/],["New Zealand",/\b(New Zealand)\b/],["Malaysia",/\b(Malaysia)\b/],["Thailand",/\b(Thailand|Thai)\b/],["Kazakhstan",/\b(Kazakhstan)\b/],["Estonia",/\b(Estonia|Estonian)\b/],["Latvia",/\b(Latvia)\b/],["Slovakia",/\b(Slovakia|Slovak)\b/],["Colombia",/\b(Colombia)\b/],["Chile",/\b(Chile)\b/],["Qatar",/\b(Qatar)\b/],["Kenya",/\b(Kenya)\b/]];
  const strip=h=>String(h||"").replace(/<[^>]+>/g," ");
  const hits={};S.forEach(s=>s.st.forEach((x,i)=>{if(ROUND.test(x.t))return;const txt=[x.t,x.sum,strip(x.body.join(" ")),x.who].join(" ");
   C.forEach(([n,re])=>{if(re.test(txt))(hits[n]=hits[n]||[]).push(x)})}));
@@ -448,12 +457,14 @@ kevInit();
  const box=document.getElementById("map"),side=document.getElementById("mapside");
  const pick=n=>{const L=hits[n]||[];box.querySelectorAll(".hit").forEach(e=>e.classList.toggle("sel",e.dataset.n===n));
   side.querySelectorAll(".rk").forEach(e=>e.classList.toggle("sel",e.dataset.n===n));
-  side.querySelector(".list").innerHTML=`<p class="label">${esc(n==="United States of America"?"United States":n)} · ${L.length} news</p><ul>${L.slice(0,6).map(x=>`<li><a href="#${x.sid}" data-go="${x.sid}-${x.ix}">${esc(x.t)}</a><small>${esc((META[x.sid]||{}).short||x.sid)}</small></li>`).join("")}</ul>${L.length>6?`<p class="more">+${L.length-6} more</p>`:""}`;
+  const nm=n==="United States of America"?"United States":n,srcs=[...new Set(L.map(x=>x.sid))];
+  side.querySelector(".list").innerHTML=`<p class="label">${esc(nm)} · ${L.length} news from ${srcs.length} source${srcs.length===1?"":"s"}</p><p class="msrc">${srcs.map(id=>`<a href="#${id}" style="--c:${(META[id]||{}).color||"var(--hot)"}">${esc(sname(id))}</a>`).join("")}</p><ol class="mnews">${L.map(x=>{const p=pri(x);return `<li style="--c:${(META[x.sid]||{}).color||"var(--hot)"}"><small>${esc(sname(x.sid))} · ${esc(x.d)}${p?` · <em class="tg ${p[0]}">${p[1]}</em>`:""}</small><b>${esc(x.t)}</b><p>${esc(x.simple||x.sum)}</p><a class="mgo" href="#${x.sid}" data-go="${x.sid}-${x.ix}">Read the full news →</a></li>`}).join("")}</ol>`;
+  if(window.npWho)side.querySelectorAll(".mnews p").forEach(npWho);
   window.npSound&&npSound("tick")};
  const max=rank.length?rank[0][1].length:1;
- side.innerHTML=`<p class="label">Most named today</p><div class="ranks">${rank.slice(0,7).map(([n,L])=>`<button type="button" class="rk" data-n="${esc(n)}"><span>${esc(n==="United States of America"?"United States":n)}</span><i style="--w:${Math.round(L.length/max*100)}%"></i><b>${L.length}</b></button>`).join("")}</div><div class="list"></div>`;
+ side.innerHTML=`<p class="label">Countries in today's news</p><div class="ranks">${rank.slice(0,12).map(([n,L])=>`<button type="button" class="rk" data-n="${esc(n)}"><span>${esc(n==="United States of America"?"United States":n)}</span><i style="--w:${Math.round(L.length/max*100)}%"></i><b>${L.length}</b></button>`).join("")}</div><div class="list"></div>`;
  side.querySelectorAll(".rk").forEach(b=>b.addEventListener("click",()=>pick(b.dataset.n)));
- fetch(ROOT+"assets/world.json").then(r=>r.json()).then(W=>{
+ fetch(ROOT+"assets/world.json?v=7c473531").then(r=>r.json()).then(W=>{
   const byN=Object.fromEntries(W.c.map(c=>[c.n,c]));
   box.innerHTML=`<svg viewBox="0 0 ${W.w} ${W.h}" role="img" aria-label="World map of countries named in today's news"><defs><radialGradient id="mg"><stop offset="0" style="stop-color:var(--hot);stop-opacity:.9"/><stop offset="1" style="stop-color:var(--hot);stop-opacity:0"/></radialGradient><linearGradient id="swg" x1="0" x2="1"><stop offset="0" style="stop-color:var(--hot);stop-opacity:0"/><stop offset=".85" style="stop-color:var(--hot);stop-opacity:.16"/><stop offset="1" style="stop-color:var(--hot);stop-opacity:0"/></linearGradient><pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M24 0H0V24" fill="none" style="stroke:var(--line)" stroke-width=".5"/></pattern></defs>
 <path d="${W.sphere}" class="sph"/><path d="${W.sphere}" fill="url(#grid)" opacity=".6"/>
@@ -487,5 +498,5 @@ const close=()=>{p.classList.remove("on");try{localStorage.setItem("htn-sub",Dat
 if(!seen)setTimeout(()=>p.classList.add("on"),2500);
 p.querySelector(".x").addEventListener("click",close);p.querySelector(".later").addEventListener("click",close);
 p.addEventListener("click",e=>{if(e.target===p)close()});addEventListener("keydown",e=>{if(e.key==="Escape")close()});
-document.querySelectorAll("form.sub").forEach(f=>f.addEventListener("submit",()=>{try{localStorage.setItem("htn-sub","yes")}catch(e){};setTimeout(()=>{p.classList.remove("on");f.innerHTML='<p style="margin:0;font-size:18px"><b>Almost done.</b> A Buttondown tab just opened to confirm your signup. Then check your inbox (and spam folder) for a confirmation email and click the link in it. No email within a few minutes? Try again or check the address.</p>'},300)}))}</script><script src="../../assets/hack.js" defer></script></body>
+document.querySelectorAll("form.sub").forEach(f=>f.addEventListener("submit",()=>{try{localStorage.setItem("htn-sub","yes")}catch(e){};setTimeout(()=>{p.classList.remove("on");f.innerHTML='<p style="margin:0;font-size:18px"><b>Almost done.</b> A Buttondown tab just opened to confirm your signup. Then check your inbox (and spam folder) for a confirmation email and click the link in it. No email within a few minutes? Try again or check the address.</p>'},300)}))}</script><script src="../../assets/hack.js?v=7c473531" defer></script></body>
 </html>

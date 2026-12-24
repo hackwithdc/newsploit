@@ -13,6 +13,7 @@ Output: editions/<DATE>/index.html     (the edition page)
         data/editions.json, archive.html, README.md (edition list and links)
 """
 import datetime as dt
+import hashlib
 import html
 import json
 import re
@@ -21,7 +22,8 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 TEMPLATE = ROOT / "tools" / "template.html"
-SITE_PAGES = ["index.html", "archive.html", "about.html", "method.html", "subscribe.html"]
+SITE_PAGES = ["index.html", "start.html", "archive.html", "about.html", "method.html", "subscribe.html"]
+ASSET_RE = re.compile(r'(assets/[\w.-]+\.(?:css|js|json))(?:\?v=[0-9a-f]+)?"')
 PRI = {"must", "worth", "learn"}
 ROUND = re.compile(r"^(Also|Other|Earlier|Internet Storm Center)")
 LEARN = {"nist", "enisa", "iapp", "dd", "dbir"}
@@ -131,6 +133,27 @@ def export(d):
     return out
 
 
+def asset_version():
+    """Short hash of the shared assets, added to their links so browsers fetch new copies after a change."""
+    h = hashlib.sha1()
+    for f in sorted((ROOT / "assets").glob("*")):
+        if f.suffix in (".css", ".js", ".json"):
+            h.update(f.read_bytes())
+    return h.hexdigest()[:8]
+
+
+def bust(page, v):
+    return ASSET_RE.sub(lambda m: f'{m.group(1)}?v={v}"', page)
+
+
+def bust_site_pages():
+    v = asset_version()
+    for p in SITE_PAGES[1:]:
+        f = ROOT / p
+        if f.exists():
+            f.write_text(bust(f.read_text(), v))
+
+
 def render(d, prefix):
     page = TEMPLATE.read_text()
     data = json.dumps(d, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
@@ -147,7 +170,7 @@ def render(d, prefix):
             page = page.replace(f'href="{p}"', f'href="{prefix}{p}"')
     if "{{" in page or "__DATA__" in page:
         fail("template placeholder left unfilled")
-    return page
+    return bust(page, asset_version())
 
 
 def update_lists(d):
@@ -205,6 +228,7 @@ def main(argv):
     (folder / "index.html").write_text(render(d, "../../"))
     (folder / "daily-edition.json").write_text(json.dumps(export(d), ensure_ascii=False, indent=2) + "\n")
     lst = update_lists(d)
+    bust_site_pages()
     if lst[0]["date"] == date:
         (ROOT / "index.html").write_text(render(d, ""))
     stories = sum(len(s["st"]) for s in d["sources"])
