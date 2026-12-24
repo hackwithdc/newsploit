@@ -46,27 +46,24 @@
   }
 
   // ---- the card on Home
-  function hello() { var h = new Date().getHours(); return h < 12 ? ["cup", "Good morning"] : h < 17 ? ["sun", "Good afternoon"] : ["moon", "Good evening"]; }
   function paint() {
-    var g = hello(), total = real.length, done = real.filter(function (x) { return npRead.has(rid(x)); }).length;
-    var must = real.filter(function (x) { return (E.pri(x) || [])[0] === "must" && !(E.isRep && E.isRep(x)); }), mdone = must.filter(function (x) { return npRead.has(rid(x)); }).length;
+    var fresh = real.filter(function (x) { return !(E.isRep && E.isRep(x)); });
+    var total = fresh.length, done = fresh.filter(function (x) { return npRead.has(rid(x)); }).length;
+    var must = fresh.filter(function (x) { return (E.pri(x) || [])[0] === "must"; }), mdone = must.filter(function (x) { return npRead.has(rid(x)); }).length;
     var bdone = top.filter(function (x) { return npRead.has(rid(x)); }).length, st = streak(), q = LS.get("np-quiz-" + D.date, null);
-    var pct = total ? Math.round(done / total * 100) : 0;
+    var bar = function (n, of) { return '<i class="mb-bar"><i style="width:' + (of ? Math.round(n / of * 100) : 0) + '%"></i></i>'; };
     box.innerHTML =
       '<div class="mb-in"><div class="mb-l">' +
-      '<p class="mb-hi"><span class="mb-cup">' + I(g[0]) + '</span>' + g[1] + '</p>' +
-      '<h2>Your cyber news for ' + esc(D.day.replace(/ \d{4}$/, "")) + '</h2>' +
-      '<p class="mb-sub">Grab a coffee. Today there are <b>' + real.filter(function (x) { return !(E.isRep && E.isRep(x)); }).length + ' new news items</b> from ' + E.S.length + ' sources, and <b>' + must.length + ' are must-know</b>. ' +
-      'Your briefing covers the ' + top.length + ' that matter most, in simple words, in about <b>' + mins + ' minutes</b>.</p>' +
-      '<div class="mb-btns"><button type="button" class="btn pri mb-start">' + (bdone && bdone < top.length ? "Continue my briefing (" + bdone + "/" + top.length + ")" : bdone >= top.length ? "Go through the briefing again" : "Start my morning briefing") + '</button>' +
-      '<button type="button" class="btn mb-quiz">' + I("quiz") + ' ' + (q ? "Quiz: " + q.score + "/" + q.of + " · try again" : "1-minute quiz") + '</button></div></div>' +
-      '<div class="mb-r">' +
-      '<div class="mb-ring" style="--p:' + pct + '"><svg viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="15.9" class="bg"/><circle cx="18" cy="18" r="15.9" class="fg" style="stroke-dasharray:' + pct + ' 100"/></svg><div><b>' + done + '</b><small>of ' + total + ' read</small></div></div>' +
-      '<ul class="mb-stats">' +
-      '<li><span>' + I("flame") + '</span><b>' + st + '-day</b> reading streak</li>' +
-      '<li><span>' + I("alert") + '</span><b>' + mdone + '/' + must.length + '</b> must-know read</li>' +
-      '<li><span>' + I("cup") + '</span><b>' + bdone + '/' + top.length + '</b> briefing done</li>' +
-      '</ul></div></div>';
+      '<p class="mb-hi">Daily briefing · ' + esc(D.day.replace(/ \d{4}$/, "")) + '</p>' +
+      '<h2>' + total + ' new news items today. ' + must.length + ' need action.</h2>' +
+      '<p class="mb-sub">The briefing walks you through the ' + top.length + ' that matter most, one at a time and in simple words. About ' + mins + ' minutes.</p>' +
+      '<div class="mb-btns"><button type="button" class="btn pri mb-start">' + (bdone && bdone < top.length ? "Continue the briefing (" + bdone + " of " + top.length + ")" : bdone >= top.length ? "Go through the briefing again" : "Start the briefing") + '</button>' +
+      '<button type="button" class="btn mb-quiz">' + (q ? "Quiz: " + q.score + " of " + q.of + " · try again" : "Take the 1-minute quiz") + '</button></div></div>' +
+      '<dl class="mb-kpi">' +
+      '<div><dt>Read today</dt><dd><b>' + done + '</b> of ' + total + '</dd>' + bar(done, total) + '</div>' +
+      '<div><dt>Need action</dt><dd><b>' + mdone + '</b> of ' + must.length + '</dd>' + bar(mdone, must.length) + '</div>' +
+      '<div><dt>Reading streak</dt><dd><b>' + st + '</b> ' + (st === 1 ? "day" : "days") + '</dd>' + bar(Math.min(st, 7), 7) + '</div>' +
+      '</dl></div>';
   }
   paint();
   addEventListener("np-read", paint);
