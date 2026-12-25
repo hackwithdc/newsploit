@@ -1,5 +1,23 @@
 [
   {
+    "date": "2026-12-25",
+    "day": "Friday, 25 December 2026",
+    "headline": "PaperCut warns AI-built attack chains are hitting its print servers before a fix is out",
+    "dek": "PaperCut says attackers are chaining several unpatched flaws in internet-facing PaperCut NG and MF servers, in multi-step attacks it calls AI-generated, and may time them for the holidays. Fixes in 26.0.8 and 25.0.15 are planned for 28 December; until then, PaperCut's advice is to take exposed servers off the internet and check for signs of compromise.",
+    "url": "editions/2026-12-25/",
+    "news": 18,
+    "must": 6,
+    "sources": 13,
+    "kev": 25,
+    "top": [
+      "PaperCut Warns of Active Exploitation of Multiple Unpatched Flaws in Internet-Facing NG/MF Servers",
+      "Attackers Exploit 3 Critical Trellix HX Flaws, Including a CVSS 10.0 Command Execution Flaw",
+      "Hackers Plant Card-Skimming Loaders on 300+ Payment Pages, Including Tax and Social Security Portals",
+      "New WA Sync Malware Steals WhatsApp Web Sessions, Browser Cookies, and Saved Passwords",
+      "KFC Japan warns of data breach affecting up to 17.45 million customers"
+    ]
+  },
+  {
     "date": "2026-12-24",
     "day": "Thursday, 24 December 2026",
     "headline": "Rotating stolen keys was not enough: attackers came back with secrets they made or never lost",
