@@ -20,6 +20,8 @@ import re
 import sys
 from pathlib import Path
 
+import people
+
 ROOT = Path(__file__).resolve().parent.parent
 TEMPLATE = ROOT / "tools" / "template.html"
 SITE_PAGES = ["index.html", "start.html", "archive.html", "about.html", "method.html", "subscribe.html", "topics.html", "interview.html"]
@@ -107,6 +109,9 @@ def validate(d):
             if g is not None and not (isinstance(g, dict) and g.get("q") and isinstance(g.get("o"), list) and len(g["o"]) in (2, 3)
                                       and g.get("a") in range(len(g["o"])) and x.get("simple")):
                 fail(f"{where}: guess must be {{q, o: [2 or 3 answers], a: index}} and the item needs 'simple'")
+            bad = people.problem(x)
+            if bad:
+                fail(f"{where}: {bad}")
             for t in x.get("terms", []):
                 if not (isinstance(t, list) and len(t) == 2):
                     fail(f"{where}: terms must be [term, definition]")
@@ -229,6 +234,8 @@ def app_news(d):
 
 def render(d, prefix):
     page = TEMPLATE.read_text()
+    d = {**d, "sources": [{**s, "st": [{**{k: v for k, v in x.items() if k != "people"}, "ppl": people.section(x, prefix)}
+                                       for x in s["st"]]} for s in d["sources"]]}
     data = json.dumps({**d, "appnews": app_news(d)}, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
     page = page.replace("/*__DATA__*/null", data, 1)
     day = dt.date.fromisoformat(d["date"])
@@ -305,6 +312,9 @@ def main(argv):
     validate(d)
     if check_only:
         print(f"{date}: data file is valid")
+        bare = [f"{s['id']}-{i}" for s in d["sources"] for i, x in enumerate(s["st"]) if not x.get("people") and not ROUND.match(x["t"])]
+        if bare:
+            print("note: no 'people' field, so readers can't see how each name relates to the news: " + ", ".join(bare))
         return
     folder = src.parent
     repeats = mark_repeats(d)

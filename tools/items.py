@@ -10,6 +10,8 @@ import re
 from email.utils import format_datetime
 from pathlib import Path
 
+import people
+
 ROOT = Path(__file__).resolve().parent.parent
 SITE = "https://hackwithdc.github.io/newsploit/"
 ROUND = re.compile(r"^(Also|Other|Earlier|Internet Storm Center)")
@@ -114,9 +116,7 @@ def item_body(d, s, i, x, prefix):
         parts.append(f'<section class="rd-s rd-iv"><h5>How to explain this in an interview</h5><p>{esc(x["interview"])}</p><a class="iv-all" href="{prefix}interview.html#{d["date"]}-{s["id"]}-{i}">See all interview tips</a></section>')
     if x.get("grc"):
         parts.append(f'<section class="rd-s rd-grc"><h5>What it teaches · GRC view</h5><p>{esc(x["grc"])}</p></section>')
-    if x.get("terms"):
-        parts.append('<section class="rd-s rd-ppl"><h5>Terms</h5><dl class="rd-terms">' +
-                     "".join(f"<div><dt>{esc(a)}</dt><dd>{esc(b)}</dd></div>" for a, b in x["terms"]) + "</dl></section>")
+    parts.append(people.section(x, prefix))
     btns = [f'<a class="btn pri" href="{prefix}editions/{d["date"]}/#{s["id"]}-{i}">Read all of this edition</a>',
             f'<a class="btn" href="{esc(x["u"])}" target="_blank" rel="noopener">Read the original at {esc(sname)} ↗</a>']
     if x.get("primary"):

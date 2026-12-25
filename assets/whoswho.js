@@ -61,7 +61,7 @@ window.NP_WHO = [
  ["Google","Company","Makes Chrome, Android, Gmail and Google Cloud.",""],
  ["PHP","Technology","A programming language many websites are written in, including WordPress.",""],
  ["BIND|PowerDNS|Knot Resolver|Unbound","Product","Programs that answer DNS lookups, turning website names into internet addresses.","Run by internet providers and companies."],
- ["PaperCut", "Product", "Print management software that tracks and controls who prints what.", "Used by many schools, universities and offices; its servers often sit on the internet."],
+ ["PaperCut", "Product", "Software that runs the printers in a school or office: who can print, how much, and what it costs.", "Many schools, universities and offices use it. Its servers can often be reached from the internet, so attackers can too."],
  ["Trellix|Trellix HX", "Company", "A security company (formerly FireEye and McAfee Enterprise). HX is its tool for watching and protecting company computers.", "Big companies and governments use it, so a hole in it gives attackers deep access."],
  ["KFC Japan", "Company", "The company that runs KFC restaurants and the KFC app in Japan.", "Millions of people use its app for orders and points."],
  ["Yotpo", "Company", "A platform that online shops use for product reviews, loyalty points and marketing emails.", "Many brands share their shoppers' details with it."],
@@ -78,7 +78,24 @@ window.NP_WHO = [
  ["ASIC", "Organisation", "The Australian Securities and Investments Commission, which runs Australia's company register.", "Businesses use its portals to file documents."],
  ["BKA", "Organisation", "Germany's Federal Criminal Police Office.", "Leads takedowns of criminal websites in Germany."],
  ["Eclypsium", "Company", "A security company focused on firmware and network devices like firewalls and VPNs.", "Publishes the monthly InfraTrust report."],
- ["Samba", "Product", "Free software that lets Linux and other systems share files with Windows using SMB.", "Common in offices and storage devices."]
+ ["Samba", "Product", "Free software that lets Linux and other systems share files with Windows using SMB.", "Common in offices and storage devices."],
+ ["Microsoft", "Company", "Makes Windows, Office, the Azure cloud and the Teams and Outlook apps.", "Most offices run on its software, so one flaw can affect a huge number of people."],
+ ["Fortinet", "Company", "Makes firewalls and other security boxes that guard company networks.", "These boxes face the internet, so attackers look for holes in them first."],
+ ["F5", "Company", "Makes BIG-IP, equipment that directs and protects traffic to big websites and apps.", "Banks, governments and large companies put it in front of their systems."],
+ ["Cisco", "Company", "One of the biggest makers of network equipment: routers, switches, firewalls and VPNs.", "Its boxes carry the traffic of many companies and internet providers."],
+ ["Citrix", "Company", "Makes software that lets staff open their work apps and desktops from anywhere.", "Its NetScaler boxes sit at the edge of company networks, where attackers can reach them."],
+ ["Palo Alto Networks", "Company", "A large security company, best known for its firewalls. Its research team is called Unit 42.", "Many big companies use its firewalls to guard their networks."],
+ ["AWS|Amazon Web Services", "Company", "Amazon's cloud: rented computers, storage and databases.", "A large share of websites and apps run on it."],
+ ["Signal", "Product", "A free messaging app known for strong privacy. Only the people in a chat can read it.", "Journalists, activists and officials use it for sensitive chats."],
+ ["Roblox", "Company", "An online platform where people, many of them children, play and make games.", "Its young audience means child safety rules matter a lot."],
+ ["Coinbase", "Company", "A large website and app for buying, selling and storing cryptocurrency.", "It must check customers' ID papers, so a leak can expose personal documents."],
+ ["LastPass", "Product", "A password manager: it keeps all your passwords behind one master password.", "If someone steals the master password, they can open everything inside."],
+ ["Debian", "Product", "A free version of the Linux operating system, run by volunteers.", "Many servers use it, and other Linux versions are built on it."],
+ ["FTC|U.S. FTC|Federal Trade Commission", "Organisation", "The U.S. Federal Trade Commission, which protects shoppers and takes companies to court over unfair or misleading behaviour.", ""],
+ ["NCSC-NL|Netherlands National Cyber Security Centre", "Organisation", "The Dutch government's cyber security centre. It warns companies in the Netherlands about threats.", ""],
+ ["ASD|Australian Signals Directorate", "Organisation", "Australia's cyber security and electronic intelligence agency.", "It tells important services in Australia how to protect themselves."],
+ ["Jscrambler", "Company", "A security company that protects the code running on websites, including payment pages.", ""],
+ ["The Intercept", "Organisation", "A U.S. news website known for investigative reporting.", "People send it secret tips, so its contact channels are a target."]
 ];
 
 /* Wrap the first mention of each known name inside an element with a button that opens a small card. */
@@ -96,7 +113,7 @@ window.NP_WHO = [
     if (!re || !root) return;
     var seen = {}, walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, {
       acceptNode: function (n) {
-        for (var p = n.parentNode; p && p !== root; p = p.parentNode) if (SKIP.test(p.nodeName) || (p.classList && p.classList.contains("who"))) return NodeFilter.FILTER_REJECT;
+        for (var p = n.parentNode; p && p !== root; p = p.parentNode) if (SKIP.test(p.nodeName) || (p.classList && (p.classList.contains("who") || p.classList.contains("rd-ppl")))) return NodeFilter.FILTER_REJECT;
         return NodeFilter.FILTER_ACCEPT;
       }
     }), nodes = [], n;
@@ -111,34 +128,63 @@ window.NP_WHO = [
         frag.appendChild(document.createTextNode(text.slice(last, start)));
         var b = document.createElement("button");
         b.type = "button"; b.className = "who"; b.dataset.who = i; b.textContent = name;
-        b.setAttribute("aria-label", name + ": what is this?");
+        b.setAttribute("aria-label", name + ": what is this?"); b.setAttribute("aria-expanded", "false");
         frag.appendChild(b); last = start + name.length;
       }
       if (frag) { frag.appendChild(document.createTextNode(text.slice(last))); node.parentNode.replaceChild(frag, node); }
     });
   };
 
-  var card = null, owner = null;
-  function close() { if (card) { card.remove(); card = null; owner = null; } }
-  function open(b) {
-    close(); var e = W[+b.dataset.who]; if (!e) return; owner = b;
-    card = document.createElement("div"); card.className = "who-card"; card.setAttribute("role", "dialog");
-    card.innerHTML = '<span class="k"></span><strong></strong><p class="w"></p>' + (e[3] ? '<p class="u"></p>' : "") + '<a class="go"></a>';
-    var go = card.querySelector(".go"); go.textContent = "Breaches and news →"; go.href = BASE + "start.html#who=" + encodeURIComponent(e[0].split("|")[0]);
-    card.querySelector(".k").textContent = e[1]; card.querySelector("strong").textContent = e[0].split("|")[0];
-    card.querySelector(".w").textContent = e[2]; if (e[3]) card.querySelector(".u").textContent = e[3];
-    document.body.appendChild(card);
-    var r = b.getBoundingClientRect(), cw = card.offsetWidth, ch = card.offsetHeight;
-    var left = Math.min(Math.max(8, r.left + r.width / 2 - cw / 2), window.innerWidth - cw - 8);
-    var top = r.top - ch - 10; if (top < 8) top = r.bottom + 10;
-    card.style.left = left + window.scrollX + "px"; card.style.top = top + window.scrollY + "px";
+  // The card sits in front of everything. Inside a pop-up (the briefing) it is added to that
+  // pop-up, and closing it leaves the reader on the same briefing card.
+  var card = null, owner = null, pinned = false, timer = 0;
+  function close(back) {
+    clearTimeout(timer); if (!card) return;
+    var b = owner; card.remove(); card = owner = null; pinned = false;
+    b.setAttribute("aria-expanded", "false");
+    if (back && b.isConnected) b.focus({ preventScroll: true });
   }
+  function place() {
+    var r = owner.getBoundingClientRect(), vw = document.documentElement.clientWidth, vh = window.innerHeight, cw = card.offsetWidth, ch = card.offsetHeight;
+    var sheet = owner.closest(".mb-sheet"), min = sheet ? Math.max(8, sheet.getBoundingClientRect().left + 8) : 8;
+    var top = r.top - ch - 10; if (top < 8) top = r.bottom + 10;
+    card.style.left = Math.min(Math.max(min, r.left + r.width / 2 - cw / 2), vw - cw - 8) + "px";
+    card.style.top = Math.max(8, Math.min(top, vh - ch - 8)) + "px";
+  }
+  function open(b, pin) {
+    close(); var e = W[+b.dataset.who]; if (!e) return;
+    var name = e[0].split("|")[0], over = b.closest(".mb-ov");
+    owner = b; pinned = pin; b.setAttribute("aria-expanded", "true");
+    card = document.createElement("div"); card.className = "who-card"; card.setAttribute("role", "dialog"); card.setAttribute("aria-label", name);
+    card.innerHTML = '<button type="button" class="who-x" aria-label="Close this explanation">✕</button><span class="k"></span><strong></strong><p class="w"></p>' + (e[3] ? '<p class="u"></p>' : "") + '<a class="go">Breaches and news →</a>';
+    var go = card.querySelector(".go"); go.href = BASE + "start.html#who=" + encodeURIComponent(name);
+    if (over) { go.target = "_blank"; go.rel = "noopener"; } // a new tab, so the briefing keeps its place
+    card.querySelector(".k").textContent = e[1]; card.querySelector("strong").textContent = name;
+    card.querySelector(".w").textContent = e[2]; if (e[3]) card.querySelector(".u").textContent = e[3];
+    (over || document.body).appendChild(card); place();
+    if (pin) card.querySelector(".who-x").focus({ preventScroll: true });
+  }
+  window.npWhoClose = function () { close(); };
+  function at(ev, sel) { return ev.target.closest && ev.target.closest(sel); }
   document.addEventListener("click", function (ev) {
-    var b = ev.target.closest && ev.target.closest(".who");
-    if (b) { ev.preventDefault(); ev.stopPropagation(); if (owner === b) close(); else open(b); return; }
-    if (!(ev.target.closest && ev.target.closest(".who-card"))) close();
+    var b = at(ev, ".who");
+    if (b) { ev.preventDefault(); ev.stopPropagation(); if (owner === b && pinned) close(true); else open(b, true); return; }
+    if (at(ev, ".who-x")) { ev.stopPropagation(); close(true); return; }
+    if (!card || at(ev, ".who-card")) return;
+    var held = pinned && card.closest(".mb-ov") && !at(ev, "button,a");
+    close(held); if (held) { ev.preventDefault(); ev.stopPropagation(); } // this tap only closes the card, not the briefing
   }, true);
-  document.addEventListener("mouseover", function (ev) { var b = ev.target.closest && ev.target.closest(".who"); if (b && matchMedia("(hover:hover)").matches && owner !== b) open(b); });
-  document.addEventListener("keydown", function (ev) { if (ev.key === "Escape") close(); });
-  window.addEventListener("scroll", close, { passive: true });
+  document.addEventListener("mouseover", function (ev) {
+    if (!matchMedia("(hover:hover)").matches) return;
+    var b = at(ev, ".who");
+    if (b && owner !== b) { if (!pinned) open(b, false); }
+    else if (b || at(ev, ".who-card")) clearTimeout(timer);
+    else if (card && !pinned) { clearTimeout(timer); timer = setTimeout(close, 300); }
+  });
+  document.addEventListener("keydown", function (ev) {
+    if (!card) return;
+    if (ev.key === "Escape") { ev.stopPropagation(); close(true); }
+  }, true);
+  document.addEventListener("scroll", function (ev) { if (card && !card.contains(ev.target)) close(); }, { passive: true, capture: true });
+  window.addEventListener("resize", function () { close(); });
 })();

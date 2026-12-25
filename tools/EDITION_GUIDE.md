@@ -118,6 +118,7 @@ Copy `name`, `url` and `kind` from the previous edition so they stay consistent.
           "body": ["<h4>What happened</h4><p>…</p>", "<h4>How it works</h4><p>…</p>"],
           "terms": [["Term", "Plain-language definition"]],
           "who": "People, companies and groups involved.",
+          "people": [{"n": "KFC Japan", "role": "Its customers' details were taken."}],  // required, see below
           "grc": "The governance, risk and compliance lesson.",
           "pri": "must"                  // optional override: must | worth | learn
         }
@@ -168,6 +169,29 @@ Readers include beginners who do not know the companies or the jargon. Give ever
 
 If a company, product or organisation appears that is not in `assets/whoswho.js`, add it there: `["Name|Other name","Company|Product|Organisation|Group|Technology","What it is.","Who uses it / why it matters."]`.
 
+
+## "People and technology": who is involved (required for every news item)
+
+Each news item ends with a list of the names in it. A reader sees each name with its part in
+this news, and taps it to learn who or what it is. Write one entry in `people` per name in `who`,
+the most important first:
+
+```json
+"people": [
+  {"n": "KFC Japan", "role": "Its app customers' details were taken."},
+  {"n": "Cloud analytics provider", "k": "Company", "role": "Attackers got the data through it.",
+   "what": "A company that studies customer data for other businesses. KFC Japan has not named it."}
+]
+```
+
+- `n`: the name on its own, without brackets.
+- `role`: one short plain sentence (under 15 words) on its part in this news, only from the article.
+- Names in `assets/whoswho.js` need nothing else: the explanation comes from there. Add companies,
+  products and organisations that will come up again there.
+- For one-off names (a person, an unnamed company) give `k` (Company, Product, Organisation, Group,
+  Person or Technology) and `what`, one or two plain sentences. If little is known, say so.
+- `terms` appear below as "Words to know". Keep each definition to one sentence.
+- `build.py --check` lists the items that have no `people`.
 
 ## No emoji
 
