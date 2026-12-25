@@ -60,7 +60,25 @@ window.NP_WHO = [
  ["Okta","Company","Provides login and single sign-on for companies.",""],
  ["Google","Company","Makes Chrome, Android, Gmail and Google Cloud.",""],
  ["PHP","Technology","A programming language many websites are written in, including WordPress.",""],
- ["BIND|PowerDNS|Knot Resolver|Unbound","Product","Programs that answer DNS lookups, turning website names into internet addresses.","Run by internet providers and companies."]
+ ["BIND|PowerDNS|Knot Resolver|Unbound","Product","Programs that answer DNS lookups, turning website names into internet addresses.","Run by internet providers and companies."],
+ ["PaperCut", "Product", "Print management software that tracks and controls who prints what.", "Used by many schools, universities and offices; its servers often sit on the internet."],
+ ["Trellix|Trellix HX", "Company", "A security company (formerly FireEye and McAfee Enterprise). HX is its tool for watching and protecting company computers.", "Big companies and governments use it, so a hole in it gives attackers deep access."],
+ ["KFC Japan", "Company", "The company that runs KFC restaurants and the KFC app in Japan.", "Millions of people use its app for orders and points."],
+ ["Yotpo", "Company", "A platform that online shops use for product reviews, loyalty points and marketing emails.", "Many brands share their shoppers' details with it."],
+ ["Casio", "Company", "The Japanese maker of watches, calculators and keyboards.", "Runs online stores in Japan, the U.S. and the U.K."],
+ ["DigiCert", "Company", "One of the biggest companies issuing website security certificates (the padlock in your browser).", "Its own online shop was skimmed through a third-party script."],
+ ["Barnes & Noble", "Company", "A large U.S. bookshop chain with an online store.", "Its checkout loaded a compromised privacy script."],
+ ["Sansec", "Company", "A Dutch company that hunts card skimmers on online shops.", "Often the first to spot checkout attacks."],
+ ["Guardio|Guardio Labs", "Company", "A security company that makes browser protection and publishes research on web scams.", "Found the PartyLine skimming loader."],
+ ["ManageEngine|ManageEngine Endpoint Central", "Product", "IT software for managing and remotely controlling company computers.", "A real tool; criminals install it to control victims' PCs."],
+ ["Censys", "Company", "A company that scans the whole internet and maps what is exposed.", "Researchers use it to find attacker servers and exposed systems."],
+ ["Hugging Face", "Company", "The biggest website for sharing AI models and datasets.", "Developers download models from it every day, so poisoned uploads matter."],
+ ["fal.ai", "Company", "A cloud service that runs AI image and video models for developers.", "Suspected target of test attacks hidden on Hugging Face."],
+ ["Proofpoint", "Company", "An email security company that also publishes threat research.", "Tracks many phishing and espionage groups."],
+ ["ASIC", "Organisation", "The Australian Securities and Investments Commission, which runs Australia's company register.", "Businesses use its portals to file documents."],
+ ["BKA", "Organisation", "Germany's Federal Criminal Police Office.", "Leads takedowns of criminal websites in Germany."],
+ ["Eclypsium", "Company", "A security company focused on firmware and network devices like firewalls and VPNs.", "Publishes the monthly InfraTrust report."],
+ ["Samba", "Product", "Free software that lets Linux and other systems share files with Windows using SMB.", "Common in offices and storage devices."]
 ];
 
 /* Wrap the first mention of each known name inside an element with a button that opens a small card. */
