@@ -173,8 +173,8 @@ footer{border-top:1px solid var(--line);padding-block:24px 40px;font-size:13px;l
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 @media(max-width:700px){.mast .tag .x{display:none}.tl ol{grid-template-columns:minmax(0,1fr);gap:2px}.tl li{display:block;margin-bottom:10px}.tl b{display:block}.brand i{display:none}.sitenav{gap:0 16px}}
 </style>
-<link rel="stylesheet" href="assets/hack.css?v=ee0883b4"><link rel="stylesheet" href="assets/newsmap.css?v=ee0883b4">
-<script src="assets/newsmap.js?v=ee0883b4"></script><script src="assets/icons.js?v=ee0883b4"></script><script src="assets/art.js?v=ee0883b4"></script><script src="assets/sources.js?v=ee0883b4"></script><script src="assets/whoswho.js?v=ee0883b4"></script><script src="assets/morning.js?v=ee0883b4" defer></script><script src="assets/apps.js?v=ee0883b4" defer></script>
+<link rel="stylesheet" href="assets/hack.css?v=bab1a03a"><link rel="stylesheet" href="assets/newsmap.css?v=bab1a03a">
+<script src="assets/newsmap.js?v=bab1a03a"></script><script src="assets/icons.js?v=bab1a03a"></script><script src="assets/art.js?v=bab1a03a"></script><script src="assets/sources.js?v=bab1a03a"></script><script src="assets/whoswho.js?v=bab1a03a"></script><script src="assets/morning.js?v=bab1a03a" defer></script><script src="assets/apps.js?v=bab1a03a" defer></script>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
 <body>
@@ -469,7 +469,7 @@ if(window.npWho)document.querySelectorAll(".lead2 .dek,.lead2 .simple,.lead2 .tl
  const max=rank.length?rank[0][1].length:1;
  side.innerHTML=`<p class="label">Countries in today's news</p><div class="ranks">${rank.slice(0,12).map(([n,L])=>`<button type="button" class="rk" data-n="${esc(n)}"><span>${esc(n==="United States of America"?"United States":n)}</span><i style="--w:${Math.round(L.length/max*100)}%"></i><b>${L.length}</b></button>`).join("")}</div><div class="list"></div>`;
  side.querySelectorAll(".rk").forEach(b=>b.addEventListener("click",()=>pick(b.dataset.n,true)));
- fetch(ROOT+"assets/world.json?v=ee0883b4").then(r=>r.json()).then(W=>{
+ fetch(ROOT+"assets/world.json?v=bab1a03a").then(r=>r.json()).then(W=>{
   map=npMap(box,{W,hits,rank,links:D.links||[],pick:n=>pick(n,true),news:r=>S.flatMap(s=>s.st).find(x=>x.sid+"-"+x.ix===r)});
   if(rank.length)pick(rank[0][0]);
  }).catch(()=>{box.innerHTML='<p class="maploading">The map could not load. The list on the right still works.</p>';if(rank.length)pick(rank[0][0])});
@@ -495,5 +495,5 @@ const pop=()=>document.documentElement.classList.contains("mb-lock")?setTimeout(
 if(!seen)setTimeout(pop,2500);
 p.querySelector(".x").addEventListener("click",close);p.querySelector(".later").addEventListener("click",close);
 p.addEventListener("click",e=>{if(e.target===p)close()});addEventListener("keydown",e=>{if(e.key==="Escape")close()});
-document.querySelectorAll("form.sub").forEach(f=>f.addEventListener("submit",()=>{try{localStorage.setItem("htn-sub","yes")}catch(e){};setTimeout(()=>{p.classList.remove("on");f.innerHTML='<p style="margin:0;font-size:18px"><b>Almost done.</b> A Buttondown tab just opened to confirm your signup. Then check your inbox (and spam folder) for a confirmation email and click the link in it. No email within a few minutes? Try again or check the address.</p>'},300)}))}</script><script src="assets/hack.js?v=ee0883b4" defer></script></body>
+document.querySelectorAll("form.sub").forEach(f=>f.addEventListener("submit",()=>{try{localStorage.setItem("htn-sub","yes")}catch(e){};setTimeout(()=>{p.classList.remove("on");f.innerHTML='<p style="margin:0;font-size:18px"><b>Almost done.</b> A Buttondown tab just opened to confirm your signup. Then check your inbox (and spam folder) for a confirmation email and click the link in it. No email within a few minutes? Try again or check the address.</p>'},300)}))}</script><script src="assets/hack.js?v=bab1a03a" defer></script></body>
 </html>
