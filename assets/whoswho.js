@@ -78,7 +78,28 @@ window.NP_WHO = [
  ["ASIC", "Organisation", "The Australian Securities and Investments Commission, which runs Australia's company register.", "Businesses use its portals to file documents."],
  ["BKA", "Organisation", "Germany's Federal Criminal Police Office.", "Leads takedowns of criminal websites in Germany."],
  ["Eclypsium", "Company", "A security company focused on firmware and network devices like firewalls and VPNs.", "Publishes the monthly InfraTrust report."],
- ["Samba", "Product", "Free software that lets Linux and other systems share files with Windows using SMB.", "Common in offices and storage devices."]
+ ["Samba", "Product", "Free software that lets Linux and other systems share files with Windows using SMB.", "Common in offices and storage devices."],
+ ["Debian", "Project", "A free, volunteer-run version of Linux, and the base that Ubuntu and Kali are built on.", "Runs a huge share of the world's servers, so a bad package can spread far."],
+ ["Ubuntu", "Product", "A popular, easy-to-use version of Linux made by the company Canonical, built on Debian.", "Common on servers, cloud machines and developer laptops."],
+ ["Kali Linux|Kali", "Product", "A version of Linux built for security testing, packed with hacking tools.", "Used by penetration testers and students learning ethical hacking."],
+ ["Anacron", "Technology", "A small Linux program that runs scheduled jobs, even if the computer was off at the planned time.", "Runs quietly in the background with full admin rights."],
+ ["Coinbase", "Company", "One of the biggest U.S. apps and websites for buying, selling and storing cryptocurrency.", "Holds money for millions of people, so attacks and scams around it are common."],
+ ["Adminer", "Product", "A one-file web page for managing databases like MySQL and PostgreSQL in a browser.", "Often left on web servers by developers, where anyone can find its login page."],
+ ["Docker", "Technology", "A way to package software so it runs the same on any server, in 'containers'.", "Teams download ready-made images; an outdated image means outdated software."],
+ ["Eclipse Adoptium|Adoptium|Temurin", "Project", "An Eclipse Foundation project that publishes Temurin, free and widely used builds of Java.", "Many companies download Java from it, so a tampered download could reach lots of systems."],
+ ["SafeDep", "Company", "A security company that watches open-source software supply chains for risky changes.", "It reported Adoptium's leaked keys."],
+ ["Lazarus Group|Lazarus", "Group", "A hacking group linked to the North Korean government.", "Known for stealing crypto and spying on companies, often with fake job offers."],
+ ["Gen Digital", "Company", "The company behind Norton, Avast and AVG antivirus.", "Its researchers track malware worldwide."],
+ ["wolfSSL", "Product", "A small security library that encrypts connections, popular in devices and embedded systems.", "Built into many products, so its bugs need finding inside other software."],
+ ["nginx", "Product", "Very popular web server software that delivers websites and passes traffic to apps.", "Runs a large share of the world's websites."],
+ ["Calif", "Company", "A security research firm; its AirDrop research was led by Stefan Esser.", "Found the AirDrop certificate flaw Apple fixed in iOS 27.3.1."],
+ ["NHG Health", "Organisation", "A public healthcare group that runs hospitals, polyclinics and clinics in central and northern Singapore.", "Holds personal data on a large share of Singapore's patients."],
+ ["F5", "Company", "A U.S. company that sells networking and security products that sit in front of websites and apps.", "Big companies route traffic through its gear; it is buying Zenity."],
+ ["Zenity", "Company", "A startup that secures AI agents and low-code apps inside companies.", "F5 is buying it for about 700 million dollars."],
+ ["Coalition for Health AI|CHAI", "Organisation", "A U.S. group of about 3,000 hospitals, health companies and experts working on safe use of AI in healthcare.", "Published two AI security playbooks for hospitals."],
+ ["Marsh", "Company", "One of the world's largest insurance brokers, which helps companies buy insurance, including cyber insurance.", "Its claims data shows how often companies really get hacked."],
+ ["Zurich|Zurich Insurance", "Company", "A large Swiss insurance company that sells cyber insurance among much else.", "Pays out when insured companies are hacked."],
+ ["Travelers", "Company", "A large U.S. insurance company with a cyber insurance business.", "Sees real breach claims from its customers."]
 ];
 
 /* Wrap the first mention of each known name inside an element with a button that opens a small card. */
