@@ -21,4 +21,16 @@
 
 </details>
 
+<details>
+<summary><b>How it is built</b></summary>
+
+It is a plain static site with no framework:
+
+- **Python** builds every page from one JSON file per edition (`tools/build.py`).
+- **HTML, CSS and JavaScript** run the site. Read marks, notes and quiz scores stay in your browser.
+- **GitHub Actions** sends the daily email when an edition is merged, and **GitHub Pages** hosts the site.
+- **Data format** and the checklist for each edition are in [tools/EDITION_GUIDE.md](tools/EDITION_GUIDE.md).
+
+</details>
+
 <sub>Made by [Diya Chaudhary](https://github.com/hackwithdc), with help from AI. Every news item links to its original article, and all original articles belong to their publishers. [How we work](https://hackwithdc.github.io/newsploit/method.html) · [Report a mistake](https://github.com/hackwithdc/newsploit/issues) · Code: [MIT](LICENSE) · Text: [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/)</sub>
