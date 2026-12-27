@@ -1,0 +1,989 @@
+{
+ "date": "2026-12-26",
+ "day": "Saturday, 26 December 2026",
+ "read_on": "26 December 2026",
+ "front": {
+  "kicker": "Lead news, across two sources",
+  "headline": "A secret back door hid for a year in a Linux tool used by Debian and Ubuntu",
+  "dek": "A Google researcher found that a contributor slipped a backdoor into anacron, a small Linux job scheduler, in December 2025, disguised as a bug fix. Versions 2.3-46 to 2.3-53 reached Debian's test branches, Ubuntu 26.10 and Kali Linux; Debian 13 stable was not affected. Debian removed it in 2.3-53.1. Who wrote it, and whether it was ever used, is unknown.",
+  "simple": "Anacron is a small program on Linux computers that runs jobs on a timetable. Someone added a hidden back door to it a year ago and made it look like a normal fix. It reached Ubuntu 26.10, Kali Linux and Debian's test versions before Google spotted it. It has been removed, so update if you use those.",
+  "read_on": [
+   "thn",
+   "bc"
+  ],
+  "timeline": {
+   "label": "Anacron backdoor timeline",
+   "title": "How it unfolded",
+   "items": [
+    [
+     "16 to 18 Dec 2025",
+     "A contributor files a bug report and a 'fix' for it; the hidden code lands in anacron 2.3-46."
+    ],
+    [
+     "2026",
+     "The backdoored versions spread to Debian unstable and testing, Ubuntu 26.10 and Kali Linux."
+    ],
+    [
+     "23 Dec",
+     "Google researcher Charlie Schaezlein reports it privately to Debian's security team."
+    ],
+    [
+     "24 to 25 Dec",
+     "Debian ships 2.3-53.1 without the backdoor; Kali pulls the fix. It is tracked as CVE-2026-159651."
+    ]
+   ],
+   "sources": "The Hacker News, BleepingComputer."
+  },
+  "todo": [
+   [
+    "Update anacron on Ubuntu 26.10, Kali and Debian test systems",
+    "Move to 2.3-53.1 or later and check those machines for signs of compromise. Debian 13 stable is not affected.",
+    [
+     "thn-0",
+     "bc-0"
+    ]
+   ],
+   [
+    "Update every Apple device on your account",
+    "iOS 27.3.1 fixes the AirDrop flaw. Update all iPhones, iPads and Macs signed in to the same Apple Account, and set AirDrop to Receiving Off when not in use.",
+    [
+     "thn-1"
+    ]
+   ],
+   [
+    "Patch Adminer and hide its login page",
+    "Move to 6.3.4, check the version inside any Docker container, and block the login page from the internet.",
+    [
+     "thn-3"
+    ]
+   ],
+   [
+    "Finish the CISA items due today",
+    "The Quantum CatDV and Movable Type fixes are due 26 December for U.S. federal agencies.",
+    [
+     "kev"
+    ]
+   ],
+   [
+    "Expect scams after the Singapore and Coinbase news",
+    "NHG Health patients may get calls quoting real ID numbers; Coinbase users may get fake 'verify your wallet' messages. Contact the company through its official site.",
+    [
+     "bc-1",
+     "thn-2"
+    ]
+   ]
+  ]
+ },
+ "sources": [
+  {
+   "id": "thn",
+   "name": "The Hacker News",
+   "url": "https://thehackernews.com/",
+   "kind": "Daily news",
+   "span": "25 December 2026",
+   "intro": "The Hacker News runs short, technical write-ups by Ravie Lakshmanan and Swati Khandelwal. New since our last edition: a year-old backdoor found in a Linux scheduling tool used by Debian and Ubuntu; an iPhone AirDrop flaw that opened files without a tap; Coinbase losing company money through a deposit bug; a critical Adminer flaw; a leaked Java signing key; a rewritten North Korean backdoor seen in Japan; and three wolfSSL login bypasses.",
+   "st": [
+    {
+     "d": "25 Dec",
+     "t": "Google Uncovers Linux Backdoor Hidden in Anacron Package Shipped with Ubuntu and Debian",
+     "u": "https://thehackernews.com/2026/12/google-uncovers-linux-backdoor-hidden.html",
+     "by": "Ravie Lakshmanan",
+     "sum": "A Google researcher auditing Debian packages found a backdoor in anacron versions 2.3-46 to 2.3-53, a tool that runs scheduled jobs. It was slipped in a year ago as a 'bug fix', could run a hidden payload as root, and hid its own job from the logs. Debian removed it in 2.3-53.1 (CVE-2026-159651).",
+     "simple": "Anacron is a small program on Linux computers that runs jobs on a timetable, like a reminder app for the computer. Someone hid a secret back door in it a year ago, disguised as a normal fix, and it reached test versions of Debian and Ubuntu 26.10. It has now been removed. If you use those versions, update.",
+     "body": [
+      "<h4>How it got in</h4><p>A contributor calling themselves 'Henri P' filed a bug report and then sent a change presented as the fix for it, which landed in version 2.3-46 on 18 December 2025. The hidden code in <code>readtab.c</code> looked for a 4 KB file in <code>/tmp</code> whose hash matched one tucked inside an error message, then ran its contents as root. A change to <code>main.c</code> kept that job out of the logs.</p>",
+      "<h4>Who was affected</h4><p>Debian's unstable, testing and experimental branches, Ubuntu 26.10 (package 2.3-50ubuntu1) and Kali Linux, which pulled the fixed version on 25 December. Debian 13 (Trixie), the current stable release, uses 2.3-43 and was never affected. Google reported it privately to Debian on 23 December; the fix came a day later. Only someone who knew the secret file contents could trigger it, and it is unknown whether it was ever used.</p>",
+      "<h4>What to do</h4><p>Update anacron to 2.3-53.1 or later and check affected machines for signs of compromise. The author and purpose are still unknown. Both sources compare it to the 2024 XZ Utils backdoor.</p>"
+     ],
+     "terms": [
+      [
+       "Backdoor",
+       "A hidden way into a system that skips the normal locks."
+      ],
+      [
+       "Root",
+       "The all-powerful administrator account on Linux."
+      ],
+      [
+       "Supply chain attack",
+       "Breaking into many systems by poisoning a tool they all trust."
+      ]
+     ],
+     "who": "Google (researcher Charlie Schaezlein); Debian (Sébastien Delafond); Ubuntu; Kali Linux.",
+     "grc": "Open-source packages are third-party suppliers. A control that would help: review who can change critical packages, and track which versions you run (a software bill of materials) so you can find affected machines in minutes.",
+     "pri": "must",
+     "quiz": {
+      "q": "You find your test server runs anacron 2.3-50 from Ubuntu 26.10. What do you do?",
+      "o": [
+       "Update to the fixed version and check the server for signs of a break-in.",
+       "Ignore it, because only the stable version matters."
+      ],
+      "a": 0,
+      "why": "Ubuntu 26.10 shipped a backdoored version. Debian's fix is 2.3-53.1, and the advice is to update and check for compromise, since nobody knows yet if it was used."
+     },
+     "interview": "A backdoor sat in Debian's anacron package for a year after a contributor disguised it as a bug fix. Supply chain risk like this is managed by knowing exactly which package versions run where, through a software bill of materials, and by reviewing changes to critical packages before they ship."
+    },
+    {
+     "d": "25 Dec",
+     "t": "iOS Certificate Flaw Could Let Nearby Attackers Force iPhones to Open AirDrop PDFs Without a Tap",
+     "u": "https://thehackernews.com/2026/12/researchers-exploit-ios-certificate.html",
+     "by": "Swati Khandelwal",
+     "sum": "Researchers at Calif showed that a certificate-checking bug in Apple's build of BoringSSL let a nearby device pose as the phone's owner over AirDrop, so a PDF opened on an iPhone without a tap. Apple fixed it in iOS 27.3.1 (CVE-2026-114015). No attacks have been reported.",
+     "simple": "AirDrop lets iPhones send files to people nearby. A bug let someone close by pretend to be you, so your own iPhone trusted them and opened their file without asking. Apple has fixed it. Update every Apple device signed in to your account, and set AirDrop to 'Receiving Off' when you don't need it.",
+     "body": [
+      "<h4>How it worked</h4><p>When a certificate failed to read, Apple's version of the BoringSSL library quietly skipped it and trusted the next one in the chain. A broken certificate followed by the owner's real records therefore passed AirDrop's identity check. The attacker needed to be nearby and needed two records tied to the owner's Apple Account, which a saved contact or another device on that account could pick up. The owner's private key was not needed.</p>",
+      "<h4>What the tests showed</h4><p>A laptop posing as the owner sent a PDF that opened on an iPhone 18 Pro (iOS 27.3, Contacts Only) with no tap. Calif says the PDF was the first step of a longer chain that took over its test phone, but has not released those parts and nobody has checked that claim yet. Lockdown Mode still showed a prompt. Older devices got the same fix in iOS 18.7.13, iPadOS 26.7.5 and 17.7.12, and updates for macOS and other Apple systems.</p>",
+      "<h4>Still open</h4><p>Someone who already controls one device on your Apple Account can copy its AirDrop key, and the update does not stop that. The researcher also reports a separate, unpatched bug that lets a stranger nearby send files without a tap on iOS 27.3.1. Apple's own notice did not mention AirDrop.</p>"
+     ],
+     "terms": [
+      [
+       "AirDrop",
+       "Apple's way to send files directly to nearby iPhones, iPads and Macs."
+      ],
+      [
+       "Certificate",
+       "A digital ID card that proves who a device or website is."
+      ],
+      [
+       "Lockdown Mode",
+       "An extra-strict iPhone setting for people at high risk of targeted attacks."
+      ]
+     ],
+     "who": "Calif (Stefan Esser); Apple.",
+     "grc": "Vendor advisories can understate impact: Apple's notice spoke of traffic interception, not AirDrop. Patch priority should come from what researchers show can be done, not only from the advisory's wording.",
+     "pri": "must",
+     "apps": [
+      "iphone"
+     ],
+     "app_do": "Update to iOS 27.3.1 (or the latest your device gets) on every iPhone, iPad and Mac signed in to your Apple Account. In Settings, General, AirDrop, choose Receiving Off unless you are using it, and decline AirDrop requests you didn't expect, even from names you know.",
+     "quiz": {
+      "q": "You're on a train and get an AirDrop request from a contact name you know, but you weren't expecting a file. What do you do?",
+      "o": [
+       "Accept it, because it's a saved contact.",
+       "Decline it and keep AirDrop on Receiving Off when you don't need it."
+      ],
+      "a": 1,
+      "why": "The flaw let a nearby attacker pose as someone trusted. The researchers advise declining unexpected requests even from familiar names, and turning receiving off."
+     },
+     "interview": "Researchers showed an iPhone could be made to open an AirDrop file with no tap, because a certificate check trusted the wrong record. I'd mention patching every device on the same account, reducing attack surface by turning off features like AirDrop receiving when unused, and not relying on the vendor's advisory wording alone to judge severity."
+    },
+    {
+     "d": "25 Dec",
+     "t": "Hackers Exploit Coinbase Deposit Processing Bug to Steal Corporate Funds",
+     "u": "https://thehackernews.com/2026/12/hackers-exploit-coinbase-deposit.html",
+     "by": "Swati Khandelwal",
+     "sum": "Coinbase says attackers used a bug in how it credits incoming deposits to take 'a small amount' of the company's own money. Customer funds were not affected and the bug is fixed. Blockchain trackers put the withdrawals at about 80 to 86 million dollars, a link Coinbase has not confirmed.",
+     "simple": "Coinbase is one of the biggest apps for buying and selling crypto. Attackers found a mistake in how Coinbase decides that a payment has arrived, and used it to take the company's own money, not customers'. Trackers think it was around 80 million dollars. Coinbase has fixed the bug and is trying to get the money back.",
+     "body": [
+      "<h4>What Coinbase said</h4><p>Chief security officer Jeff Lunglhofer announced on X that a flaw in deposit processing, the system that decides when an incoming payment is credited, was used against corporate funds. Coinbase says attackers did not get into its systems or customer accounts, and that company cash is kept separate from customer money. It has not explained how the flaw worked.</p>",
+      "<h4>How big</h4><p>Coinbase gave no number. Lookonchain estimated about 85.6 million dollars, swapped into roughly 42,454 ether and 18.68 million DAI; MLM Onchain estimated about 80 million dollars, mostly USDC. Coinbase has not confirmed that these withdrawals came from the bug, and none of the money had been recovered when the article was written.</p>"
+     ],
+     "terms": [
+      [
+       "Deposit processing",
+       "The system that checks an incoming payment and adds it to an account balance."
+      ],
+      [
+       "Stablecoin",
+       "A cryptocurrency meant to stay at one dollar, like USDC or DAI."
+      ]
+     ],
+     "who": "Coinbase (CSO Jeff Lunglhofer); Lookonchain; MLM Onchain.",
+     "grc": "Business-logic bugs, where the code does what it was told but the rules are wrong, are not caught by most scanners. Payment flows need reconciliation controls that compare what was credited with what really arrived, and alerts when they disagree.",
+     "pri": "must",
+     "quiz": {
+      "q": "You use Coinbase and read this news. What is the sensible step?",
+      "o": [
+       "Move everything out immediately in a panic.",
+       "Check your account activity, and ignore any message asking you to 'verify' your wallet."
+      ],
+      "a": 1,
+      "why": "Coinbase says customer funds were not affected. Big news like this is often followed by scam messages pretending to be Coinbase, which are the bigger risk to users."
+     },
+     "interview": "Attackers used a flaw in Coinbase's deposit processing to withdraw company funds, reportedly around 80 million dollars, without touching customer accounts. It's a business-logic failure, so the control I'd point to is automated reconciliation that checks credited deposits against what actually arrived on the blockchain before money can leave."
+    },
+    {
+     "d": "25 Dec",
+     "t": "Adminer Fixes Critical Pre-Auth RCE Flaw, But Official Docker Image Still Ships Vulnerable Version",
+     "u": "https://thehackernews.com/2026/12/adminer-fixes-critical-pre-auth-rce.html",
+     "by": "Swati Khandelwal",
+     "sum": "Adminer, a one-file web tool for managing databases, fixed a flaw (rated 9.8) that let anyone run code on the server from its login page, before any password check. Version 6.3.4 fixes it; the official Docker image's 'latest' tag still pointed to a vulnerable version. A working proof of concept is public.",
+     "simple": "Adminer is a small web page that people use to look inside their databases. A bug let anyone who could reach its login page run their own commands on the server, even without a password. The fix is version 6.3.4. If you use Adminer, update it and hide its login page from the public internet.",
+     "body": [
+      "<h4>The flaw</h4><p>Adminer connects to whatever database server the visitor names before it checks the password. In its PostgreSQL connection code (the PDO version) a safety check was missing, so a strong password does not help. It is tracked as GHSA-ppcf-545x-q33p; no CVE yet. Every release up to 6.3.3 is affected, including the whole 5.x line, which had no fix listed. The same release fixes a separate MySQL import issue.</p>",
+      "<h4>The Docker catch</h4><p>The official image (over 100 million pulls) had its 'latest' tag on 6.3.2 when the article was written. Pulling the image again is not enough: check the version inside the running container and recreate it.</p>",
+      "<h4>What to do</h4><p>Replace the file with 6.3.4 or later and delete old copies under other names. Until then, block the login page at the network or web server. Check web logs for odd login requests, and if the page was exposed, compare files against known-good copies and change database passwords.</p>"
+     ],
+     "terms": [
+      [
+       "RCE",
+       "Remote code execution: running your own commands on someone else's computer."
+      ],
+      [
+       "Pre-auth",
+       "Before logging in: the attacker needs no password."
+      ],
+      [
+       "Docker image",
+       "A ready-made package of software that runs the same way on any server."
+      ]
+     ],
+     "who": "Adminer (Jakub Vrána's project); Docker.",
+     "grc": "Admin tools left on public web servers are shadow IT. An asset inventory should list them, and policy should require that database tools are reachable only through a VPN or from trusted addresses.",
+     "pri": "must",
+     "quiz": {
+      "q": "Your team runs Adminer in Docker using the 'latest' image. The fix just came out. What is enough?",
+      "o": [
+       "Check the version inside the running container and recreate it on 6.3.4 or later.",
+       "Just pull the 'latest' image again."
+      ],
+      "a": 0,
+      "why": "When the article was written, 'latest' still pointed to the vulnerable 6.3.2. Only checking the real version and recreating the container makes sure the fix is running."
+     },
+     "interview": "Adminer had a 9.8-rated flaw that let anyone reaching its login page run code before any password check, and the official Docker 'latest' tag still shipped a vulnerable build. Two lessons: database admin tools should never be publicly reachable, and patch verification means checking what is actually running, not what the tag claims."
+    },
+    {
+     "d": "25 Dec",
+     "t": "Leaked Adoptium Key Used to Sign Temurin 17 Marketplace Listing with Altered Download URL",
+     "u": "https://thehackernews.com/2026/12/leaked-adoptium-key-used-to-sign.html",
+     "by": "Swati Khandelwal",
+     "sum": "Two bot accounts of Eclipse Adoptium, which makes the popular Temurin Java builds, printed secrets into public build logs in a form GitHub didn't hide. Someone used the leaked signing key to point the Temurin 17 Linux download at an outside server for about four minutes. Adoptium rotated the secrets and took its download service offline.",
+     "simple": "Temurin is a free version of Java that many companies use. Its project accidentally printed secret keys in public, and someone used one to swap a download link to their own server for four minutes. It's not clear anyone downloaded the bad file. If you got JDK 17 from Adoptium's marketplace on 24 December, check it.",
+     "body": [
+      "<h4>How the key leaked</h4><p>Build workflows run by two project bot accounts wrote secrets into public GitHub Actions logs as decimal numbers, which GitHub's log masking did not recognise. They included the marketplace signing key and several cloud and service credentials. SafeDep reported it. Both bot accounts appear to have been taken over, and how is not known.</p>",
+      "<h4>What changed</h4><p>The Temurin 17 (17.0.21.1+2) Linux x64 listing was switched to an HTTP address elsewhere, with new signature files that verified against the leaked key. The change was merged without review and reverted about four minutes later. The same accounts made dozens of commits across 11 repositories, and an Azure identity with broad rights printed live tokens. Nobody has shown that the bad listing was ever served, and Adoptium's official release files were not changed. The project has called it an authorised test; that is not confirmed.</p>",
+      "<h4>What to do</h4><p>Check the SHA-256 and GPG signature of any JDK 17 downloaded from the marketplace on 24 December against the official release, search logs for the outside domain, and keep signature checks on. Java already installed is not affected.</p>"
+     ],
+     "terms": [
+      [
+       "Signing key",
+       "A secret used to prove a file really came from its maker."
+      ],
+      [
+       "CI logs",
+       "The public record of automated build jobs, like a printout of every step."
+      ],
+      [
+       "Checksum",
+       "A short fingerprint of a file; if one byte changes, the fingerprint changes."
+      ]
+     ],
+     "who": "Eclipse Adoptium (Eclipse Foundation); SafeDep; Trino.",
+     "grc": "Secrets in build systems need the same care as passwords: short-lived tokens, least privilege for bot accounts, and secret scanning that does not rely on log masking alone.",
+     "pri": "worth",
+     "quiz": {
+      "q": "You downloaded Java 17 from Adoptium's marketplace on 24 December. What should you do?",
+      "o": [
+       "Check the file's SHA-256 and signature against the official release.",
+       "Nothing, because it installed without errors."
+      ],
+      "a": 0,
+      "why": "For about four minutes the download pointed somewhere else, signed with a leaked key. Comparing the checksum and signature with the official release shows whether you got the real file."
+     },
+     "interview": "Adoptium's bot accounts printed secrets into public build logs in a form GitHub's masking missed, and a leaked signing key was used to redirect a Java download for four minutes. The controls I'd name are short-lived, least-privilege credentials for CI bots, secret scanning beyond log masking, and requiring review before changes to release metadata are merged."
+    },
+    {
+     "d": "25 Dec",
+     "t": "Lazarus Deploys Rewritten BLINDINGCAN With Tools to Decrypt Chrome and Edge Passwords",
+     "u": "https://thehackernews.com/2026/12/lazarus-deploys-rewritten-blindingcan.html",
+     "by": "Ravie Lakshmanan",
+     "sum": "Gen Digital found a rewritten version of BLINDINGCAN, a backdoor tied to North Korea's Lazarus Group, on a machine in Japan in November, with tools to unlock passwords and cookies saved in Chrome and Edge. Related files turned up on a second Japanese machine in December.",
+     "simple": "Lazarus is a hacking group linked to North Korea. Researchers found its spy program, rebuilt with new parts, on computers in Japan. It came with tools that unlock the passwords and logins you save in Chrome or Edge. It's a reminder that a password saved in the browser is only as safe as the computer itself.",
+     "body": [
+      "<h4>What is new</h4><p>The commands are the same as before, but the encryption, network code and hiding tricks are new. A small first stage runs as a Windows service, contacts its server over HTTPS and downloads the full backdoor, which can look around, manage files, inject into other programs and run plugins. It stays on by running as a privileged service or as a Windows security package.</p>",
+      "<h4>Browser passwords</h4><p>A public tool called ChromElevator, which defeats Chrome's App-Bound Encryption, was found in memory, and another component opened Chrome or Edge to pull out the key that protects saved data. With that key the attackers can read cookies and saved passwords outside the browser. A keylogger and clipboard plugin were also dropped. An earlier copy was seen in the Philippines in September.</p>"
+     ],
+     "terms": [
+      [
+       "Backdoor",
+       "A hidden way into a system that skips the normal locks."
+      ],
+      [
+       "App-Bound Encryption",
+       "Chrome's lock that ties saved passwords to the Chrome program itself."
+      ],
+      [
+       "Keylogger",
+       "A program that secretly records what you type."
+      ]
+     ],
+     "who": "Lazarus Group (North Korea-linked); Gen Digital (Alexandru-Cristian Bardaș).",
+     "grc": "Browser-saved passwords are a common target. Company policy can move staff to a managed password manager and use phishing-resistant sign-in (passkeys or security keys), so a stolen password alone is not enough.",
+     "pri": "worth",
+     "guess": {
+      "q": "North Korea's Lazarus group used new tools on computers in Japan. What did the tools steal?",
+      "o": [
+       "Passwords saved in Chrome and Edge",
+       "Photos from phones",
+       "Bank cards from shops"
+      ],
+      "a": 0
+     }
+    },
+    {
+     "d": "25 Dec",
+     "t": "Researcher Finds 3 wolfSSL Client Certificate Bypasses, All Patched With No CVEs to Track",
+     "u": "https://thehackernews.com/2026/12/researcher-finds-3-wolfssl-client.html",
+     "by": "Swati Khandelwal",
+     "sum": "Abhinav Agarwal found three ways to get past client-certificate login checks when nginx is built with the wolfSSL library. All are fixed (5.9.4 and 5.9.6), but none got a CVE, so scanners that track CVEs won't flag them.",
+     "simple": "Some websites only let in visitors that show a special digital ID, called a client certificate. A researcher found three ways to sneak past that check in a small security library called wolfSSL. Fixes are out, but because the bugs have no official ID number, many security tools won't warn about them.",
+     "body": [
+      "<h4>The three bypasses</h4><p>A rejected client's certificate authority stayed trusted until the server's worker restarted (fixed in 5.9.6). The server's own certificates counted as trusted issuers for clients (5.9.4). A resumed TLS 1.3 session accepted a client's identity without proof it held the key, so one request could go through as another user (5.9.4).</p>",
+      "<h4>Why no CVEs</h4><p>wolfSSL decides itself when to assign CVEs and does not add them after fixes are public. The researcher suggested a 9.1 score. The tests covered one setup, nginx 1.28.1 with wolfSSL; no attacks are known.</p>",
+      "<h4>What to do</h4><p>Find services that use wolfSSL for client certificates, move to 5.9.6, rebuild any app or container that includes it, and restart services so old workers end.</p>"
+     ],
+     "terms": [
+      [
+       "Client certificate",
+       "A digital ID that a visitor shows to a server to prove who it is."
+      ],
+      [
+       "CVE",
+       "A public ID number for a known security bug, used by scanners."
+      ],
+      [
+       "mTLS",
+       "Mutual TLS: both the server and the visitor prove who they are."
+      ]
+     ],
+     "who": "wolfSSL; researcher Abhinav Agarwal; nginx.",
+     "grc": "Vulnerability management that depends only on CVE feeds misses fixes like these. Track library versions directly in your software inventory and follow vendor release notes for critical components.",
+     "pri": "learn",
+     "guess": {
+      "q": "Three wolfSSL bugs were fixed but got no CVE number. Why does that matter?",
+      "o": [
+       "They can't be fixed",
+       "Scanners that look for CVEs won't warn about them",
+       "It means they were fake"
+      ],
+      "a": 1
+     }
+    }
+   ]
+  },
+  {
+   "id": "bc",
+   "name": "BleepingComputer",
+   "url": "https://www.bleepingcomputer.com/",
+   "kind": "Daily news",
+   "span": "24 to 25 December 2026",
+   "intro": "BleepingComputer, with Bill Toulas, Sergiu Gatlan and Lawrence Abrams, covers breaches and attacks as they are disclosed. New since our last edition: its take on the anacron backdoor, with which Linux versions were hit, and a breach at Singapore's NHG Health affecting about 1.1 million people.",
+   "st": [
+    {
+     "d": "25 Dec",
+     "t": "Google finds year-old Anacron backdoor affecting Debian, Ubuntu, Kali Linux",
+     "u": "https://www.bleepingcomputer.com/news/security/google-finds-year-old-anacron-backdoor-affecting-debian-ubuntu-kali-linux/",
+     "by": "Lawrence Abrams",
+     "sum": "BleepingComputer adds which systems were hit: Debian unstable, testing and experimental, Ubuntu 26.10 and Kali Linux. Debian 13, the stable release, ships an older version and was never affected. Google told Debian privately on 23 December and the fix followed a day later.",
+     "simple": "This is the same backdoor as in our lead news, from a second source. The useful extra detail: normal Debian 13 computers were safe, while Ubuntu 26.10, Kali Linux and Debian's test versions got the bad version. Update if you use one of those.",
+     "body": [
+      "<h4>Extra details</h4><p>The change came from a contributor named 'Henri P' as a fix for a bug they had reported themselves, and landed in 2.3-46 on 18 December 2025. Debian's Sébastien Delafond removed it in 2.3-53.1. It is not clear whether it was ever used, or whether other distributions picked up the bad packages. Advice: update and check machines for signs of compromise.</p>"
+     ],
+     "terms": [
+      [
+       "Distribution",
+       "A packaged version of Linux, such as Debian, Ubuntu or Kali."
+      ]
+     ],
+     "who": "Google; Debian; Ubuntu; Kali Linux.",
+     "grc": "A good asset inventory answers 'which of our machines run Ubuntu 26.10 or Debian testing?' in minutes. Without one, a supply chain alert turns into days of searching.",
+     "pri": "worth"
+    },
+    {
+     "d": "24 Dec",
+     "t": "Singapore healthcare data breach impacts 1.1 million people",
+     "u": "https://www.bleepingcomputer.com/news/security/singapore-healthcare-data-breach-impacts-11-million-people/",
+     "by": "Lawrence Abrams",
+     "sum": "NHG Health, which runs public hospitals and clinics in central and northern Singapore, says attackers got into its customer relationship system through a feedback survey app three times in August and September. Names, contact details, NRIC numbers, ages and chronic-disease codes of about 1.1 million people were exposed; medical records and payment details were not.",
+     "simple": "A big Singapore hospital group found that hackers had got in months ago through a patient feedback form. They saw names, phone numbers, ID card numbers and codes for long-term illnesses of about 1.1 million people. Medical records were not taken. Expect scam calls and messages that use these details to sound real.",
+     "body": [
+      "<h4>What happened</h4><p>NHG Health found the break-in on 22 December during a security check. Investigators traced three intrusions in August and September 2026 into its customer relationship management (CRM) system, reached through a feedback survey application. The CRM sits in a separate cloud setup, which kept medical and financial records out of reach.</p>",
+      "<h4>The AI question</h4><p>Health Minister Ong Ye Kung said the attack may have been opportunistic and used AI tools to find weak spots, and that the ministry will update security more often and use AI for its own penetration tests. Officials have not confirmed which AI tools, if any, were used.</p>",
+      "<h4>What patients should do</h4><p>Watch for identity fraud and phishing. The breach was reported to Singapore's Cyber Security Agency, the Personal Data Protection Commission and the police.</p>"
+     ],
+     "terms": [
+      [
+       "CRM",
+       "Customer relationship management: the system that stores contact details and messages with customers or patients."
+      ],
+      [
+       "NRIC",
+       "Singapore's national identity card number."
+      ],
+      [
+       "Penetration test",
+       "A planned, permitted attack to find weak spots before criminals do."
+      ]
+     ],
+     "who": "NHG Health; Singapore Ministry of Health (Ong Ye Kung); Cyber Security Agency of Singapore; PDPC.",
+     "grc": "Side systems like survey tools often hold real personal data but get less security attention than the main hospital system. Data mapping and access reviews should cover every system that stores personal data, and the four-month gap before detection shows why logging and monitoring matter.",
+     "pri": "must",
+     "quiz": {
+      "q": "You get a call that quotes your NRIC number and says it's from your hospital, asking you to confirm a payment. What do you do?",
+      "o": [
+       "Hang up and call the hospital on the number from its official website.",
+       "Confirm, because they knew your NRIC number."
+      ],
+      "a": 0,
+      "why": "NRIC numbers and contact details leaked, so a scammer can sound real. NHG Health warns patients to watch for phishing and identity fraud."
+     },
+     "interview": "NHG Health's breach came through a feedback survey app linked to its CRM, exposing data on about 1.1 million people, and went unnoticed for about four months. I'd point to two controls: including every system that holds personal data in risk assessments, not just core clinical systems, and continuous monitoring so intrusions are caught in days, not months."
+    }
+   ]
+  },
+  {
+   "id": "dr",
+   "name": "Dark Reading",
+   "url": "https://www.darkreading.com/",
+   "kind": "Daily news",
+   "span": "23 to 24 December 2026",
+   "intro": "Dark Reading is aimed at security leaders. New to us since our last edition: why insurers disagree on whether AI-found bugs mean more breaches, F5's purchase of AI agent security startup Zenity, and two new AI security playbooks for healthcare.",
+   "st": [
+    {
+     "d": "24 Dec",
+     "t": "As AI Finds More Flaws, Insurers Debate the Breach Risk",
+     "u": "https://www.darkreading.com/cyber-risk/ai-finds-flaws-insurers-debate-breach-risk",
+     "by": "Arielle Waldman",
+     "sum": "AI tools are finding far more software bugs, but insurers and researchers disagree on whether that means more breaches. Marsh sees U.S. cyber claims up 57% this year, much slower than the rise in new bugs; Root Evidence found no sign that AI has made exploitation faster; Zurich worries a recent spike is the new normal.",
+     "simple": "AI is helping people find many more bugs in software. Insurance companies, who pay out when companies get hacked, are arguing about whether that means more hacks. Some say attackers still need time and skill to use a bug. Others see more break-ins already. Either way, fixing the most dangerous bugs first matters more than ever.",
+     "body": [
+      "<h4>The two sides</h4><p>Jeremiah Grossman of Root Evidence says attackers still have to build a working exploit, get in and make money, so those limits are what to watch. Marsh's Jim Aldridge says claims are rising but far slower than new bugs, and that choosing which bugs to fix first is now basic hygiene. Travelers' Lauren Winchester says easier discovery doesn't automatically mean more attacks.</p>",
+      "<h4>The worry</h4><p>Kara Higginbotham of Zurich U.S. points to more breaches in the third quarter, including a busy 'Black October', and asks whether that is temporary. She also warns that rushed patching can cause outages of its own.</p>"
+     ],
+     "terms": [
+      [
+       "Cyber insurance",
+       "Insurance that pays some costs when a company is hacked."
+      ],
+      [
+       "Exploit",
+       "A working method or tool that uses a bug to break in."
+      ]
+     ],
+     "who": "Marsh (Jim Aldridge); Root Evidence (Jeremiah Grossman); Travelers (Lauren Winchester); Zurich U.S. (Kara Higginbotham).",
+     "grc": "Risk is likelihood times impact, not the number of bugs. Insurers' data supports risk-based patching: fix what is exploited or reachable first (CISA KEV is a good guide), and measure that rather than total bug counts.",
+     "pri": "learn",
+     "guess": {
+      "q": "AI finds many more bugs now. What do U.S. insurance claims show so far?",
+      "o": [
+       "Claims are up, but far slower than the number of new bugs",
+       "Claims have dropped to zero",
+       "Claims rose exactly as fast as bugs"
+      ],
+      "a": 0
+     }
+    },
+    {
+     "d": "23 Dec",
+     "t": "F5 Bets Agent Intent Will Become a Critical Security Control",
+     "u": "https://www.darkreading.com/identity-access-management-security/f5-ai-agent-intent-critical-cybersecurity-control",
+     "by": "Jeffrey Schwartz",
+     "sum": "F5 agreed on 3 December to buy Zenity, a startup that secures AI agents, for about 700 million dollars in cash (possibly over 900 million with staff equity). F5's pitch: controlling what an agent can access is not enough; you also need to check what it is trying to do.",
+     "simple": "AI agents are programs that do tasks on their own, like booking meetings or changing files. F5, a big network security company, is buying a startup that watches what these agents are trying to do. The idea: an agent can have permission to do something and still do the wrong thing, so its purpose needs checking too.",
+     "body": [
+      "<h4>The deal</h4><p>The price is about 32 times Zenity's 22 million dollars of yearly recurring revenue, which F5 says is more than doubling. F5 will first sell Zenity on its own, then fold it into its platform.</p>",
+      "<h4>Access versus intent</h4><p>Most AI agent security deals this year focused on what agents can reach. F5 CEO François Locoh-Donou says having permission is not the same as having the right intent. Futurum analyst Fernando Montenegro calls intent a strong signal, not a verdict.</p>"
+     ],
+     "terms": [
+      [
+       "AI agent",
+       "An AI program that takes actions by itself, not just answers questions."
+      ],
+      [
+       "Least privilege",
+       "Giving a user or program only the access its job needs."
+      ]
+     ],
+     "who": "F5 (CEO François Locoh-Donou); Zenity; Futurum Group (Fernando Montenegro).",
+     "grc": "Governance for AI agents is an emerging control area: an inventory of agents, an owner for each, least-privilege access, and monitoring of their actions. Frameworks like NIST's AI Risk Management Framework cover the first steps.",
+     "pri": "learn"
+    },
+    {
+     "d": "23 Dec",
+     "t": "Healthcare Gets New AI-Focused Playbooks",
+     "u": "https://www.darkreading.com/cybersecurity-operations/healthcare-new-ai-playbooks",
+     "by": "Arielle Waldman",
+     "sum": "The Coalition for Health AI, with about 3,000 members, published two free playbooks: a defensive one on AI-powered phishing, deepfakes and ransomware, and an 'offensive' one on how security teams can use AI agents to defend. They draw on NIST and MITRE and are meant for hospitals of any size.",
+     "simple": "A large group of hospitals and health companies wrote two guides. One explains how to protect hospitals from attacks that use AI, like fake voices or smarter scam emails. The other explains how hospital security teams can use AI themselves to find and fix problems faster.",
+     "body": [
+      "<h4>The two playbooks</h4><p>The defensive playbook has eight sections on prevention, detection, response and recovery for threats like AI phishing, deepfakes, ransomware and insiders. The offensive playbook covers faster patching, threat detection, AI-assisted security testing, choosing models and agents, guardrails and human oversight. More than 100 industry leaders contributed in a peer-reviewed, vendor-neutral process.</p>",
+      "<h4>Next</h4><p>CHAI plans a tabletop exercise early next year, followed by guidance on putting the playbooks into practice.</p>"
+     ],
+     "terms": [
+      [
+       "Deepfake",
+       "A fake video or voice made by AI to look or sound like a real person."
+      ],
+      [
+       "Tabletop exercise",
+       "A practice meeting where a team talks through how it would handle an attack."
+      ]
+     ],
+     "who": "Coalition for Health AI (CHAI); NIST; MITRE.",
+     "grc": "Playbooks become useful when they are tested. A tabletop exercise turns a written plan into evidence that people know their roles, which auditors and regulators increasingly ask for.",
+     "pri": "learn"
+    }
+   ]
+  },
+  {
+   "id": "sans",
+   "name": "SANS NewsBites",
+   "url": "https://www.sans.org/newsletters/newsbites/xxviii-94",
+   "kind": "Weekly digest (twice weekly)",
+   "span": "Latest: Volume XXVIII, Issue 94, 22 December 2026",
+   "intro": "No new issue since our last edition. NewsBites is the SANS Institute's twice-weekly digest; its value is the editors' comments. The latest, Issue 94 (22 December), ran in our 24 December edition, and the next is expected after the holiday.",
+   "st": [],
+   "short": "SANS"
+  },
+  {
+   "id": "risky",
+   "name": "Risky Business",
+   "url": "https://risky.biz/",
+   "kind": "Weekly podcast and newsletter",
+   "span": "Latest: 24 December 2026",
+   "intro": "Nothing new since our last edition. Risky Business is Patrick Gray's podcast network, with Catalin Cimpanu's Risky Bulletin newsletter; its 24 December bulletin on Germany's AI-built dark web market ran yesterday, and its other recent episodes ran in earlier editions.",
+   "st": []
+  },
+  {
+   "id": "kev",
+   "name": "CISA Known Exploited Vulnerabilities",
+   "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+   "kind": "Government catalog",
+   "span": "Catalog version 2026.12.23 (1,867 entries)",
+   "intro": "Nothing added since 23 December (catalog version 2026.12.23, 1,867 entries, from CISA's official cisagov/kev-data feed, read on 26 December). Today is the deadline for U.S. federal agencies to fix the two Quantum CatDV and two Movable Type flaws added on 23 December.",
+   "st": [],
+   "kevt": [
+    [
+     "23 Dec",
+     "CVE-2026-156442",
+     "Quantum CatDV Server",
+     "SQL injection",
+     "26 Dec (today)"
+    ],
+    [
+     "23 Dec",
+     "CVE-2026-156441",
+     "Quantum CatDV Server",
+     "Missing authentication for critical function",
+     "26 Dec (today)"
+    ],
+    [
+     "23 Dec",
+     "CVE-2026-125615",
+     "Six Apart Movable Type",
+     "OS command injection",
+     "26 Dec (today)"
+    ],
+    [
+     "23 Dec",
+     "CVE-2026-144980",
+     "Six Apart Movable Type",
+     "Observable discrepancy (information disclosure)",
+     "26 Dec (today)"
+    ],
+    [
+     "22 Dec",
+     "CVE-2026-138442",
+     "ServiceNow AI Platform",
+     "Unsafe reflection (sandbox escape)",
+     "25 Dec"
+    ],
+    [
+     "22 Dec",
+     "CVE-2026-145459",
+     "Apple iOS and iPadOS",
+     "SQL injection (MobileBackup)",
+     "25 Dec"
+    ],
+    [
+     "18 Dec",
+     "CVE-2026-152070",
+     "Acronis Backup (cPanel and WHM plugin)",
+     "Improper authorization, local privilege escalation",
+     "1 Jan 2027"
+    ],
+    [
+     "18 Dec",
+     "CVE-2026-152079",
+     "Acronis Backup (cPanel and WHM plugin)",
+     "OS command injection, local privilege escalation",
+     "1 Jan 2027"
+    ],
+    [
+     "18 Dec",
+     "CVE-2026-146888",
+     "Mitel MiCollab",
+     "Unauthenticated OS command injection",
+     "21 Dec"
+    ],
+    [
+     "18 Dec",
+     "CVE-2026-146879",
+     "Mitel MiCollab",
+     "Hard-coded credentials in AWV",
+     "21 Dec"
+    ],
+    [
+     "18 Dec",
+     "CVE-2026-146868",
+     "Mitel MiCollab and MiVoice",
+     "Dangerous file upload",
+     "21 Dec"
+    ],
+    [
+     "18 Dec",
+     "CVE-2026-146859, -146857, -155112, -155111, -155117",
+     "Mitel MiCollab",
+     "Command injection, SQL injection, insecure default, untrusted search path",
+     "21 Dec"
+    ],
+    [
+     "17 Dec",
+     "CVE-2026-151754",
+     "Barracuda Email Security Gateway",
+     "Unauthenticated OS command injection, root",
+     "20 Dec"
+    ],
+    [
+     "17 Dec",
+     "CVE-2026-154269",
+     "Drupal Core",
+     "Missing authorization in JSON:API, data disclosure",
+     "20 Dec"
+    ],
+    [
+     "17 Dec",
+     "CVE-2026-133146",
+     "Ping Identity PingAM",
+     "Registering a reserved username for elevated access",
+     "20 Dec"
+    ],
+    [
+     "16 Dec",
+     "CVE-2026-120017",
+     "SAP NetWeaver AS ABAP",
+     "Improper signature verification, authentication bypass",
+     "19 Dec"
+    ],
+    [
+     "16 Dec",
+     "CVE-2026-58072, CVE-2026-58073",
+     "Veeam Service Provider Console",
+     "Path traversal to RCE; authentication bypass",
+     "19 Dec"
+    ],
+    [
+     "16 Dec",
+     "CVE-2026-41225",
+     "F5 BIG-IP",
+     "Privileged API misuse in iControl REST",
+     "19 Dec"
+    ],
+    [
+     "16 Dec",
+     "CVE-2026-86934",
+     "Claris FileMaker Server",
+     "Authorization bypass via header",
+     "19 Dec"
+    ],
+    [
+     "16 Dec",
+     "CVE-2025-29927",
+     "Vercel Next.js",
+     "Middleware authorization bypass",
+     "19 Dec"
+    ],
+    [
+     "16 Dec",
+     "CVE-2025-4576",
+     "Liferay Portal and DXP",
+     "Reflected XSS",
+     "19 Dec"
+    ],
+    [
+     "16 Dec",
+     "CVE-2024-3157",
+     "Google Chromium",
+     "Out-of-bounds write, sandbox escape",
+     "30 Dec"
+    ],
+    [
+     "16 Dec",
+     "CVE-2025-54249",
+     "Adobe Experience Manager",
+     "Server-side request forgery",
+     "30 Dec"
+    ],
+    [
+     "16 Dec",
+     "CVE-2025-4123",
+     "Grafana",
+     "XSS and open redirect",
+     "30 Dec"
+    ],
+    [
+     "16 Dec",
+     "CVE-2022-32793, CVE-2022-26771",
+     "Apple iOS, macOS and others",
+     "Kernel memory corruption (old bugs, newly confirmed exploited)",
+     "19 Dec"
+    ]
+   ],
+   "kevx": "<h4>How to read this page</h4><p>Three patterns stand out. First, deadlines are brutally short: most entries get three days, and the Mitel batch is due today, 21 December. Second, several old bugs (Apple 2022, Chromium 2024, Next.js 2025) were added only now, which means exploitation was confirmed late; age is not safety. Third, identity and backup products (PingAM, SAP NetWeaver authentication, Veeam, Acronis) keep appearing, because they give attackers keys to everything else.</p><h4>Explained</h4><p><b>Next.js CVE-2025-29927:</b> apps that rely on Next.js middleware for authorization could be bypassed with a crafted header, letting attackers reach protected pages. <b>PingAM CVE-2026-133146:</b> on default self-hosted deployments with self-registration, an attacker can register a username that matches a reserved identity and get temporary elevated access. <b>SAP CVE-2026-120017:</b> a signature check that does not verify properly lets an unauthenticated attacker impersonate users, including admins. <b>Drupal CVE-2026-154269:</b> the JSON:API module did not enforce access rules on some data. Also on 15 December CISA added vCenter CVE-2026-123903 and marked VMware Tools CVE-2023-20867 as used by ransomware (\"knownRansomwareCampaignUse\" is a field in the feed worth filtering on).</p>",
+   "kevg": "KEV is the best example of risk-based vulnerability management. U.S. federal agencies are bound by Binding Operational Directive 22-01 (The Hacker News also cites a newer BOD 26-04). Private companies are not bound, but auditors and cyber insurers increasingly ask: \"how fast do you fix KEV entries?\" A good internal policy is: KEV plus internet-facing equals emergency change, fixed within days, with evidence.",
+   "short": "CISA KEV",
+   "kev_when": "16 to 23 Dec",
+   "kev_line": "Nothing new since 23 Dec; CatDV and Movable Type due today (26 Dec)"
+  },
+  {
+   "id": "nist",
+   "name": "NIST CSRC",
+   "url": "https://csrc.nist.gov/news",
+   "kind": "Standards and frameworks",
+   "span": "Latest: 14 December 2026",
+   "intro": "Nothing new since 14 December. The NIST Computer Security Resource Center publishes the U.S. standards most security frameworks borrow from: the Cybersecurity Framework (CSF), SP 800 guides and cryptography standards. Its December items (Privacy Framework 1.1, the draft SP 800-38A revision, IR 8605 and IR 8624) ran in earlier editions.",
+   "st": []
+  },
+  {
+   "id": "enisa",
+   "name": "ENISA",
+   "url": "https://www.enisa.europa.eu/",
+   "kind": "EU cybersecurity agency",
+   "span": "No new item readable",
+   "intro": "Nothing new we could read. ENISA, the EU Agency for Cybersecurity, supports NIS2 and the Cyber Resilience Act; the copy of its news page we could load this morning was out of date (latest item 4 November).",
+   "st": []
+  },
+  {
+   "id": "iapp",
+   "name": "IAPP",
+   "url": "https://iapp.org/news",
+   "kind": "Privacy law and policy",
+   "span": "No new item readable",
+   "intro": "Nothing new we could read. The IAPP publishes privacy and AI governance news; its news page again gave us only an old copy (October), so its items from 18 to 22 December in earlier editions are the latest we have.",
+   "st": []
+  },
+  {
+   "id": "certin",
+   "name": "CERT-In",
+   "url": "https://www.cert-in.org.in/s2cMainServlet?pageid=PUBADVLIST02&year=2026",
+   "kind": "India's national CERT, advisories",
+   "span": "Latest: CIAD-2026-0067, 21 December 2026",
+   "intro": "Nothing new we could see since CIAD-2026-0067 (21 December, multiple vulnerabilities in Apple products). CERT-In, India's national computer emergency response team under MeitY, issues advisories (CIAD numbers); its December advisories ran in earlier editions.",
+   "st": []
+  },
+  {
+   "id": "krebs",
+   "name": "Krebs on Security",
+   "url": "https://krebsonsecurity.com/",
+   "kind": "Investigative cybercrime journalism",
+   "span": "Latest: 21 December 2026",
+   "intro": "No new post since 21 December. Brian Krebs writes long investigations into cybercrime and the people behind it; his latest, on the ShinyHunters indictments, ran in earlier editions.",
+   "st": [],
+   "short": "Krebs"
+  },
+  {
+   "id": "dd",
+   "name": "Darknet Diaries",
+   "url": "https://darknetdiaries.com/",
+   "kind": "Podcast",
+   "span": "Latest episode: 15 December 2026",
+   "intro": "No new episode since 15 December (Episode 184, NoirNet 2). Jack Rhysider's podcast tells true accounts from the dark side of the internet, about twice a month.",
+   "st": []
+  },
+  {
+   "id": "dbir",
+   "name": "Verizon DBIR",
+   "url": "https://www.verizon.com/business/resources/reports/dbir/",
+   "kind": "Annual breach research",
+   "span": "2026 edition (incidents 1 Nov 2024 to 31 Oct 2025)",
+   "intro": "The Data Breach Investigations Report is Verizon's yearly analysis of thousands of real incidents and breaches. It is annual, so nothing changes day to day, but it is the best reference for explaining why this week's news looks the way it does.",
+   "st": [],
+   "dbir": true,
+   "dbir_when": "2026 edition",
+   "dbir_line": "Vulnerabilities overtake stolen passwords as the top way in"
+  }
+ ],
+ "glossary": [
+  [
+   "Adversary-in-the-middle (AiTM)",
+   "A phishing proxy that steals your session even with MFA."
+  ],
+  [
+   "Agentic AI attack",
+   "AI agents that plan and carry out intrusion steps with little human input (ARTEX, Cairn)."
+  ],
+  [
+   "AI agent",
+   "An AI program that takes actions by itself, not just answers questions."
+  ],
+  [
+   "AirDrop",
+   "Apple's way to send files directly to nearby iPhones, iPads and Macs."
+  ],
+  [
+   "Backdoor",
+   "A hidden way into a system that skips the normal locks."
+  ],
+  [
+   "C2",
+   "Command and control: the server attackers use to steer malware."
+  ],
+  [
+   "Card skimming",
+   "Hidden code on a checkout page that copies card details as you type them."
+  ],
+  [
+   "CERT-In Directions (2022)",
+   "Indian rules requiring incident reporting within six hours and 180-day log retention."
+  ],
+  [
+   "Client certificate",
+   "A digital ID that a visitor shows to a server to prove who it is."
+  ],
+  [
+   "Client secret",
+   "A password-like string an app uses to prove its identity."
+  ],
+  [
+   "CRA",
+   "EU Cyber Resilience Act: security requirements and vulnerability reporting for products."
+  ],
+  [
+   "CRM",
+   "Customer relationship management: the system that stores contact details and messages with customers or patients."
+  ],
+  [
+   "CVE",
+   "Common Vulnerabilities and Exposures: a unique ID for a publicly known flaw."
+  ],
+  [
+   "CVSS",
+   "Common Vulnerability Scoring System, 0 to 10 severity. Note the version (3.1 or 4.0)."
+  ],
+  [
+   "Deepfake",
+   "A fake video or voice made by AI to look or sound like a real person."
+  ],
+  [
+   "Default deny",
+   "Block everything unless explicitly allowed."
+  ],
+  [
+   "DPDP Act",
+   "India's Digital Personal Data Protection Act, 2023, with Rules phasing in to about May 2027."
+  ],
+  [
+   "Exploit chain",
+   "Several bugs used one after another, each opening the door for the next."
+  ],
+  [
+   "GDPR Article 32 / 33 / 34",
+   "Security of processing; notifying regulators within 72 hours; notifying affected people."
+  ],
+  [
+   "Hack-for-hire",
+   "Hackers paid by a client to spy on chosen targets."
+  ],
+  [
+   "IoC",
+   "Indicator of compromise: a file hash, domain or artefact showing an attack."
+  ],
+  [
+   "KEV",
+   "CISA's catalog of vulnerabilities confirmed exploited in the wild."
+  ],
+  [
+   "Lateral movement",
+   "Moving from the first compromised machine to others."
+  ],
+  [
+   "NIS2",
+   "EU directive on cybersecurity for essential and important entities, with incident reporting and management liability."
+  ],
+  [
+   "Non-human identity",
+   "Any account used by software, not a person: service principals, API keys, bots."
+  ],
+  [
+   "Path traversal",
+   "Using ../ in a file path to escape the intended folder."
+  ],
+  [
+   "Persistence",
+   "Techniques that keep attacker access after reboots or patches."
+  ],
+  [
+   "Pickle file",
+   "A Python file format that can run code when it is loaded."
+  ],
+  [
+   "Pig butchering",
+   "A long-con investment scam that builds trust before taking money."
+  ],
+  [
+   "Pre-auth",
+   "Before logging in: the attacker needs no password."
+  ],
+  [
+   "Pre-auth / unauthenticated",
+   "Exploitable without logging in."
+  ],
+  [
+   "RCE",
+   "Remote code execution: running commands on a system from across the network."
+  ],
+  [
+   "Revocation",
+   "Telling the issuing service a credential is no longer valid; deleting a stored copy is not enough."
+  ],
+  [
+   "Risk register",
+   "The documented list of risks, owners, controls and decisions."
+  ],
+  [
+   "SEC 8-K Item 1.05",
+   "U.S. rule to disclose material cyber incidents within four business days of a materiality decision."
+  ],
+  [
+   "Service principal",
+   "The identity an app uses in Entra ID; it signs in with a secret or certificate, not a password."
+  ],
+  [
+   "Session hijacking",
+   "Copying the 'already logged in' token so someone else can use your account without your password."
+  ],
+  [
+   "Shared responsibility model",
+   "Split of security duties between a cloud provider and its customer."
+  ],
+  [
+   "Signing key",
+   "A secret used to prove a file really came from its maker."
+  ],
+  [
+   "SMB",
+   "Server Message Block: how Windows computers share files and printers on a network."
+  ],
+  [
+   "Supply chain attack",
+   "Reaching victims through a trusted vendor, package or update."
+  ],
+  [
+   "Temporary Access Pass",
+   "A time-limited Entra ID passcode used to set up MFA."
+  ],
+  [
+   "Zero-day",
+   "A flaw exploited before a fix exists."
+  ]
+ ],
+ "dbir_html": "<div class=\"band\"><div class=\"wrap\" style=\"padding-block:24px\">\n<div class=\"big\">\n <div><strong>31%</strong>of breaches start with exploited software vulnerabilities, now ahead of stolen passwords as the top way in.</div>\n <div><strong>48%</strong>of breaches involve ransomware, but payouts are shrinking and more victims refuse to pay.</div>\n <div><strong>15%</strong>of attack techniques are now boosted by generative AI, from finding gaps to writing malware.</div>\n <div><strong>40%</strong>higher click rates on mobile lures (texts and calls) than on email phishing.</div>\n</div>\n<div class=\"body\">\n<h4>What it means, and how it ties to this week</h4><p>The shift the DBIR describes, from tricking people to exploiting systems, is exactly this week's news. NemesIIS, Cisco ASA, Barracuda ESG, FortiWeb and SonicWall are all \"vulnerability exploitation\" entries, and the speed DBIR warns about is what ARTEX delivers. The 15% generative AI figure covers incidents to 31 October 2025; this month suggests next year's number will be much higher. The mobile figure explains the fake Meta Muse apps and the ShinyHunters phone calls at Abbott: people are less careful on phones.</p>\n<h4>How to use the DBIR in GRC work</h4><p>Use it as an external benchmark in risk assessments (\"31% of breaches start this way, so vulnerability management is a top risk\"), to justify budget, and to pick controls that match how breaches actually happen. Verizon also publishes an executive summary, an SMB infographic and industry snapshots for healthcare, manufacturing, public sector and retail.</p>\n</div></div></div>",
+ "links": [
+  {
+   "from": "North Korea",
+   "to": "Japan",
+   "rid": "thn-5",
+   "label": "Lazarus backdoor on computers in Japan"
+  }
+ ]
+}
