@@ -99,7 +99,14 @@ window.NP_WHO = [
  ["Coalition for Health AI|CHAI", "Organisation", "A U.S. group of about 3,000 hospitals, health companies and experts working on safe use of AI in healthcare.", "Published two AI security playbooks for hospitals."],
  ["Marsh", "Company", "One of the world's largest insurance brokers, which helps companies buy insurance, including cyber insurance.", "Its claims data shows how often companies really get hacked."],
  ["Zurich|Zurich Insurance", "Company", "A large Swiss insurance company that sells cyber insurance among much else.", "Pays out when insured companies are hacked."],
- ["Travelers", "Company", "A large U.S. insurance company with a cyber insurance business.", "Sees real breach claims from its customers."]
+ ["Travelers", "Company", "A large U.S. insurance company with a cyber insurance business.", "Sees real breach claims from its customers."],
+ ["Nexi", "Company", "A large Italian company that processes card payments for shops and banks across Europe.", "Handles billions of card payments a year, so a breach can touch many card holders."],
+ ["Supré", "Company", "An Australian fashion retailer for young women, with shops and an online store.", "Its online checkout was hit by a card skimmer before Christmas 2026."],
+ ["Electrolux", "Company", "A Swedish maker of home appliances; it also owns brands like Westinghouse and AEG.", "Five of its Australian online shops were hit by a card skimmer."],
+ ["Contact Form 7", "Product", "A very popular WordPress plugin for adding contact forms to a website.", "Its file-upload add-on was a main target in a 351,000-site scan."],
+ ["OPNsense", "Product", "Free firewall software that runs on its own device to protect a network.", "An attacker used one at a university as a base for attacks."],
+ ["INTERPOL", "Organisation", "The international police organisation that helps police in 196 countries work together.", "Runs joint operations against cross-border online fraud."],
+ ["Passpack", "Company", "A password and login management service for small and mid-sized businesses.", "Its CEO wrote the 'boring cybersecurity' commentary."]
 ];
 
 /* Wrap the first mention of each known name inside an element with a button that opens a small card. */
