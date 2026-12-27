@@ -1,0 +1,673 @@
+{
+  "publication": "newsploit",
+  "date": "2026-12-27",
+  "day": "Sunday, 27 December 2026",
+  "lead": {
+    "headline": "Nexi loses card data from about 42,000 payments over the holidays",
+    "summary": "Italian payments group Nexi says attackers took card and transaction data from about 42,000 payments, including some CVV codes, after a break-in it found on 10 December. It says payments protected by app approval or biometrics stay safe. The same week, a checkout skimmer at Australian retailer Supré may have caught cards of more than 32,000 shoppers."
+  },
+  "sources_reviewed": 13,
+  "sources": [
+    {
+      "id": "thn",
+      "name": "The Hacker News",
+      "url": "https://thehackernews.com/",
+      "kind": "Daily news",
+      "coverage": "25 to 26 December 2026",
+      "intro": "The Hacker News runs short, technical write-ups by Ravie Lakshmanan and Swati Khandelwal. New since our last edition: Italian payments group Nexi losing card data from about 42,000 transactions, a checkout skimmer at Australian retailer Supré, a WordPress attack campaign run from a university's firewall, and INTERPOL's latest fraud crackdown.",
+      "stories": [
+        {
+          "date": "26 Dec",
+          "headline": "Nexi Breach Exposes Card Data From About 42,000 Transactions, Including Some CVVs",
+          "original_url": "https://thehackernews.com/2026/12/nexi-breach-exposes-card-data-from.html",
+          "author": "Ravie Lakshmanan",
+          "summary": "Nexi, a large Italian payments group, says attackers got into its systems and took card and transaction data from about 42,000 payments, with CVV codes in a few cases and contact details in fewer. It spotted the break-in on 10 December, told card networks, customers and Italy's privacy regulator, and says the impact is very limited.",
+          "in_simple_words": "Nexi is a company that processes card payments for shops, mostly in Europe. Hackers stole card details from about 42,000 payments, and for a few of them the 3-digit security code too. Nexi says payments that need your bank app or fingerprint to approve are still safe, but check your card statement and report anything odd to your bank.",
+          "details": "What was taken Card details and transaction data, CVV numbers in a small number of cases, and contact details in an even smaller number. Nexi puts the total at about 42,000 transactions, which it says is 0.0001% of the roughly 42 billion it processes a year. The article does not say how the attackers got in. Nexi's response It found the access on 10 December, told the card schemes and affected customers, strengthened fraud monitoring, and notified authorities including Italy's data protection authority. A 25 December update called the impact extremely limited. What card holders should do Watch for unfamiliar transactions and report them to the bank that issued the card. Nexi notes that payments protected by strong authentication, such as app approval or biometrics, cannot be completed with the stolen data alone.",
+          "key_terms": [
+            {
+              "term": "CVV",
+              "definition": "The 3 or 4 digit security code on a card, used for online payments."
+            },
+            {
+              "term": "Payment processor",
+              "definition": "A company that moves card payments between shops, banks and card networks."
+            },
+            {
+              "term": "Strong customer authentication",
+              "definition": "A second check, like approving in your bank app, before a card payment goes through."
+            }
+          ],
+          "people_or_groups": "Nexi; Italy's data protection authority (Garante); card payment schemes.",
+          "compliance_lesson": "Under PCI DSS, CVV codes must never be stored after a payment is authorised. If CVVs were taken, ask where they were held. Payment firms in the EU also have to report major incidents under DORA, which is why early notice to regulators matters."
+        },
+        {
+          "date": "26 Dec",
+          "headline": "WebRTC Skimmer May Have Stolen 32,000+ Supré Customers' Credit Card Data",
+          "original_url": "https://thehackernews.com/2026/12/webrtc-skimmer-may-have-stolen-32000.html",
+          "author": "Ravie Lakshmanan",
+          "summary": "Australian fashion retailer Supré says a skimmer on its checkout page from 10 November to 24 December may have captured card details of more than 32,000 customers. Researchers link it to a crew called KghRtc; a different skimmer hit five Electrolux shop sites in Australia, which turned off online payments.",
+          "in_simple_words": "Supré is an Australian clothing shop. For about six weeks before Christmas, hidden code on its online checkout copied the card details people typed in, possibly from more than 32,000 customers. It has been removed. If you shopped there online in that time, watch your card statement and ask your bank for a new card if anything looks wrong.",
+          "details": "How the skimmers work They don't break into the shop's own server. They arrive through third-party code the site loads: shared CDNs like jsDelivr, accessibility widgets, ad and analytics scripts, or a hijacked Google Tag Manager container. At checkout the code opens a WebRTC channel, the browser feature behind video calls, so the stolen data never shows up in normal web logs, and sends card and gift-card fields back encrypted. Who is behind it Ohey and Sansec link Supré to a crew they call KghRtc (also QuickFetch). A different skimmer, RTCGnaw, was found on five Electrolux shop sites, and Westinghouse, AEG Australia, Beef Eater BBQ and others were also hit. Electrolux has switched off online payments on those sites. This follows the PartyLine skimmer on 300+ payment pages in our 25 December edition.",
+          "key_terms": [
+            {
+              "term": "Card skimming",
+              "definition": "Hidden code on a checkout page that copies card details as you type them."
+            },
+            {
+              "term": "WebRTC",
+              "definition": "A browser feature for live connections (like video calls), abused here to send stolen data quietly."
+            },
+            {
+              "term": "Google Tag Manager",
+              "definition": "A Google tool sites use to add tracking and marketing scripts without changing their code."
+            }
+          ],
+          "people_or_groups": "Supré; Electrolux; Sansec; Ohey; ABC News.",
+          "compliance_lesson": "Third-party scripts on a payment page are part of the shop's own responsibility. PCI DSS 4.0 requires an approved list of every script on payment pages and an alert when one changes (requirements 6.4.3 and 11.6.1); this campaign is exactly what those rules target."
+        },
+        {
+          "date": "25 Dec",
+          "headline": "Attacker Abuses University's Firewall in WordPress Campaign That Scanned Over 351,000 Sites",
+          "original_url": "https://thehackernews.com/2026/12/attacker-abuses-universitys-firewall-in.html",
+          "author": "Ravie Lakshmanan",
+          "summary": "Censys found an attacker using a hijacked firewall at an Indonesian university as a base to scan more than 351,000 WordPress sites for file-upload plugins with known flaws. Web shells were planted on six sites; the toolkit, left open on the firewall, referenced 14 flaws from 2026 and an AI coding agent.",
+          "in_simple_words": "WordPress is the software behind many websites. An attacker took over a university's network firewall in Indonesia and used it to search hundreds of thousands of WordPress sites for add-ons with holes that let anyone upload files. On a few sites they got in and left a hidden back door. Keeping add-ons updated would have stopped most of it.",
+          "details": "What they did From 22 December, the attacker kept tools, payloads and listeners on two addresses of the university's OPNsense firewall. They scanned 351,000+ sites for the Drag and Drop Multiple File Upload plugin for Contact Form 7, 54,029 for Forminator and 24,995 for File Manager, uploaded the Alfa Team web shell where they could, and reported each success over Telegram. On six sites at five organisations the shell stuck: hidden backup copies and an .htaccess trick put it back after hourly clean-ups. What Censys found 1,103 public files, including 424 Python scripts and 15 scanners, some mentioning OpenCode, an AI coding agent. The toolkit covers 14 vulnerabilities disclosed in 2026 in plugins such as Ninja Forms, Elementor, Forminator and File Manager. Who did it is unknown; the files hint at a macOS user called 'alireza' and a time zone that matches Iran, but the article draws no conclusion. Many targeted sites already ran patched versions.",
+          "key_terms": [
+            {
+              "term": "Web shell",
+              "definition": "A small hidden page an attacker plants on a website to control it later."
+            },
+            {
+              "term": "Plugin",
+              "definition": "An add-on that gives a WordPress site extra features, like forms or file uploads."
+            },
+            {
+              "term": "Firewall",
+              "definition": "A device that filters traffic coming into and out of a network."
+            }
+          ],
+          "people_or_groups": "Censys (Andrew Northern, Mark Ellzey); WordPress plugin makers.",
+          "compliance_lesson": "Two lessons: patch website plugins as part of normal vulnerability management, and remember your own devices can be used to attack others. A firewall that is not monitored can become someone else's server, which is why network devices belong in the asset inventory and log reviews too."
+        },
+        {
+          "date": "25 Dec",
+          "headline": "INTERPOL-Led Cyber Fraud Operation Seizes $142 Million, Identifies 5,760 Suspects",
+          "original_url": "https://thehackernews.com/2026/12/interpol-led-cyber-fraud-operation.html",
+          "author": "Ravie Lakshmanan",
+          "summary": "INTERPOL's Operation HAECHI-VII, run across 48 jurisdictions from July to November, identified 5,760 suspects in online fraud, seized about 142 million dollars, blocked around 163,000 bank accounts and froze 50 crypto wallets. It targeted voice phishing, romance and investment scams, sextortion and business email scams.",
+          "in_simple_words": "Police from 48 countries worked together through INTERPOL for five months against online scams, like fake romances, fake investments and scam phone calls. They found 5,760 suspects and took back about 142 million dollars. Meta, which owns Facebook and Instagram, closed over 222,000 accounts linked to the scams.",
+          "details": "What was seized About 132 million dollars in regular money, 8 million in crypto and 2 million in property and vehicles. Around 163,000 bank accounts were blocked and 50 crypto wallets frozen. The article names only three arrests, in Nigeria, over a romance and fake investment scam that cost a South Korean victim over 10,000 dollars. Other examples Cambodia recovered 13 million dollars after a Singapore company fell for a business email scam. Palau froze stablecoins linked to suspected scam centres. South Korea's National Police Agency funded the operation, with help from Meta, which disabled 222,000 accounts and 11,000 ad accounts, and blockchain firm Uppsala Security.",
+          "key_terms": [
+            {
+              "term": "Business email compromise",
+              "definition": "A scam where criminals pose as a boss or supplier by email to get a payment sent to them."
+            },
+            {
+              "term": "Romance scam",
+              "definition": "A fake online relationship built to ask the victim for money."
+            },
+            {
+              "term": "Sextortion",
+              "definition": "Threatening to share intimate images unless the victim pays."
+            }
+          ],
+          "people_or_groups": "INTERPOL; South Korea's National Police Agency; Meta; Uppsala Security.",
+          "compliance_lesson": "Most of this fraud works by tricking people, not by hacking systems. For companies, the key control against business email compromise is a call-back rule: confirm any change to payment details on a known phone number before paying."
+        }
+      ]
+    },
+    {
+      "id": "bc",
+      "name": "BleepingComputer",
+      "url": "https://www.bleepingcomputer.com/",
+      "kind": "Daily news",
+      "coverage": "26 December 2026",
+      "intro": "BleepingComputer, with Bill Toulas, Sergiu Gatlan and Lawrence Abrams, covers breaches and attacks as they are disclosed. New since our last edition: Coinbase confirming the Christmas Day exploit (the article would not open for us), and Kali Linux 2026.4, which also ships the fix for the anacron backdoor.",
+      "stories": [
+        {
+          "date": "26 Dec",
+          "headline": "Also on the page",
+          "original_url": "https://www.bleepingcomputer.com/news/security/coinbase-confirms-christmas-day-exploit-after-80-million-in-crypto-withdrawals/",
+          "author": "BleepingComputer",
+          "summary": "A headline we could not open this morning, linked to the original.",
+          "in_simple_words": "We couldn't open this article, so we haven't explained it. Tap the headline to read it on BleepingComputer. Our 26 December edition explains Coinbase's first statement.",
+          "details": "Coinbase confirms Christmas Day exploit after $80 million in crypto withdrawals ↗",
+          "key_terms": [],
+          "people_or_groups": "Coinbase.",
+          "compliance_lesson": "Not summarised: the article could not be opened."
+        },
+        {
+          "date": "26 Dec",
+          "headline": "Kali Linux 2026.4 released with 5 new tools, GNOME 51",
+          "original_url": "https://www.bleepingcomputer.com/news/security/kali-linux-20264-released-with-5-new-tools-gnome-51/",
+          "author": "Lawrence Abrams",
+          "summary": "Kali's last release of the year adds five tools (cryptolyzer, koi, rekono, scrappy and zeditor), the GNOME 51 desktop, kernel 7.2 and smartwatch support in NetHunter. Right after release Kali also shipped the fixed anacron package, so existing users get the backdoor fix with a normal apt update.",
+          "in_simple_words": "Kali Linux is a free version of Linux made for learning and doing security testing, and many students use it. The new version adds five tools, a newer desktop and support for more phones and smartwatches. It also fixes the hidden anacron back door from yesterday's news, so if you use Kali, run an update.",
+          "details": "The five new tools cryptolyzer checks how a server's encryption is set up; koi handles many reverse-shell sessions at once; rekono automates mapping a target's attack surface; scrappy builds password-guess wordlists from PDF documents; zeditor is a fast code editor with live collaboration. Other changes 148 package updates, kernel 7.1.5 to 7.2.15, GNOME 51 (which drops WEP Wi-Fi support), NetHunter support for round smartwatch screens and packet injection on the Nothing Phone 3 and Galaxy A13, and security updates for Ruby, Node.js, PHP, OpenJDK, NGINX and Rails. How to update Existing installs: point apt to kali-rolling, run an update and full upgrade, and reboot if asked. That also pulls the fixed anacron. New installs: download the 2026.4 images from Kali's site.",
+          "key_terms": [
+            {
+              "term": "Reverse shell",
+              "definition": "A connection where a hacked computer calls out to the tester, giving them a command line on it."
+            },
+            {
+              "term": "Wordlist",
+              "definition": "A list of likely passwords used to test how easy accounts are to guess."
+            },
+            {
+              "term": "NetHunter",
+              "definition": "Kali's version for Android phones and watches."
+            }
+          ],
+          "people_or_groups": "Kali Linux (Offensive Security); GNOME.",
+          "compliance_lesson": "Security tools are software too and need patching. Keep a separate, updated machine or virtual machine for testing tools, and only use them on systems you have written permission to test."
+        }
+      ]
+    },
+    {
+      "id": "dr",
+      "name": "Dark Reading",
+      "url": "https://www.darkreading.com/",
+      "kind": "Daily news",
+      "coverage": "24 December 2026",
+      "intro": "Dark Reading is aimed at security leaders. New to us since our last edition: a commentary arguing that boring, routine security work still does most of the protecting.",
+      "stories": [
+        {
+          "date": "24 Dec",
+          "headline": "The Case for Boring Cybersecurity: Why the Basics Still Do the Heavy Lifting",
+          "original_url": "https://www.darkreading.com/cybersecurity-operations/boring-cybersecurity-basics-still-do-heavy-lifting",
+          "author": "Chris Skipworth",
+          "summary": "An opinion piece by the CEO of password manager Passpack: teams chase dramatic threats like AI phishing, while dull routines such as patching, asset lists, vendor checks, tested backups and removing old access do most of the work. His fix is to make the secure routine the easiest one, with schedules and pre-approved windows.",
+          "in_simple_words": "This is an opinion article. The writer says the most useful security work is the boring kind done every week: installing updates, knowing what computers you own, checking backups really work, and removing access when people leave. Big scary AI threats get attention, but most break-ins still use old, known holes.",
+          "details": "The basics he lists Patch on a schedule, exploited flaws first; keep an inventory of what you own; check vendors before connecting them and again a year later; test that backups restore; remove access quickly for staff and vendors who leave; call back to confirm any change to payment details; and agree maintenance windows in advance so urgent patches aren't stuck waiting for sign-off. The numbers he cites From Verizon's 2026 Data Breach Investigations Report, as quoted: exploiting a vulnerability was the most common way in, at 31% of breaches, and 48% involved a third party. Many exploited flaws already had patches. He also suggests celebrating quiet months as a sign the routines work.",
+          "key_terms": [
+            {
+              "term": "Asset inventory",
+              "definition": "A list of every computer, app and account an organisation owns."
+            },
+            {
+              "term": "Maintenance window",
+              "definition": "A planned time when systems can be updated or restarted."
+            },
+            {
+              "term": "Offboarding",
+              "definition": "Removing a leaving person's access to systems and accounts."
+            }
+          ],
+          "people_or_groups": "Chris Skipworth (Passpack); Verizon DBIR.",
+          "compliance_lesson": "This is the heart of GRC: controls only work if they run every time. Frameworks like NIST CSF 2.0 and ISO 27001 ask for exactly these routines, and auditors look for evidence they happen on schedule, not just a written policy."
+        }
+      ]
+    },
+    {
+      "id": "sans",
+      "name": "SANS NewsBites",
+      "url": "https://www.sans.org/newsletters/newsbites/xxviii-94",
+      "kind": "Weekly digest (twice weekly)",
+      "coverage": "Latest: Volume XXVIII, Issue 94, 22 December 2026",
+      "intro": "No new issue since our last edition. NewsBites is the SANS Institute's twice-weekly digest; its value is the editors' comments. The latest, Issue 94 (22 December), ran in our 24 December edition, and the next is expected after the holiday.",
+      "stories": []
+    },
+    {
+      "id": "risky",
+      "name": "Risky Business",
+      "url": "https://risky.biz/",
+      "kind": "Weekly podcast and newsletter",
+      "coverage": "Latest: 24 December 2026",
+      "intro": "Nothing new since our last edition. Risky Business is Patrick Gray's podcast network, with Catalin Cimpanu's Risky Bulletin newsletter; its latest items, up to the 24 December bulletin, ran in earlier editions.",
+      "stories": []
+    },
+    {
+      "id": "kev",
+      "name": "CISA Known Exploited Vulnerabilities",
+      "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+      "kind": "Government catalog",
+      "coverage": "Catalog version 2026.12.23 (1,867 entries)",
+      "intro": "Nothing added since 23 December (catalog version 2026.12.23, 1,867 entries, from CISA's official cisagov/kev-data feed, read on 27 December). All current deadlines have passed; the last ones, for Quantum CatDV and Movable Type, were 26 December.",
+      "stories": [],
+      "kev_added": [
+        {
+          "added": "23 Dec",
+          "cve": "CVE-2026-156442",
+          "product": "Quantum CatDV Server",
+          "weakness": "SQL injection",
+          "due": "26 Dec"
+        },
+        {
+          "added": "23 Dec",
+          "cve": "CVE-2026-156441",
+          "product": "Quantum CatDV Server",
+          "weakness": "Missing authentication for critical function",
+          "due": "26 Dec"
+        },
+        {
+          "added": "23 Dec",
+          "cve": "CVE-2026-125615",
+          "product": "Six Apart Movable Type",
+          "weakness": "OS command injection",
+          "due": "26 Dec"
+        },
+        {
+          "added": "23 Dec",
+          "cve": "CVE-2026-144980",
+          "product": "Six Apart Movable Type",
+          "weakness": "Observable discrepancy (information disclosure)",
+          "due": "26 Dec"
+        },
+        {
+          "added": "22 Dec",
+          "cve": "CVE-2026-138442",
+          "product": "ServiceNow AI Platform",
+          "weakness": "Unsafe reflection (sandbox escape)",
+          "due": "25 Dec"
+        },
+        {
+          "added": "22 Dec",
+          "cve": "CVE-2026-145459",
+          "product": "Apple iOS and iPadOS",
+          "weakness": "SQL injection (MobileBackup)",
+          "due": "25 Dec"
+        },
+        {
+          "added": "18 Dec",
+          "cve": "CVE-2026-152070",
+          "product": "Acronis Backup (cPanel and WHM plugin)",
+          "weakness": "Improper authorization, local privilege escalation",
+          "due": "1 Jan 2027"
+        },
+        {
+          "added": "18 Dec",
+          "cve": "CVE-2026-152079",
+          "product": "Acronis Backup (cPanel and WHM plugin)",
+          "weakness": "OS command injection, local privilege escalation",
+          "due": "1 Jan 2027"
+        },
+        {
+          "added": "18 Dec",
+          "cve": "CVE-2026-146888",
+          "product": "Mitel MiCollab",
+          "weakness": "Unauthenticated OS command injection",
+          "due": "21 Dec"
+        },
+        {
+          "added": "18 Dec",
+          "cve": "CVE-2026-146879",
+          "product": "Mitel MiCollab",
+          "weakness": "Hard-coded credentials in AWV",
+          "due": "21 Dec"
+        },
+        {
+          "added": "18 Dec",
+          "cve": "CVE-2026-146868",
+          "product": "Mitel MiCollab and MiVoice",
+          "weakness": "Dangerous file upload",
+          "due": "21 Dec"
+        },
+        {
+          "added": "18 Dec",
+          "cve": "CVE-2026-146859, -146857, -155112, -155111, -155117",
+          "product": "Mitel MiCollab",
+          "weakness": "Command injection, SQL injection, insecure default, untrusted search path",
+          "due": "21 Dec"
+        },
+        {
+          "added": "17 Dec",
+          "cve": "CVE-2026-151754",
+          "product": "Barracuda Email Security Gateway",
+          "weakness": "Unauthenticated OS command injection, root",
+          "due": "20 Dec"
+        },
+        {
+          "added": "17 Dec",
+          "cve": "CVE-2026-154269",
+          "product": "Drupal Core",
+          "weakness": "Missing authorization in JSON:API, data disclosure",
+          "due": "20 Dec"
+        },
+        {
+          "added": "17 Dec",
+          "cve": "CVE-2026-133146",
+          "product": "Ping Identity PingAM",
+          "weakness": "Registering a reserved username for elevated access",
+          "due": "20 Dec"
+        },
+        {
+          "added": "16 Dec",
+          "cve": "CVE-2026-120017",
+          "product": "SAP NetWeaver AS ABAP",
+          "weakness": "Improper signature verification, authentication bypass",
+          "due": "19 Dec"
+        },
+        {
+          "added": "16 Dec",
+          "cve": "CVE-2026-58072, CVE-2026-58073",
+          "product": "Veeam Service Provider Console",
+          "weakness": "Path traversal to RCE; authentication bypass",
+          "due": "19 Dec"
+        },
+        {
+          "added": "16 Dec",
+          "cve": "CVE-2026-41225",
+          "product": "F5 BIG-IP",
+          "weakness": "Privileged API misuse in iControl REST",
+          "due": "19 Dec"
+        },
+        {
+          "added": "16 Dec",
+          "cve": "CVE-2026-86934",
+          "product": "Claris FileMaker Server",
+          "weakness": "Authorization bypass via header",
+          "due": "19 Dec"
+        },
+        {
+          "added": "16 Dec",
+          "cve": "CVE-2025-29927",
+          "product": "Vercel Next.js",
+          "weakness": "Middleware authorization bypass",
+          "due": "19 Dec"
+        },
+        {
+          "added": "16 Dec",
+          "cve": "CVE-2025-4576",
+          "product": "Liferay Portal and DXP",
+          "weakness": "Reflected XSS",
+          "due": "19 Dec"
+        },
+        {
+          "added": "16 Dec",
+          "cve": "CVE-2024-3157",
+          "product": "Google Chromium",
+          "weakness": "Out-of-bounds write, sandbox escape",
+          "due": "30 Dec"
+        },
+        {
+          "added": "16 Dec",
+          "cve": "CVE-2025-54249",
+          "product": "Adobe Experience Manager",
+          "weakness": "Server-side request forgery",
+          "due": "30 Dec"
+        },
+        {
+          "added": "16 Dec",
+          "cve": "CVE-2025-4123",
+          "product": "Grafana",
+          "weakness": "XSS and open redirect",
+          "due": "30 Dec"
+        },
+        {
+          "added": "16 Dec",
+          "cve": "CVE-2022-32793, CVE-2022-26771",
+          "product": "Apple iOS, macOS and others",
+          "weakness": "Kernel memory corruption (old bugs, newly confirmed exploited)",
+          "due": "19 Dec"
+        }
+      ]
+    },
+    {
+      "id": "nist",
+      "name": "NIST CSRC",
+      "url": "https://csrc.nist.gov/news",
+      "kind": "Standards and frameworks",
+      "coverage": "Latest: 14 December 2026",
+      "intro": "Nothing new since 14 December. The NIST Computer Security Resource Center publishes the U.S. standards most security frameworks borrow from: the Cybersecurity Framework (CSF), SP 800 guides and cryptography standards. Its December items ran in earlier editions.",
+      "stories": []
+    },
+    {
+      "id": "enisa",
+      "name": "ENISA",
+      "url": "https://www.enisa.europa.eu/",
+      "kind": "EU cybersecurity agency",
+      "coverage": "No new item readable",
+      "intro": "Nothing new we could read. ENISA, the EU Agency for Cybersecurity, supports NIS2 and the Cyber Resilience Act; the copy of its news page we could load was again out of date (latest item 4 November).",
+      "stories": []
+    },
+    {
+      "id": "iapp",
+      "name": "IAPP",
+      "url": "https://iapp.org/news",
+      "kind": "Privacy law and policy",
+      "coverage": "Latest: 22 December 2026",
+      "intro": "Nothing new since 22 December. The IAPP publishes privacy and AI governance news; its latest items, on Israel's Amendment 15, four Latin American cyber laws and children's privacy, ran in earlier editions.",
+      "stories": []
+    },
+    {
+      "id": "certin",
+      "name": "CERT-In",
+      "url": "https://www.cert-in.org.in/s2cMainServlet?pageid=PUBADVLIST02&year=2026",
+      "kind": "India's national CERT, advisories",
+      "coverage": "Latest: CIAD-2026-0067, 21 December 2026",
+      "intro": "Nothing new we could see since CIAD-2026-0067 (21 December, multiple vulnerabilities in Apple products). CERT-In, India's national computer emergency response team under MeitY, issues advisories (CIAD numbers); its December advisories ran in earlier editions.",
+      "stories": []
+    },
+    {
+      "id": "krebs",
+      "name": "Krebs on Security",
+      "url": "https://krebsonsecurity.com/",
+      "kind": "Investigative cybercrime journalism",
+      "coverage": "Latest: 21 December 2026",
+      "intro": "No new post since 21 December. Brian Krebs writes long investigations into cybercrime and the people behind it; his latest, on the ShinyHunters indictments, ran in earlier editions.",
+      "stories": []
+    },
+    {
+      "id": "dd",
+      "name": "Darknet Diaries",
+      "url": "https://darknetdiaries.com/",
+      "kind": "Podcast",
+      "coverage": "Latest episode: 15 December 2026",
+      "intro": "No new episode since 15 December (Episode 184, NoirNet 2). Jack Rhysider's podcast tells true accounts from the dark side of the internet, about twice a month.",
+      "stories": []
+    },
+    {
+      "id": "dbir",
+      "name": "Verizon DBIR",
+      "url": "https://www.verizon.com/business/resources/reports/dbir/",
+      "kind": "Annual breach research",
+      "coverage": "2026 edition (incidents 1 Nov 2024 to 31 Oct 2025)",
+      "intro": "The Data Breach Investigations Report is Verizon's yearly analysis of thousands of real incidents and breaches. It is annual, so nothing changes day to day, but it is the best reference for explaining why this week's news looks the way it does.",
+      "stories": []
+    }
+  ],
+  "glossary": [
+    {
+      "term": "Adversary-in-the-middle (AiTM)",
+      "definition": "A phishing proxy that steals your session even with MFA."
+    },
+    {
+      "term": "Agentic AI attack",
+      "definition": "AI agents that plan and carry out intrusion steps with little human input (ARTEX, Cairn)."
+    },
+    {
+      "term": "AI agent",
+      "definition": "An AI program that takes actions by itself, not just answers questions."
+    },
+    {
+      "term": "AirDrop",
+      "definition": "Apple's way to send files directly to nearby iPhones, iPads and Macs."
+    },
+    {
+      "term": "Asset inventory",
+      "definition": "A list of every computer, app and account an organisation owns."
+    },
+    {
+      "term": "Backdoor",
+      "definition": "A hidden way into a system that skips the normal locks."
+    },
+    {
+      "term": "Business email compromise",
+      "definition": "A scam where criminals pose as a boss or supplier by email to get a payment sent to them."
+    },
+    {
+      "term": "C2",
+      "definition": "Command and control: the server attackers use to steer malware."
+    },
+    {
+      "term": "Card skimming",
+      "definition": "Hidden code on a checkout page that copies card details as you type them."
+    },
+    {
+      "term": "CERT-In Directions (2022)",
+      "definition": "Indian rules requiring incident reporting within six hours and 180-day log retention."
+    },
+    {
+      "term": "Client certificate",
+      "definition": "A digital ID that a visitor shows to a server to prove who it is."
+    },
+    {
+      "term": "Client secret",
+      "definition": "A password-like string an app uses to prove its identity."
+    },
+    {
+      "term": "CRA",
+      "definition": "EU Cyber Resilience Act: security requirements and vulnerability reporting for products."
+    },
+    {
+      "term": "CRM",
+      "definition": "Customer relationship management: the system that stores contact details and messages with customers or patients."
+    },
+    {
+      "term": "CVE",
+      "definition": "Common Vulnerabilities and Exposures: a unique ID for a publicly known flaw."
+    },
+    {
+      "term": "CVSS",
+      "definition": "Common Vulnerability Scoring System, 0 to 10 severity. Note the version (3.1 or 4.0)."
+    },
+    {
+      "term": "CVV",
+      "definition": "The 3 or 4 digit security code on a card, used for online payments."
+    },
+    {
+      "term": "Deepfake",
+      "definition": "A fake video or voice made by AI to look or sound like a real person."
+    },
+    {
+      "term": "Default deny",
+      "definition": "Block everything unless explicitly allowed."
+    },
+    {
+      "term": "DPDP Act",
+      "definition": "India's Digital Personal Data Protection Act, 2023, with Rules phasing in to about May 2027."
+    },
+    {
+      "term": "Exploit chain",
+      "definition": "Several bugs used one after another, each opening the door for the next."
+    },
+    {
+      "term": "GDPR Article 32 / 33 / 34",
+      "definition": "Security of processing; notifying regulators within 72 hours; notifying affected people."
+    },
+    {
+      "term": "Google Tag Manager",
+      "definition": "A Google tool sites use to add tracking and marketing scripts without changing their code."
+    },
+    {
+      "term": "Hack-for-hire",
+      "definition": "Hackers paid by a client to spy on chosen targets."
+    },
+    {
+      "term": "IoC",
+      "definition": "Indicator of compromise: a file hash, domain or artefact showing an attack."
+    },
+    {
+      "term": "KEV",
+      "definition": "CISA's catalog of vulnerabilities confirmed exploited in the wild."
+    },
+    {
+      "term": "Lateral movement",
+      "definition": "Moving from the first compromised machine to others."
+    },
+    {
+      "term": "NIS2",
+      "definition": "EU directive on cybersecurity for essential and important entities, with incident reporting and management liability."
+    },
+    {
+      "term": "Non-human identity",
+      "definition": "Any account used by software, not a person: service principals, API keys, bots."
+    },
+    {
+      "term": "Path traversal",
+      "definition": "Using ../ in a file path to escape the intended folder."
+    },
+    {
+      "term": "Persistence",
+      "definition": "Techniques that keep attacker access after reboots or patches."
+    },
+    {
+      "term": "Pickle file",
+      "definition": "A Python file format that can run code when it is loaded."
+    },
+    {
+      "term": "Pig butchering",
+      "definition": "A long-con investment scam that builds trust before taking money."
+    },
+    {
+      "term": "Plugin",
+      "definition": "An add-on that gives a WordPress site extra features, like forms or file uploads."
+    },
+    {
+      "term": "Pre-auth",
+      "definition": "Before logging in: the attacker needs no password."
+    },
+    {
+      "term": "Pre-auth / unauthenticated",
+      "definition": "Exploitable without logging in."
+    },
+    {
+      "term": "RCE",
+      "definition": "Remote code execution: running commands on a system from across the network."
+    },
+    {
+      "term": "Reverse shell",
+      "definition": "A connection where a hacked computer calls out to the tester, giving them a command line on it."
+    },
+    {
+      "term": "Revocation",
+      "definition": "Telling the issuing service a credential is no longer valid; deleting a stored copy is not enough."
+    },
+    {
+      "term": "Risk register",
+      "definition": "The documented list of risks, owners, controls and decisions."
+    },
+    {
+      "term": "SEC 8-K Item 1.05",
+      "definition": "U.S. rule to disclose material cyber incidents within four business days of a materiality decision."
+    },
+    {
+      "term": "Service principal",
+      "definition": "The identity an app uses in Entra ID; it signs in with a secret or certificate, not a password."
+    },
+    {
+      "term": "Session hijacking",
+      "definition": "Copying the 'already logged in' token so someone else can use your account without your password."
+    },
+    {
+      "term": "Shared responsibility model",
+      "definition": "Split of security duties between a cloud provider and its customer."
+    },
+    {
+      "term": "Signing key",
+      "definition": "A secret used to prove a file really came from its maker."
+    },
+    {
+      "term": "SMB",
+      "definition": "Server Message Block: how Windows computers share files and printers on a network."
+    },
+    {
+      "term": "Supply chain attack",
+      "definition": "Reaching victims through a trusted vendor, package or update."
+    },
+    {
+      "term": "Temporary Access Pass",
+      "definition": "A time-limited Entra ID passcode used to set up MFA."
+    },
+    {
+      "term": "Web shell",
+      "definition": "A small hidden page an attacker plants on a website to control it later."
+    },
+    {
+      "term": "Zero-day",
+      "definition": "A flaw exploited before a fix exists."
+    }
+  ]
+}
