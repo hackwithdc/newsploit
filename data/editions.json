@@ -1,5 +1,21 @@
 [
   {
+    "date": "2026-12-27",
+    "day": "Sunday, 27 December 2026",
+    "headline": "Nexi loses card data from about 42,000 payments over the holidays",
+    "dek": "Italian payments group Nexi says attackers took card and transaction data from about 42,000 payments, including some CVV codes, after a break-in it found on 10 December. It says payments protected by app approval or biometrics stay safe. The same week, a checkout skimmer at Australian retailer Supré may have caught cards of more than 32,000 shoppers.",
+    "url": "editions/2026-12-27/",
+    "news": 6,
+    "must": 3,
+    "sources": 13,
+    "kev": 25,
+    "top": [
+      "Nexi Breach Exposes Card Data From About 42,000 Transactions, Including Some CVVs",
+      "WebRTC Skimmer May Have Stolen 32,000+ Supré Customers' Credit Card Data",
+      "Attacker Abuses University's Firewall in WordPress Campaign That Scanned Over 351,000 Sites"
+    ]
+  },
+  {
     "date": "2026-12-26",
     "day": "Saturday, 26 December 2026",
     "headline": "A secret back door hid for a year in a Linux tool used by Debian and Ubuntu",
