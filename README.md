@@ -14,18 +14,27 @@
 
 ## What is newsploit?
 
-**newsploit** is a free daily cyber security newspaper. Every morning it reads 13 of the most trusted security sources, then explains every story properly instead of skimming headlines.
+**newsploit** is a free daily cyber security newspaper for students and people starting in security or GRC. It reads 13 trusted sources and explains each news item in simple words, so you learn something instead of only skimming headlines.
 
-Each story answers four questions:
+<a href="https://hackwithdc.github.io/newsploit/"><img src="assets/readme/home.png" alt="The newsploit home page: today's briefing, a world map of the news, and the list of sources" width="100%"></a>
+
+Each news item gives you:
 
 | | |
 |---|---|
-| 📰 **What happened** | The story in plain language, written the way the source reported it, with a link to the original. |
-| 🧠 **Technical terms** | Every acronym and concept explained (CVE, RCE, KEV, PQC, web shell...), plus a growing glossary. |
-| 🏛️ **The GRC lesson** | What it means for governance, risk and compliance: which control failed, which rule or framework applies. |
-| 👤 **Who's involved** | The people, companies, threat groups and authors behind the story. |
+| **In simple words** | A short explanation with no jargon, for complete beginners. |
+| **What happened** | The facts as the source reported them, with a link to the original article. |
+| **Technical terms** | Words like CVE, RCE and web shell explained, plus a growing glossary. |
+| **The GRC lesson** | What it means for governance, risk and compliance: which control failed and which rule or framework applies. |
+| **Who is involved** | The people, companies, products and threat groups in the news. |
 
-Every edition opens with the date, the day and the headlines, then gives one page per source.
+## What you can do on the site
+
+- **[Read today's briefing](https://hackwithdc.github.io/newsploit/):** the top news of the day, one card at a time, with a short quiz at the end.
+- **Read by country:** tap a country on the news map to see what happened there.
+- **[Browse by topic](https://hackwithdc.github.io/newsploit/topics.html):** ransomware, data breaches, phishing, malware and more.
+- **[Prepare for interviews](https://hackwithdc.github.io/newsploit/interview.html):** short answers about recent attacks that you can say in your own words.
+- **[Start from zero](https://hackwithdc.github.io/newsploit/start.html):** the basics, for anyone new to security news.
 
 ## The 13 sources
 
@@ -46,11 +55,17 @@ Every edition opens with the date, the day and the headlines, then gives one pag
 
 ## Who it's for
 
-Security analysts, SOC teams, GRC and compliance professionals, students preparing for security certifications, and anyone who wants to understand cyber news, not just scroll past it.
+Students, people starting in security or GRC, and anyone who wants to understand cyber news, not just scroll past it.
 
 ## How it's made
 
-Each edition is researched and written with AI assistance from the original sources, then approved by the editor before it is published here and sent by email. Every claim links back to the source it came from.
+Each edition is researched and written with AI help from the original sources, then approved by the editor before it is published here and sent by email. Every news item links to its original article.
+
+It is a plain static site with no framework:
+
+- **Python** builds every page from one JSON file per edition (`tools/build.py`).
+- **HTML, CSS and JavaScript** run the site. Read marks, notes and quiz scores stay in your browser.
+- **GitHub Actions** sends the daily email when an edition is merged, and **GitHub Pages** hosts the site.
 
 ```
 editions/YYYY-MM-DD/     one folder per edition: edition.json (the source data),
@@ -58,7 +73,11 @@ editions/YYYY-MM-DD/     one folder per edition: edition.json (the source data),
 data/editions.json       the list of every edition
 tools/build.py           builds the pages from edition.json
 tools/EDITION_GUIDE.md   checklist and data format for making an edition
+assets/                  styles, scripts and images
 index.html               always the latest edition
+topics.html              news by topic
+interview.html           interview tips from the news
+start.html               the basics for beginners
 archive.html             every past edition
 subscribe.html           email signup
 method.html              how editions are made, labelled and corrected
@@ -66,7 +85,9 @@ method.html              how editions are made, labelled and corrected
 
 ## About
 
-Created and edited by **[hackwithdc](https://github.com/hackwithdc)**.
+Created and edited by **Diya Chaudhary** ([hackwithdc](https://github.com/hackwithdc)), an eJPT-certified Python programmer and aspiring penetration tester. Say hello on [LinkedIn](https://www.linkedin.com/in/diya-chaudhary/) or [Instagram](https://www.instagram.com/hackwithdc/).
+
+Sister project: [nistcsfhub](https://github.com/hackwithdc/nistcsfhub), a free course on the NIST Cybersecurity Framework 2.0.
 
 Found a mistake, or want a source added? [Open an issue](https://github.com/hackwithdc/newsploit/issues).
 
