@@ -39,7 +39,8 @@ jobs:
           INPUT_DATE: ${{ github.event.inputs.date }}
           INPUT_MODE: ${{ github.event.inputs.mode }}
         run: |
-          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+          if [ "$GITHUB_EVENT_NAME" = "workflow_dispatch" ]; then
+            if ! echo "$INPUT_DATE" | grep -qxE '[0-9]{4}-[0-9]{2}-[0-9]{2}'; then echo "The date must be YYYY-MM-DD"; exit 1; fi
             echo "date=$INPUT_DATE" >> "$GITHUB_OUTPUT"; echo "mode=$INPUT_MODE" >> "$GITHUB_OUTPUT"; exit 0
           fi
           if [ -z "$BEFORE" ] || [ "$BEFORE" = "0000000000000000000000000000000000000000" ]; then
@@ -54,12 +55,16 @@ jobs:
 
       - name: Preview
         if: steps.pick.outputs.date != ''
-        run: python3 tools/send_email.py "${{ steps.pick.outputs.date }}"
+        env:
+          DATE: ${{ steps.pick.outputs.date }}
+        run: python3 tools/send_email.py "$DATE"
 
       - name: Wait for the site to update
         if: steps.pick.outputs.mode == 'send'
+        env:
+          DATE: ${{ steps.pick.outputs.date }}
         run: |
-          url="https://hackwithdc.github.io/newsploit/editions/${{ steps.pick.outputs.date }}/"
+          url="https://hackwithdc.github.io/newsploit/editions/$DATE/"
           for i in $(seq 1 30); do
             if curl -fsS -o /dev/null "$url"; then echo "Live: $url"; exit 0; fi
             sleep 20
@@ -70,4 +75,6 @@ jobs:
         if: steps.pick.outputs.date != ''
         env:
           BUTTONDOWN_API_KEY: ${{ secrets.BUTTONDOWN_API_KEY }}
-        run: python3 tools/send_email.py "${{ steps.pick.outputs.date }}" "--${{ steps.pick.outputs.mode }}"
+          DATE: ${{ steps.pick.outputs.date }}
+          MODE: ${{ steps.pick.outputs.mode }}
+        run: python3 tools/send_email.py "$DATE" "--$MODE"

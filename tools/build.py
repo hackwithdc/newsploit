@@ -18,6 +18,7 @@ import html
 import json
 import re
 import sys
+from html.parser import HTMLParser
 from pathlib import Path
 
 import people
@@ -45,6 +46,39 @@ def priority(sid, x):
 
 def fail(msg):
     sys.exit(f"edition check failed: {msg}")
+
+
+class _Allowed(HTMLParser):
+    """Collects any tag, attribute or link outside the short list that a news body may use."""
+    TAGS = {"p", "h4", "b", "strong", "i", "em", "code", "ul", "ol", "li", "br", "a"}
+
+    def __init__(self, layout):
+        super().__init__()
+        self.bad, self.layout = [], layout
+
+    def handle_starttag(self, tag, attrs):
+        if self.layout and tag == "div" and {k for k, _ in attrs} <= {"class", "style"}:
+            return
+        if tag not in self.TAGS:
+            self.bad.append(f"<{tag}>")
+        for k, v in attrs:
+            if tag != "a" or k not in ("href", "target", "rel") or (k == "href" and not re.match(r"https?://", v or "")):
+                self.bad.append(f"<{tag} {k}>")
+
+    def handle_decl(self, decl):
+        self.bad.append("<!")
+
+    unknown_decl = handle_pi = handle_comment = handle_decl
+
+
+def unsafe_html(text, layout=False):
+    """The news text is drafted from outside pages, so it must not carry scripts or event handlers."""
+    p = _Allowed(layout)
+    p.feed(text)
+    p.close()
+    if re.search(r"<[a-zA-Z/!?][^>]*$", text):
+        p.bad.append("an unfinished tag")
+    return ", ".join(p.bad)
 
 
 def validate(d):
@@ -97,6 +131,10 @@ def validate(d):
                 fail(f"{where} has a bad link")
             if not isinstance(x["body"], list) or not all(isinstance(b, str) for b in x["body"]):
                 fail(f"{where}: body must be a list of HTML strings")
+            for b in x["body"]:
+                bad = unsafe_html(b)
+                if bad:
+                    fail(f"{where}: body has HTML that is not allowed: {bad}")
             if x.get("pri") and x["pri"] not in PRI:
                 fail(f"{where}: pri must be one of {sorted(PRI)}")
             if x.get("apps"):
@@ -125,6 +163,10 @@ def validate(d):
             fail(f"links: rid '{l.get('rid')}' does not match a news item")
     if not all(isinstance(g, list) and len(g) == 2 for g in d["glossary"]):
         fail("glossary items must be [term, definition]")
+    for name, text, layout in [("dbir_html", d.get("dbir_html"), True)] + [(f"source {s['id']}: kevx", s.get("kevx"), False) for s in d["sources"]]:
+        bad = unsafe_html(text or "", layout)
+        if bad:
+            fail(f"{name} has HTML that is not allowed: {bad}")
     if any(s.get("dbir") for s in d["sources"]) and not d.get("dbir_html"):
         fail("a source has dbir:true but dbir_html is empty")
 
