@@ -290,7 +290,7 @@ def update_lists(d):
     r = rd.read_text()
     r = re.sub(r"(<b>Latest edition:</b> <a href=\"https://hackwithdc\.github\.io/newsploit/)editions/[^/]+/(\">)[^<]*(</a>)",
                lambda m: f"{m.group(1)}{latest['url']}{m.group(2)}{latest['day']}{m.group(3)}", r)
-    r = re.sub(r"badge/editions-\d+-", f"badge/editions-{len(lst)}-", r)
+    r = re.sub(r"<!--editions-->\d+<!--/editions-->", f"<!--editions-->{len(lst)}<!--/editions-->", r)
     rd.write_text(r)
     return lst
 
