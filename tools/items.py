@@ -15,7 +15,7 @@ import people
 ROOT = Path(__file__).resolve().parent.parent
 SITE = "https://hackwithdc.github.io/newsploit/"
 ROUND = re.compile(r"^(Also|Other|Earlier|Internet Storm Center)")
-LOCAL = ["index.html", "start.html", "archive.html", "about.html", "method.html", "subscribe.html", "topics.html", "interview.html"]
+LOCAL = ["index.html", "start.html", "archive.html", "about.html", "method.html", "subscribe.html", "topics.html", "interview.html", "feed.xml"]
 AUDIENCE = "Cyber news you can learn from, for students and people starting in security or GRC."
 
 # Topics, matched against the headline first, then the summary. First match wins.
