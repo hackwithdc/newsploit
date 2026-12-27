@@ -66,7 +66,7 @@
     requestAnimationFrame(function () { ov.classList.add("on"); });
     return ov.querySelector(".mb-body");
   }
-  function closeOv() { if (ov) { ov.remove(); ov = null; } document.documentElement.classList.remove("mb-lock"); if (keyH) { removeEventListener("keydown", keyH); keyH = null; } }
+  function closeOv() { if (window.npWhoClose) window.npWhoClose(); if (ov) { ov.remove(); ov = null; } document.documentElement.classList.remove("mb-lock"); if (keyH) { removeEventListener("keydown", keyH); keyH = null; } }
   function goRead(x) {
     closeOv(); location.hash = x.sid;
     setTimeout(function () { var d = window.newsploitDecks && window.newsploitDecks[x.sid]; if (d) d.set(x.ix); }, 60);
@@ -106,6 +106,7 @@
     }
     function show(dir) {
       if (dir) snd("swipe");
+      if (window.npWhoClose) window.npWhoClose();
       body.innerHTML = '<div class="bs-top">' + bars() + '<span class="bs-hint">Tap the sides or swipe · Esc closes</span></div>' +
         '<div class="bs-stage ' + (dir < 0 ? "back" : dir > 0 ? "fwd" : "") + '">' + (k < top.length ? card(top[k], k) : endCard()) + '</div>';
       if (k >= top.length) drawShare(body.querySelector("canvas"));

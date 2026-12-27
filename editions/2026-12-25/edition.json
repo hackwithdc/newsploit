@@ -106,6 +106,24 @@
       ]
      ],
      "who": "PaperCut; Anthropic's security research lab; unnamed threat actors.",
+     "people": [
+      {
+       "n": "PaperCut",
+       "role": "Attackers are breaking into its print servers. It is preparing the fix."
+      },
+      {
+       "n": "Anthropic's security research lab",
+       "role": "Helped find the attack methods PaperCut is now fixing.",
+       "k": "Organisation",
+       "what": "The security research team at Anthropic, the company that makes the Claude AI assistant."
+      },
+      {
+       "n": "The attackers",
+       "role": "Use AI tools to join several PaperCut bugs into one attack.",
+       "k": "Group",
+       "what": "Nobody has named them yet."
+      }
+     ],
      "grc": "When a vendor warns before a patch exists, the control is exposure reduction: know which systems face the internet, and have an owner who can take one offline in hours. Record the decision and the date the fix is installed.",
      "pri": "must",
      "quiz": {
@@ -142,6 +160,20 @@
       ]
      ],
      "who": "Trellix; Netherlands National Cyber Security Centre (NCSC-NL); ENISA (EU vulnerability database).",
+     "people": [
+      {
+       "n": "Trellix",
+       "role": "Makes the security software with the three flaws, and has released fixes."
+      },
+      {
+       "n": "NCSC-NL",
+       "role": "Says reliable sources report that attackers are using the flaws."
+      },
+      {
+       "n": "ENISA",
+       "role": "Its EU list of flaws under attack now includes all three."
+      }
+     ],
      "grc": "Security tools are high-value targets because they have deep access to every endpoint. Treat their management consoles like domain controllers: separate network, restricted admin access and a fast patch path.",
      "pri": "must",
      "quiz": {
@@ -182,6 +214,38 @@
       ]
      ],
      "who": "Guardio Labs (Yuval Barkan); Report URI (Scott Helme); Reflectiz; Source Defense; Jscrambler; Sansec.",
+     "people": [
+      {
+       "n": "Guardio Labs",
+       "role": "Counted 1.69 million requests for the card-stealing code."
+      },
+      {
+       "n": "Report URI",
+       "role": "Counted over a million requests for the code in 30 days.",
+       "k": "Company",
+       "what": "A service that tells website owners when something unexpected runs on their pages. Security researcher Scott Helme founded it."
+      },
+      {
+       "n": "Sansec",
+       "role": "Tracks a separate card-stealing group it calls QuickFetch."
+      },
+      {
+       "n": "Reflectiz",
+       "role": "Named in the original report on these attacks.",
+       "k": "Company",
+       "what": "A security company that checks the outside code websites load."
+      },
+      {
+       "n": "Source Defense",
+       "role": "Named in the original report on these attacks.",
+       "k": "Company",
+       "what": "A security company that protects payment pages from harmful scripts."
+      },
+      {
+       "n": "Jscrambler",
+       "role": "Named in the original report on these attacks."
+      }
+     ],
      "grc": "PCI DSS 4.0 requires an inventory and integrity check of every script on payment pages (requirements 6.4.3 and 11.6.1). This campaign is exactly why: the code came through trusted third parties, not the merchant's own servers.",
      "pri": "must",
      "quiz": {
@@ -217,6 +281,22 @@
       ]
      ],
      "who": "Acronis Threat Research Unit (Oleg Ishanov); ManageEngine (tool abused, not breached).",
+     "people": [
+      {
+       "n": "Acronis Threat Research Unit",
+       "role": "Published the research on this malware.",
+       "k": "Organisation",
+       "what": "The research team of Acronis, a backup and security company. Oleg Ishanov is its researcher in this news."
+      },
+      {
+       "n": "ManageEngine",
+       "role": "Criminals install its real IT tool to control victims' computers. It was not hacked."
+      },
+      {
+       "n": "WhatsApp",
+       "role": "The trap arrives as a WhatsApp message, and the login is what gets copied."
+      }
+     ],
      "grc": "Allow-list which remote-management tools may run, and alert on new ones. Users clicking through repeated admin prompts is a training and a technical issue: most staff should not have admin rights at all.",
      "pri": "must",
      "apps": [
@@ -256,6 +336,16 @@
       ]
      ],
      "who": "Microsoft; the Samba project.",
+     "people": [
+      {
+       "n": "Microsoft",
+       "role": "Its Windows file sharing has the flaw. There is no fix yet."
+      },
+      {
+       "n": "Samba",
+       "role": "Had a related flaw in its own code and fixed it on 10 December."
+      }
+     ],
      "grc": "An advisory without a patch still needs a decision and an owner. Record which workaround you chose (or why you accepted the risk) and set a reminder to remove it when the patch ships.",
      "pri": "worth"
     },
@@ -277,6 +367,18 @@
       ]
      ],
      "who": "Censys (Andrew Northern, Mark Ellzey); PentestCode (open-source tool misused).",
+     "people": [
+      {
+       "n": "Censys",
+       "role": "Its researchers found the attacker's files left open on a server."
+      },
+      {
+       "n": "PentestCode",
+       "role": "The attacker used this AI tool to do the hacking.",
+       "k": "Product",
+       "what": "A free, open-source AI tool. It was misused here."
+      }
+     ],
      "grc": "Old, unpatched plugins on small websites are now cheap targets for automated attack tools. For any site you run, keep an inventory of plugins and remove the ones you don't use.",
      "pri": "worth",
      "apps": [
@@ -315,6 +417,20 @@
       ]
      ],
      "who": "JFrog (Ofri Ouzan); Hugging Face; fal.ai (suspected target).",
+     "people": [
+      {
+       "n": "JFrog",
+       "role": "Its researcher Ofri Ouzan found the harmful uploads."
+      },
+      {
+       "n": "Hugging Face",
+       "role": "The website where the test files were uploaded."
+      },
+      {
+       "n": "fal.ai",
+       "role": "The likely target. No break-in has been confirmed."
+      }
+     ],
      "grc": "Treat third-party AI models as untrusted code: load them in isolated environments without cloud credentials, prefer safe formats like SafeTensors, and block access to cloud metadata services from model-loading jobs.",
      "pri": "learn",
      "guess": {
@@ -349,6 +465,24 @@
       ]
      ],
      "who": "Linux kernel CVE team; Juan Agustin Niccolini (fix author); Debian.",
+     "people": [
+      {
+       "n": "Linux kernel CVE team",
+       "role": "Gave the 548 bug fixes their ID numbers.",
+       "k": "Organisation",
+       "what": "The people who give official ID numbers to bugs fixed in Linux, the system most servers run on."
+      },
+      {
+       "n": "Juan Agustin Niccolini",
+       "role": "Wrote the fix for the 14-year-old bug.",
+       "k": "Person",
+       "what": "The author of the fix for this Linux bug."
+      },
+      {
+       "n": "Debian",
+       "role": "Had not yet sent the fix to its users when this was reported."
+      }
+     ],
      "grc": "Counting CVEs is a poor risk measure. Patch policies for Linux should track your distribution's updates on a schedule and prioritise by exposure and exploitation, not by how many IDs arrive in a day.",
      "pri": "learn",
      "guess": {
@@ -378,6 +512,50 @@
       ]
      ],
      "who": "The Intercept; Signal; Roblox; U.S. FTC; PromptLayer; Coinbase; AU10TIX; Govee; LastPass.",
+     "people": [
+      {
+       "n": "The Intercept",
+       "role": "Hackers took over its Signal tip line, so it moved to a new one."
+      },
+      {
+       "n": "Signal",
+       "role": "The app the tip line ran on."
+      },
+      {
+       "n": "Roblox",
+       "role": "Taken to court over child safety."
+      },
+      {
+       "n": "FTC",
+       "role": "Took Roblox to court, together with two U.S. states."
+      },
+      {
+       "n": "PromptLayer",
+       "role": "Closed after its customers' AI keys were stolen.",
+       "k": "Company",
+       "what": "A service developers used to manage the instructions they send to AI models."
+      },
+      {
+       "n": "Coinbase",
+       "role": "Some customers' ID details leaked through another company."
+      },
+      {
+       "n": "AU10TIX",
+       "role": "The ID-check company where the Coinbase details leaked.",
+       "k": "Company",
+       "what": "A company that checks identity documents for other businesses."
+      },
+      {
+       "n": "Govee",
+       "role": "Fixed two serious flaws in its Android app.",
+       "k": "Company",
+       "what": "Makes smart lights and other smart home gadgets."
+      },
+      {
+       "n": "LastPass",
+       "role": "Scammers are trying to trick its users into giving away their master password."
+      }
+     ],
      "grc": "Roundups are a quick scan for your own suppliers: check whether any vendor named here (AU10TIX, PromptLayer, Anaconda) is in your third-party list.",
      "pri": "learn"
     }
@@ -409,6 +587,24 @@
       ]
      ],
      "who": "KFC Japan; an unnamed cloud analytics provider; Japan's Personal Information Protection Commission.",
+     "people": [
+      {
+       "n": "KFC Japan",
+       "role": "Its app customers' details were taken."
+      },
+      {
+       "n": "Cloud analytics provider",
+       "role": "The data was stolen through this company.",
+       "k": "Company",
+       "what": "A company that analyses customer data for KFC Japan. Its name has not been made public."
+      },
+      {
+       "n": "Personal Information Protection Commission",
+       "role": "KFC Japan reported the breach to it.",
+       "k": "Organisation",
+       "what": "Japan's privacy regulator. It checks that companies look after people's personal data."
+      }
+     ],
      "grc": "Analytics vendors often get a full copy of customer data they don't need. Data minimisation (send only what the analysis needs, pseudonymise IDs) limits the damage when the vendor is breached.",
      "pri": "must",
      "quiz": {
@@ -440,6 +636,18 @@
       ]
      ],
      "who": "W3C (World Wide Web Consortium); Nu HTML Checker.",
+     "people": [
+      {
+       "n": "W3C",
+       "role": "Was hacked, and has reset every account's password."
+      },
+      {
+       "n": "Nu HTML Checker",
+       "role": "The hackers got in through this tool.",
+       "k": "Product",
+       "what": "A free tool that checks whether a web page's code is written correctly."
+      }
+     ],
      "grc": "Free public tools run by an organisation are part of its attack surface. Keep them separated from internal systems, with no stored keys that open the rest of the network.",
      "pri": "must",
      "update": "New since our 24 December edition: W3C has reset every account password and listed what may have been accessed.",
@@ -471,6 +679,38 @@
       ]
      ],
      "who": "Sansec; QuickFetch (threat actor); DigiCert; TransPerfect OneLink; Clarip; Barnes & Noble.",
+     "people": [
+      {
+       "n": "DigiCert",
+       "role": "Card-stealing code reached its online shop."
+      },
+      {
+       "n": "Barnes & Noble",
+       "role": "Card-stealing code reached its checkout page."
+      },
+      {
+       "n": "TransPerfect OneLink",
+       "role": "The code reached DigiCert through this translation tool.",
+       "k": "Product",
+       "what": "A service that translates a company's website into other languages."
+      },
+      {
+       "n": "Clarip",
+       "role": "Two of its scripts were changed to carry the code into shops.",
+       "k": "Company",
+       "what": "A company that makes privacy tools for websites, such as privacy pop-ups."
+      },
+      {
+       "n": "QuickFetch",
+       "role": "The group behind the card theft.",
+       "k": "Group",
+       "what": "The name Sansec gave to these criminals. They have been active since at least June."
+      },
+      {
+       "n": "Sansec",
+       "role": "Tracks the group and reported the attacks."
+      }
+     ],
      "grc": "Every third-party script on a checkout page is a supplier with access to card data. PCI DSS 4.0 asks merchants to authorise and monitor each one.",
      "pri": "worth"
     },
@@ -491,6 +731,16 @@
       ]
      ],
      "who": "Casio; Yotpo.",
+     "people": [
+      {
+       "n": "Casio",
+       "role": "Its online shoppers' details were exposed. Its own systems were not hacked."
+      },
+      {
+       "n": "Yotpo",
+       "role": "The company that was hacked. It held Casio's shopper details."
+      }
+     ],
      "grc": "One marketing vendor breach becomes many brand notices. Vendor inventories should record which customer fields each marketing tool receives.",
      "pri": "worth",
      "guess": {
@@ -520,6 +770,22 @@
       ]
      ],
      "who": "ASIC; Department of Employment and Workplace Relations (DEWR); Australian Signals Directorate (ASD).",
+     "people": [
+      {
+       "n": "ASIC",
+       "role": "Is taking its online services down until 4 January."
+      },
+      {
+       "n": "DEWR",
+       "role": "Is taking some job and training systems offline.",
+       "k": "Organisation",
+       "what": "Australia's Department of Employment and Workplace Relations. It runs job, apprenticeship and training services."
+      },
+      {
+       "n": "Australian Signals Directorate",
+       "role": "Advised important services to think about disconnecting what they don't need."
+      }
+     ],
      "grc": "Turning off what you can't watch is a legitimate risk decision. It needs business sign-off, a public notice, and relief for people who depend on the service, as ASIC did with late fees.",
      "pri": "learn",
      "guess": {
@@ -551,6 +817,42 @@
       ]
      ],
      "who": "Eclypsium; Fortinet; F5; Cisco; Citrix; Palo Alto Networks; Italy's CSIRT; AWS.",
+     "people": [
+      {
+       "n": "Eclypsium",
+       "role": "Wrote the monthly report this news is about."
+      },
+      {
+       "n": "Fortinet",
+       "role": "Several of its products need patching. Attackers already use one flaw."
+      },
+      {
+       "n": "Cisco",
+       "role": "Attackers already use a flaw in its email security product."
+      },
+      {
+       "n": "F5",
+       "role": "One of its products has a flaw on the patch list."
+      },
+      {
+       "n": "Citrix",
+       "role": "One of its products has a flaw on the patch list."
+      },
+      {
+       "n": "Palo Alto Networks",
+       "role": "Its firewall software has a flaw on the patch list."
+      },
+      {
+       "n": "Italy's CSIRT",
+       "role": "Reported that AI-driven attacks target 15 of the flaws.",
+       "k": "Organisation",
+       "what": "Italy's national team for responding to cyber attacks."
+      },
+      {
+       "n": "AWS",
+       "role": "Named in the original report."
+      }
+     ],
      "grc": "Patching an edge device is not the end: assume compromise if it was exposed while vulnerable, and include account and key review in the change.",
      "pri": "worth"
     }
@@ -586,6 +888,18 @@
       ]
      ],
      "who": "Proofpoint (Konstantin Klinger); TA393 / Bahamut.",
+     "people": [
+      {
+       "n": "Proofpoint",
+       "role": "Its researcher Konstantin Klinger studied the group."
+      },
+      {
+       "n": "TA393, also called Bahamut",
+       "role": "The hackers who trick people into giving up their accounts.",
+       "k": "Group",
+       "what": "Hackers thought to spy for paying clients. Nobody has confirmed who the clients are."
+      }
+     ],
      "grc": "Staff in policy and investment roles are targets on personal channels too. Awareness training should cover QR-code device linking and personal accounts, not only work email.",
      "pri": "worth",
      "guess": {
@@ -619,6 +933,14 @@
       ]
      ],
      "who": "Todd Thiemann (Enterprise Strategy Group / Omdia).",
+     "people": [
+      {
+       "n": "Todd Thiemann",
+       "role": "Wrote the four predictions.",
+       "k": "Person",
+       "what": "An analyst at Enterprise Strategy Group, part of the research company Omdia, who writes about login security."
+      }
+     ],
      "grc": "Least privilege for AI agents means scoping access to the task, logging each action with its reason, and reviewing agent accounts like any other privileged identity.",
      "pri": "learn"
     }
@@ -660,6 +982,24 @@
       ]
      ],
      "who": "BKA (Germany's Federal Criminal Police Office); Prime Market; Catalin Cimpanu.",
+     "people": [
+      {
+       "n": "BKA",
+       "role": "Closed the illegal market."
+      },
+      {
+       "n": "Prime Market",
+       "role": "The illegal market that was closed.",
+       "k": "Product",
+       "what": "A hidden website where criminals traded. It had over 11,000 registered users."
+      },
+      {
+       "n": "Catalin Cimpanu",
+       "role": "Wrote this newsletter.",
+       "k": "Person",
+       "what": "A cyber security journalist who writes the Risky Bulletin newsletter."
+      }
+     ],
      "grc": "AI lowers the skill needed to build criminal services, not only attacks. Threat models should expect more, smaller and faster-changing criminal platforms.",
      "pri": "learn",
      "guess": {
