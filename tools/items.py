@@ -175,21 +175,22 @@ DECK = 6  # cards in one topic's set
 
 def pick_cards(rows):
     """The short set of cards for a topic: the newest news written in simple words, the ones with a question first."""
-    ready = [r for r in rows if r[3].get("simple")][:DECK * 2]
+    ready = ([r for r in rows if r[3].get("simple")] or rows)[:DECK * 2]
     asks = [r for r in ready if r[3].get("guess") or r[3].get("quiz")]
     keep = (asks + [r for r in ready if r not in asks])[:DECK]
     return [r for r in ready if r in keep]
 
 
-def news_row(d, s, i, x, lead=False, card=False):
-    """One news item in a topic: the headline, what happened in simple words, and where it came from."""
+def news_row(d, s, i, x, lead=False, sets=""):
+    """One news item in a topic: the headline, what happened in simple words, and where it came from.
+    `sets` names the card sets it belongs to: "all", "today" or both."""
     simple = x.get("simple") or x.get("sum")
     tip = '<i class="ivt">Interview tip</i>' if x.get("interview") else ""
     cover = f'<span class="tpx-cv" data-t="{esc(x["t"])}" data-s="{esc(x.get("sum"))}"></span>' if lead else ""
-    ask = ""
-    if card:
+    ask = f' data-day="{day_name(d)}"'
+    if sets:
         kind = "guess" if x.get("guess") else "quiz" if x.get("quiz") else ""
-        ask = f' data-card="{kind}" data-s="{esc(x.get("sum"))}" data-day="{day_name(d)}"'
+        ask += f' data-card="{kind}" data-in="{sets}" data-s="{esc(x.get("sum"))}"'
         if kind:
             ask += f' data-ask="{esc(json.dumps(x[kind], ensure_ascii=False))}"'
     return (f'<a class="tpx-row{" lead" if lead else ""}" href="editions/{d["date"]}/n/{s["id"]}-{i}/" data-ed="{d["date"]}" data-rid="{s["id"]}-{i}"{ask}>{cover}'
@@ -221,7 +222,11 @@ def build_topics(groups):
     for k in order:  # newest edition first, must-know news first within a day
         groups[k].sort(key=lambda r: (-dt.date.fromisoformat(r[0]["date"]).toordinal(), not is_must(r[1], r[3])))
     count = lambda n: f'{n} news item{"" if n == 1 else "s"}'
+    dates = [r[0]["date"] for k in order for r in groups[k]]
+    newest = max(dates)
     cards = {k: pick_cards(groups[k]) for k in order}
+    today = {k: pick_cards([r for r in groups[k] if r[0]["date"] == newest]) for k in order}
+    sets_of = lambda k, x: " ".join(n for n, c in (("all", cards[k]), ("today", today[k])) if any(x is r[3] for r in c))
     tone = "012120201"
     tiles = "".join(
         f'<a class="tpx-tile c{tone[n % 9]}" href="#{k}" data-ic="{TOPIC_ICON[k]}"><strong>{esc(TOPIC_NAMES[k])}</strong>'
@@ -233,10 +238,12 @@ def build_topics(groups):
         secs.append(
             f'<section class="tpx-sec" id="{k}" aria-labelledby="h-{k}"><header><h2 id="h-{k}" tabindex="-1">{esc(TOPIC_NAMES[k])}</h2><p>{esc(TOPIC_ABOUT[k])}</p>'
             f'<div class="tpx-prog"><span>{count(len(rows))}</span><i><i></i></i></div><a class="btn tpx-play" href="#{k}">Read as cards</a></header>'
-            + by_day(rows, lambda d, s, i, x: news_row(d, s, i, x, x is rows[0][3], any(x is c[3] for c in cards[k])))
+            + by_day(rows, lambda d, s, i, x: news_row(d, s, i, x, x is rows[0][3], sets_of(k, x)))
             + f'<a class="tpx-next" href="#{nxt}/all"><span>Next topic</span><strong>{esc(TOPIC_NAMES[nxt])}</strong></a></section>')
-    body = (' class="w tpx"><div class="tpx-top"><div><h1>Topics</h1><p class="lede">Pick a cover. Each one opens a few quick cards from the real news.</p></div>'
+    body = (f' class="w tpx" data-newest="{newest}" data-first="{min(dates)}"><div class="tpx-top"><div><h1>Topics</h1><p class="lede">Pick a cover. Each one opens a few quick cards from the real news.</p></div>'
             '<label class="tpx-q"><span class="sr">Search all news</span><input type="search" placeholder="Search all news" autocomplete="off"></label></div>'
+            '<div class="tpx-when" role="group" aria-label="Which news to show"><div><button type="button" data-m="today">Today</button>'
+            '<button type="button" data-m="all">All news</button></div><p aria-live="polite"></p></div>'
             f'<div class="tpx-tiles">{tiles}</div>'
             f'<div class="tpx-g"><nav class="tpx-rail" aria-label="Topics"><a class="tpx-back" href="#">All topics</a>{rail}</nav><div class="tpx-m">{"".join(secs)}</div></div>'
             '<section class="tpx-found" aria-live="polite" hidden><h2></h2><div></div></section>')
