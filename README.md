@@ -1,26 +1,47 @@
-<p align="center">
-  <a href="https://hackwithdc.github.io/newsploit/"><img src="assets/banner.svg" alt="newsploit: daily cyber security news, explained" width="100%"></a>
-</p>
+<a href="https://hackwithdc.github.io/newsploit/"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/readme/hero-dark.png"><img src="assets/readme/hero-light.png" alt="newsploit: cyber security news you can learn from. 13 trusted sources, every morning, explained in simple words." width="100%"></picture></a>
 
 <p align="center">
-  <a href="https://hackwithdc.github.io/newsploit/"><img alt="Read today's edition" src="https://img.shields.io/badge/read-today's%20edition-d7261e?style=for-the-badge"></a>
-  <a href="https://hackwithdc.github.io/newsploit/subscribe.html"><img alt="Subscribe free" src="https://img.shields.io/badge/subscribe-free-111111?style=for-the-badge"></a>
-  <a href="https://hackwithdc.github.io/newsploit/archive.html"><img alt="Archive" src="https://img.shields.io/badge/editions-6-555555?style=for-the-badge"></a>
+  <a href="https://hackwithdc.github.io/newsploit/"><img alt="Read today's edition" src="assets/readme/btn-read.svg" height="46"></a>
+  <a href="https://hackwithdc.github.io/newsploit/subscribe.html"><img alt="Subscribe free" src="assets/readme/btn-subscribe.svg" height="46"></a>
+  <a href="https://hackwithdc.github.io/newsploit/start.html"><img alt="New here? Start with the basics" src="assets/readme/btn-start.svg" height="46"></a>
 </p>
 
-<p align="center"><b>Latest edition:</b> <a href="https://hackwithdc.github.io/newsploit/editions/2026-12-27/">Sunday, 27 December 2026</a></p>
+<p align="center"><b>Latest edition:</b> <a href="https://hackwithdc.github.io/newsploit/editions/2026-12-27/">Sunday, 27 December 2026</a> · <a href="https://hackwithdc.github.io/newsploit/archive.html">all <!--editions-->6<!--/editions--> editions</a></p>
 
----
+**newsploit** is a free daily cyber security newspaper for students and people starting in security or GRC. It reads the news so you don't have to open 13 tabs, then explains each news item without the jargon.
 
-## What is newsploit?
+## See it
 
-**newsploit** is a free daily cyber security newspaper for students and people starting in security or GRC. It reads 13 trusted sources and explains each news item in simple words, so you learn something instead of only skimming headlines.
+<table>
+<tr>
+<td width="50%" valign="top">
+<a href="https://hackwithdc.github.io/newsploit/"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/readme/briefing-dark.png"><img src="assets/readme/briefing-light.png" alt="A briefing card about the Nexi breach, explained in simple words" width="100%"></picture></a>
+<h3><a href="https://hackwithdc.github.io/newsploit/">Today's briefing</a></h3>
+<p>The top news of the day, one card at a time, with a question on each and a one-minute quiz.</p>
+</td>
+<td width="50%" valign="top">
+<a href="https://hackwithdc.github.io/newsploit/"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/readme/map-dark.png"><img src="assets/readme/map-light.png" alt="World map with the countries in the news marked" width="100%"></picture></a>
+<h3><a href="https://hackwithdc.github.io/newsploit/">News by country</a></h3>
+<p>Tap a country on the map to see what happened there.</p>
+</td>
+</tr>
+<tr>
+<td width="50%" valign="top">
+<a href="https://hackwithdc.github.io/newsploit/topics.html"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/readme/topics-dark.png"><img src="assets/readme/topics-light.png" alt="Topic covers such as ransomware, data breaches and malware" width="100%"></picture></a>
+<h3><a href="https://hackwithdc.github.io/newsploit/topics.html">Topics</a></h3>
+<p>Ransomware, data breaches, phishing, malware and more, as quick cards from the real news.</p>
+</td>
+<td width="50%" valign="top">
+<a href="https://hackwithdc.github.io/newsploit/interview.html"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/readme/interview-dark.png"><img src="assets/readme/interview-light.png" alt="An interview tip with a short answer about a recent attack" width="100%"></picture></a>
+<h3><a href="https://hackwithdc.github.io/newsploit/interview.html">Interview tips</a></h3>
+<p>Short answers about recent attacks that you can say in your own words.</p>
+</td>
+</tr>
+</table>
 
-<a href="https://hackwithdc.github.io/newsploit/"><img src="assets/readme/home.png" alt="The newsploit home page: today's briefing, a world map of the news, and the list of sources" width="100%"></a>
+## Every news item explains
 
-Each news item gives you:
-
-| | |
+| Part | What you get |
 |---|---|
 | **In simple words** | A short explanation with no jargon, for complete beginners. |
 | **What happened** | The facts as the source reported them, with a link to the original article. |
@@ -28,44 +49,26 @@ Each news item gives you:
 | **The GRC lesson** | What it means for governance, risk and compliance: which control failed and which rule or framework applies. |
 | **Who is involved** | The people, companies, products and threat groups in the news. |
 
-## What you can do on the site
-
-- **[Read today's briefing](https://hackwithdc.github.io/newsploit/):** the top news of the day, one card at a time, with a short quiz at the end.
-- **Read by country:** tap a country on the news map to see what happened there.
-- **[Browse by topic](https://hackwithdc.github.io/newsploit/topics.html):** ransomware, data breaches, phishing, malware and more.
-- **[Prepare for interviews](https://hackwithdc.github.io/newsploit/interview.html):** short answers about recent attacks that you can say in your own words.
-- **[Start from zero](https://hackwithdc.github.io/newsploit/start.html):** the basics, for anyone new to security news.
-
 ## The 13 sources
 
-| News | Government and standards | Deep dives |
-|---|---|---|
-| [The Hacker News](https://thehackernews.com/) | [CISA KEV catalog](https://www.cisa.gov/known-exploited-vulnerabilities-catalog) | [Krebs on Security](https://krebsonsecurity.com/) |
-| [BleepingComputer](https://www.bleepingcomputer.com/) | [NIST CSRC](https://csrc.nist.gov/news) | [Darknet Diaries](https://darknetdiaries.com/) |
-| [Dark Reading](https://www.darkreading.com/) | [ENISA](https://www.enisa.europa.eu/news) | [Risky Business](https://risky.biz/) |
-| [SANS NewsBites](https://www.sans.org/newsletters/newsbites/) | [CERT-In advisories](https://www.cert-in.org.in/) | [Verizon DBIR](https://www.verizon.com/business/resources/reports/dbir/) |
-| | [IAPP](https://iapp.org/news/) | |
-
-## Get it every morning
-
-- **Read online:** [hackwithdc.github.io/newsploit](https://hackwithdc.github.io/newsploit/)
-- **By email:** [subscribe free](https://hackwithdc.github.io/newsploit/subscribe.html). One email a day, unsubscribe any time.
-- **Past editions:** [the archive](https://hackwithdc.github.io/newsploit/archive.html)
-- **How it's made and checked:** [how we work](https://hackwithdc.github.io/newsploit/method.html)
-
-## Who it's for
-
-Students, people starting in security or GRC, and anyone who wants to understand cyber news, not just scroll past it.
+| Type | Sources |
+|---|---|
+| **News** | [The Hacker News](https://thehackernews.com/) · [BleepingComputer](https://www.bleepingcomputer.com/) · [Dark Reading](https://www.darkreading.com/) · [SANS NewsBites](https://www.sans.org/newsletters/newsbites/) |
+| **Government, standards and privacy** | [CISA KEV catalog](https://www.cisa.gov/known-exploited-vulnerabilities-catalog) · [NIST CSRC](https://csrc.nist.gov/news) · [ENISA](https://www.enisa.europa.eu/news) · [CERT-In](https://www.cert-in.org.in/) · [IAPP](https://iapp.org/news/) |
+| **Deep dives** | [Krebs on Security](https://krebsonsecurity.com/) · [Darknet Diaries](https://darknetdiaries.com/) · [Risky Business](https://risky.biz/) · [Verizon DBIR](https://www.verizon.com/business/resources/reports/dbir/) |
 
 ## How it's made
 
-Each edition is researched and written with AI help from the original sources, then approved by the editor before it is published here and sent by email. Every news item links to its original article.
+Each edition is researched and written with AI help from the original sources, then approved by the editor before it is published here and sent by email. Every news item links to its original article. [See how we work](https://hackwithdc.github.io/newsploit/method.html).
 
 It is a plain static site with no framework:
 
 - **Python** builds every page from one JSON file per edition (`tools/build.py`).
 - **HTML, CSS and JavaScript** run the site. Read marks, notes and quiz scores stay in your browser.
 - **GitHub Actions** sends the daily email when an edition is merged, and **GitHub Pages** hosts the site.
+
+<details>
+<summary>What is in each folder</summary>
 
 ```
 editions/YYYY-MM-DD/     one folder per edition: edition.json (the source data),
@@ -82,6 +85,8 @@ archive.html             every past edition
 subscribe.html           email signup
 method.html              how editions are made, labelled and corrected
 ```
+
+</details>
 
 ## About
 
