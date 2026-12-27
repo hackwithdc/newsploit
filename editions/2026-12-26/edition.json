@@ -110,6 +110,24 @@
       ]
      ],
      "who": "Google (researcher Charlie Schaezlein); Debian (Sébastien Delafond); Ubuntu; Kali Linux.",
+     "people": [
+      {
+       "n": "Google",
+       "role": "Found the back door and told Debian privately."
+      },
+      {
+       "n": "Debian",
+       "role": "Its test versions carried the back door. It has removed it."
+      },
+      {
+       "n": "Ubuntu",
+       "role": "Version 26.10 carried the back door."
+      },
+      {
+       "n": "Kali Linux",
+       "role": "Carried the back door too. Fixed on 25 December."
+      }
+     ],
      "grc": "Open-source packages are third-party suppliers. A control that would help: review who can change critical packages, and track which versions you run (a software bill of materials) so you can find affected machines in minutes.",
      "pri": "must",
      "quiz": {
@@ -150,6 +168,16 @@
       ]
      ],
      "who": "Calif (Stefan Esser); Apple.",
+     "people": [
+      {
+       "n": "Calif",
+       "role": "Found the flaw and showed how it works."
+      },
+      {
+       "n": "Apple",
+       "role": "Fixed the flaw in its latest updates."
+      }
+     ],
      "grc": "Vendor advisories can understate impact: Apple's notice spoke of traffic interception, not AirDrop. Patch priority should come from what researchers show can be done, not only from the advisory's wording.",
      "pri": "must",
      "apps": [
@@ -189,6 +217,30 @@
       ]
      ],
      "who": "Coinbase (CSO Jeff Lunglhofer); Lookonchain; MLM Onchain.",
+     "people": [
+      {
+       "n": "Coinbase",
+       "role": "Attackers took company money through a mistake in how it counts deposits."
+      },
+      {
+       "n": "Jeff Lunglhofer",
+       "role": "Announced what happened.",
+       "k": "Person",
+       "what": "Coinbase's chief security officer, the person in charge of its security."
+      },
+      {
+       "n": "Lookonchain",
+       "role": "Estimated the loss at about 85.6 million dollars.",
+       "k": "Organisation",
+       "what": "A tracker that follows large cryptocurrency payments in public records."
+      },
+      {
+       "n": "MLM Onchain",
+       "role": "Estimated the loss at about 80 million dollars.",
+       "k": "Organisation",
+       "what": "A tracker that follows cryptocurrency payments in public records."
+      }
+     ],
      "grc": "Business-logic bugs, where the code does what it was told but the rules are wrong, are not caught by most scanners. Payment flows need reconciliation controls that compare what was credited with what really arrived, and alerts when they disagree.",
      "pri": "must",
      "quiz": {
@@ -229,6 +281,16 @@
       ]
      ],
      "who": "Adminer (Jakub Vrána's project); Docker.",
+     "people": [
+      {
+       "n": "Adminer",
+       "role": "Has the flaw. Version 6.3.4 fixes it."
+      },
+      {
+       "n": "Docker",
+       "role": "The official Docker copy of Adminer still had the old version."
+      }
+     ],
      "grc": "Admin tools left on public web servers are shadow IT. An asset inventory should list them, and policy should require that database tools are reachable only through a VPN or from trusted addresses.",
      "pri": "must",
      "quiz": {
@@ -269,6 +331,22 @@
       ]
      ],
      "who": "Eclipse Adoptium (Eclipse Foundation); SafeDep; Trino.",
+     "people": [
+      {
+       "n": "Eclipse Adoptium",
+       "role": "Accidentally showed its secret keys in public."
+      },
+      {
+       "n": "SafeDep",
+       "role": "Reported the leaked keys."
+      },
+      {
+       "n": "Trino",
+       "role": "Named in the original report.",
+       "k": "Product",
+       "what": "Free software for searching very large sets of data."
+      }
+     ],
      "grc": "Secrets in build systems need the same care as passwords: short-lived tokens, least privilege for bot accounts, and secret scanning that does not rely on log masking alone.",
      "pri": "worth",
      "quiz": {
@@ -308,6 +386,16 @@
       ]
      ],
      "who": "Lazarus Group (North Korea-linked); Gen Digital (Alexandru-Cristian Bardaș).",
+     "people": [
+      {
+       "n": "Lazarus Group",
+       "role": "The hackers who rebuilt this spy program."
+      },
+      {
+       "n": "Gen Digital",
+       "role": "Its researchers found and studied the program."
+      }
+     ],
      "grc": "Browser-saved passwords are a common target. Company policy can move staff to a managed password manager and use phishing-resistant sign-in (passkeys or security keys), so a stolen password alone is not enough.",
      "pri": "worth",
      "guess": {
@@ -347,6 +435,22 @@
       ]
      ],
      "who": "wolfSSL; researcher Abhinav Agarwal; nginx.",
+     "people": [
+      {
+       "n": "wolfSSL",
+       "role": "The library with the three bugs. Fixes are out."
+      },
+      {
+       "n": "Abhinav Agarwal",
+       "role": "Found the three bugs.",
+       "k": "Person",
+       "what": "The security researcher who studied wolfSSL for this news."
+      },
+      {
+       "n": "nginx",
+       "role": "The web server used in the tests."
+      }
+     ],
      "grc": "Vulnerability management that depends only on CVE feeds misses fixes like these. Track library versions directly in your software inventory and follow vendor release notes for critical components.",
      "pri": "learn",
      "guess": {
@@ -386,6 +490,24 @@
       ]
      ],
      "who": "Google; Debian; Ubuntu; Kali Linux.",
+     "people": [
+      {
+       "n": "Google",
+       "role": "Found the back door."
+      },
+      {
+       "n": "Debian",
+       "role": "Removed the back door. Its normal version 13 was safe."
+      },
+      {
+       "n": "Ubuntu",
+       "role": "Version 26.10 got the bad version."
+      },
+      {
+       "n": "Kali Linux",
+       "role": "Got the bad version."
+      }
+     ],
      "grc": "A good asset inventory answers 'which of our machines run Ubuntu 26.10 or Debian testing?' in minutes. Without one, a supply chain alert turns into days of searching.",
      "pri": "worth"
     },
@@ -416,6 +538,28 @@
       ]
      ],
      "who": "NHG Health; Singapore Ministry of Health (Ong Ye Kung); Cyber Security Agency of Singapore; PDPC.",
+     "people": [
+      {
+       "n": "NHG Health",
+       "role": "Hackers got in through its patient feedback form."
+      },
+      {
+       "n": "Singapore Ministry of Health",
+       "role": "Said the hackers may have used AI tools.",
+       "k": "Organisation",
+       "what": "The government ministry that runs Singapore's health policy. Ong Ye Kung is the minister."
+      },
+      {
+       "n": "Cyber Security Agency of Singapore",
+       "role": "The breach was reported to it."
+      },
+      {
+       "n": "Personal Data Protection Commission",
+       "role": "The breach was reported to it.",
+       "k": "Organisation",
+       "what": "Singapore's privacy regulator, also called PDPC. It checks how organisations look after personal data."
+      }
+     ],
      "grc": "Side systems like survey tools often hold real personal data but get less security attention than the main hospital system. Data mapping and access reviews should cover every system that stores personal data, and the four-month gap before detection shows why logging and monitoring matter.",
      "pri": "must",
      "quiz": {
@@ -461,6 +605,26 @@
       ]
      ],
      "who": "Marsh (Jim Aldridge); Root Evidence (Jeremiah Grossman); Travelers (Lauren Winchester); Zurich U.S. (Kara Higginbotham).",
+     "people": [
+      {
+       "n": "Marsh",
+       "role": "Says claims are rising, but far slower than new bugs."
+      },
+      {
+       "n": "Root Evidence",
+       "role": "Says attackers still need time and skill to use a bug.",
+       "k": "Company",
+       "what": "A security company. Jeremiah Grossman speaks for it in this news."
+      },
+      {
+       "n": "Travelers",
+       "role": "Says finding bugs faster doesn't always mean more attacks."
+      },
+      {
+       "n": "Zurich",
+       "role": "Points to more breaches in recent months."
+      }
+     ],
      "grc": "Risk is likelihood times impact, not the number of bugs. Insurers' data supports risk-based patching: fix what is exploited or reachable first (CISA KEV is a good guide), and measure that rather than total bug counts.",
      "pri": "learn",
      "guess": {
@@ -495,6 +659,22 @@
       ]
      ],
      "who": "F5 (CEO François Locoh-Donou); Zenity; Futurum Group (Fernando Montenegro).",
+     "people": [
+      {
+       "n": "F5",
+       "role": "Is buying Zenity."
+      },
+      {
+       "n": "Zenity",
+       "role": "The startup being bought. It watches what AI agents try to do."
+      },
+      {
+       "n": "Futurum Group",
+       "role": "Its analyst says intent is a strong signal, not proof.",
+       "k": "Company",
+       "what": "A research company that studies the technology industry. Fernando Montenegro is its analyst here."
+      }
+     ],
      "grc": "Governance for AI agents is an emerging control area: an inventory of agents, an owner for each, least-privilege access, and monitoring of their actions. Frameworks like NIST's AI Risk Management Framework cover the first steps.",
      "pri": "learn"
     },
@@ -520,6 +700,20 @@
       ]
      ],
      "who": "Coalition for Health AI (CHAI); NIST; MITRE.",
+     "people": [
+      {
+       "n": "Coalition for Health AI",
+       "role": "Wrote the two guides."
+      },
+      {
+       "n": "NIST",
+       "role": "Named in the original report."
+      },
+      {
+       "n": "MITRE",
+       "role": "Named in the original report."
+      }
+     ],
      "grc": "Playbooks become useful when they are tested. A tabletop exercise turns a written plan into evidence that people know their roles, which auditors and regulators increasingly ask for.",
      "pri": "learn"
     }
