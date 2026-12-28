@@ -123,7 +123,9 @@ window.NP_WHO = [
  ["The Intercept", "Organisation", "A U.S. news website known for investigative reporting.", "People send it secret tips, so its contact channels are a target."],
  ["Cyber Security Agency of Singapore", "Organisation", "Singapore's national cyber security agency.", ""],
  ["MITRE", "Organisation", "A U.S. non-profit that runs shared security reference lists, including the CVE numbers given to software flaws.", ""],
- ["Verizon DBIR", "Report", "A yearly report by the U.S. phone company Verizon that studies thousands of real breaches.", "Security teams quote it to show how break-ins really happen."]
+ ["Verizon DBIR", "Report", "A yearly report by the U.S. phone company Verizon that studies thousands of real breaches.", "Security teams quote it to show how break-ins really happen."],
+ ["Epic|Epic Systems", "Company", "A U.S. company whose software runs electronic health records in many hospitals.", "If its systems at a hospital go down, doctors lose access to patient charts."],
+ ["Orlando Health", "Organisation", "A non-profit hospital group in Florida, in the United States.", "Was hit by an attack using the ARTEX tool in December 2026."]
 ];
 
 /* Wrap the first mention of each known name inside an element with a button that opens a small card. */

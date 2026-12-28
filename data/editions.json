@@ -1,5 +1,19 @@
 [
   {
+    "date": "2026-12-28",
+    "day": "Monday, 28 December 2026",
+    "headline": "Florida hospitals go back to paper after an attack using an AI hacking tool",
+    "dek": "Orlando Health took systems offline on 20 December after an attack it blames on ARTEX, an open-source framework that uses AI agents to run attack steps with little human help. Emergency rooms stayed open while staff worked on paper; the group now believes the attack is contained. It has not said how attackers got in or whether data was taken.",
+    "url": "editions/2026-12-28/",
+    "news": 2,
+    "must": 1,
+    "sources": 13,
+    "kev": 25,
+    "top": [
+      "Orlando Health confirms disruption caused by AI-powered ARTEX cyberattack"
+    ]
+  },
+  {
     "date": "2026-12-27",
     "day": "Sunday, 27 December 2026",
     "headline": "Nexi loses card data from about 42,000 payments over the holidays",

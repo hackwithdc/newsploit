@@ -1,0 +1,567 @@
+{
+  "publication": "newsploit",
+  "date": "2026-12-28",
+  "day": "Monday, 28 December 2026",
+  "lead": {
+    "headline": "Florida hospitals go back to paper after an attack using an AI hacking tool",
+    "summary": "Orlando Health took systems offline on 20 December after an attack it blames on ARTEX, an open-source framework that uses AI agents to run attack steps with little human help. Emergency rooms stayed open while staff worked on paper; the group now believes the attack is contained. It has not said how attackers got in or whether data was taken."
+  },
+  "sources_reviewed": 13,
+  "sources": [
+    {
+      "id": "thn",
+      "name": "The Hacker News",
+      "url": "https://thehackernews.com/",
+      "kind": "Daily news",
+      "coverage": "Latest: 26 December 2026",
+      "intro": "Nothing new since our last edition. The Hacker News runs short, technical write-ups by Ravie Lakshmanan and Swati Khandelwal; its latest, on Nexi, Supré, INTERPOL and the WordPress campaign, ran yesterday.",
+      "stories": []
+    },
+    {
+      "id": "bc",
+      "name": "BleepingComputer",
+      "url": "https://www.bleepingcomputer.com/",
+      "kind": "Daily news",
+      "coverage": "26 December 2026",
+      "intro": "BleepingComputer, with Bill Toulas, Sergiu Gatlan and Lawrence Abrams, covers breaches and attacks as they are disclosed. New since our last edition: Orlando Health says an AI-driven attack tool forced it onto paper, and the Coinbase follow-up that would not open yesterday, now with more detail.",
+      "stories": [
+        {
+          "date": "26 Dec",
+          "headline": "Orlando Health confirms disruption caused by AI-powered ARTEX cyberattack",
+          "original_url": "https://www.bleepingcomputer.com/news/security/orlando-health-confirms-ai-powered-artex-cyberattack/",
+          "author": "Lawrence Abrams",
+          "summary": "Florida hospital group Orlando Health took some IT systems offline on 20 December after an attack it blames on ARTEX, an open-source testing tool that uses AI agents to run attacks with little human help. Emergency rooms stay open and staff work on paper; it now believes the attack is contained. It has not said whether patient data was taken.",
+          "in_simple_words": "Orlando Health runs hospitals in Florida. Hackers attacked it with ARTEX, a tool that lets AI do most of the hacking steps by itself. The hospitals had to switch off computers and go back to pen and paper, but emergency rooms stayed open. It isn't known yet whether patients' details were stolen.",
+          "details": "What happened On the evening of 20 December Orlando Health took selected systems offline to protect patients and staff, and brought in outside experts. Staff switched to paper; imaging patients need paper copies of orders; regulators allowed watermarked paper prescriptions. Its MyChart patient app came back partly, but appointments, bill payment and refills were still down. Epic, which runs its health records, sent 400 Chromebooks, and staff must reset passwords. On Saturday it said the attack appears contained and systems will return once checked. Recovery could take days to weeks. What ARTEX is An open-source penetration testing framework released in July 2026 that uses AI agents to find and exploit bugs, raise access and take data. The FBI warned in November that several groups were using it against government, healthcare, tech, defence and finance targets. BleepingComputer links it to earlier breaches at Barracuda and the U.S. Justice Department. The 'AI-powered' label comes from Orlando Health's notice and has not been checked independently. Still unknown How the attackers got in, and whether patient or staff data was accessed. No ransom demand is mentioned.",
+          "key_terms": [
+            {
+              "term": "Penetration testing framework",
+              "definition": "A toolkit made for permitted security tests, which criminals can also misuse."
+            },
+            {
+              "term": "AI agent",
+              "definition": "An AI program that takes actions by itself, not just answers questions."
+            },
+            {
+              "term": "Downtime procedures",
+              "definition": "A hospital's plan for working on paper when computers are off."
+            }
+          ],
+          "people_or_groups": "Orlando Health; Epic; FBI; ThreatLocker (Danny Jenkins).",
+          "compliance_lesson": "Hospitals that kept emergency rooms open did so because they had practised downtime procedures. Business continuity plans (ISO 22301, or the 'Recover' function in NIST CSF 2.0) need paper workflows that staff have actually rehearsed, not just written down."
+        },
+        {
+          "date": "26 Dec",
+          "headline": "Coinbase confirms Christmas Day exploit after $80 million in crypto withdrawals",
+          "original_url": "https://www.bleepingcomputer.com/news/security/coinbase-confirms-christmas-day-exploit-after-80-million-in-crypto-withdrawals/",
+          "author": "Lawrence Abrams",
+          "summary": "Coinbase still gives no figure, but researchers tracked about 80 to 86 million dollars leaving roughly 40 wallets, mostly USDC, later swapped into about 41,791 ether and 18.68 million DAI. About 604,000 dollars sent to the Bybit exchange has been frozen. Customer funds were not affected.",
+          "in_simple_words": "This is a follow-up to the Coinbase news. Coinbase, a big crypto app, lost its own money, not customers', through a bug in how it handles incoming payments. Researchers think it was about 80 million dollars. A small part, about 600,000 dollars, was frozen when the thief sent it to another crypto exchange.",
+          "details": "What is new Blockchain researchers traced withdrawals from about 40 Coinbase wallets, mostly USDC with some cbBTC, converted into roughly 41,791 ETH and 18.68 million DAI. Coinbase has not confirmed the amount or that these withdrawals came from the bug. A researcher reported about 604,000 dollars in USDC moved to Bybit deposit addresses and frozen with Bybit's help, and suggested the attack was prepared more than two months ahead. What Coinbase says Security chief Jeff Lunglhofer described it only as a deposit processing bug. Coinbase says customer funds and its operations were not affected, and that it is pursuing the attackers and trying to recover the money.",
+          "key_terms": [
+            {
+              "term": "Stablecoin",
+              "definition": "A cryptocurrency meant to stay at one dollar, like USDC or DAI."
+            },
+            {
+              "term": "Crypto exchange",
+              "definition": "A website or app where people buy, sell and hold cryptocurrency."
+            }
+          ],
+          "people_or_groups": "Coinbase (CSO Jeff Lunglhofer); Bybit; blockchain researchers.",
+          "compliance_lesson": "Freezing part of the money only worked because exchanges share alerts quickly. For finance teams, the lesson is to agree escalation contacts with partners in advance, so a freeze request can go out in minutes."
+        }
+      ]
+    },
+    {
+      "id": "dr",
+      "name": "Dark Reading",
+      "url": "https://www.darkreading.com/",
+      "kind": "Daily news",
+      "coverage": "Latest: 24 December 2026",
+      "intro": "Nothing new since our last edition. Dark Reading is aimed at security leaders; its latest pieces, from 24 December, ran in earlier editions.",
+      "stories": []
+    },
+    {
+      "id": "sans",
+      "name": "SANS NewsBites",
+      "url": "https://www.sans.org/newsletters/newsbites/xxviii-94",
+      "kind": "Weekly digest (twice weekly)",
+      "coverage": "Latest: Volume XXVIII, Issue 94, 22 December 2026",
+      "intro": "No new issue since our last edition. NewsBites is the SANS Institute's twice-weekly digest; its value is the editors' comments. The latest, Issue 94 (22 December), ran in our 24 December edition.",
+      "stories": []
+    },
+    {
+      "id": "risky",
+      "name": "Risky Business",
+      "url": "https://risky.biz/",
+      "kind": "Weekly podcast and newsletter",
+      "coverage": "Latest: 24 December 2026",
+      "intro": "Nothing new since our last edition. Risky Business is Patrick Gray's podcast network, with Catalin Cimpanu's Risky Bulletin newsletter; its latest items ran in earlier editions.",
+      "stories": []
+    },
+    {
+      "id": "kev",
+      "name": "CISA Known Exploited Vulnerabilities",
+      "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+      "kind": "Government catalog",
+      "coverage": "Catalog version 2026.12.23 (1,867 entries)",
+      "intro": "Nothing added since 23 December (catalog version 2026.12.23, 1,867 entries, from CISA's official cisagov/kev-data feed, read on 28 December). All current deadlines have passed; the last ones were 26 December.",
+      "stories": [],
+      "kev_added": [
+        {
+          "added": "23 Dec",
+          "cve": "CVE-2026-156442",
+          "product": "Quantum CatDV Server",
+          "weakness": "SQL injection",
+          "due": "26 Dec"
+        },
+        {
+          "added": "23 Dec",
+          "cve": "CVE-2026-156441",
+          "product": "Quantum CatDV Server",
+          "weakness": "Missing authentication for critical function",
+          "due": "26 Dec"
+        },
+        {
+          "added": "23 Dec",
+          "cve": "CVE-2026-125615",
+          "product": "Six Apart Movable Type",
+          "weakness": "OS command injection",
+          "due": "26 Dec"
+        },
+        {
+          "added": "23 Dec",
+          "cve": "CVE-2026-144980",
+          "product": "Six Apart Movable Type",
+          "weakness": "Observable discrepancy (information disclosure)",
+          "due": "26 Dec"
+        },
+        {
+          "added": "22 Dec",
+          "cve": "CVE-2026-138442",
+          "product": "ServiceNow AI Platform",
+          "weakness": "Unsafe reflection (sandbox escape)",
+          "due": "25 Dec"
+        },
+        {
+          "added": "22 Dec",
+          "cve": "CVE-2026-145459",
+          "product": "Apple iOS and iPadOS",
+          "weakness": "SQL injection (MobileBackup)",
+          "due": "25 Dec"
+        },
+        {
+          "added": "18 Dec",
+          "cve": "CVE-2026-152070",
+          "product": "Acronis Backup (cPanel and WHM plugin)",
+          "weakness": "Improper authorization, local privilege escalation",
+          "due": "1 Jan 2027"
+        },
+        {
+          "added": "18 Dec",
+          "cve": "CVE-2026-152079",
+          "product": "Acronis Backup (cPanel and WHM plugin)",
+          "weakness": "OS command injection, local privilege escalation",
+          "due": "1 Jan 2027"
+        },
+        {
+          "added": "18 Dec",
+          "cve": "CVE-2026-146888",
+          "product": "Mitel MiCollab",
+          "weakness": "Unauthenticated OS command injection",
+          "due": "21 Dec"
+        },
+        {
+          "added": "18 Dec",
+          "cve": "CVE-2026-146879",
+          "product": "Mitel MiCollab",
+          "weakness": "Hard-coded credentials in AWV",
+          "due": "21 Dec"
+        },
+        {
+          "added": "18 Dec",
+          "cve": "CVE-2026-146868",
+          "product": "Mitel MiCollab and MiVoice",
+          "weakness": "Dangerous file upload",
+          "due": "21 Dec"
+        },
+        {
+          "added": "18 Dec",
+          "cve": "CVE-2026-146859, -146857, -155112, -155111, -155117",
+          "product": "Mitel MiCollab",
+          "weakness": "Command injection, SQL injection, insecure default, untrusted search path",
+          "due": "21 Dec"
+        },
+        {
+          "added": "17 Dec",
+          "cve": "CVE-2026-151754",
+          "product": "Barracuda Email Security Gateway",
+          "weakness": "Unauthenticated OS command injection, root",
+          "due": "20 Dec"
+        },
+        {
+          "added": "17 Dec",
+          "cve": "CVE-2026-154269",
+          "product": "Drupal Core",
+          "weakness": "Missing authorization in JSON:API, data disclosure",
+          "due": "20 Dec"
+        },
+        {
+          "added": "17 Dec",
+          "cve": "CVE-2026-133146",
+          "product": "Ping Identity PingAM",
+          "weakness": "Registering a reserved username for elevated access",
+          "due": "20 Dec"
+        },
+        {
+          "added": "16 Dec",
+          "cve": "CVE-2026-120017",
+          "product": "SAP NetWeaver AS ABAP",
+          "weakness": "Improper signature verification, authentication bypass",
+          "due": "19 Dec"
+        },
+        {
+          "added": "16 Dec",
+          "cve": "CVE-2026-58072, CVE-2026-58073",
+          "product": "Veeam Service Provider Console",
+          "weakness": "Path traversal to RCE; authentication bypass",
+          "due": "19 Dec"
+        },
+        {
+          "added": "16 Dec",
+          "cve": "CVE-2026-41225",
+          "product": "F5 BIG-IP",
+          "weakness": "Privileged API misuse in iControl REST",
+          "due": "19 Dec"
+        },
+        {
+          "added": "16 Dec",
+          "cve": "CVE-2026-86934",
+          "product": "Claris FileMaker Server",
+          "weakness": "Authorization bypass via header",
+          "due": "19 Dec"
+        },
+        {
+          "added": "16 Dec",
+          "cve": "CVE-2025-29927",
+          "product": "Vercel Next.js",
+          "weakness": "Middleware authorization bypass",
+          "due": "19 Dec"
+        },
+        {
+          "added": "16 Dec",
+          "cve": "CVE-2025-4576",
+          "product": "Liferay Portal and DXP",
+          "weakness": "Reflected XSS",
+          "due": "19 Dec"
+        },
+        {
+          "added": "16 Dec",
+          "cve": "CVE-2024-3157",
+          "product": "Google Chromium",
+          "weakness": "Out-of-bounds write, sandbox escape",
+          "due": "30 Dec"
+        },
+        {
+          "added": "16 Dec",
+          "cve": "CVE-2025-54249",
+          "product": "Adobe Experience Manager",
+          "weakness": "Server-side request forgery",
+          "due": "30 Dec"
+        },
+        {
+          "added": "16 Dec",
+          "cve": "CVE-2025-4123",
+          "product": "Grafana",
+          "weakness": "XSS and open redirect",
+          "due": "30 Dec"
+        },
+        {
+          "added": "16 Dec",
+          "cve": "CVE-2022-32793, CVE-2022-26771",
+          "product": "Apple iOS, macOS and others",
+          "weakness": "Kernel memory corruption (old bugs, newly confirmed exploited)",
+          "due": "19 Dec"
+        }
+      ]
+    },
+    {
+      "id": "nist",
+      "name": "NIST CSRC",
+      "url": "https://csrc.nist.gov/news",
+      "kind": "Standards and frameworks",
+      "coverage": "Latest: 14 December 2026",
+      "intro": "Nothing new since 14 December. The NIST Computer Security Resource Center publishes the U.S. standards most security frameworks borrow from; its December items ran in earlier editions.",
+      "stories": []
+    },
+    {
+      "id": "enisa",
+      "name": "ENISA",
+      "url": "https://www.enisa.europa.eu/",
+      "kind": "EU cybersecurity agency",
+      "coverage": "No new item readable",
+      "intro": "Nothing new we could read. ENISA, the EU Agency for Cybersecurity, supports NIS2 and the Cyber Resilience Act; the copy of its news page we could load was again out of date (latest item 4 November).",
+      "stories": []
+    },
+    {
+      "id": "iapp",
+      "name": "IAPP",
+      "url": "https://iapp.org/news",
+      "kind": "Privacy law and policy",
+      "coverage": "Latest: 22 December 2026",
+      "intro": "Nothing new since 22 December. The IAPP publishes privacy and AI governance news; its latest items ran in earlier editions.",
+      "stories": []
+    },
+    {
+      "id": "certin",
+      "name": "CERT-In",
+      "url": "https://www.cert-in.org.in/s2cMainServlet?pageid=PUBADVLIST02&year=2026",
+      "kind": "India's national CERT, advisories",
+      "coverage": "Latest: CIAD-2026-0067, 21 December 2026",
+      "intro": "Nothing new we could see since CIAD-2026-0067 (21 December, multiple vulnerabilities in Apple products). CERT-In, India's national computer emergency response team under MeitY, issues advisories (CIAD numbers); its December advisories ran in earlier editions.",
+      "stories": []
+    },
+    {
+      "id": "krebs",
+      "name": "Krebs on Security",
+      "url": "https://krebsonsecurity.com/",
+      "kind": "Investigative cybercrime journalism",
+      "coverage": "Latest: 21 December 2026",
+      "intro": "No new post since 21 December. Brian Krebs writes long investigations into cybercrime and the people behind it; his latest, on the ShinyHunters indictments, ran in earlier editions.",
+      "stories": []
+    },
+    {
+      "id": "dd",
+      "name": "Darknet Diaries",
+      "url": "https://darknetdiaries.com/",
+      "kind": "Podcast",
+      "coverage": "Latest episode: 15 December 2026",
+      "intro": "No new episode since 15 December (Episode 184, NoirNet 2). Jack Rhysider's podcast tells true accounts from the dark side of the internet, about twice a month.",
+      "stories": []
+    },
+    {
+      "id": "dbir",
+      "name": "Verizon DBIR",
+      "url": "https://www.verizon.com/business/resources/reports/dbir/",
+      "kind": "Annual breach research",
+      "coverage": "2026 edition (incidents 1 Nov 2024 to 31 Oct 2025)",
+      "intro": "The Data Breach Investigations Report is Verizon's yearly analysis of thousands of real incidents and breaches. It is annual, so nothing changes day to day, but it is the best reference for explaining why this week's news looks the way it does.",
+      "stories": []
+    }
+  ],
+  "glossary": [
+    {
+      "term": "Adversary-in-the-middle (AiTM)",
+      "definition": "A phishing proxy that steals your session even with MFA."
+    },
+    {
+      "term": "Agentic AI attack",
+      "definition": "AI agents that plan and carry out intrusion steps with little human input (ARTEX, Cairn)."
+    },
+    {
+      "term": "AI agent",
+      "definition": "An AI program that takes actions by itself, not just answers questions."
+    },
+    {
+      "term": "AirDrop",
+      "definition": "Apple's way to send files directly to nearby iPhones, iPads and Macs."
+    },
+    {
+      "term": "Asset inventory",
+      "definition": "A list of every computer, app and account an organisation owns."
+    },
+    {
+      "term": "Backdoor",
+      "definition": "A hidden way into a system that skips the normal locks."
+    },
+    {
+      "term": "Business email compromise",
+      "definition": "A scam where criminals pose as a boss or supplier by email to get a payment sent to them."
+    },
+    {
+      "term": "C2",
+      "definition": "Command and control: the server attackers use to steer malware."
+    },
+    {
+      "term": "Card skimming",
+      "definition": "Hidden code on a checkout page that copies card details as you type them."
+    },
+    {
+      "term": "CERT-In Directions (2022)",
+      "definition": "Indian rules requiring incident reporting within six hours and 180-day log retention."
+    },
+    {
+      "term": "Client certificate",
+      "definition": "A digital ID that a visitor shows to a server to prove who it is."
+    },
+    {
+      "term": "Client secret",
+      "definition": "A password-like string an app uses to prove its identity."
+    },
+    {
+      "term": "CRA",
+      "definition": "EU Cyber Resilience Act: security requirements and vulnerability reporting for products."
+    },
+    {
+      "term": "CRM",
+      "definition": "Customer relationship management: the system that stores contact details and messages with customers or patients."
+    },
+    {
+      "term": "Crypto exchange",
+      "definition": "A website or app where people buy, sell and hold cryptocurrency."
+    },
+    {
+      "term": "CVE",
+      "definition": "Common Vulnerabilities and Exposures: a unique ID for a publicly known flaw."
+    },
+    {
+      "term": "CVSS",
+      "definition": "Common Vulnerability Scoring System, 0 to 10 severity. Note the version (3.1 or 4.0)."
+    },
+    {
+      "term": "CVV",
+      "definition": "The 3 or 4 digit security code on a card, used for online payments."
+    },
+    {
+      "term": "Deepfake",
+      "definition": "A fake video or voice made by AI to look or sound like a real person."
+    },
+    {
+      "term": "Default deny",
+      "definition": "Block everything unless explicitly allowed."
+    },
+    {
+      "term": "Downtime procedures",
+      "definition": "A hospital's plan for working on paper when computers are off."
+    },
+    {
+      "term": "DPDP Act",
+      "definition": "India's Digital Personal Data Protection Act, 2023, with Rules phasing in to about May 2027."
+    },
+    {
+      "term": "Exploit chain",
+      "definition": "Several bugs used one after another, each opening the door for the next."
+    },
+    {
+      "term": "GDPR Article 32 / 33 / 34",
+      "definition": "Security of processing; notifying regulators within 72 hours; notifying affected people."
+    },
+    {
+      "term": "Google Tag Manager",
+      "definition": "A Google tool sites use to add tracking and marketing scripts without changing their code."
+    },
+    {
+      "term": "Hack-for-hire",
+      "definition": "Hackers paid by a client to spy on chosen targets."
+    },
+    {
+      "term": "IoC",
+      "definition": "Indicator of compromise: a file hash, domain or artefact showing an attack."
+    },
+    {
+      "term": "KEV",
+      "definition": "CISA's catalog of vulnerabilities confirmed exploited in the wild."
+    },
+    {
+      "term": "Lateral movement",
+      "definition": "Moving from the first compromised machine to others."
+    },
+    {
+      "term": "NIS2",
+      "definition": "EU directive on cybersecurity for essential and important entities, with incident reporting and management liability."
+    },
+    {
+      "term": "Non-human identity",
+      "definition": "Any account used by software, not a person: service principals, API keys, bots."
+    },
+    {
+      "term": "Path traversal",
+      "definition": "Using ../ in a file path to escape the intended folder."
+    },
+    {
+      "term": "Penetration testing framework",
+      "definition": "A toolkit made for permitted security tests, which criminals can also misuse."
+    },
+    {
+      "term": "Persistence",
+      "definition": "Techniques that keep attacker access after reboots or patches."
+    },
+    {
+      "term": "Pickle file",
+      "definition": "A Python file format that can run code when it is loaded."
+    },
+    {
+      "term": "Pig butchering",
+      "definition": "A long-con investment scam that builds trust before taking money."
+    },
+    {
+      "term": "Plugin",
+      "definition": "An add-on that gives a WordPress site extra features, like forms or file uploads."
+    },
+    {
+      "term": "Pre-auth",
+      "definition": "Before logging in: the attacker needs no password."
+    },
+    {
+      "term": "Pre-auth / unauthenticated",
+      "definition": "Exploitable without logging in."
+    },
+    {
+      "term": "RCE",
+      "definition": "Remote code execution: running commands on a system from across the network."
+    },
+    {
+      "term": "Reverse shell",
+      "definition": "A connection where a hacked computer calls out to the tester, giving them a command line on it."
+    },
+    {
+      "term": "Revocation",
+      "definition": "Telling the issuing service a credential is no longer valid; deleting a stored copy is not enough."
+    },
+    {
+      "term": "Risk register",
+      "definition": "The documented list of risks, owners, controls and decisions."
+    },
+    {
+      "term": "SEC 8-K Item 1.05",
+      "definition": "U.S. rule to disclose material cyber incidents within four business days of a materiality decision."
+    },
+    {
+      "term": "Service principal",
+      "definition": "The identity an app uses in Entra ID; it signs in with a secret or certificate, not a password."
+    },
+    {
+      "term": "Session hijacking",
+      "definition": "Copying the 'already logged in' token so someone else can use your account without your password."
+    },
+    {
+      "term": "Shared responsibility model",
+      "definition": "Split of security duties between a cloud provider and its customer."
+    },
+    {
+      "term": "Signing key",
+      "definition": "A secret used to prove a file really came from its maker."
+    },
+    {
+      "term": "SMB",
+      "definition": "Server Message Block: how Windows computers share files and printers on a network."
+    },
+    {
+      "term": "Supply chain attack",
+      "definition": "Reaching victims through a trusted vendor, package or update."
+    },
+    {
+      "term": "Temporary Access Pass",
+      "definition": "A time-limited Entra ID passcode used to set up MFA."
+    },
+    {
+      "term": "Web shell",
+      "definition": "A small hidden page an attacker plants on a website to control it later."
+    },
+    {
+      "term": "Zero-day",
+      "definition": "A flaw exploited before a fix exists."
+    }
+  ]
+}

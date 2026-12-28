@@ -6,7 +6,7 @@
   <a href="https://hackwithdc.github.io/newsploit/start.html"><img alt="New here? Start with the basics" src="assets/readme/btn-start.svg" height="46"></a>
 </p>
 
-<p align="center"><b>Latest edition:</b> <a href="https://hackwithdc.github.io/newsploit/editions/2026-12-27/">Sunday, 27 December 2026</a> · <a href="https://hackwithdc.github.io/newsploit/archive.html">all <!--editions-->6<!--/editions--> editions</a></p>
+<p align="center"><b>Latest edition:</b> <a href="https://hackwithdc.github.io/newsploit/editions/2026-12-28/">Monday, 28 December 2026</a> · <a href="https://hackwithdc.github.io/newsploit/archive.html">all <!--editions-->7<!--/editions--> editions</a></p>
 
 **newsploit** is a free daily cyber security newspaper for students and people starting in security or GRC. It reads the news so you don't have to open 13 tabs, then explains each news item without the jargon.
 

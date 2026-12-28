@@ -41,7 +41,7 @@
     box.innerHTML =
       '<div class="mb-in"><div class="mb-l">' +
       '<p class="mb-hi">Today\'s briefing · ' + esc(D.day.replace(/ \d{4}$/, "")) + '</p>' +
-      '<h2>The ' + top.length + ' news items that matter most today, in about ' + mins + ' minutes.</h2>' +
+      '<h2>' + (top.length === 1 ? 'The news item that matters most today, in about ' : 'The ' + top.length + ' news items that matter most today, in about ') + mins + (mins === 1 ? ' minute.' : ' minutes.') + '</h2>' +
       '<p class="mb-sub">Read it with your coffee: one news item per card, in simple words, with a quick "what would you do?" on each.</p>' +
       '<div class="mb-btns"><button type="button" class="btn pri mb-start">' + (done && done < top.length ? "Continue the briefing" : done >= top.length ? "Go through it again" : "Start the briefing") + '</button>' +
       '<button type="button" class="btn mb-quiz">' + (q ? "Quiz: " + q.score + " of " + q.of + " · try again" : "Take the 1-minute quiz") + '</button></div></div>' +

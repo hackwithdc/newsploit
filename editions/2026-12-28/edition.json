@@ -1,0 +1,711 @@
+{
+ "date": "2026-12-28",
+ "day": "Monday, 28 December 2026",
+ "read_on": "28 December 2026",
+ "front": {
+  "kicker": "Lead news",
+  "headline": "Florida hospitals go back to paper after an attack using an AI hacking tool",
+  "dek": "Orlando Health took systems offline on 20 December after an attack it blames on ARTEX, an open-source framework that uses AI agents to run attack steps with little human help. Emergency rooms stayed open while staff worked on paper; the group now believes the attack is contained. It has not said how attackers got in or whether data was taken.",
+  "simple": "Orlando Health runs hospitals in Florida. Hackers used a tool that lets AI do most of the hacking, so the hospitals switched off their computers and used pen and paper. Emergency rooms stayed open. It isn't known yet if patients' details were stolen.",
+  "read_on": [
+   "bc"
+  ],
+  "timeline": {
+   "label": "Orlando Health attack",
+   "title": "How it unfolded",
+   "items": [
+    [
+     "July",
+     "ARTEX, an AI-agent attack framework, is released as open source."
+    ],
+    [
+     "November",
+     "The FBI warns several groups are using ARTEX against healthcare and government targets."
+    ],
+    [
+     "20 Dec",
+     "Orlando Health takes systems offline; staff switch to paper, emergency rooms stay open."
+    ],
+    [
+     "26 Dec",
+     "It says the attack appears contained and systems will return after checks."
+    ]
+   ],
+   "sources": "BleepingComputer."
+  },
+  "todo": [
+   [
+    "Practise your paper 'downtime' plan",
+    "Orlando Health kept emergency rooms open by switching to paper. Check your team knows how to work if systems go off.",
+    [
+     "bc-0"
+    ]
+   ],
+   [
+    "Ignore 'verify your wallet' messages",
+    "After the Coinbase news, scam messages may copy Coinbase. Check only through the official app.",
+    [
+     "bc-1"
+    ]
+   ],
+   [
+    "Check card statements after last week's breaches",
+    "Nexi, Supré and others lost card data before Christmas. Report anything you don't recognise.",
+    []
+   ]
+  ]
+ },
+ "sources": [
+  {
+   "id": "thn",
+   "name": "The Hacker News",
+   "url": "https://thehackernews.com/",
+   "kind": "Daily news",
+   "span": "Latest: 26 December 2026",
+   "intro": "Nothing new since our last edition. The Hacker News runs short, technical write-ups by Ravie Lakshmanan and Swati Khandelwal; its latest, on Nexi, Supré, INTERPOL and the WordPress campaign, ran yesterday.",
+   "st": []
+  },
+  {
+   "id": "bc",
+   "name": "BleepingComputer",
+   "url": "https://www.bleepingcomputer.com/",
+   "kind": "Daily news",
+   "span": "26 December 2026",
+   "intro": "BleepingComputer, with Bill Toulas, Sergiu Gatlan and Lawrence Abrams, covers breaches and attacks as they are disclosed. New since our last edition: Orlando Health says an AI-driven attack tool forced it onto paper, and the Coinbase follow-up that would not open yesterday, now with more detail.",
+   "st": [
+    {
+     "d": "26 Dec",
+     "t": "Orlando Health confirms disruption caused by AI-powered ARTEX cyberattack",
+     "u": "https://www.bleepingcomputer.com/news/security/orlando-health-confirms-ai-powered-artex-cyberattack/",
+     "by": "Lawrence Abrams",
+     "sum": "Florida hospital group Orlando Health took some IT systems offline on 20 December after an attack it blames on ARTEX, an open-source testing tool that uses AI agents to run attacks with little human help. Emergency rooms stay open and staff work on paper; it now believes the attack is contained. It has not said whether patient data was taken.",
+     "simple": "Orlando Health runs hospitals in Florida. Hackers attacked it with ARTEX, a tool that lets AI do most of the hacking steps by itself. The hospitals had to switch off computers and go back to pen and paper, but emergency rooms stayed open. It isn't known yet whether patients' details were stolen.",
+     "body": [
+      "<h4>What happened</h4><p>On the evening of 20 December Orlando Health took selected systems offline to protect patients and staff, and brought in outside experts. Staff switched to paper; imaging patients need paper copies of orders; regulators allowed watermarked paper prescriptions. Its MyChart patient app came back partly, but appointments, bill payment and refills were still down. Epic, which runs its health records, sent 400 Chromebooks, and staff must reset passwords. On Saturday it said the attack appears contained and systems will return once checked. Recovery could take days to weeks.</p>",
+      "<h4>What ARTEX is</h4><p>An open-source penetration testing framework released in July 2026 that uses AI agents to find and exploit bugs, raise access and take data. The FBI warned in November that several groups were using it against government, healthcare, tech, defence and finance targets. BleepingComputer links it to earlier breaches at Barracuda and the U.S. Justice Department. The 'AI-powered' label comes from Orlando Health's notice and has not been checked independently.</p>",
+      "<h4>Still unknown</h4><p>How the attackers got in, and whether patient or staff data was accessed. No ransom demand is mentioned.</p>"
+     ],
+     "terms": [
+      [
+       "Penetration testing framework",
+       "A toolkit made for permitted security tests, which criminals can also misuse."
+      ],
+      [
+       "AI agent",
+       "An AI program that takes actions by itself, not just answers questions."
+      ],
+      [
+       "Downtime procedures",
+       "A hospital's plan for working on paper when computers are off."
+      ]
+     ],
+     "who": "Orlando Health; Epic; FBI; ThreatLocker (Danny Jenkins).",
+     "grc": "Hospitals that kept emergency rooms open did so because they had practised downtime procedures. Business continuity plans (ISO 22301, or the 'Recover' function in NIST CSF 2.0) need paper workflows that staff have actually rehearsed, not just written down.",
+     "pri": "must",
+     "people": [
+      {
+       "n": "Orlando Health",
+       "role": "Its hospitals switched to paper after the attack.",
+       "k": "Organisation",
+       "what": "A non-profit hospital group in Florida, in the United States."
+      },
+      {
+       "n": "ARTEX",
+       "role": "The AI-driven attack tool Orlando Health blames.",
+       "k": "Technology",
+       "what": "An open-source testing toolkit, released in July 2026, that uses AI agents to run attack steps with little human help."
+      },
+      {
+       "n": "Epic",
+       "role": "Runs its health records and sent 400 Chromebooks."
+      },
+      {
+       "n": "FBI",
+       "role": "Warned in November that groups were using ARTEX."
+      },
+      {
+       "n": "ThreatLocker",
+       "role": "Its CEO says the speed of these attacks is the main worry.",
+       "k": "Company",
+       "what": "A U.S. company that sells software to control which programs can run on computers."
+      }
+     ],
+     "quiz": {
+      "q": "You work at a hospital and every computer goes down during an attack. What keeps patients safe?",
+      "o": [
+       "Switching to the practised paper procedures and keeping the emergency room open.",
+       "Closing the hospital until the computers are fixed."
+      ],
+      "a": 0,
+      "why": "Orlando Health kept its emergency rooms open by moving staff to paper and pen while systems were checked. Practised downtime plans are what make that possible."
+     },
+     "interview": "Orlando Health took systems offline after an attack it blames on ARTEX, an AI-agent attack tool, and kept emergency rooms open by switching to paper. I'd highlight tested business continuity, rehearsed downtime procedures, and fast containment, since AI-driven tools shorten the time between first access and damage."
+    },
+    {
+     "d": "26 Dec",
+     "t": "Coinbase confirms Christmas Day exploit after $80 million in crypto withdrawals",
+     "u": "https://www.bleepingcomputer.com/news/security/coinbase-confirms-christmas-day-exploit-after-80-million-in-crypto-withdrawals/",
+     "by": "Lawrence Abrams",
+     "sum": "Coinbase still gives no figure, but researchers tracked about 80 to 86 million dollars leaving roughly 40 wallets, mostly USDC, later swapped into about 41,791 ether and 18.68 million DAI. About 604,000 dollars sent to the Bybit exchange has been frozen. Customer funds were not affected.",
+     "simple": "This is a follow-up to the Coinbase news. Coinbase, a big crypto app, lost its own money, not customers', through a bug in how it handles incoming payments. Researchers think it was about 80 million dollars. A small part, about 600,000 dollars, was frozen when the thief sent it to another crypto exchange.",
+     "body": [
+      "<h4>What is new</h4><p>Blockchain researchers traced withdrawals from about 40 Coinbase wallets, mostly USDC with some cbBTC, converted into roughly 41,791 ETH and 18.68 million DAI. Coinbase has not confirmed the amount or that these withdrawals came from the bug. A researcher reported about 604,000 dollars in USDC moved to Bybit deposit addresses and frozen with Bybit's help, and suggested the attack was prepared more than two months ahead.</p>",
+      "<h4>What Coinbase says</h4><p>Security chief Jeff Lunglhofer described it only as a deposit processing bug. Coinbase says customer funds and its operations were not affected, and that it is pursuing the attackers and trying to recover the money.</p>"
+     ],
+     "terms": [
+      [
+       "Stablecoin",
+       "A cryptocurrency meant to stay at one dollar, like USDC or DAI."
+      ],
+      [
+       "Crypto exchange",
+       "A website or app where people buy, sell and hold cryptocurrency."
+      ]
+     ],
+     "who": "Coinbase (CSO Jeff Lunglhofer); Bybit; blockchain researchers.",
+     "grc": "Freezing part of the money only worked because exchanges share alerts quickly. For finance teams, the lesson is to agree escalation contacts with partners in advance, so a freeze request can go out in minutes.",
+     "pri": "worth",
+     "update": "New since our 27 December edition, which could only list the headline: the researchers' figures, the frozen 604,000 dollars at Bybit, and the suggestion the attack was planned two months ahead.",
+     "people": [
+      {
+       "n": "Coinbase",
+       "role": "Lost company money through a bug in deposit processing."
+      },
+      {
+       "n": "Bybit",
+       "role": "Froze about 604,000 dollars sent to it.",
+       "k": "Company",
+       "what": "A large cryptocurrency exchange based in Dubai."
+      },
+      {
+       "n": "Jeff Lunglhofer",
+       "role": "Coinbase's security chief, who described the bug.",
+       "k": "Person",
+       "what": "Chief security officer at Coinbase."
+      }
+     ],
+     "quiz": {
+      "q": "After big crypto news, you get a message saying 'Coinbase: verify your wallet now to keep your funds safe'. What do you do?",
+      "o": [
+       "Ignore the link and check your account only through the official app.",
+       "Tap the link quickly so your funds stay safe."
+      ],
+      "a": 0,
+      "why": "Coinbase says customer funds were not affected. Messages that use big news to rush you into tapping a link are a common scam."
+     },
+     "interview": "Attackers drained roughly 80 million dollars of Coinbase's corporate funds through a deposit processing bug, and part was frozen after it reached another exchange. I'd point to business-logic testing of payment flows, reconciliation between credited and received funds, and pre-arranged contacts with other exchanges for fast freezes.",
+     "guess": {
+      "q": "Some of the stolen Coinbase money was frozen. How?",
+      "o": [
+       "Another crypto exchange it was sent to froze it",
+       "Coinbase deleted the blockchain",
+       "The police turned off the internet"
+      ],
+      "a": 0
+     }
+    }
+   ]
+  },
+  {
+   "id": "dr",
+   "name": "Dark Reading",
+   "url": "https://www.darkreading.com/",
+   "kind": "Daily news",
+   "span": "Latest: 24 December 2026",
+   "intro": "Nothing new since our last edition. Dark Reading is aimed at security leaders; its latest pieces, from 24 December, ran in earlier editions.",
+   "st": []
+  },
+  {
+   "id": "sans",
+   "name": "SANS NewsBites",
+   "url": "https://www.sans.org/newsletters/newsbites/xxviii-94",
+   "kind": "Weekly digest (twice weekly)",
+   "span": "Latest: Volume XXVIII, Issue 94, 22 December 2026",
+   "intro": "No new issue since our last edition. NewsBites is the SANS Institute's twice-weekly digest; its value is the editors' comments. The latest, Issue 94 (22 December), ran in our 24 December edition.",
+   "st": [],
+   "short": "SANS"
+  },
+  {
+   "id": "risky",
+   "name": "Risky Business",
+   "url": "https://risky.biz/",
+   "kind": "Weekly podcast and newsletter",
+   "span": "Latest: 24 December 2026",
+   "intro": "Nothing new since our last edition. Risky Business is Patrick Gray's podcast network, with Catalin Cimpanu's Risky Bulletin newsletter; its latest items ran in earlier editions.",
+   "st": []
+  },
+  {
+   "id": "kev",
+   "name": "CISA Known Exploited Vulnerabilities",
+   "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+   "kind": "Government catalog",
+   "span": "Catalog version 2026.12.23 (1,867 entries)",
+   "intro": "Nothing added since 23 December (catalog version 2026.12.23, 1,867 entries, from CISA's official cisagov/kev-data feed, read on 28 December). All current deadlines have passed; the last ones were 26 December.",
+   "st": [],
+   "kevt": [
+    [
+     "23 Dec",
+     "CVE-2026-156442",
+     "Quantum CatDV Server",
+     "SQL injection",
+     "26 Dec"
+    ],
+    [
+     "23 Dec",
+     "CVE-2026-156441",
+     "Quantum CatDV Server",
+     "Missing authentication for critical function",
+     "26 Dec"
+    ],
+    [
+     "23 Dec",
+     "CVE-2026-125615",
+     "Six Apart Movable Type",
+     "OS command injection",
+     "26 Dec"
+    ],
+    [
+     "23 Dec",
+     "CVE-2026-144980",
+     "Six Apart Movable Type",
+     "Observable discrepancy (information disclosure)",
+     "26 Dec"
+    ],
+    [
+     "22 Dec",
+     "CVE-2026-138442",
+     "ServiceNow AI Platform",
+     "Unsafe reflection (sandbox escape)",
+     "25 Dec"
+    ],
+    [
+     "22 Dec",
+     "CVE-2026-145459",
+     "Apple iOS and iPadOS",
+     "SQL injection (MobileBackup)",
+     "25 Dec"
+    ],
+    [
+     "18 Dec",
+     "CVE-2026-152070",
+     "Acronis Backup (cPanel and WHM plugin)",
+     "Improper authorization, local privilege escalation",
+     "1 Jan 2027"
+    ],
+    [
+     "18 Dec",
+     "CVE-2026-152079",
+     "Acronis Backup (cPanel and WHM plugin)",
+     "OS command injection, local privilege escalation",
+     "1 Jan 2027"
+    ],
+    [
+     "18 Dec",
+     "CVE-2026-146888",
+     "Mitel MiCollab",
+     "Unauthenticated OS command injection",
+     "21 Dec"
+    ],
+    [
+     "18 Dec",
+     "CVE-2026-146879",
+     "Mitel MiCollab",
+     "Hard-coded credentials in AWV",
+     "21 Dec"
+    ],
+    [
+     "18 Dec",
+     "CVE-2026-146868",
+     "Mitel MiCollab and MiVoice",
+     "Dangerous file upload",
+     "21 Dec"
+    ],
+    [
+     "18 Dec",
+     "CVE-2026-146859, -146857, -155112, -155111, -155117",
+     "Mitel MiCollab",
+     "Command injection, SQL injection, insecure default, untrusted search path",
+     "21 Dec"
+    ],
+    [
+     "17 Dec",
+     "CVE-2026-151754",
+     "Barracuda Email Security Gateway",
+     "Unauthenticated OS command injection, root",
+     "20 Dec"
+    ],
+    [
+     "17 Dec",
+     "CVE-2026-154269",
+     "Drupal Core",
+     "Missing authorization in JSON:API, data disclosure",
+     "20 Dec"
+    ],
+    [
+     "17 Dec",
+     "CVE-2026-133146",
+     "Ping Identity PingAM",
+     "Registering a reserved username for elevated access",
+     "20 Dec"
+    ],
+    [
+     "16 Dec",
+     "CVE-2026-120017",
+     "SAP NetWeaver AS ABAP",
+     "Improper signature verification, authentication bypass",
+     "19 Dec"
+    ],
+    [
+     "16 Dec",
+     "CVE-2026-58072, CVE-2026-58073",
+     "Veeam Service Provider Console",
+     "Path traversal to RCE; authentication bypass",
+     "19 Dec"
+    ],
+    [
+     "16 Dec",
+     "CVE-2026-41225",
+     "F5 BIG-IP",
+     "Privileged API misuse in iControl REST",
+     "19 Dec"
+    ],
+    [
+     "16 Dec",
+     "CVE-2026-86934",
+     "Claris FileMaker Server",
+     "Authorization bypass via header",
+     "19 Dec"
+    ],
+    [
+     "16 Dec",
+     "CVE-2025-29927",
+     "Vercel Next.js",
+     "Middleware authorization bypass",
+     "19 Dec"
+    ],
+    [
+     "16 Dec",
+     "CVE-2025-4576",
+     "Liferay Portal and DXP",
+     "Reflected XSS",
+     "19 Dec"
+    ],
+    [
+     "16 Dec",
+     "CVE-2024-3157",
+     "Google Chromium",
+     "Out-of-bounds write, sandbox escape",
+     "30 Dec"
+    ],
+    [
+     "16 Dec",
+     "CVE-2025-54249",
+     "Adobe Experience Manager",
+     "Server-side request forgery",
+     "30 Dec"
+    ],
+    [
+     "16 Dec",
+     "CVE-2025-4123",
+     "Grafana",
+     "XSS and open redirect",
+     "30 Dec"
+    ],
+    [
+     "16 Dec",
+     "CVE-2022-32793, CVE-2022-26771",
+     "Apple iOS, macOS and others",
+     "Kernel memory corruption (old bugs, newly confirmed exploited)",
+     "19 Dec"
+    ]
+   ],
+   "kevx": "<h4>How to read this page</h4><p>Three patterns stand out. First, deadlines are brutally short: most entries get three days, and the Mitel batch is due today, 21 December. Second, several old bugs (Apple 2022, Chromium 2024, Next.js 2025) were added only now, which means exploitation was confirmed late; age is not safety. Third, identity and backup products (PingAM, SAP NetWeaver authentication, Veeam, Acronis) keep appearing, because they give attackers keys to everything else.</p><h4>Explained</h4><p><b>Next.js CVE-2025-29927:</b> apps that rely on Next.js middleware for authorization could be bypassed with a crafted header, letting attackers reach protected pages. <b>PingAM CVE-2026-133146:</b> on default self-hosted deployments with self-registration, an attacker can register a username that matches a reserved identity and get temporary elevated access. <b>SAP CVE-2026-120017:</b> a signature check that does not verify properly lets an unauthenticated attacker impersonate users, including admins. <b>Drupal CVE-2026-154269:</b> the JSON:API module did not enforce access rules on some data. Also on 15 December CISA added vCenter CVE-2026-123903 and marked VMware Tools CVE-2023-20867 as used by ransomware (\"knownRansomwareCampaignUse\" is a field in the feed worth filtering on).</p>",
+   "kevg": "KEV is the best example of risk-based vulnerability management. U.S. federal agencies are bound by Binding Operational Directive 22-01 (The Hacker News also cites a newer BOD 26-04). Private companies are not bound, but auditors and cyber insurers increasingly ask: \"how fast do you fix KEV entries?\" A good internal policy is: KEV plus internet-facing equals emergency change, fixed within days, with evidence.",
+   "short": "CISA KEV",
+   "kev_when": "16 to 23 Dec",
+   "kev_line": "Nothing new since 23 Dec; last deadlines were 26 Dec"
+  },
+  {
+   "id": "nist",
+   "name": "NIST CSRC",
+   "url": "https://csrc.nist.gov/news",
+   "kind": "Standards and frameworks",
+   "span": "Latest: 14 December 2026",
+   "intro": "Nothing new since 14 December. The NIST Computer Security Resource Center publishes the U.S. standards most security frameworks borrow from; its December items ran in earlier editions.",
+   "st": []
+  },
+  {
+   "id": "enisa",
+   "name": "ENISA",
+   "url": "https://www.enisa.europa.eu/",
+   "kind": "EU cybersecurity agency",
+   "span": "No new item readable",
+   "intro": "Nothing new we could read. ENISA, the EU Agency for Cybersecurity, supports NIS2 and the Cyber Resilience Act; the copy of its news page we could load was again out of date (latest item 4 November).",
+   "st": []
+  },
+  {
+   "id": "iapp",
+   "name": "IAPP",
+   "url": "https://iapp.org/news",
+   "kind": "Privacy law and policy",
+   "span": "Latest: 22 December 2026",
+   "intro": "Nothing new since 22 December. The IAPP publishes privacy and AI governance news; its latest items ran in earlier editions.",
+   "st": []
+  },
+  {
+   "id": "certin",
+   "name": "CERT-In",
+   "url": "https://www.cert-in.org.in/s2cMainServlet?pageid=PUBADVLIST02&year=2026",
+   "kind": "India's national CERT, advisories",
+   "span": "Latest: CIAD-2026-0067, 21 December 2026",
+   "intro": "Nothing new we could see since CIAD-2026-0067 (21 December, multiple vulnerabilities in Apple products). CERT-In, India's national computer emergency response team under MeitY, issues advisories (CIAD numbers); its December advisories ran in earlier editions.",
+   "st": []
+  },
+  {
+   "id": "krebs",
+   "name": "Krebs on Security",
+   "url": "https://krebsonsecurity.com/",
+   "kind": "Investigative cybercrime journalism",
+   "span": "Latest: 21 December 2026",
+   "intro": "No new post since 21 December. Brian Krebs writes long investigations into cybercrime and the people behind it; his latest, on the ShinyHunters indictments, ran in earlier editions.",
+   "st": [],
+   "short": "Krebs"
+  },
+  {
+   "id": "dd",
+   "name": "Darknet Diaries",
+   "url": "https://darknetdiaries.com/",
+   "kind": "Podcast",
+   "span": "Latest episode: 15 December 2026",
+   "intro": "No new episode since 15 December (Episode 184, NoirNet 2). Jack Rhysider's podcast tells true accounts from the dark side of the internet, about twice a month.",
+   "st": []
+  },
+  {
+   "id": "dbir",
+   "name": "Verizon DBIR",
+   "url": "https://www.verizon.com/business/resources/reports/dbir/",
+   "kind": "Annual breach research",
+   "span": "2026 edition (incidents 1 Nov 2024 to 31 Oct 2025)",
+   "intro": "The Data Breach Investigations Report is Verizon's yearly analysis of thousands of real incidents and breaches. It is annual, so nothing changes day to day, but it is the best reference for explaining why this week's news looks the way it does.",
+   "st": [],
+   "dbir": true,
+   "dbir_when": "2026 edition",
+   "dbir_line": "Vulnerabilities overtake stolen passwords as the top way in"
+  }
+ ],
+ "glossary": [
+  [
+   "Adversary-in-the-middle (AiTM)",
+   "A phishing proxy that steals your session even with MFA."
+  ],
+  [
+   "Agentic AI attack",
+   "AI agents that plan and carry out intrusion steps with little human input (ARTEX, Cairn)."
+  ],
+  [
+   "AI agent",
+   "An AI program that takes actions by itself, not just answers questions."
+  ],
+  [
+   "AirDrop",
+   "Apple's way to send files directly to nearby iPhones, iPads and Macs."
+  ],
+  [
+   "Asset inventory",
+   "A list of every computer, app and account an organisation owns."
+  ],
+  [
+   "Backdoor",
+   "A hidden way into a system that skips the normal locks."
+  ],
+  [
+   "Business email compromise",
+   "A scam where criminals pose as a boss or supplier by email to get a payment sent to them."
+  ],
+  [
+   "C2",
+   "Command and control: the server attackers use to steer malware."
+  ],
+  [
+   "Card skimming",
+   "Hidden code on a checkout page that copies card details as you type them."
+  ],
+  [
+   "CERT-In Directions (2022)",
+   "Indian rules requiring incident reporting within six hours and 180-day log retention."
+  ],
+  [
+   "Client certificate",
+   "A digital ID that a visitor shows to a server to prove who it is."
+  ],
+  [
+   "Client secret",
+   "A password-like string an app uses to prove its identity."
+  ],
+  [
+   "CRA",
+   "EU Cyber Resilience Act: security requirements and vulnerability reporting for products."
+  ],
+  [
+   "CRM",
+   "Customer relationship management: the system that stores contact details and messages with customers or patients."
+  ],
+  [
+   "Crypto exchange",
+   "A website or app where people buy, sell and hold cryptocurrency."
+  ],
+  [
+   "CVE",
+   "Common Vulnerabilities and Exposures: a unique ID for a publicly known flaw."
+  ],
+  [
+   "CVSS",
+   "Common Vulnerability Scoring System, 0 to 10 severity. Note the version (3.1 or 4.0)."
+  ],
+  [
+   "CVV",
+   "The 3 or 4 digit security code on a card, used for online payments."
+  ],
+  [
+   "Deepfake",
+   "A fake video or voice made by AI to look or sound like a real person."
+  ],
+  [
+   "Default deny",
+   "Block everything unless explicitly allowed."
+  ],
+  [
+   "Downtime procedures",
+   "A hospital's plan for working on paper when computers are off."
+  ],
+  [
+   "DPDP Act",
+   "India's Digital Personal Data Protection Act, 2023, with Rules phasing in to about May 2027."
+  ],
+  [
+   "Exploit chain",
+   "Several bugs used one after another, each opening the door for the next."
+  ],
+  [
+   "GDPR Article 32 / 33 / 34",
+   "Security of processing; notifying regulators within 72 hours; notifying affected people."
+  ],
+  [
+   "Google Tag Manager",
+   "A Google tool sites use to add tracking and marketing scripts without changing their code."
+  ],
+  [
+   "Hack-for-hire",
+   "Hackers paid by a client to spy on chosen targets."
+  ],
+  [
+   "IoC",
+   "Indicator of compromise: a file hash, domain or artefact showing an attack."
+  ],
+  [
+   "KEV",
+   "CISA's catalog of vulnerabilities confirmed exploited in the wild."
+  ],
+  [
+   "Lateral movement",
+   "Moving from the first compromised machine to others."
+  ],
+  [
+   "NIS2",
+   "EU directive on cybersecurity for essential and important entities, with incident reporting and management liability."
+  ],
+  [
+   "Non-human identity",
+   "Any account used by software, not a person: service principals, API keys, bots."
+  ],
+  [
+   "Path traversal",
+   "Using ../ in a file path to escape the intended folder."
+  ],
+  [
+   "Penetration testing framework",
+   "A toolkit made for permitted security tests, which criminals can also misuse."
+  ],
+  [
+   "Persistence",
+   "Techniques that keep attacker access after reboots or patches."
+  ],
+  [
+   "Pickle file",
+   "A Python file format that can run code when it is loaded."
+  ],
+  [
+   "Pig butchering",
+   "A long-con investment scam that builds trust before taking money."
+  ],
+  [
+   "Plugin",
+   "An add-on that gives a WordPress site extra features, like forms or file uploads."
+  ],
+  [
+   "Pre-auth",
+   "Before logging in: the attacker needs no password."
+  ],
+  [
+   "Pre-auth / unauthenticated",
+   "Exploitable without logging in."
+  ],
+  [
+   "RCE",
+   "Remote code execution: running commands on a system from across the network."
+  ],
+  [
+   "Reverse shell",
+   "A connection where a hacked computer calls out to the tester, giving them a command line on it."
+  ],
+  [
+   "Revocation",
+   "Telling the issuing service a credential is no longer valid; deleting a stored copy is not enough."
+  ],
+  [
+   "Risk register",
+   "The documented list of risks, owners, controls and decisions."
+  ],
+  [
+   "SEC 8-K Item 1.05",
+   "U.S. rule to disclose material cyber incidents within four business days of a materiality decision."
+  ],
+  [
+   "Service principal",
+   "The identity an app uses in Entra ID; it signs in with a secret or certificate, not a password."
+  ],
+  [
+   "Session hijacking",
+   "Copying the 'already logged in' token so someone else can use your account without your password."
+  ],
+  [
+   "Shared responsibility model",
+   "Split of security duties between a cloud provider and its customer."
+  ],
+  [
+   "Signing key",
+   "A secret used to prove a file really came from its maker."
+  ],
+  [
+   "SMB",
+   "Server Message Block: how Windows computers share files and printers on a network."
+  ],
+  [
+   "Supply chain attack",
+   "Reaching victims through a trusted vendor, package or update."
+  ],
+  [
+   "Temporary Access Pass",
+   "A time-limited Entra ID passcode used to set up MFA."
+  ],
+  [
+   "Web shell",
+   "A small hidden page an attacker plants on a website to control it later."
+  ],
+  [
+   "Zero-day",
+   "A flaw exploited before a fix exists."
+  ]
+ ],
+ "dbir_html": "<div class=\"band\"><div class=\"wrap\" style=\"padding-block:24px\">\n<div class=\"big\">\n <div><strong>31%</strong>of breaches start with exploited software vulnerabilities, now ahead of stolen passwords as the top way in.</div>\n <div><strong>48%</strong>of breaches involve ransomware, but payouts are shrinking and more victims refuse to pay.</div>\n <div><strong>15%</strong>of attack techniques are now boosted by generative AI, from finding gaps to writing malware.</div>\n <div><strong>40%</strong>higher click rates on mobile lures (texts and calls) than on email phishing.</div>\n</div>\n<div class=\"body\">\n<h4>What it means, and how it ties to this week</h4><p>The shift the DBIR describes, from tricking people to exploiting systems, is exactly this week's news. NemesIIS, Cisco ASA, Barracuda ESG, FortiWeb and SonicWall are all \"vulnerability exploitation\" entries, and the speed DBIR warns about is what ARTEX delivers. The 15% generative AI figure covers incidents to 31 October 2025; this month suggests next year's number will be much higher. The mobile figure explains the fake Meta Muse apps and the ShinyHunters phone calls at Abbott: people are less careful on phones.</p>\n<h4>How to use the DBIR in GRC work</h4><p>Use it as an external benchmark in risk assessments (\"31% of breaches start this way, so vulnerability management is a top risk\"), to justify budget, and to pick controls that match how breaches actually happen. Verizon also publishes an executive summary, an SMB infographic and industry snapshots for healthcare, manufacturing, public sector and retail.</p>\n</div></div></div>"
+}
