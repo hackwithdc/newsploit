@@ -1,0 +1,601 @@
+{
+  "publication": "newsploit",
+  "date": "2026-12-29",
+  "day": "Tuesday, 29 December 2026",
+  "lead": {
+    "headline": "Vodafone says bank details of some UK customers were exposed in a breach",
+    "summary": "Vodafone found unauthorised access on 22 December to information on fewer than 25,000 UK customers, including for some people bank account numbers, sort codes and partial card details. PINs, banking logins and passwords were not included. Canada's Rogers reported a separate breach of a customer support system the same weekend."
+  },
+  "sources_reviewed": 13,
+  "sources": [
+    {
+      "id": "thn",
+      "name": "The Hacker News",
+      "url": "https://thehackernews.com/",
+      "kind": "Daily news",
+      "coverage": "28 December 2026",
+      "intro": "The Hacker News runs short, technical write-ups by Ravie Lakshmanan and Swati Khandelwal. New since our last edition: a Vim flaw that can run commands when you simply open a text file in a terminal.",
+      "stories": [
+        {
+          "date": "28 Dec",
+          "headline": "Vim Flaw Can Run Commands When Users Open a Text File Despite Strict Modeline Checks",
+          "original_url": "https://thehackernews.com/2026/12/vim-flaw-can-run-commands-when-users.html",
+          "author": "Swati Khandelwal",
+          "summary": "A flaw in terminal Vim on Linux and other Unix-like systems (CVE-2026-160591, CVSS 8.5) lets a crafted file run commands when it is opened, even with the 'strict modeline' setting on. Patch 9.2.1608 fixes it, and 9.2.1611 has all six related fixes. gVim is not affected and no attacks are known.",
+          "in_simple_words": "Vim is a text editor that many programmers and Linux users run in a terminal window. A bug lets a specially made file run commands on your computer just by being opened. Update Vim, and until you do, don't open text files or project files from people you don't trust in terminal Vim.",
+          "details": "How it works Vim reads small settings lines inside files, called modelines, which are on by default for normal users. A safety setting was meant to limit what they can change, but it did not check terminal key codes. A crafted file can change how Vim reads the terminal's replies, so when the terminal answers Vim's usual startup question about the cursor position, Vim treats the answer as typed keys and runs the attacker's command. Focus-change replies work the same way in an editor that is already open. Fix and workarounds Patch 9.2.1608 blocks key codes from modelines and the sandbox; 9.2.1611 or later has all six fixes. Linux distributions may ship the fix under an older version number, so check their advisory. Turning modelines off is not enough: a crafted 'tags' file can use the same gap. Check settings with :set modeline? modelines? modelinestrict? . The report was made with AI help; Vim credits raster0x2a.",
+          "key_terms": [
+            {
+              "term": "Modeline",
+              "definition": "A settings line inside a text file that tells the editor how to show that file."
+            },
+            {
+              "term": "Terminal",
+              "definition": "The text window where you type commands on Linux or macOS."
+            },
+            {
+              "term": "Tags file",
+              "definition": "A file that helps an editor jump to where code is defined."
+            }
+          ],
+          "people_or_groups": "Vim project; researcher raster0x2a; Debian.",
+          "compliance_lesson": "Developer tools are part of the attack surface. Include editors and command-line tools in patch management, and treat files from untrusted repositories as untrusted input."
+        }
+      ]
+    },
+    {
+      "id": "bc",
+      "name": "BleepingComputer",
+      "url": "https://www.bleepingcomputer.com/",
+      "kind": "Daily news",
+      "coverage": "27 December 2026",
+      "intro": "BleepingComputer, with Bill Toulas, Sergiu Gatlan and Lawrence Abrams, covers breaches and attacks as they are disclosed. New since our last edition: breaches at Vodafone in the UK, with some bank details exposed, and at Canadian telecom Rogers.",
+      "stories": [
+        {
+          "date": "27 Dec",
+          "headline": "Vodafone data breach exposes banking details of some UK customers",
+          "original_url": "https://www.bleepingcomputer.com/news/security/vodafone-data-breach-exposes-banking-details-of-some-uk-customers/",
+          "author": "Lawrence Abrams",
+          "summary": "Vodafone says someone got into systems holding information on fewer than 25,000 UK customers, found on 22 December. Depending on the customer, emails and contact details, partial card details, bank account numbers and sort codes, and recent device purchases may be exposed; PINs, banking logins and passwords were not. It told the ICO.",
+          "in_simple_words": "Vodafone is a big phone and internet company. Hackers reached some of its UK customers' details, including bank account numbers for some people. Fewer than 25,000 people are affected, and Vodafone has told them directly. If you're one of them, expect scam calls or emails that use these details, and never share PINs or passwords.",
+          "details": "What was exposed It varies by customer: email addresses and contact details, partial payment card details, bank account numbers and sort codes, and account information such as recent device purchases. Vodafone says PINs, online banking logins and passwords were not included. It has not said how the attackers got in or whether data was copied out. Vodafone's response It found the access on 22 December, took the affected systems offline, and has seen no further suspicious activity. Phone and internet services were not affected. It contacted affected customers, informed UK authorities including the Information Commissioner's Office, and points customers to its fraud guidance.",
+          "key_terms": [
+            {
+              "term": "Sort code",
+              "definition": "A six-digit number that identifies a UK bank branch."
+            },
+            {
+              "term": "ICO",
+              "definition": "The Information Commissioner's Office, the UK's data protection regulator."
+            }
+          ],
+          "people_or_groups": "Vodafone UK; Information Commissioner's Office (ICO).",
+          "compliance_lesson": "Under UK GDPR, a personal data breach that is likely to put people at risk must be reported to the ICO within 72 hours of becoming aware of it, and people at high risk must be told directly. Vodafone's quick notice is that rule in action."
+        },
+        {
+          "date": "27 Dec",
+          "headline": "Rogers warns of data breach impacting internet and TV customers",
+          "original_url": "https://www.bleepingcomputer.com/news/security/rogers-warns-of-data-breach-impacting-internet-and-tv-customers/",
+          "author": "Lawrence Abrams",
+          "summary": "Canadian telecom Rogers says an outsider got into an internal system staff use to support internet and TV customers in Ontario, New Brunswick and Newfoundland, found on 20 December. Names, addresses, emails, phone numbers and account numbers were exposed; card details, birth dates and passwords were not. It has not said how many people.",
+          "in_simple_words": "Rogers is a big Canadian phone, internet and TV company. Someone broke into a system its support staff use, and saw customers' names, addresses, emails, phone numbers and account numbers. Card details and passwords were safe. Expect fake messages pretending to be Rogers, and check before you click.",
+          "details": "What happened Rogers found the access on 20 December and secured the platform straight away. The system is used by employees to support residential and business internet and TV customers in three provinces. It has not said how the attacker got in, how many people are affected, or whether data was taken. It has told law enforcement and is notifying customers. Rogers' advice Watch for phishing and people posing as Rogers, use strong unique passwords, and update security questions on online accounts.",
+          "key_terms": [
+            {
+              "term": "Phishing",
+              "definition": "Fake messages that try to trick you into giving away passwords or clicking a bad link."
+            },
+            {
+              "term": "Account number",
+              "definition": "The ID a company gives your account; scammers use it to sound genuine."
+            }
+          ],
+          "people_or_groups": "Rogers Communications.",
+          "compliance_lesson": "Internal support tools often have wide access to customer records. Least privilege, logging of who looks up which customer, and alerts on unusual bulk lookups are the controls that limit and detect this kind of breach."
+        }
+      ]
+    },
+    {
+      "id": "dr",
+      "name": "Dark Reading",
+      "url": "https://www.darkreading.com/",
+      "kind": "Daily news",
+      "coverage": "Latest: 24 December 2026",
+      "intro": "Nothing new since our last edition. Dark Reading is aimed at security leaders; its latest pieces, from 24 December, ran in earlier editions.",
+      "stories": []
+    },
+    {
+      "id": "sans",
+      "name": "SANS NewsBites",
+      "url": "https://www.sans.org/newsletters/newsbites/xxviii-94",
+      "kind": "Weekly digest (twice weekly)",
+      "coverage": "Latest: Volume XXVIII, Issue 94, 22 December 2026",
+      "intro": "No new issue since our last edition. NewsBites is the SANS Institute's twice-weekly digest; its value is the editors' comments. The latest, Issue 94 (22 December), ran in our 24 December edition.",
+      "stories": []
+    },
+    {
+      "id": "risky",
+      "name": "Risky Business",
+      "url": "https://risky.biz/",
+      "kind": "Weekly podcast and newsletter",
+      "coverage": "Latest: 24 December 2026",
+      "intro": "Nothing new since our last edition. Risky Business is Patrick Gray's podcast network, with Catalin Cimpanu's Risky Bulletin newsletter; its latest items ran in earlier editions.",
+      "stories": []
+    },
+    {
+      "id": "kev",
+      "name": "CISA Known Exploited Vulnerabilities",
+      "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+      "kind": "Government catalog",
+      "coverage": "Catalog version 2026.12.23 (1,867 entries)",
+      "intro": "Nothing added since 23 December (catalog version 2026.12.23, 1,867 entries, from CISA's official cisagov/kev-data feed, read on 29 December). All current deadlines have passed; the last ones were 26 December.",
+      "stories": [],
+      "kev_added": [
+        {
+          "added": "23 Dec",
+          "cve": "CVE-2026-156442",
+          "product": "Quantum CatDV Server",
+          "weakness": "SQL injection",
+          "due": "26 Dec"
+        },
+        {
+          "added": "23 Dec",
+          "cve": "CVE-2026-156441",
+          "product": "Quantum CatDV Server",
+          "weakness": "Missing authentication for critical function",
+          "due": "26 Dec"
+        },
+        {
+          "added": "23 Dec",
+          "cve": "CVE-2026-125615",
+          "product": "Six Apart Movable Type",
+          "weakness": "OS command injection",
+          "due": "26 Dec"
+        },
+        {
+          "added": "23 Dec",
+          "cve": "CVE-2026-144980",
+          "product": "Six Apart Movable Type",
+          "weakness": "Observable discrepancy (information disclosure)",
+          "due": "26 Dec"
+        },
+        {
+          "added": "22 Dec",
+          "cve": "CVE-2026-138442",
+          "product": "ServiceNow AI Platform",
+          "weakness": "Unsafe reflection (sandbox escape)",
+          "due": "25 Dec"
+        },
+        {
+          "added": "22 Dec",
+          "cve": "CVE-2026-145459",
+          "product": "Apple iOS and iPadOS",
+          "weakness": "SQL injection (MobileBackup)",
+          "due": "25 Dec"
+        },
+        {
+          "added": "18 Dec",
+          "cve": "CVE-2026-152070",
+          "product": "Acronis Backup (cPanel and WHM plugin)",
+          "weakness": "Improper authorization, local privilege escalation",
+          "due": "1 Jan 2027"
+        },
+        {
+          "added": "18 Dec",
+          "cve": "CVE-2026-152079",
+          "product": "Acronis Backup (cPanel and WHM plugin)",
+          "weakness": "OS command injection, local privilege escalation",
+          "due": "1 Jan 2027"
+        },
+        {
+          "added": "18 Dec",
+          "cve": "CVE-2026-146888",
+          "product": "Mitel MiCollab",
+          "weakness": "Unauthenticated OS command injection",
+          "due": "21 Dec"
+        },
+        {
+          "added": "18 Dec",
+          "cve": "CVE-2026-146879",
+          "product": "Mitel MiCollab",
+          "weakness": "Hard-coded credentials in AWV",
+          "due": "21 Dec"
+        },
+        {
+          "added": "18 Dec",
+          "cve": "CVE-2026-146868",
+          "product": "Mitel MiCollab and MiVoice",
+          "weakness": "Dangerous file upload",
+          "due": "21 Dec"
+        },
+        {
+          "added": "18 Dec",
+          "cve": "CVE-2026-146859, -146857, -155112, -155111, -155117",
+          "product": "Mitel MiCollab",
+          "weakness": "Command injection, SQL injection, insecure default, untrusted search path",
+          "due": "21 Dec"
+        },
+        {
+          "added": "17 Dec",
+          "cve": "CVE-2026-151754",
+          "product": "Barracuda Email Security Gateway",
+          "weakness": "Unauthenticated OS command injection, root",
+          "due": "20 Dec"
+        },
+        {
+          "added": "17 Dec",
+          "cve": "CVE-2026-154269",
+          "product": "Drupal Core",
+          "weakness": "Missing authorization in JSON:API, data disclosure",
+          "due": "20 Dec"
+        },
+        {
+          "added": "17 Dec",
+          "cve": "CVE-2026-133146",
+          "product": "Ping Identity PingAM",
+          "weakness": "Registering a reserved username for elevated access",
+          "due": "20 Dec"
+        },
+        {
+          "added": "16 Dec",
+          "cve": "CVE-2026-120017",
+          "product": "SAP NetWeaver AS ABAP",
+          "weakness": "Improper signature verification, authentication bypass",
+          "due": "19 Dec"
+        },
+        {
+          "added": "16 Dec",
+          "cve": "CVE-2026-58072, CVE-2026-58073",
+          "product": "Veeam Service Provider Console",
+          "weakness": "Path traversal to RCE; authentication bypass",
+          "due": "19 Dec"
+        },
+        {
+          "added": "16 Dec",
+          "cve": "CVE-2026-41225",
+          "product": "F5 BIG-IP",
+          "weakness": "Privileged API misuse in iControl REST",
+          "due": "19 Dec"
+        },
+        {
+          "added": "16 Dec",
+          "cve": "CVE-2026-86934",
+          "product": "Claris FileMaker Server",
+          "weakness": "Authorization bypass via header",
+          "due": "19 Dec"
+        },
+        {
+          "added": "16 Dec",
+          "cve": "CVE-2025-29927",
+          "product": "Vercel Next.js",
+          "weakness": "Middleware authorization bypass",
+          "due": "19 Dec"
+        },
+        {
+          "added": "16 Dec",
+          "cve": "CVE-2025-4576",
+          "product": "Liferay Portal and DXP",
+          "weakness": "Reflected XSS",
+          "due": "19 Dec"
+        },
+        {
+          "added": "16 Dec",
+          "cve": "CVE-2024-3157",
+          "product": "Google Chromium",
+          "weakness": "Out-of-bounds write, sandbox escape",
+          "due": "30 Dec"
+        },
+        {
+          "added": "16 Dec",
+          "cve": "CVE-2025-54249",
+          "product": "Adobe Experience Manager",
+          "weakness": "Server-side request forgery",
+          "due": "30 Dec"
+        },
+        {
+          "added": "16 Dec",
+          "cve": "CVE-2025-4123",
+          "product": "Grafana",
+          "weakness": "XSS and open redirect",
+          "due": "30 Dec"
+        },
+        {
+          "added": "16 Dec",
+          "cve": "CVE-2022-32793, CVE-2022-26771",
+          "product": "Apple iOS, macOS and others",
+          "weakness": "Kernel memory corruption (old bugs, newly confirmed exploited)",
+          "due": "19 Dec"
+        }
+      ]
+    },
+    {
+      "id": "nist",
+      "name": "NIST CSRC",
+      "url": "https://csrc.nist.gov/news",
+      "kind": "Standards and frameworks",
+      "coverage": "Latest: 14 December 2026",
+      "intro": "Nothing new since 14 December. The NIST Computer Security Resource Center publishes the U.S. standards most security frameworks borrow from; its December items ran in earlier editions.",
+      "stories": []
+    },
+    {
+      "id": "enisa",
+      "name": "ENISA",
+      "url": "https://www.enisa.europa.eu/",
+      "kind": "EU cybersecurity agency",
+      "coverage": "No new item readable",
+      "intro": "Nothing new we could read. ENISA, the EU Agency for Cybersecurity, supports NIS2 and the Cyber Resilience Act; the copy of its news page we could load was again out of date (latest item 4 November).",
+      "stories": []
+    },
+    {
+      "id": "iapp",
+      "name": "IAPP",
+      "url": "https://iapp.org/news",
+      "kind": "Privacy law and policy",
+      "coverage": "Latest: 22 December 2026",
+      "intro": "Nothing new since 22 December. The IAPP publishes privacy and AI governance news; its latest items ran in earlier editions.",
+      "stories": []
+    },
+    {
+      "id": "certin",
+      "name": "CERT-In",
+      "url": "https://www.cert-in.org.in/s2cMainServlet?pageid=PUBADVLIST02&year=2026",
+      "kind": "India's national CERT, advisories",
+      "coverage": "Latest: CIAD-2026-0067, 21 December 2026",
+      "intro": "Nothing new we could see since CIAD-2026-0067 (21 December, multiple vulnerabilities in Apple products). CERT-In, India's national computer emergency response team under MeitY, issues advisories (CIAD numbers); its December advisories ran in earlier editions.",
+      "stories": []
+    },
+    {
+      "id": "krebs",
+      "name": "Krebs on Security",
+      "url": "https://krebsonsecurity.com/",
+      "kind": "Investigative cybercrime journalism",
+      "coverage": "Latest: 21 December 2026",
+      "intro": "No new post since 21 December. Brian Krebs writes long investigations into cybercrime and the people behind it; his latest, on the ShinyHunters indictments, ran in earlier editions.",
+      "stories": []
+    },
+    {
+      "id": "dd",
+      "name": "Darknet Diaries",
+      "url": "https://darknetdiaries.com/",
+      "kind": "Podcast",
+      "coverage": "Latest episode: 15 December 2026",
+      "intro": "No new episode since 15 December (Episode 184, NoirNet 2). Jack Rhysider's podcast tells true accounts from the dark side of the internet, about twice a month.",
+      "stories": []
+    },
+    {
+      "id": "dbir",
+      "name": "Verizon DBIR",
+      "url": "https://www.verizon.com/business/resources/reports/dbir/",
+      "kind": "Annual breach research",
+      "coverage": "2026 edition (incidents 1 Nov 2024 to 31 Oct 2025)",
+      "intro": "The Data Breach Investigations Report is Verizon's yearly analysis of thousands of real incidents and breaches. It is annual, so nothing changes day to day, but it is the best reference for explaining why this week's news looks the way it does.",
+      "stories": []
+    }
+  ],
+  "glossary": [
+    {
+      "term": "Adversary-in-the-middle (AiTM)",
+      "definition": "A phishing proxy that steals your session even with MFA."
+    },
+    {
+      "term": "Agentic AI attack",
+      "definition": "AI agents that plan and carry out intrusion steps with little human input (ARTEX, Cairn)."
+    },
+    {
+      "term": "AI agent",
+      "definition": "An AI program that takes actions by itself, not just answers questions."
+    },
+    {
+      "term": "AirDrop",
+      "definition": "Apple's way to send files directly to nearby iPhones, iPads and Macs."
+    },
+    {
+      "term": "Asset inventory",
+      "definition": "A list of every computer, app and account an organisation owns."
+    },
+    {
+      "term": "Backdoor",
+      "definition": "A hidden way into a system that skips the normal locks."
+    },
+    {
+      "term": "Business email compromise",
+      "definition": "A scam where criminals pose as a boss or supplier by email to get a payment sent to them."
+    },
+    {
+      "term": "C2",
+      "definition": "Command and control: the server attackers use to steer malware."
+    },
+    {
+      "term": "Card skimming",
+      "definition": "Hidden code on a checkout page that copies card details as you type them."
+    },
+    {
+      "term": "CERT-In Directions (2022)",
+      "definition": "Indian rules requiring incident reporting within six hours and 180-day log retention."
+    },
+    {
+      "term": "Client certificate",
+      "definition": "A digital ID that a visitor shows to a server to prove who it is."
+    },
+    {
+      "term": "Client secret",
+      "definition": "A password-like string an app uses to prove its identity."
+    },
+    {
+      "term": "CRA",
+      "definition": "EU Cyber Resilience Act: security requirements and vulnerability reporting for products."
+    },
+    {
+      "term": "CRM",
+      "definition": "Customer relationship management: the system that stores contact details and messages with customers or patients."
+    },
+    {
+      "term": "Crypto exchange",
+      "definition": "A website or app where people buy, sell and hold cryptocurrency."
+    },
+    {
+      "term": "CVE",
+      "definition": "Common Vulnerabilities and Exposures: a unique ID for a publicly known flaw."
+    },
+    {
+      "term": "CVSS",
+      "definition": "Common Vulnerability Scoring System, 0 to 10 severity. Note the version (3.1 or 4.0)."
+    },
+    {
+      "term": "CVV",
+      "definition": "The 3 or 4 digit security code on a card, used for online payments."
+    },
+    {
+      "term": "Deepfake",
+      "definition": "A fake video or voice made by AI to look or sound like a real person."
+    },
+    {
+      "term": "Default deny",
+      "definition": "Block everything unless explicitly allowed."
+    },
+    {
+      "term": "Downtime procedures",
+      "definition": "A hospital's plan for working on paper when computers are off."
+    },
+    {
+      "term": "DPDP Act",
+      "definition": "India's Digital Personal Data Protection Act, 2023, with Rules phasing in to about May 2027."
+    },
+    {
+      "term": "Exploit chain",
+      "definition": "Several bugs used one after another, each opening the door for the next."
+    },
+    {
+      "term": "GDPR Article 32 / 33 / 34",
+      "definition": "Security of processing; notifying regulators within 72 hours; notifying affected people."
+    },
+    {
+      "term": "Google Tag Manager",
+      "definition": "A Google tool sites use to add tracking and marketing scripts without changing their code."
+    },
+    {
+      "term": "Hack-for-hire",
+      "definition": "Hackers paid by a client to spy on chosen targets."
+    },
+    {
+      "term": "ICO",
+      "definition": "The Information Commissioner's Office, the UK's data protection regulator."
+    },
+    {
+      "term": "IoC",
+      "definition": "Indicator of compromise: a file hash, domain or artefact showing an attack."
+    },
+    {
+      "term": "KEV",
+      "definition": "CISA's catalog of vulnerabilities confirmed exploited in the wild."
+    },
+    {
+      "term": "Lateral movement",
+      "definition": "Moving from the first compromised machine to others."
+    },
+    {
+      "term": "Modeline",
+      "definition": "A settings line inside a text file that tells the editor how to show that file."
+    },
+    {
+      "term": "NIS2",
+      "definition": "EU directive on cybersecurity for essential and important entities, with incident reporting and management liability."
+    },
+    {
+      "term": "Non-human identity",
+      "definition": "Any account used by software, not a person: service principals, API keys, bots."
+    },
+    {
+      "term": "Path traversal",
+      "definition": "Using ../ in a file path to escape the intended folder."
+    },
+    {
+      "term": "Penetration testing framework",
+      "definition": "A toolkit made for permitted security tests, which criminals can also misuse."
+    },
+    {
+      "term": "Persistence",
+      "definition": "Techniques that keep attacker access after reboots or patches."
+    },
+    {
+      "term": "Pickle file",
+      "definition": "A Python file format that can run code when it is loaded."
+    },
+    {
+      "term": "Pig butchering",
+      "definition": "A long-con investment scam that builds trust before taking money."
+    },
+    {
+      "term": "Plugin",
+      "definition": "An add-on that gives a WordPress site extra features, like forms or file uploads."
+    },
+    {
+      "term": "Pre-auth",
+      "definition": "Before logging in: the attacker needs no password."
+    },
+    {
+      "term": "Pre-auth / unauthenticated",
+      "definition": "Exploitable without logging in."
+    },
+    {
+      "term": "RCE",
+      "definition": "Remote code execution: running commands on a system from across the network."
+    },
+    {
+      "term": "Reverse shell",
+      "definition": "A connection where a hacked computer calls out to the tester, giving them a command line on it."
+    },
+    {
+      "term": "Revocation",
+      "definition": "Telling the issuing service a credential is no longer valid; deleting a stored copy is not enough."
+    },
+    {
+      "term": "Risk register",
+      "definition": "The documented list of risks, owners, controls and decisions."
+    },
+    {
+      "term": "SEC 8-K Item 1.05",
+      "definition": "U.S. rule to disclose material cyber incidents within four business days of a materiality decision."
+    },
+    {
+      "term": "Service principal",
+      "definition": "The identity an app uses in Entra ID; it signs in with a secret or certificate, not a password."
+    },
+    {
+      "term": "Session hijacking",
+      "definition": "Copying the 'already logged in' token so someone else can use your account without your password."
+    },
+    {
+      "term": "Shared responsibility model",
+      "definition": "Split of security duties between a cloud provider and its customer."
+    },
+    {
+      "term": "Signing key",
+      "definition": "A secret used to prove a file really came from its maker."
+    },
+    {
+      "term": "SMB",
+      "definition": "Server Message Block: how Windows computers share files and printers on a network."
+    },
+    {
+      "term": "Sort code",
+      "definition": "A six-digit number that identifies a UK bank branch."
+    },
+    {
+      "term": "Supply chain attack",
+      "definition": "Reaching victims through a trusted vendor, package or update."
+    },
+    {
+      "term": "Temporary Access Pass",
+      "definition": "A time-limited Entra ID passcode used to set up MFA."
+    },
+    {
+      "term": "Web shell",
+      "definition": "A small hidden page an attacker plants on a website to control it later."
+    },
+    {
+      "term": "Zero-day",
+      "definition": "A flaw exploited before a fix exists."
+    }
+  ]
+}

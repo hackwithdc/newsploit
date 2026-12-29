@@ -125,7 +125,11 @@ window.NP_WHO = [
  ["MITRE", "Organisation", "A U.S. non-profit that runs shared security reference lists, including the CVE numbers given to software flaws.", ""],
  ["Verizon DBIR", "Report", "A yearly report by the U.S. phone company Verizon that studies thousands of real breaches.", "Security teams quote it to show how break-ins really happen."],
  ["Epic|Epic Systems", "Company", "A U.S. company whose software runs electronic health records in many hospitals.", "If its systems at a hospital go down, doctors lose access to patient charts."],
- ["Orlando Health", "Organisation", "A non-profit hospital group in Florida, in the United States.", "Was hit by an attack using the ARTEX tool in December 2026."]
+ ["Orlando Health", "Organisation", "A non-profit hospital group in Florida, in the United States.", "Was hit by an attack using the ARTEX tool in December 2026."],
+ ["Vodafone", "Company", "A large British phone, mobile and internet company that operates in many countries.", "Holds personal and bank details of millions of customers."],
+ ["Rogers|Rogers Communications", "Company", "One of Canada's largest phone, internet and TV providers.", "Its support systems hold customer contact and account details."],
+ ["Vim", "Product", "A free text editor that runs in a terminal, popular with programmers and Linux users.", "Comes installed on most Linux systems and Macs."],
+ ["ICO|Information Commissioner's Office", "Organisation", "The UK's data protection regulator.", "Companies must report serious personal data breaches to it within 72 hours."]
 ];
 
 /* Wrap the first mention of each known name inside an element with a button that opens a small card. */
