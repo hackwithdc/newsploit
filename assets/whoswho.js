@@ -129,7 +129,30 @@ window.NP_WHO = [
  ["Vodafone", "Company", "A large British phone, mobile and internet company that operates in many countries.", "Holds personal and bank details of millions of customers."],
  ["Rogers|Rogers Communications", "Company", "One of Canada's largest phone, internet and TV providers.", "Its support systems hold customer contact and account details."],
  ["Vim", "Product", "A free text editor that runs in a terminal, popular with programmers and Linux users.", "Comes installed on most Linux systems and Macs."],
- ["ICO|Information Commissioner's Office", "Organisation", "The UK's data protection regulator.", "Companies must report serious personal data breaches to it within 72 hours."]
+ ["ICO|Information Commissioner's Office", "Organisation", "The UK's data protection regulator.", "Companies must report serious personal data breaches to it within 72 hours."],
+ ["HaloPSA|Halo", "Product", "Help desk, ticketing and billing software from the company Halo.", "Used by IT service providers; companies can run it on their own servers or in Halo's cloud."],
+ ["Huntress", "Company", "A security company that watches small and mid-sized businesses' computers for attacks.", "Often one of the first to report new attacks it sees on customers."],
+ ["Ansible Galaxy|Ansible", "Product", "Ansible is a Red Hat tool that sets up and manages many servers automatically; Galaxy is its public site for sharing ready-made code.", "Used by IT and cloud teams; a bad package there can reach many companies."],
+ ["Red Hat", "Company", "A big open-source software company, owned by IBM, that makes Red Hat Enterprise Linux and Ansible.", "Its software runs in many company data centres and clouds."],
+ ["StepSecurity", "Company", "A security company that protects software build pipelines.", "Often investigates attacks on code registries and build tools."],
+ ["mailcow", "Product", "Free, open-source software for running your own email server, packaged with Docker.", "Used by small organisations that host their own mail."],
+ ["SOGo", "Product", "Open-source webmail, calendar and contacts software.", "Built into mailcow and other self-hosted mail systems."],
+ ["Dovecot", "Product", "Widely used open-source software that stores email and lets apps read it.", "Runs behind many mail servers around the world."],
+ ["Lantern", "Product", "A free, nonprofit VPN app built to get around internet censorship.", "Used by people in countries that block websites."],
+ ["Blackboard", "Product", "An online learning platform for course materials, homework and exams.", "Used by schools and universities in over 70 countries."],
+ ["Mistral AI|Mistral", "Company", "A Paris-based AI company that makes chatbots and AI coding tools, including Le Chat and Vibe.", "One of Europe's best-known AI companies."],
+ ["Claude Desktop|Claude", "Product", "Anthropic's AI assistant Claude, and its computer app.", "Used by people and companies for writing, coding and research."],
+ ["Microsoft Defender for Endpoint|Microsoft Defender", "Product", "Microsoft's security software that companies install on staff devices to block threats.", "Common in companies that use Microsoft 365."],
+ ["SonicWall", "Company", "A company that makes firewalls and remote-access devices for businesses.", "Its devices sit at the edge of many company networks, so flaws in them are often attacked."],
+ ["Digital Agency", "Organisation", "The Japanese government body that runs national digital services.", "Runs the My Number Portal."],
+ ["My Number Portal|Mynaportal|My Number", "Product", "Japan's official government website for applying for public services online, linked to the 12-digit My Number ID.", "Used by people in Japan for passports, pensions, tax and more."],
+ ["Dark Reading", "Organisation", "A cyber security news site for security leaders.", "One of newsploit's 13 sources."],
+ ["Omdia", "Company", "A technology research and analysis firm.", "Its surveys are often quoted in security news."],
+ ["Forrester", "Company", "A research company that advises businesses on technology.", "Its analysts are often quoted on security trends."],
+ ["DDoSecrets", "Organisation", "A group that publishes leaked data it says is in the public interest.", "Often compared to WikiLeaks."],
+ ["Google Play", "Product", "Google's official Android app store.", "The safest place for most people to get Android apps."],
+ ["Apache Axis", "Technology", "An old open-source toolkit for building web services in Java.", "Version 1.4 is outdated and no longer maintained."],
+ ["GLPI", "Product", "Open-source software for IT help desks and tracking company computers.", "Used by many IT departments, especially in Europe."]
 ];
 
 /* Wrap the first mention of each known name inside an element with a button that opens a small card. */

@@ -1,5 +1,23 @@
 [
   {
+    "date": "2026-12-30",
+    "day": "Wednesday, 30 December 2026",
+    "headline": "Japan suspends online services after hackers reach its My Number Portal",
+    "dek": "Japan's Digital Agency found unauthorised access on 19 December to application systems run through the My Number Portal. Names and addresses of about 300,000 people may be exposed, with national ID numbers for about 9,000 and bank account numbers for fewer. Online passport, pension, driving licence, tax and company registration services are suspended until next month.",
+    "url": "editions/2026-12-30/",
+    "news": 13,
+    "must": 5,
+    "sources": 13,
+    "kev": 32,
+    "top": [
+      "Halo Confirms Hackers Are Exploiting Halo2Shell on Unpatched Self-Hosted HaloPSA Servers",
+      "Citrix Says Hacker Stole Customer Data in Endpoint Management Cloud Breach, Urges Credential Rotation",
+      "PaperCut Ships Urgent Patches After Attackers Chain Up to 4 Flaws for Remote Code Execution",
+      "Hackers Breached Ansible Galaxy and Planted Code Targeting Users' GitHub OAuth Tokens",
+      "Japan suspends some online services after My Number Portal breach"
+    ]
+  },
+  {
     "date": "2026-12-29",
     "day": "Tuesday, 29 December 2026",
     "headline": "Vodafone says bank details of some UK customers were exposed in a breach",

@@ -1,0 +1,921 @@
+{
+  "publication": "newsploit",
+  "date": "2026-12-30",
+  "day": "Wednesday, 30 December 2026",
+  "lead": {
+    "headline": "Japan suspends online services after hackers reach its My Number Portal",
+    "summary": "Japan's Digital Agency found unauthorised access on 19 December to application systems run through the My Number Portal. Names and addresses of about 300,000 people may be exposed, with national ID numbers for about 9,000 and bank account numbers for fewer. Online passport, pension, driving licence, tax and company registration services are suspended until next month."
+  },
+  "sources_reviewed": 13,
+  "sources": [
+    {
+      "id": "thn",
+      "name": "The Hacker News",
+      "url": "https://thehackernews.com/",
+      "kind": "Daily news",
+      "coverage": "29 December 2026",
+      "intro": "The Hacker News runs short, technical write-ups by Ravie Lakshmanan and Swati Khandelwal. New since our last edition: attacks on HaloPSA and mailcow servers, a Citrix cloud breach, PaperCut's fixes, a break-in at the Ansible Galaxy code registry, and exposed signing keys at the Lantern VPN.",
+      "stories": [
+        {
+          "date": "29 Dec",
+          "headline": "Halo Confirms Hackers Are Exploiting Halo2Shell on Unpatched Self-Hosted HaloPSA Servers",
+          "original_url": "https://thehackernews.com/2026/12/halo-confirms-hackers-are-exploiting.html",
+          "author": "Ravie Lakshmanan",
+          "summary": "Attackers are exploiting 'Halo2Shell', a critical flaw with no CVE yet in self-hosted HaloPSA servers, which gives administrator access and lets them run commands on the Windows server. Public exploit code is out. Versions 2.250.115 (stable) and 2.264.9 (beta) fix it; Halo's hosted service is patched and shows no sign of compromise.",
+          "in_simple_words": "HaloPSA is software that IT support companies use to run their help desk, tickets and billing. A serious bug lets attackers take over copies that companies run on their own servers, and they are already doing it. The fix is out. Companies that host it themselves must update now and check whether someone got in before they did.",
+          "details": "What attackers can do The flaw gives administrator access and command execution on the Windows server running HaloPSA. Huntress says the public proof of concept can create an admin API key, reset an admin password and run programs. Researcher Sean Bales, who published the details, says it can reach full SYSTEM control. Huntress saw activity from 27 December and at least one affected organisation, which had not updated; that incident was contained. What to do Update to 2.250.115 or 2.264.9. Halo shut its hosted platform down on Sunday as a precaution and has patched and restored it. For self-hosted servers, keep logs and take a database backup before upgrading, check for signs of compromise even after patching, make sure the SQL Server account Halo uses is not a sysadmin, and turn off xp_cmdshell . If you suspect a break-in, isolate the server and contact Halo support.",
+          "key_terms": [
+            {
+              "term": "PSA",
+              "definition": "Professional Services Automation: software IT service companies use for tickets, time and billing."
+            },
+            {
+              "term": "Self-hosted",
+              "definition": "Software a company runs on its own servers instead of using the maker's cloud version."
+            },
+            {
+              "term": "Proof of concept",
+              "definition": "Public code that shows a flaw can be exploited; attackers often reuse it."
+            }
+          ],
+          "people_or_groups": "Halo; Huntress; researcher Sean Bales.",
+          "compliance_lesson": "Self-hosted copies of a product only get fixes when someone installs them, so the risk sits with the customer. An asset inventory that records who owns each self-hosted tool, plus an emergency patch process for exploited flaws, is what closes this gap."
+        },
+        {
+          "date": "29 Dec",
+          "headline": "Citrix Says Hacker Stole Customer Data in Endpoint Management Cloud Breach, Urges Credential Rotation",
+          "original_url": "https://thehackernews.com/2026/12/citrix-says-hacker-stole-customer-data.html",
+          "author": "Swati Khandelwal",
+          "summary": "An attacker took over a server in Citrix Endpoint Management, the cloud service companies use to manage staff phones and laptops, through a flaw in an old Apache Axis 1.4 component (CVE-2026-90436). They reached service credentials, customer databases and backups. Citrix treats every credential and key stored there as exposed and tells all customers to rotate them.",
+          "in_simple_words": "Citrix sells a cloud service that companies use to control their employees' work phones and laptops. A hacker broke into it and copied customer data, including passwords for Wi-Fi, VPNs and company accounts that firms had stored there. Citrix says every customer should change all of those passwords and keys, even if Citrix hasn't contacted them.",
+          "details": "What was taken Depending on the customer: user names, emails and mobile numbers, device details including location history, directory and gateway settings, and the credentials, tokens, certificates and keys customers set up. These include Active Directory and Entra ID passwords, the LDAP bind account password, Wi-Fi and VPN passwords, Apple VPP and DEP tokens and the APNs certificate. Citrix has not said how many customers are affected or who did it, and found no sign that other products were reached. Citrix's response and advice Citrix revoked the attacker's access, isolated and rebuilt the service, patched the flaw and replaced the credentials it manages. Customers must rotate the ones they configured themselves, review enrolled devices and accounts, warn users about phishing and check their legal duty to report. It asks customers to look for activity they don't recognise since 24 December. On-premises XenMobile Server needs 10.15 Rolling Patch 15 Hotfix or 10.16 Rolling Patch 10 Hotfix, or later.",
+          "key_terms": [
+            {
+              "term": "Endpoint management",
+              "definition": "A service that lets a company set up, control and wipe its staff's phones and laptops."
+            },
+            {
+              "term": "Credential rotation",
+              "definition": "Replacing passwords, keys and tokens so stolen copies stop working."
+            },
+            {
+              "term": "LDAP bind account",
+              "definition": "A service account other systems use to look up users in the company directory."
+            }
+          ],
+          "people_or_groups": "Citrix (Cloud Software Group).",
+          "compliance_lesson": "When a supplier holds your secrets, its breach is your breach. Keep an inventory of which credentials each third-party service stores, and a tested plan to rotate them fast. Old components inside a vendor's service are a supply chain risk you can only manage through contracts and assurance."
+        },
+        {
+          "date": "29 Dec",
+          "headline": "PaperCut Ships Urgent Patches After Attackers Chain Up to 4 Flaws for Remote Code Execution",
+          "original_url": "https://thehackernews.com/2026/12/papercut-ships-urgent-patches-after.html",
+          "author": "Swati Khandelwal",
+          "summary": "PaperCut fixed seven flaws in its NG and MF print software, two of them critical, after targeted attacks chained up to four of them to run code on internet-facing servers. The fixed releases are 26.0.8 and 25.0.15 (26.0.8 on Linux and macOS). Version 24.x and older get no fix, and patching alone doesn't remove an attacker who is already in.",
+          "in_simple_words": "PaperCut is the printer software many schools and offices use to manage printing. Last week it warned attackers were breaking in before a fix existed. The fixes are now out. Anyone running PaperCut NG or MF should update, check the server for signs of a break-in, and keep old versions off the internet.",
+          "details": "The flaws Two are rated 9.2 (critical): CVE-2026-160619, a Java deserialization bug in MF, and CVE-2026-160620, where a username that looks like an admin's can grant admin rights. Five more are rated 5.9 to 7.5. PaperCut knows of a small number of targeted attacks but hasn't said which combination was used. Hive, Pocket, Mobility Print and Print Deploy are not affected. What to do Install 26.0.8 or 25.0.15, then check every installation for compromise, including servers not reachable from the internet. Warning signs include unfamiliar or admin-looking accounts, unexpected .jar files in server/lib-ext/ , a missing or edited server.log, and connections to 89.124.117[.]240. If you suspect a break-in, wipe and rebuild the server and restore a clean backup. Servers that can't be upgraded should be blocked from inbound internet access. The AI angle PaperCut's earlier notice called the attacks AI-assisted; Anthropic researchers found the activity and reproduced possible exploits in a lab before disclosure. PaperCut calls this the second significant AI-assisted attack on its software in recent months.",
+          "key_terms": [
+            {
+              "term": "Remote code execution",
+              "definition": "When an attacker can run their own commands on someone else's computer over a network."
+            },
+            {
+              "term": "Chain",
+              "definition": "Using several smaller flaws one after another to achieve a bigger attack."
+            },
+            {
+              "term": "Deserialization",
+              "definition": "Turning stored data back into program objects; if not checked, crafted data can run code."
+            }
+          ],
+          "people_or_groups": "PaperCut; Anthropic's Threats team; Echo Secure; Attack Delta.",
+          "compliance_lesson": "End-of-support versions are a standing risk: 24.x gets no fix at all. Track software support dates in your asset register, and treat 'cannot upgrade' as a risk that needs an owner, a compensating control such as blocking internet access, and a deadline."
+        },
+        {
+          "date": "29 Dec",
+          "headline": "Hackers Breached Ansible Galaxy and Planted Code Targeting Users' GitHub OAuth Tokens",
+          "original_url": "https://thehackernews.com/2026/12/hackers-breached-ansible-galaxy-and.html",
+          "author": "Swati Khandelwal",
+          "summary": "Attackers abused Ansible Galaxy, the public registry for shared Ansible automation code, by uploading 14 collections on 7 December that ran on Galaxy's own servers and stole credentials. The last one queried users' GitHub OAuth tokens and the admin password hash from Galaxy's database. Galaxy is offline; there's no proof yet that any token was used.",
+          "in_simple_words": "Ansible is a tool companies use to set up and manage many servers automatically, and Galaxy is the public place to download ready-made Ansible code. Hackers uploaded fake packages that ran on Galaxy's own computers and grabbed secrets, including the keys that link users' GitHub accounts. If you ever signed in to Galaxy with GitHub, remove its access in your GitHub settings.",
+          "details": "What happened According to StepSecurity, the uploads collected environment variables, AWS keys, Kubernetes tokens, Galaxy's settings and cloud metadata credentials, then failed on purpose so Galaxy showed the stolen output to the uploader. StepSecurity says the code ran on Galaxy's servers, not users' machines. Lava Security found the compromise on Saturday and told Red Hat; the Ansible Community team took Galaxy offline, rotated credentials and ended all sessions. No root cause has been published. What to do Revoke the 'Ansible Galaxy' OAuth app in your GitHub settings, even if you never downloaded anything; rotate Galaxy publishing tokens; list everything you fetched from Galaxy since 7 December and verify it against the project's git tags or GitHub releases. Self-hosted Galaxy operators should set run_ansible_doc = False and review imports since 7 December. The outage also delays Ansible community package 15.2.0.",
+          "key_terms": [
+            {
+              "term": "OAuth token",
+              "definition": "A key an app gets when you let it use your account, so it can act without your password."
+            },
+            {
+              "term": "Registry",
+              "definition": "A public online store of code packages that developers download."
+            },
+            {
+              "term": "Supply chain attack",
+              "definition": "Attacking the tools or code that many others depend on, instead of each victim directly."
+            }
+          ],
+          "people_or_groups": "Red Hat and the Ansible Community team; StepSecurity; Lava Security.",
+          "compliance_lesson": "OAuth grants are a form of standing access that users forget about. Review and remove third-party app access regularly, and verify downloaded code against its source, not only the registry it came from."
+        },
+        {
+          "date": "29 Dec",
+          "headline": "mailcow Warns of Attacks Targeting SOGo Flaw That Can Expose Every Mailbox on a Server",
+          "original_url": "https://thehackernews.com/2026/12/mailcow-warns-of-attacks-targeting-sogo.html",
+          "author": "Swati Khandelwal",
+          "summary": "mailcow, an open-source mail server suite, says attackers are exploiting a flaw in SOGo, its built-in webmail. It lets anyone read files in the SOGo container without signing in, which can reveal a master login to every mailbox on the server. Only mailcow 2026-12b fixes it; there's no CVE yet and upstream SOGo has no fixed release.",
+          "in_simple_words": "mailcow is free software that lets organisations run their own email server, with SOGo as the webmail you read mail in. A bug lets outsiders, without logging in, grab files that can unlock every mailbox on that server, and attackers are using it. Anyone running mailcow should update to version 2026-12b now.",
+          "details": "Details SOGo holds an internal master credential for Dovecot, the part that stores the mail, so reading its files can open every mailbox. mailcow says it has reports of attacks but not how many servers or whether mail was read. The fix ships in mailcow 2026-12b (SOGo image 5.12.14-2, Dovecot image 2.3.21.1-7); releases 2026-12 and 2026-12a don't include it. The bug was reported by a researcher called TeamAggroDEV. If you can't update yet Set SKIP_SOGO=y in mailcow.conf and run docker compose up -d , which turns off webmail, calendar and contacts sync, or add the custom nginx rules from the release notes and restart. If you set DOVECOT_MASTER_PASS yourself, change it after updating.",
+          "key_terms": [
+            {
+              "term": "Webmail",
+              "definition": "Reading and sending email in a web browser instead of a mail app."
+            },
+            {
+              "term": "Master credential",
+              "definition": "One login that can open many accounts, used by the system itself."
+            },
+            {
+              "term": "Container",
+              "definition": "A packaged, isolated copy of a program and what it needs to run."
+            }
+          ],
+          "people_or_groups": "mailcow project; researcher TeamAggroDEV.",
+          "compliance_lesson": "A single master credential is a single point of failure: one file read exposes everything. Limit and protect such secrets, rotate them after an incident, and for self-run services, follow the project's security announcements as closely as a vendor's."
+        },
+        {
+          "date": "29 Dec",
+          "headline": "Lantern VPN Breach Exposed Android and Linux Signing Keys, Direct APK Downloads Still Use One",
+          "original_url": "https://thehackernews.com/2026/12/lantern-vpn-breach-exposed-android-and.html",
+          "author": "Swati Khandelwal",
+          "summary": "An intruder reached several of Lantern's signing keys and a production credential store in December. Lantern, a nonprofit VPN for getting around censorship, replaced its Linux and transport keys, but still signs Android apps downloaded directly from its site with the exposed key, so installed copies keep getting updates. No fake update has been seen.",
+          "in_simple_words": "Lantern is a free app that helps people reach websites their government blocks. Hackers got the secret 'signature' key it uses to prove its Android app is genuine. Lantern is still using that key for app files downloaded from its website. If you use Lantern, only install it from Google Play, lantern.io or its GitHub page, never from a file someone sends you.",
+          "details": "Keys and fixes The Android release key for direct-download APKs was exposed and is still in use: a new key would cut installed copies off from updates, and no migration has been published. Google Play uploads moved to a new key, and Play-delivered apps use a separate key held by Google. The Linux package key was replaced, and the Spark transport key was rotated. Until 19 December, a file bucket on lantern.io may have accepted writes from anyone; no altered installer has been found. User data A poster on a Chinese-language forum says Lantern emailed users that email addresses, account IDs, subscription status and usage dates were copied, after an intruder got in through an employee's computer, noticed on 18 December. This is not verified; Lantern has published no incident report. For an anti-censorship tool, being on such a list could itself be dangerous for some users.",
+          "key_terms": [
+            {
+              "term": "Signing key",
+              "definition": "A secret key a developer uses to prove an app or update really comes from them."
+            },
+            {
+              "term": "APK",
+              "definition": "An Android app file that can be installed directly, without the Play Store."
+            },
+            {
+              "term": "VPN",
+              "definition": "A service that routes your internet traffic through another server to hide or unblock it."
+            }
+          ],
+          "people_or_groups": "Lantern.",
+          "compliance_lesson": "A signing key is a crown-jewel secret: store it in hardware or a key service, limit who can use it, and plan key rotation before you need it. Lantern's dilemma shows the cost of having no migration path ready."
+        }
+      ]
+    },
+    {
+      "id": "bc",
+      "name": "BleepingComputer",
+      "url": "https://www.bleepingcomputer.com/",
+      "kind": "Daily news",
+      "coverage": "28 to 29 December 2026",
+      "intro": "BleepingComputer, with Bill Toulas, Sergiu Gatlan and Lawrence Abrams, covers breaches and attacks as they are disclosed. New since our last edition: a breach of Japan's My Number Portal, breaches at Blackboard and Mistral AI, a module removed from the Claude app, and a gap in Microsoft Defender on iPhones. It also covered the HaloPSA and Citrix news explained above.",
+      "stories": [
+        {
+          "date": "28 Dec",
+          "headline": "Japan suspends some online services after My Number Portal breach",
+          "original_url": "https://www.bleepingcomputer.com/news/security/japan-suspends-some-online-services-after-my-number-portal-breach/",
+          "author": "Bill Toulas",
+          "summary": "Japan's Digital Agency says outsiders got into application systems run through the My Number Portal, found on 19 December. About 300,000 people's names and addresses may be exposed; about 9,000 had national ID numbers exposed and fewer had bank account numbers. Online passport, pension, driving licence, company registration and tax services are suspended until next month.",
+          "in_simple_words": "The My Number Portal is the Japanese government's website where people apply for official services online. Hackers got into some of its application systems. Up to 300,000 people may be affected, some with their national ID number or bank account number. Many online services, like passport and pension applications, are switched off for now. People in Japan should watch for scam messages pretending to be the government.",
+          "details": "What was exposed Mostly data from local government and company registration applications, including unfinished forms: names and addresses of about 300,000 people, national ID (My Number) numbers of about 9,000, bank account numbers of a smaller group, and emails and phone numbers of an unknown number. The agency says the figures may change. It has not said who did it or how; it says only 'unauthorized external access'. Services and next steps Suspended: online passport applications, pension procedures, driving licence services, company registration, tax-related applications and some local procedures, across nine ministries and agencies. Health insurance and medical expense information is still available. The agency has seen no misuse yet, will notify affected people directly, and aims to restore services next month.",
+          "key_terms": [
+            {
+              "term": "My Number",
+              "definition": "Japan's 12-digit national ID number for tax, social security and other official uses."
+            },
+            {
+              "term": "Digital Agency",
+              "definition": "The Japanese government body that runs its digital services."
+            }
+          ],
+          "people_or_groups": "Japan's Digital Agency; the My Number Portal (Mynaportal).",
+          "compliance_lesson": "Government portals connect many agencies, so one breach spreads across services. Collect only what each form needs, delete abandoned drafts, and segment systems so a break-in in one application flow doesn't reach the rest."
+        },
+        {
+          "date": "28 Dec",
+          "headline": "Blackboard confirms security breach behind global LMS outage",
+          "original_url": "https://www.bleepingcomputer.com/news/security/blackboard-confirms-security-breach-behind-global-lms-outage/",
+          "author": "Bill Toulas",
+          "summary": "Blackboard, the learning platform used by schools and universities in over 70 countries, took its service offline on 26 December after unauthorised access to some customer environments, caused by a single sign-on configuration issue. It says a limited number of institutions had data compromised, and began restoring service on 27 December. It hasn't said what data was taken.",
+          "in_simple_words": "Blackboard is the website many universities and schools use for course materials, homework and online exams. Someone got in through a problem with how logins were set up, and Blackboard switched it off worldwide for a day. Some institutions' data was taken. Students should watch for fake emails about their courses or accounts.",
+          "details": "What we know Blackboard says the access came from a single sign-on (SSO) configuration issue. It notified the affected institutions directly but hasn't said how many or what data was taken. No group has claimed the attack. Blackboard rotated the compromised credentials, tightened sign-in security and access controls, and increased monitoring; some customers must change their authentication settings to regain access. Advice Blackboard advises caution with phishing, using multi-factor authentication, and making sure identity providers sign both SAML responses and assertions.",
+          "key_terms": [
+            {
+              "term": "LMS",
+              "definition": "Learning Management System: a website where teachers share courses and students hand in work."
+            },
+            {
+              "term": "Single sign-on (SSO)",
+              "definition": "One login that opens many services, such as your university account opening Blackboard."
+            },
+            {
+              "term": "SAML",
+              "definition": "A standard way for a login service to tell another website who you are."
+            }
+          ],
+          "people_or_groups": "Blackboard.",
+          "compliance_lesson": "Identity configuration is a control in its own right. Review SSO settings like any other security setting, and check that SAML responses and assertions are signed. One misconfigured login can expose many customers at once."
+        },
+        {
+          "date": "28 Dec",
+          "headline": "Mistral AI discloses breach, asks users to rotate credentials",
+          "original_url": "https://www.bleepingcomputer.com/news/security/mistral-ai-urges-vibe-sandbox-users-to-rotate-creds-after-breach/",
+          "author": "Sergiu Gatlan",
+          "summary": "Paris-based Mistral AI says an unidentified third party got into a limited number of Vibe sandboxes, the temporary environments behind Vibe Code and Vibe Work, created on 3 and 4 November. GitHub source code, uploaded files and session history may be exposed. Mistral emailed affected customers on 24 December to rotate any secrets stored in Vibe.",
+          "in_simple_words": "Mistral AI is a big European company that makes AI chatbots and coding assistants. Someone broke into some of the temporary workspaces where its AI tools ran users' tasks in early November. Code, files and chat history from those days may have been seen. If you used Mistral's Vibe tools then, change any passwords or keys you gave them.",
+          "details": "Details Only sandboxes active during the attack could be reached, and information shared after 4 November is not affected. Mistral says it can't confirm what was in each sandbox or what was copied. It says the access was contained within hours, credentials were revoked, the sandboxes were shut down, and an independent investigation ran with the authorities. It hasn't said how many customers were affected or who did it. Second incident this year In May, a Mistral code management system was compromised in the Mini Shai-Hulud supply chain campaign, which contaminated some Mistral SDK packages.",
+          "key_terms": [
+            {
+              "term": "Sandbox",
+              "definition": "A temporary, separated workspace where code runs without touching the rest of a system."
+            },
+            {
+              "term": "Secret",
+              "definition": "A password, API key or token that gives access to something."
+            }
+          ],
+          "people_or_groups": "Mistral AI.",
+          "compliance_lesson": "AI coding tools often hold source code and secrets. Treat them as third-party data processors: give them short-lived, least-privilege credentials, and record what you share so you know what to rotate after a breach. The seven-week gap between attack and notice is also a reminder to check suppliers' notification terms."
+        },
+        {
+          "date": "28 Dec",
+          "headline": "Anthropic removes Claude app system scanner after privacy backlash",
+          "original_url": "https://www.bleepingcomputer.com/news/security/anthropic-removes-claude-app-system-scanner-after-backlash/",
+          "author": "Bill Toulas",
+          "summary": "A developer found an undocumented module called 'Umber Finch' in Claude Desktop for Windows and macOS that collected device details such as hardware and network settings, usernames, installed security software and keyboard and mouse activity counts. An Anthropic staff member said it was a test on some accounts to catch resellers and account farms, did not read chats, and has ended. Version 20.3155.2 removes it.",
+          "in_simple_words": "Claude Desktop is the computer app for Anthropic's Claude AI assistant. A developer found hidden code that collected lots of details about users' computers. Anthropic says it was a short test to catch people reselling accounts, didn't read chats, and has stopped. The newest version no longer has it. If you use the app, update it.",
+          "details": "What it collected According to the article, 136 data fields from more than 120 data points: device identifiers, hardware and firmware details, network settings, usernames and privileges, installed security software, signs of a virtual machine, and counts of keyboard and mouse activity. The researcher found no sign that keystrokes or mouse movements themselves were recorded. It switched on after login and could be configured from Anthropic's servers. Anthropic's response Addy Osmani, who works on Claude Code, confirmed the module existed and said it ran on only some accounts as a test against resellers and account farms. Version 20.3155.2 removes it on Windows and macOS; it wasn't found in the Linux version. BleepingComputer had no answer from Anthropic on how many accounts were affected.",
+          "key_terms": [
+            {
+              "term": "Device fingerprinting",
+              "definition": "Collecting many small details about a device to recognise it again."
+            },
+            {
+              "term": "Account farm",
+              "definition": "Many accounts set up by one operator, often to resell access or avoid limits."
+            }
+          ],
+          "people_or_groups": "Anthropic; developer Wild Variable; LiteLoaderCC.",
+          "compliance_lesson": "Anti-abuse checks are legitimate, but collecting device data without telling users breaks transparency, a core privacy principle under laws like GDPR and India's DPDP Act. Document what is collected and why, and disclose it in the privacy notice before it ships."
+        },
+        {
+          "date": "29 Dec",
+          "headline": "Microsoft Defender fails to block malicious sites on iPhones",
+          "original_url": "https://www.bleepingcomputer.com/news/microsoft/microsoft-defender-fails-to-block-malicious-sites-on-iphones/",
+          "author": "Sergiu Gatlan",
+          "summary": "On iPhones running iOS 27, sites that companies block with Microsoft Defender for Endpoint Web Protection may still open. Apple's new Connectivity Assist feature moves requests from weak Wi-Fi to mobile data, which can get around the block. Microsoft warned customers on Christmas Eve, has no fix date, and advises turning Connectivity Assist off.",
+          "in_simple_words": "Many companies put Microsoft Defender on staff iPhones to block dangerous websites. A new iPhone feature that switches to mobile data when Wi-Fi is weak can slip past that block, so bad sites may still open. Until there's a fix, turn off Connectivity Assist in Wi-Fi settings on work iPhones, as Microsoft advises.",
+          "details": "Workaround Open Settings, tap Wi-Fi and turn off Connectivity Assist. Then tap the info button next to each connected Wi-Fi network and turn it off there too. Microsoft calls this a security behaviour advisory and says no customer data is stored or processed by the issue.",
+          "key_terms": [
+            {
+              "term": "Web protection",
+              "definition": "A security feature that stops a device opening known dangerous or banned websites."
+            },
+            {
+              "term": "Connectivity Assist",
+              "definition": "A new iOS 27 feature that sends traffic over mobile data when Wi-Fi is weak."
+            }
+          ],
+          "people_or_groups": "Microsoft; Apple.",
+          "compliance_lesson": "New operating system features can quietly weaken existing controls. Test security tools against each new OS release before rolling it out, and keep a known-issues list so users get workarounds fast."
+        },
+        {
+          "date": "29 Dec",
+          "headline": "Also on the page",
+          "original_url": "https://www.bleepingcomputer.com/news/security/cisa-confirms-sonicwall-auth-bypass-now-exploited-in-attacks/",
+          "author": "BleepingComputer",
+          "summary": "A headline we could not open this morning, linked to the original.",
+          "in_simple_words": "We couldn't open this article, so we haven't explained it. Tap the headline to read it on BleepingComputer. The flaw it covers, in SonicWall SMA1000 devices, is on CISA's list below, due 31 December.",
+          "details": "CISA confirms SonicWall auth bypass now exploited in attacks ↗",
+          "key_terms": [],
+          "people_or_groups": "SonicWall; CISA.",
+          "compliance_lesson": "Not summarised: the article could not be opened."
+        }
+      ]
+    },
+    {
+      "id": "dr",
+      "name": "Dark Reading",
+      "url": "https://www.darkreading.com/",
+      "kind": "Daily news",
+      "coverage": "28 December 2026",
+      "intro": "Dark Reading is aimed at security leaders. New since our last edition: a look back at which 2026 predictions came true, and a podcast on hacktivism in the United States.",
+      "stories": [
+        {
+          "date": "28 Dec",
+          "headline": "Re-Evaluating the Cyber Crystal Ball: Did 2026 Live Up to Expectations?",
+          "original_url": "https://www.darkreading.com/threat-intelligence/cyber-crystal-ball-2026-expectation",
+          "author": "Tara Seals",
+          "summary": "Dark Reading checks five of its 2026 predictions. AI did lower the bar for serious attacks, mostly through AI attack frameworks rather than better malware. Cyber resilience mattered more to investors. 'Data embassies' only partly happened, ransomware didn't lose its appeal (roughly half of victims still pay), and the AI bubble didn't burst.",
+          "in_simple_words": "At the start of 2026, Dark Reading guessed what would happen in cyber security this year. Now it checks its guesses. AI really did make strong attacks easier for small groups. Ransomware is still a big business, because about half of victims still pay. And spending on AI security keeps growing.",
+          "details": "The scorecard True, but: AI lowered the barrier to sophisticated attacks, mainly through agentic attack frameworks; Forrester's James Plouffe cites nearly 100 disclosed breaches linked to them in a few weeks. Pretty much true: resilience affected company value, with Omdia finding 42% of organisations plan to fund resilience within a year. Partly true: digital sovereignty became a priority, especially in Europe, but 'data embassies' didn't go mainstream. Mostly no: ransomware didn't lose its appeal; payments fell but roughly half still pay. Not true: the AI bubble didn't burst; it's a 'slow puncture'.",
+          "key_terms": [
+            {
+              "term": "Agentic AI",
+              "definition": "AI that can plan and carry out many steps on its own toward a goal."
+            },
+            {
+              "term": "Cyber resilience",
+              "definition": "An organisation's ability to keep working and recover quickly after an attack."
+            },
+            {
+              "term": "Digital sovereignty",
+              "definition": "A country keeping control over its data and digital systems."
+            }
+          ],
+          "people_or_groups": "Dark Reading; Forrester; Omdia; Keeper Security; Sysdig.",
+          "compliance_lesson": "Predictions are useful for risk registers only if you revisit them. Review emerging risks every year against what actually happened, and adjust budgets toward what proved real, such as resilience and identity."
+        },
+        {
+          "date": "28 Dec",
+          "headline": "A Tour of Hacktivism in the United States",
+          "original_url": "https://www.darkreading.com/cyber-risk/tour-of-hacktivism-united-states",
+          "author": "Becky Bracken and Alexander Culafi",
+          "summary": "In a Dark Reading Confidential podcast episode, researchers Megan Squire (F-Secure) and Adam Darrah (ZeroFox) explain hacktivism in the US: hacking for a political or social cause, which is still illegal. They say most US civilian hacktivism is data leaks, governments can pose as hacktivists, and companies tied to controversial causes should prepare.",
+          "in_simple_words": "Hacktivism means hacking to support a political or social cause, like leaking a company's files to protest it. In this podcast, two experts explain that it's still a crime, that governments sometimes pretend to be hacktivists, and that companies in controversial industries can become targets without warning.",
+          "details": "Main points The guests treat the hacking itself as the clearest line between activism and crime. US civilian hacktivism is mostly data leaks; they describe DDoSecrets as a successor to WikiLeaks. Leaks can slide into doxxing and harassment. They see a possible move toward government-tolerated vigilantism, though sponsorship in recent cases is unproven. Their advice: companies working with government or in controversial industries should watch public sentiment and have response plans ready.",
+          "key_terms": [
+            {
+              "term": "Hacktivism",
+              "definition": "Hacking to promote a political or social cause."
+            },
+            {
+              "term": "Doxxing",
+              "definition": "Publishing someone's private details online to harass or intimidate them."
+            }
+          ],
+          "people_or_groups": "Megan Squire (F-Secure); Adam Darrah (ZeroFox); Dark Reading.",
+          "compliance_lesson": "Threat modelling should include who might target you for what you do, not only for money. Organisations in controversial sectors should add hacktivism to the risk register and prepare leak and harassment response plans."
+        }
+      ]
+    },
+    {
+      "id": "sans",
+      "name": "SANS NewsBites",
+      "url": "https://www.sans.org/newsletters/newsbites/xxviii-94",
+      "kind": "Weekly digest (twice weekly)",
+      "coverage": "Latest: Volume XXVIII, Issue 94, 22 December 2026",
+      "intro": "No new issue since our last edition. NewsBites is the SANS Institute's twice-weekly digest; its value is the editors' comments. The latest, Issue 94 (22 December), ran in our 24 December edition.",
+      "stories": []
+    },
+    {
+      "id": "risky",
+      "name": "Risky Business",
+      "url": "https://risky.biz/",
+      "kind": "Weekly podcast and newsletter",
+      "coverage": "Latest: 24 December 2026",
+      "intro": "Nothing new since our last edition. Risky Business is Patrick Gray's podcast network, with Catalin Cimpanu's Risky Bulletin newsletter; its latest items ran in earlier editions.",
+      "stories": []
+    },
+    {
+      "id": "kev",
+      "name": "CISA Known Exploited Vulnerabilities",
+      "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+      "kind": "Government catalog",
+      "coverage": "Catalog version 2026.12.29 (1,874 entries)",
+      "intro": "Seven vulnerabilities added on 28 and 29 December (catalog version 2026.12.29, 1,874 entries, from CISA's official cisagov/kev-data feed, read on 30 December). The SonicWall, Movable Type and Rocket entries are due tomorrow, 31 December; the GLPI, CAREL and Validator.nu entries are due 1 January.",
+      "stories": [],
+      "kev_added": [
+        {
+          "added": "29 Dec",
+          "cve": "CVE-2026-161211",
+          "product": "Validator.nu (Nu Html Checker)",
+          "weakness": "Code injection",
+          "due": "1 Jan 2027"
+        },
+        {
+          "added": "29 Dec",
+          "cve": "CVE-2026-52728",
+          "product": "GLPI GenericObject plugin",
+          "weakness": "Code injection",
+          "due": "1 Jan 2027"
+        },
+        {
+          "added": "29 Dec",
+          "cve": "CVE-2020-15175",
+          "product": "GLPI",
+          "weakness": "Files or directories exposed to outsiders",
+          "due": "1 Jan 2027"
+        },
+        {
+          "added": "29 Dec",
+          "cve": "CVE-2026-149358",
+          "product": "CAREL boss Supervisors",
+          "weakness": "Weak credentials",
+          "due": "1 Jan 2027"
+        },
+        {
+          "added": "28 Dec",
+          "cve": "CVE-2026-152654",
+          "product": "SonicWall SMA1000 appliances",
+          "weakness": "Authentication bypass",
+          "due": "31 Dec"
+        },
+        {
+          "added": "28 Dec",
+          "cve": "CVE-2026-139968",
+          "product": "Six Apart Movable Type",
+          "weakness": "Code injection",
+          "due": "31 Dec"
+        },
+        {
+          "added": "28 Dec",
+          "cve": "CVE-2026-155261",
+          "product": "Rocket Software Rocket Terminal Emulator",
+          "weakness": "Missing authentication for critical function",
+          "due": "31 Dec"
+        },
+        {
+          "added": "23 Dec",
+          "cve": "CVE-2026-156442",
+          "product": "Quantum CatDV Server",
+          "weakness": "SQL injection",
+          "due": "26 Dec"
+        },
+        {
+          "added": "23 Dec",
+          "cve": "CVE-2026-156441",
+          "product": "Quantum CatDV Server",
+          "weakness": "Missing authentication for critical function",
+          "due": "26 Dec"
+        },
+        {
+          "added": "23 Dec",
+          "cve": "CVE-2026-125615",
+          "product": "Six Apart Movable Type",
+          "weakness": "OS command injection",
+          "due": "26 Dec"
+        },
+        {
+          "added": "23 Dec",
+          "cve": "CVE-2026-144980",
+          "product": "Six Apart Movable Type",
+          "weakness": "Observable discrepancy (information disclosure)",
+          "due": "26 Dec"
+        },
+        {
+          "added": "22 Dec",
+          "cve": "CVE-2026-138442",
+          "product": "ServiceNow AI Platform",
+          "weakness": "Unsafe reflection (sandbox escape)",
+          "due": "25 Dec"
+        },
+        {
+          "added": "22 Dec",
+          "cve": "CVE-2026-145459",
+          "product": "Apple iOS and iPadOS",
+          "weakness": "SQL injection (MobileBackup)",
+          "due": "25 Dec"
+        },
+        {
+          "added": "18 Dec",
+          "cve": "CVE-2026-152070",
+          "product": "Acronis Backup (cPanel and WHM plugin)",
+          "weakness": "Improper authorization, local privilege escalation",
+          "due": "1 Jan 2027"
+        },
+        {
+          "added": "18 Dec",
+          "cve": "CVE-2026-152079",
+          "product": "Acronis Backup (cPanel and WHM plugin)",
+          "weakness": "OS command injection, local privilege escalation",
+          "due": "1 Jan 2027"
+        },
+        {
+          "added": "18 Dec",
+          "cve": "CVE-2026-146888",
+          "product": "Mitel MiCollab",
+          "weakness": "Unauthenticated OS command injection",
+          "due": "21 Dec"
+        },
+        {
+          "added": "18 Dec",
+          "cve": "CVE-2026-146879",
+          "product": "Mitel MiCollab",
+          "weakness": "Hard-coded credentials in AWV",
+          "due": "21 Dec"
+        },
+        {
+          "added": "18 Dec",
+          "cve": "CVE-2026-146868",
+          "product": "Mitel MiCollab and MiVoice",
+          "weakness": "Dangerous file upload",
+          "due": "21 Dec"
+        },
+        {
+          "added": "18 Dec",
+          "cve": "CVE-2026-146859, -146857, -155112, -155111, -155117",
+          "product": "Mitel MiCollab",
+          "weakness": "Command injection, SQL injection, insecure default, untrusted search path",
+          "due": "21 Dec"
+        },
+        {
+          "added": "17 Dec",
+          "cve": "CVE-2026-151754",
+          "product": "Barracuda Email Security Gateway",
+          "weakness": "Unauthenticated OS command injection, root",
+          "due": "20 Dec"
+        },
+        {
+          "added": "17 Dec",
+          "cve": "CVE-2026-154269",
+          "product": "Drupal Core",
+          "weakness": "Missing authorization in JSON:API, data disclosure",
+          "due": "20 Dec"
+        },
+        {
+          "added": "17 Dec",
+          "cve": "CVE-2026-133146",
+          "product": "Ping Identity PingAM",
+          "weakness": "Registering a reserved username for elevated access",
+          "due": "20 Dec"
+        },
+        {
+          "added": "16 Dec",
+          "cve": "CVE-2026-120017",
+          "product": "SAP NetWeaver AS ABAP",
+          "weakness": "Improper signature verification, authentication bypass",
+          "due": "19 Dec"
+        },
+        {
+          "added": "16 Dec",
+          "cve": "CVE-2026-58072, CVE-2026-58073",
+          "product": "Veeam Service Provider Console",
+          "weakness": "Path traversal to RCE; authentication bypass",
+          "due": "19 Dec"
+        },
+        {
+          "added": "16 Dec",
+          "cve": "CVE-2026-41225",
+          "product": "F5 BIG-IP",
+          "weakness": "Privileged API misuse in iControl REST",
+          "due": "19 Dec"
+        },
+        {
+          "added": "16 Dec",
+          "cve": "CVE-2026-86934",
+          "product": "Claris FileMaker Server",
+          "weakness": "Authorization bypass via header",
+          "due": "19 Dec"
+        },
+        {
+          "added": "16 Dec",
+          "cve": "CVE-2025-29927",
+          "product": "Vercel Next.js",
+          "weakness": "Middleware authorization bypass",
+          "due": "19 Dec"
+        },
+        {
+          "added": "16 Dec",
+          "cve": "CVE-2025-4576",
+          "product": "Liferay Portal and DXP",
+          "weakness": "Reflected XSS",
+          "due": "19 Dec"
+        },
+        {
+          "added": "16 Dec",
+          "cve": "CVE-2024-3157",
+          "product": "Google Chromium",
+          "weakness": "Out-of-bounds write, sandbox escape",
+          "due": "30 Dec"
+        },
+        {
+          "added": "16 Dec",
+          "cve": "CVE-2025-54249",
+          "product": "Adobe Experience Manager",
+          "weakness": "Server-side request forgery",
+          "due": "30 Dec"
+        },
+        {
+          "added": "16 Dec",
+          "cve": "CVE-2025-4123",
+          "product": "Grafana",
+          "weakness": "XSS and open redirect",
+          "due": "30 Dec"
+        },
+        {
+          "added": "16 Dec",
+          "cve": "CVE-2022-32793, CVE-2022-26771",
+          "product": "Apple iOS, macOS and others",
+          "weakness": "Kernel memory corruption (old bugs, newly confirmed exploited)",
+          "due": "19 Dec"
+        }
+      ]
+    },
+    {
+      "id": "nist",
+      "name": "NIST CSRC",
+      "url": "https://csrc.nist.gov/news",
+      "kind": "Standards and frameworks",
+      "coverage": "Latest: 14 December 2026",
+      "intro": "Nothing new since 14 December. The NIST Computer Security Resource Center publishes the U.S. standards most security frameworks borrow from; its December items ran in earlier editions.",
+      "stories": []
+    },
+    {
+      "id": "enisa",
+      "name": "ENISA",
+      "url": "https://www.enisa.europa.eu/",
+      "kind": "EU cybersecurity agency",
+      "coverage": "No new item readable",
+      "intro": "Nothing new we could read. ENISA, the EU Agency for Cybersecurity, supports NIS2 and the Cyber Resilience Act; the copy of its news page we could load was again out of date (latest item 4 November).",
+      "stories": []
+    },
+    {
+      "id": "iapp",
+      "name": "IAPP",
+      "url": "https://iapp.org/news",
+      "kind": "Privacy law and policy",
+      "coverage": "Latest: 22 December 2026",
+      "intro": "Nothing new since 22 December. The IAPP publishes privacy and AI governance news; its latest items ran in earlier editions.",
+      "stories": []
+    },
+    {
+      "id": "certin",
+      "name": "CERT-In",
+      "url": "https://www.cert-in.org.in/s2cMainServlet?pageid=PUBADVLIST02&year=2026",
+      "kind": "India's national CERT, advisories",
+      "coverage": "Latest: CIAD-2026-0067, 21 December 2026",
+      "intro": "Nothing new we could see since CIAD-2026-0067 (21 December, multiple vulnerabilities in Apple products). CERT-In, India's national computer emergency response team under MeitY, issues advisories (CIAD numbers); its December advisories ran in earlier editions.",
+      "stories": []
+    },
+    {
+      "id": "krebs",
+      "name": "Krebs on Security",
+      "url": "https://krebsonsecurity.com/",
+      "kind": "Investigative cybercrime journalism",
+      "coverage": "Latest: 21 December 2026",
+      "intro": "No new post since 21 December. Brian Krebs writes long investigations into cybercrime and the people behind it; his latest, on the ShinyHunters indictments, ran in earlier editions.",
+      "stories": []
+    },
+    {
+      "id": "dd",
+      "name": "Darknet Diaries",
+      "url": "https://darknetdiaries.com/",
+      "kind": "Podcast",
+      "coverage": "Latest episode: 15 December 2026",
+      "intro": "No new episode since 15 December (Episode 184, NoirNet 2). Jack Rhysider's podcast tells true accounts from the dark side of the internet, about twice a month.",
+      "stories": []
+    },
+    {
+      "id": "dbir",
+      "name": "Verizon DBIR",
+      "url": "https://www.verizon.com/business/resources/reports/dbir/",
+      "kind": "Annual breach research",
+      "coverage": "2026 edition (incidents 1 Nov 2024 to 31 Oct 2025)",
+      "intro": "The Data Breach Investigations Report is Verizon's yearly analysis of thousands of real incidents and breaches. It is annual, so nothing changes day to day, but it is the best reference for explaining why this week's news looks the way it does.",
+      "stories": []
+    }
+  ],
+  "glossary": [
+    {
+      "term": "Adversary-in-the-middle (AiTM)",
+      "definition": "A phishing proxy that steals your session even with MFA."
+    },
+    {
+      "term": "Agentic AI attack",
+      "definition": "AI agents that plan and carry out intrusion steps with little human input (ARTEX, Cairn)."
+    },
+    {
+      "term": "AI agent",
+      "definition": "An AI program that takes actions by itself, not just answers questions."
+    },
+    {
+      "term": "AirDrop",
+      "definition": "Apple's way to send files directly to nearby iPhones, iPads and Macs."
+    },
+    {
+      "term": "Asset inventory",
+      "definition": "A list of every computer, app and account an organisation owns."
+    },
+    {
+      "term": "Backdoor",
+      "definition": "A hidden way into a system that skips the normal locks."
+    },
+    {
+      "term": "Business email compromise",
+      "definition": "A scam where criminals pose as a boss or supplier by email to get a payment sent to them."
+    },
+    {
+      "term": "C2",
+      "definition": "Command and control: the server attackers use to steer malware."
+    },
+    {
+      "term": "Card skimming",
+      "definition": "Hidden code on a checkout page that copies card details as you type them."
+    },
+    {
+      "term": "CERT-In Directions (2022)",
+      "definition": "Indian rules requiring incident reporting within six hours and 180-day log retention."
+    },
+    {
+      "term": "Client certificate",
+      "definition": "A digital ID that a visitor shows to a server to prove who it is."
+    },
+    {
+      "term": "Client secret",
+      "definition": "A password-like string an app uses to prove its identity."
+    },
+    {
+      "term": "CRA",
+      "definition": "EU Cyber Resilience Act: security requirements and vulnerability reporting for products."
+    },
+    {
+      "term": "CRM",
+      "definition": "Customer relationship management: the system that stores contact details and messages with customers or patients."
+    },
+    {
+      "term": "Crypto exchange",
+      "definition": "A website or app where people buy, sell and hold cryptocurrency."
+    },
+    {
+      "term": "CVE",
+      "definition": "Common Vulnerabilities and Exposures: a unique ID for a publicly known flaw."
+    },
+    {
+      "term": "CVSS",
+      "definition": "Common Vulnerability Scoring System, 0 to 10 severity. Note the version (3.1 or 4.0)."
+    },
+    {
+      "term": "CVV",
+      "definition": "The 3 or 4 digit security code on a card, used for online payments."
+    },
+    {
+      "term": "Deepfake",
+      "definition": "A fake video or voice made by AI to look or sound like a real person."
+    },
+    {
+      "term": "Default deny",
+      "definition": "Block everything unless explicitly allowed."
+    },
+    {
+      "term": "Downtime procedures",
+      "definition": "A hospital's plan for working on paper when computers are off."
+    },
+    {
+      "term": "DPDP Act",
+      "definition": "India's Digital Personal Data Protection Act, 2023, with Rules phasing in to about May 2027."
+    },
+    {
+      "term": "Exploit chain",
+      "definition": "Several bugs used one after another, each opening the door for the next."
+    },
+    {
+      "term": "GDPR Article 32 / 33 / 34",
+      "definition": "Security of processing; notifying regulators within 72 hours; notifying affected people."
+    },
+    {
+      "term": "Google Tag Manager",
+      "definition": "A Google tool sites use to add tracking and marketing scripts without changing their code."
+    },
+    {
+      "term": "Hack-for-hire",
+      "definition": "Hackers paid by a client to spy on chosen targets."
+    },
+    {
+      "term": "Hacktivism",
+      "definition": "Hacking to promote a political or social cause."
+    },
+    {
+      "term": "ICO",
+      "definition": "The Information Commissioner's Office, the UK's data protection regulator."
+    },
+    {
+      "term": "IoC",
+      "definition": "Indicator of compromise: a file hash, domain or artefact showing an attack."
+    },
+    {
+      "term": "KEV",
+      "definition": "CISA's catalog of vulnerabilities confirmed exploited in the wild."
+    },
+    {
+      "term": "Lateral movement",
+      "definition": "Moving from the first compromised machine to others."
+    },
+    {
+      "term": "LMS",
+      "definition": "Learning Management System: a website where teachers share courses and students hand in work."
+    },
+    {
+      "term": "Modeline",
+      "definition": "A settings line inside a text file that tells the editor how to show that file."
+    },
+    {
+      "term": "My Number",
+      "definition": "Japan's 12-digit national ID number for tax, social security and other official uses."
+    },
+    {
+      "term": "NIS2",
+      "definition": "EU directive on cybersecurity for essential and important entities, with incident reporting and management liability."
+    },
+    {
+      "term": "Non-human identity",
+      "definition": "Any account used by software, not a person: service principals, API keys, bots."
+    },
+    {
+      "term": "OAuth token",
+      "definition": "A key an app gets when you let it use your account, so it can act without your password."
+    },
+    {
+      "term": "Path traversal",
+      "definition": "Using ../ in a file path to escape the intended folder."
+    },
+    {
+      "term": "Penetration testing framework",
+      "definition": "A toolkit made for permitted security tests, which criminals can also misuse."
+    },
+    {
+      "term": "Persistence",
+      "definition": "Techniques that keep attacker access after reboots or patches."
+    },
+    {
+      "term": "Pickle file",
+      "definition": "A Python file format that can run code when it is loaded."
+    },
+    {
+      "term": "Pig butchering",
+      "definition": "A long-con investment scam that builds trust before taking money."
+    },
+    {
+      "term": "Plugin",
+      "definition": "An add-on that gives a WordPress site extra features, like forms or file uploads."
+    },
+    {
+      "term": "Pre-auth",
+      "definition": "Before logging in: the attacker needs no password."
+    },
+    {
+      "term": "Pre-auth / unauthenticated",
+      "definition": "Exploitable without logging in."
+    },
+    {
+      "term": "PSA",
+      "definition": "Professional Services Automation: software IT service companies use for tickets, time and billing."
+    },
+    {
+      "term": "RCE",
+      "definition": "Remote code execution: running commands on a system from across the network."
+    },
+    {
+      "term": "Reverse shell",
+      "definition": "A connection where a hacked computer calls out to the tester, giving them a command line on it."
+    },
+    {
+      "term": "Revocation",
+      "definition": "Telling the issuing service a credential is no longer valid; deleting a stored copy is not enough."
+    },
+    {
+      "term": "Risk register",
+      "definition": "The documented list of risks, owners, controls and decisions."
+    },
+    {
+      "term": "SEC 8-K Item 1.05",
+      "definition": "U.S. rule to disclose material cyber incidents within four business days of a materiality decision."
+    },
+    {
+      "term": "Service principal",
+      "definition": "The identity an app uses in Entra ID; it signs in with a secret or certificate, not a password."
+    },
+    {
+      "term": "Session hijacking",
+      "definition": "Copying the 'already logged in' token so someone else can use your account without your password."
+    },
+    {
+      "term": "Shared responsibility model",
+      "definition": "Split of security duties between a cloud provider and its customer."
+    },
+    {
+      "term": "Signing key",
+      "definition": "A secret used to prove a file really came from its maker."
+    },
+    {
+      "term": "SMB",
+      "definition": "Server Message Block: how Windows computers share files and printers on a network."
+    },
+    {
+      "term": "Sort code",
+      "definition": "A six-digit number that identifies a UK bank branch."
+    },
+    {
+      "term": "Supply chain attack",
+      "definition": "Reaching victims through a trusted vendor, package or update."
+    },
+    {
+      "term": "Temporary Access Pass",
+      "definition": "A time-limited Entra ID passcode used to set up MFA."
+    },
+    {
+      "term": "Web shell",
+      "definition": "A small hidden page an attacker plants on a website to control it later."
+    },
+    {
+      "term": "Zero-day",
+      "definition": "A flaw exploited before a fix exists."
+    }
+  ]
+}
