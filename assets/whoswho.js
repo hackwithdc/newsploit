@@ -152,7 +152,21 @@ window.NP_WHO = [
  ["DDoSecrets", "Organisation", "A group that publishes leaked data it says is in the public interest.", "Often compared to WikiLeaks."],
  ["Google Play", "Product", "Google's official Android app store.", "The safest place for most people to get Android apps."],
  ["Apache Axis", "Technology", "An old open-source toolkit for building web services in Java.", "Version 1.4 is outdated and no longer maintained."],
- ["GLPI", "Product", "Open-source software for IT help desks and tracking company computers.", "Used by many IT departments, especially in Europe."]
+ ["GLPI", "Product", "Open-source software for IT help desks and tracking company computers.", "Used by many IT departments, especially in Europe."],
+ ["NetScaler|Citrix NetScaler", "Product", "Citrix's gateway devices that let staff reach company systems from outside and balance web traffic.", "Sit on the internet edge of many companies, so flaws in them are attacked fast."],
+ ["SOCRadar", "Company", "A threat intelligence company that tracks attacks and leaked data.", "Publishes research on attack campaigns."],
+ ["Ubiquiti|UniFi", "Company", "A US company that makes UniFi Wi-Fi, routers, cameras and network gear.", "Popular in homes, shops and small offices."],
+ ["Jamf", "Company", "A company that makes management and security software for Apple devices in businesses.", "Its Threat Labs research Mac and iPhone malware."],
+ ["Apache Software Foundation|ASF", "Organisation", "A non-profit that looks after hundreds of free, open-source software projects.", "Its software, like the Apache web server, runs much of the internet."],
+ ["Apache Syncope|Syncope", "Product", "Open-source software for managing user accounts and access.", "Used by organisations to run identity systems."],
+ ["Gemini", "Product", "Google's AI assistant and the family of AI models behind it.", "Built into Google apps and Android phones."],
+ ["glibc", "Technology", "The GNU C Library, core code used by almost every Linux program.", "A flaw in it affects most Linux systems at once."],
+ ["UI-TARS", "Product", "ByteDance's open-source AI agent that operates computers through their screens.", "Popular with developers experimenting with AI agents."],
+ ["ByteDance", "Company", "The Chinese tech company that owns TikTok.", "Also publishes open-source AI tools."],
+ ["VulnCheck", "Company", "A company that tracks which software flaws attackers are using.", "Keeps its own list of exploited flaws, like CISA's."],
+ ["CGI", "Company", "A large IT services company that runs systems for governments and businesses.", "Many US state governments use its software."],
+ ["NCCoE", "Organisation", "NIST's National Cybersecurity Center of Excellence.", "Builds free, practical security guides with industry."],
+ ["Coalition", "Company", "A US cyber insurance company.", "Its view of risk shapes what security insurers expect."]
 ];
 
 /* Wrap the first mention of each known name inside an element with a button that opens a small card. */

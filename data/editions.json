@@ -1,5 +1,22 @@
 [
   {
+    "date": "2026-12-31",
+    "day": "Thursday, 31 December 2026",
+    "headline": "Fake video sites infect thousands of iPhones with a data stealer",
+    "dek": "A stealer called P7 has infected thousands of iPhones in more than 90 countries this month through fake video and book sites spread by ads, iVerify says. It takes saved passwords, crypto wallet data, notes and photos from chat apps, and hides its server list inside brand logos. iOS 27.3.1 and 18.7.13 protect against it.",
+    "url": "editions/2026-12-31/",
+    "news": 14,
+    "must": 4,
+    "sources": 13,
+    "kev": 40,
+    "top": [
+      "Thousands of iPhones Infected With Malware That Reads C2 Addresses Hidden in Brand Logos",
+      "Hacker Exploits Critical Citrix NetScaler Flaw to Obtain 94 Unauthorized Sessions in 8 Seconds",
+      "26-year-old Linux glibc flaw gives hackers root on most distros",
+      "Hackers exploit critical RCE flaw in ByteDance AI agent"
+    ]
+  },
+  {
     "date": "2026-12-30",
     "day": "Wednesday, 30 December 2026",
     "headline": "Japan suspends online services after hackers reach its My Number Portal",
