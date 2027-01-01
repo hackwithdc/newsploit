@@ -166,7 +166,19 @@ window.NP_WHO = [
  ["VulnCheck", "Company", "A company that tracks which software flaws attackers are using.", "Keeps its own list of exploited flaws, like CISA's."],
  ["CGI", "Company", "A large IT services company that runs systems for governments and businesses.", "Many US state governments use its software."],
  ["NCCoE", "Organisation", "NIST's National Cybersecurity Center of Excellence.", "Builds free, practical security guides with industry."],
- ["Coalition", "Company", "A US cyber insurance company.", "Its view of risk shapes what security insurers expect."]
+ ["Coalition", "Company", "A US cyber insurance company.", "Its view of risk shapes what security insurers expect."],
+ ["Zoho", "Company", "An Indian software company, based in Chennai, that makes business apps like Zoho Mail, Zoho Books and Zoho CRM.", "Used by many small and large businesses in India and worldwide."],
+ ["ZeroTier", "Company", "A company whose software links devices into private virtual networks over the internet.", "Used by IT teams, developers and hobbyists."],
+ ["Lupovis", "Company", "A threat intelligence company that uses decoy systems to catch attackers.", "Reports early signs of attack campaigns."],
+ ["NSA|National Security Agency", "Organisation", "The US National Security Agency.", "Also sets encryption rules for US national security systems."],
+ ["GitHub Actions", "Product", "GitHub's built-in system for automatically building, testing and releasing code.", "Used by millions of software projects."],
+ ["Princess Cruises", "Company", "A large cruise line owned by Carnival Corporation.", "Has millions of customers worldwide."],
+ ["AzCopy", "Product", "A Microsoft command-line tool for copying files to Azure cloud storage.", "A legitimate tool that attackers sometimes misuse."],
+ ["Europol", "Organisation", "The European Union's police cooperation agency.", "Leads joint operations against cybercrime groups."],
+ ["Check Point", "Company", "A cyber security company known for firewalls and threat research.", "Its research arm publishes regular attack statistics."],
+ ["Risky Business", "Organisation", "A security podcast and newsletter network run by Patrick Gray, with news by Catalin Cimpanu.", "One of newsploit's 13 sources."],
+ ["Basware", "Company", "A Finnish company that makes invoice and purchasing software for large businesses.", "Used by many large European companies."],
+ ["Android", "Product", "Google's phone operating system.", "Runs on most smartphones in the world, including most in India."]
 ];
 
 /* Wrap the first mention of each known name inside an element with a button that opens a small card. */

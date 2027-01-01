@@ -1,5 +1,22 @@
 [
   {
+    "date": "2027-01-01",
+    "day": "Friday, 1 January 2027",
+    "headline": "Hackers copy Zoho customer records after tricking two employees",
+    "dek": "Zoho says attackers used social engineering to take over two employees' work accounts and copied customers' contact, subscription, invoice, payment and contract details. Passwords, tokens, card and bank numbers, and data customers store in Zoho apps were not exposed. Zoho warns customers to verify any request to pay to a different account.",
+    "url": "editions/2027-01-01/",
+    "news": 12,
+    "must": 4,
+    "sources": 13,
+    "kev": 41,
+    "top": [
+      "Zoho Confirms Hackers Stole Customer Data After Compromising Two Employee Accounts",
+      "ZeroTier Discloses Breach Linked to Suspected Zero-Day, Urges Users to Recreate Networks",
+      "AI-Assisted Hackers Abused HaloPSA Ticket API Weeks Before Halo2Shell Disclosure",
+      "Princess Cruises phishing emails use real customer booking data"
+    ]
+  },
+  {
     "date": "2026-12-31",
     "day": "Thursday, 31 December 2026",
     "headline": "Fake video sites infect thousands of iPhones with a data stealer",
