@@ -104,6 +104,26 @@ def send(subject, body, status):
     except urllib.error.HTTPError as e:
         sys.exit(f"Buttondown refused the email: HTTP {e.code}: {e.read().decode(errors='replace')[:500]}")
     print(f"Buttondown accepted the email ({status}): id {res.get('id')}")
+    return res.get("id")
+
+
+def send_test(subject, body, to):
+    """Save the email as a draft, then send that draft to one address only (not to subscribers)."""
+    if not to or "@" not in to:
+        sys.exit("TEST_EMAIL_TO is not set")
+    eid = send(subject, body, "draft")
+    key = os.environ["BUTTONDOWN_API_KEY"]
+    req = urllib.request.Request(
+        f"https://api.buttondown.com/v1/emails/{eid}/send-draft",
+        data=json.dumps({"recipients": [to]}).encode(),
+        headers={"Authorization": f"Token {key}", "Content-Type": "application/json"},
+        method="POST")
+    try:
+        with urllib.request.urlopen(req, timeout=60) as r:
+            r.read()
+    except urllib.error.HTTPError as e:
+        sys.exit(f"Buttondown refused the test send: HTTP {e.code}: {e.read().decode(errors='replace')[:500]}")
+    print(f"Buttondown sent draft {eid} as a test to 1 address (not to subscribers)")
 
 
 def main(argv):
@@ -114,6 +134,8 @@ def main(argv):
     subject, body = compose(d)
     if "--send" in argv:
         send(subject, body, "about_to_send")
+    elif "--test" in argv:
+        send_test(subject, body, os.environ.get("TEST_EMAIL_TO", ""))
     elif "--draft" in argv:
         send(subject, body, "draft")
     else:

@@ -12,9 +12,9 @@ on:
         description: "Edition date (YYYY-MM-DD)"
         required: true
       mode:
-        description: "draft = save in Buttondown only, send = email subscribers"
+        description: "draft = save in Buttondown only, test = send only to the TEST_EMAIL_TO secret address, send = email subscribers"
         type: choice
-        options: [draft, send]
+        options: [draft, test, send]
         default: draft
 
 concurrency:
@@ -75,6 +75,7 @@ jobs:
         if: steps.pick.outputs.date != ''
         env:
           BUTTONDOWN_API_KEY: ${{ secrets.BUTTONDOWN_API_KEY }}
+          TEST_EMAIL_TO: ${{ secrets.TEST_EMAIL_TO }}
           DATE: ${{ steps.pick.outputs.date }}
           MODE: ${{ steps.pick.outputs.mode }}
         run: python3 tools/send_email.py "$DATE" "--$MODE"
