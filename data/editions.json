@@ -1,5 +1,22 @@
 [
   {
+    "date": "2027-01-02",
+    "day": "Saturday, 2 January 2027",
+    "headline": "Stolen data on 8.9 million Vail Resorts guests is published online",
+    "dek": "The extortion group Inception published data stolen from Vail Resorts, one of the world's largest ski resort operators. Have I Been Pwned counted 8.9 million unique email addresses, with names, contact details, birth dates, Epic Pass purchases and partial card details. Vail says it contained the intrusion but hadn't made a public announcement.",
+    "url": "editions/2027-01-02/",
+    "news": 8,
+    "must": 4,
+    "sources": 13,
+    "kev": 41,
+    "top": [
+      "Zapier Breach Exposes Customer Records and May Have Compromised API Keys and Access Tokens",
+      "Foxit Confirms Admin Console Breach, Urges Microsoft Entra Users to Revoke App Secrets",
+      "Vail Resorts data breach exposed personal info of 8.9 million guests",
+      "New iOS exploit kit \"d0wnp0ur\" targets iPhones to steal session cookies"
+    ]
+  },
+  {
     "date": "2027-01-01",
     "day": "Friday, 1 January 2027",
     "headline": "Hackers copy Zoho customer records after tricking two employees",

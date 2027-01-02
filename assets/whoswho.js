@@ -178,7 +178,21 @@ window.NP_WHO = [
  ["Check Point", "Company", "A cyber security company known for firewalls and threat research.", "Its research arm publishes regular attack statistics."],
  ["Risky Business", "Organisation", "A security podcast and newsletter network run by Patrick Gray, with news by Catalin Cimpanu.", "One of newsploit's 13 sources."],
  ["Basware", "Company", "A Finnish company that makes invoice and purchasing software for large businesses.", "Used by many large European companies."],
- ["Android", "Product", "Google's phone operating system.", "Runs on most smartphones in the world, including most in India."]
+ ["Android", "Product", "Google's phone operating system.", "Runs on most smartphones in the world, including most in India."],
+["Zapier", "Company", "A service that connects web apps so tasks between them happen automatically.", "An intruder used a staff account to query customer data."],
+["Looker", "Product", "Google's business analytics and reporting tool.", "Zapier's internal analytics tool the intruder queried."],
+["Foxit", "Company", "A software company that makes PDF reader and editor apps used by businesses.", "Its Admin Console was breached and customer secrets used."],
+["Microsoft Entra ID", "Product", "Microsoft's sign-in and identity service for company accounts, formerly Azure Active Directory.", "Attackers signed in to Foxit apps in 100 customers' Entra tenants."],
+["Sift", "Company", "A company whose software helps online services spot fake accounts and fraud.", "The fraud-detection vendor that received the titles."],
+["RBI", "Organisation", "The Reserve Bank of India, India's central bank, which also sets cyber security rules for banks.", "Proposed a quantum-safe framework for Indian banks."],
+["OpenSSH", "Product", "Free software used to log in to and manage servers securely over a network.", "Released version 10.7 with a large number of fixes."],
+["Vail Resorts", "Company", "One of the world's largest ski resort operators, which sells the Epic Pass.", "Data on millions of its guests was stolen and published."],
+["Inception", "Group", "A data extortion group running a campaign against many brands.", "The extortion group that published the data."],
+["Have I Been Pwned", "Product", "A free website that tells you whether your email was in a known data breach.", "Counted 8.9 million unique email addresses in the data."],
+["Report URI", "Company", "A service that collects security reports from websites and browsers.", "Found the exploit kit on 28 December."],
+["Virginia", "Organisation", "A US state government.", "Declared a state of emergency over AI-fuelled attacks."],
+["ARTEX", "Technology", "An AI-driven penetration testing framework that criminals have used in attacks.", "An AI attack framework linked to the surge."],
+["Eshaan Jain", "Person", "A senior product manager at Salesforce working on quote-to-cash systems.", "Wrote the commentary."]
 ];
 
 /* Wrap the first mention of each known name inside an element with a button that opens a small card. */
